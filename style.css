@@ -69,6 +69,7 @@ em{font-style:normal;color:var(--gold)}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
 .rotator{margin-top:22px;font:600 clamp(1.25rem,2.6vw,1.9rem)/1.2 var(--display);color:var(--txt);min-height:1.3em}
 .rot{color:var(--gold2)}
+html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's width: keep room for two lines */
 .caret{display:inline-block;width:3px;height:1em;margin-left:4px;background:var(--gold);vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .lede{margin-top:20px;max-width:58ch;color:var(--mute);font-size:1.08rem}

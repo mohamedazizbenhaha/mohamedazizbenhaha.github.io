@@ -70,7 +70,7 @@ const FR = {
 };
 const ROLES = {
   en: ['build AI systems & cloud infrastructure', 'train and deploy ML models', 'design high-availability platforms', 'automate everything, CI/CD to IaC', 'teach Cloud, DevOps & AI'],
-  fr: ['construis des systèmes d’IA et des infrastructures cloud', 'entraîne et déploie des modèles de ML', 'conçois des plateformes haute disponibilité', 'automatise tout, de la CI/CD à l’IaC', 'enseigne le Cloud, le DevOps et l’IA']
+  fr: ['construis des systèmes d’IA et des infrastructures cloud', 'entraîne et déploie des modèles de ML', 'conçois des plateformes haute disponibilité', 'automatise tout, de la CI/CD à l’IaC', 'enseigne le Cloud, le DevOps et l’IA']
 };
 const UI = { en: { subj: 'Contact from your website', copied: 'Email copied', more: 'Show more', less: 'Show less', det: 'Details' }, fr: { subj: 'Prise de contact depuis votre site', copied: 'E-mail copié', more: 'Voir plus', less: 'Voir moins', det: 'Détails' } };
 
@@ -223,6 +223,7 @@ function fitName() {
   box.append(m);
   const W = Math.min(m.getBoundingClientRect().width * .96, box.clientWidth);
   m.remove();
+  $('.rotator').style.maxWidth = lang === 'fr' ? W + 'px' : '';  // French lines wrap at the name's width instead of running past it
   a.style.fontSize = b.style.fontSize = '100px';
   for (let k = 0; k < 3; k++) a.style.fontSize = Math.min(parseFloat(a.style.fontSize) * W / a.getBoundingClientRect().width, 112) + 'px';
   b.style.fontSize = a.style.fontSize;
@@ -243,7 +244,7 @@ function applyLang() {
   const [en, fr] = $$('#lang span');
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
-  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
+  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
 $('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash) } catch {} });
 
