@@ -513,3 +513,30 @@ a.pub:hover img{transform:scale(1.05)}
 .foot-say{margin:0;line-height:0;position:relative;top:2px}
 .foot-say img{display:block;height:30px;width:auto}
 
+
+/* ---------- Projects, desktop: subprojects sit in a drawer under the row; a project's title opens it (phones keep the dialog) ---------- */
+@media (min-width:721px){
+  #projects>.sub,#projects>.subgrp,.sub-open{display:none}
+  .proj.sp-on h3{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .proj.sp-on h3:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+  .sp-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 12px;border-radius:999px;border:1px solid #4a3e26;background:var(--goldsoft);color:var(--gold2);font:700 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+  .sp-badge i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .4s var(--ease),translate .4s var(--ease)}
+  .proj.sp-on:hover .sp-badge{background:var(--gold);color:#120d02}
+  .proj.sp-open .sp-badge i{rotate:225deg;translate:0 2px}
+  /* a faint deck under a card that holds more */
+  .proj.sp-on{box-shadow:0 7px 0 -2px var(--card),0 7px 0 -1px #2a2619,0 14px 0 -5px var(--card),0 14px 0 -4px #2a2619;margin-bottom:16px}
+  .proj.sp-open{box-shadow:none;border-color:#4a3e26}
+  .sp-drawer{display:grid;grid-template-rows:0fr;margin:0;transition:grid-template-rows .6s var(--ease),margin .6s var(--ease)}
+  .sp-drawer>div{overflow:hidden;min-height:0}
+  .sp-drawer.open{grid-template-rows:1fr;margin:-4px 0 28px}
+  .sp-drawer-in{position:relative;margin-top:14px;padding:26px 22px 22px;border-radius:24px;border:1px solid #4a3e26;background:linear-gradient(180deg,rgba(212,160,36,.07),transparent 40%),var(--bg2)}
+  .sp-drawer-in::before{content:"";position:absolute;top:-8px;left:var(--nx,50%);width:14px;height:14px;rotate:45deg;translate:-50% 0;background:var(--bg2);border:solid #4a3e26;border-width:1px 0 0 1px;transition:left .5s var(--ease)}
+  .sp-drawer-in .subgrp-h{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+  .sp-drawer-in .subgrp-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#4a3e26,transparent)}
+  .sp-drawer .minis{grid-template-columns:repeat(var(--cols,4),1fr);gap:12px}
+  .sp-drawer .mini{padding:16px 18px}
+  .sp-drawer .mini .ic{width:22px;height:22px;margin-bottom:8px}
+  .sp-drawer .mini h3{font-size:1.02rem;margin-bottom:6px}
+  .sp-drawer .mini p{font-size:.86rem;margin-bottom:10px}
+}
+@media (min-width:721px) and (max-width:1000px){.sp-drawer .minis{grid-template-columns:repeat(2,1fr)}}

@@ -187,7 +187,7 @@
 <section class="section" id="projects">
   <h2 class="title reveal"><span data-i18n="proj.t1">Ce que je</span> <em data-i18n="proj.t2">construis.</em></h2>
   <div class="hl hl-2">
-    <article class="proj tilt reveal">
+    <article class="proj tilt reveal" data-subs="life">
       <div class="proj-art a4" id="lifeArt" aria-hidden="true"><div class="bar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span class="typed"></span><i class="caret"></i></span></div><div class="acts"></div></div>
       <div class="proj-body">
         <h3>Life OS</h3>
@@ -207,7 +207,7 @@
     </article>
   </div>
   <div class="hl hl-3">
-    <article class="proj tilt reveal">
+    <article class="proj tilt reveal" data-subs="thesis">
       <div class="proj-art a1" aria-hidden="true"><canvas id="thesisArt"></canvas></div>
       <div class="proj-body">
         <h3 data-i18n="p1.h">Écosystème Thesis</h3>
@@ -216,7 +216,7 @@
         <ul class="chips"><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Kubernetes</li><li>Helm</li></ul>
       </div>
     </article>
-    <article class="proj tilt reveal">
+    <article class="proj tilt reveal" data-subs="gwg">
       <div class="proj-art a2" aria-hidden="true"><canvas id="phdArt"></canvas></div>
       <div class="proj-body">
         <h3>GreenWaterGuard · PhD</h3>
@@ -237,7 +237,7 @@
   </div>
   <h3 class="sub reveal" data-i18n="proj.more">Sous-projets</h3>
   <button class="sub-open" id="subOpen" type="button" aria-haspopup="dialog"><span data-i18n="proj.see">Voir les sous-projets</span></button>
-  <div class="subgrp">
+  <div class="subgrp" data-subs="life">
     <p class="subgrp-h reveal">Life OS</p>
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-cloud"/></svg><h3>LifeFlex</h3><p data-i18n="m3.p">Mon carnet d’entraînement, utilisé à chaque séance : programme, saisie, graphiques de progression, coach IA et synchronisation cloud. Il fournit aussi sa liste d’aliments aux courses de Life OS.</p><ul class="chips"><li>PWA</li><li>Netlify Functions</li><li>LLM</li></ul></article>
@@ -247,7 +247,7 @@
       <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>LifeJournal</h3><p data-i18n="m4.p">Les notes de Life OS, écrites et modifiées depuis la même barre IA en une phrase que les tâches et les rappels.</p><ul class="chips"><li>LLM actions</li><li>Offline-first</li></ul></article>
     </div>
   </div>
-  <div class="subgrp">
+  <div class="subgrp" data-subs="thesis">
     <p class="subgrp-h reveal" data-i18n="p1.h">Écosystème Thesis</p>
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-cap"/></svg><h3>ThesisVault</h3><p data-i18n="m5.p">La bibliothèque des thèses, avec une page pour chaque chercheur : manuscrit, articles, présentation, images, vidéos et l’équipe derrière chaque thèse. Open source.</p><ul class="chips"><li>Next.js</li><li>PDF viewer</li><li>Open source</li></ul></article>
@@ -256,7 +256,7 @@
       <article class="mini spot reveal"><svg class="ic"><use href="#i-cap"/></svg><h3>ThesisPilot</h3><p data-i18n="m9.p">Le système de recherche sur lequel je mène ma thèse : un espace par article avec synchronisation de la bibliographie, notes de concepts, audit des citations et relecture critique, un cahier de laboratoire aux données non modifiables, et le rapport annuel.</p><ul class="chips"><li>Claude Code</li><li>Zotero MCP</li><li>Knowledge graph</li></ul></article>
     </div>
   </div>
-  <div class="subgrp">
+  <div class="subgrp" data-subs="gwg">
     <p class="subgrp-h reveal">GreenWaterGuard</p>
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3 data-i18n="m1.h">Firmware de passerelle qualité de l’eau</h3><p data-i18n="m1.p">Firmware ESP32 qui lit des sondes pH, ORP, conductivité, oxygène dissous et température via Modbus RTU et deux ADC, et publie en JSON sur MQTT. Configuration sur le terrain via une application web Wi-Fi captive.</p><ul class="chips"><li>ESP-IDF</li><li>FreeRTOS</li><li>Modbus RS-485</li><li>MQTT</li></ul></article>

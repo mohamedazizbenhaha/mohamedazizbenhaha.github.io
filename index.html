@@ -187,7 +187,7 @@
 <section class="section" id="projects">
   <h2 class="title reveal"><span data-i18n="proj.t1">Things I'm</span> <em data-i18n="proj.t2">building.</em></h2>
   <div class="hl hl-2">
-    <article class="proj tilt reveal">
+    <article class="proj tilt reveal" data-subs="life">
       <div class="proj-art a4" id="lifeArt" aria-hidden="true"><div class="bar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span class="typed"></span><i class="caret"></i></span></div><div class="acts"></div></div>
       <div class="proj-body">
         <h3>Life OS</h3>
@@ -207,7 +207,7 @@
     </article>
   </div>
   <div class="hl hl-3">
-    <article class="proj tilt reveal">
+    <article class="proj tilt reveal" data-subs="thesis">
       <div class="proj-art a1" aria-hidden="true"><canvas id="thesisArt"></canvas></div>
       <div class="proj-body">
         <h3 data-i18n="p1.h">Thesis ecosystem</h3>
@@ -216,7 +216,7 @@
         <ul class="chips"><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Kubernetes</li><li>Helm</li></ul>
       </div>
     </article>
-    <article class="proj tilt reveal">
+    <article class="proj tilt reveal" data-subs="gwg">
       <div class="proj-art a2" aria-hidden="true"><canvas id="phdArt"></canvas></div>
       <div class="proj-body">
         <h3>GreenWaterGuard · PhD</h3>
@@ -237,7 +237,7 @@
   </div>
   <h3 class="sub reveal" data-i18n="proj.more">Subprojects</h3>
   <button class="sub-open" id="subOpen" type="button" aria-haspopup="dialog"><span data-i18n="proj.see">See subprojects</span></button>
-  <div class="subgrp">
+  <div class="subgrp" data-subs="life">
     <p class="subgrp-h reveal">Life OS</p>
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-cloud"/></svg><h3>LifeFlex</h3><p data-i18n="m3.p">My training log, used at every session: programme, logging, progress charts, an AI coach and cloud sync. It also feeds its food list to Life OS groceries.</p><ul class="chips"><li>PWA</li><li>Netlify Functions</li><li>LLM</li></ul></article>
@@ -247,7 +247,7 @@
       <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>LifeJournal</h3><p data-i18n="m4.p">Notes inside Life OS, written and edited from the same one-sentence AI bar as tasks and reminders.</p><ul class="chips"><li>LLM actions</li><li>Offline-first</li></ul></article>
     </div>
   </div>
-  <div class="subgrp">
+  <div class="subgrp" data-subs="thesis">
     <p class="subgrp-h reveal" data-i18n="p1.h">Thesis ecosystem</p>
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-cap"/></svg><h3>ThesisVault</h3><p data-i18n="m5.p">The PhD library, with a page for every researcher: manuscript, articles, presentation, images, videos and the team behind each thesis. Open source.</p><ul class="chips"><li>Next.js</li><li>PDF viewer</li><li>Open source</li></ul></article>
@@ -256,7 +256,7 @@
       <article class="mini spot reveal"><svg class="ic"><use href="#i-cap"/></svg><h3>ThesisPilot</h3><p data-i18n="m9.p">The research system I run my PhD on: one workspace per paper with literature sync, concept notes, citation audit and a peer-review pass, a lab notebook with write-once data, and the annual report.</p><ul class="chips"><li>Claude Code</li><li>Zotero MCP</li><li>Knowledge graph</li></ul></article>
     </div>
   </div>
-  <div class="subgrp">
+  <div class="subgrp" data-subs="gwg">
     <p class="subgrp-h reveal">GreenWaterGuard</p>
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3 data-i18n="m1.h">Water-quality gateway firmware</h3><p data-i18n="m1.p">ESP32 firmware reading pH, ORP, conductivity, dissolved oxygen and temperature probes over Modbus RTU and two ADCs, publishing JSON over MQTT. Field setup through a captive Wi-Fi web app.</p><ul class="chips"><li>ESP-IDF</li><li>FreeRTOS</li><li>Modbus RS-485</li><li>MQTT</li></ul></article>

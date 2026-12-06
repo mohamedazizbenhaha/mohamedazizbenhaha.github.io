@@ -244,7 +244,7 @@ function applyLang() {
   const [en, fr] = $$('#lang span');
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
-  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
+  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
 $('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash) } catch {} });
 
@@ -314,6 +314,39 @@ function openSubs() {
   showDlg('s');
 }
 $('#subOpen').addEventListener('click', openSubs);
+/* Desktop: the subprojects hide in a drawer under their project's row; the project title opens it. Phones keep the dialog above. */
+const SUBW = matchMedia('(min-width: 721px)');
+const subWord = n => lang === 'fr' ? `${n} sous-projets` : `${n} subprojects`;
+function subLabels() { $$('#projects .sp-badge').forEach(b => b.innerHTML = `${subWord(b.dataset.n)}<i></i>`) }
+function subDrawers() {
+  $$('#projects .sp-drawer, #projects .sp-badge').forEach(e => e.remove());
+  $$('#projects .proj').forEach(a => { a.classList.remove('sp-on', 'sp-open'); const h = $('h3', a); ['role', 'tabindex', 'aria-expanded'].forEach(n => h.removeAttribute(n)); h.onclick = h.onkeydown = null });
+  if (!SUBW.matches) return;
+  $$('#projects .proj[data-subs]').forEach(a => {
+    const g = $(`#projects>.subgrp[data-subs="${a.dataset.subs}"]`), h = $('h3', a);
+    const n = $$('.mini', g).length;
+    const panel = document.createElement('div'); panel.className = 'sp-drawer';
+    panel.innerHTML = '<div><div class="sp-drawer-in"></div></div>';
+    const inner = $('.sp-drawer-in', panel);
+    [$('.subgrp-h', g), $('.minis', g)].forEach(el => { const c = el.cloneNode(true); c.classList.remove('reveal'); $$('.reveal', c).forEach(x => x.classList.remove('reveal')); inner.append(c) });
+    inner.style.setProperty('--cols', Math.min(n, 4));
+    a.closest('.hl').after(panel);
+    const badge = document.createElement('span'); badge.className = 'sp-badge'; badge.dataset.n = n; h.append(badge);
+    a.classList.add('sp-on'); h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+    const notch = () => { const r = a.getBoundingClientRect(), pr = panel.getBoundingClientRect(); inner.style.setProperty('--nx', Math.round(r.left + r.width / 2 - pr.left) + 'px') };
+    const toggle = () => {
+      const open = !a.classList.contains('sp-open');
+      $$('#projects .sp-drawer.open').forEach(d => { if (d !== panel) d.classList.remove('open') });
+      $$('#projects .proj.sp-open').forEach(x => { if (x !== a) { x.classList.remove('sp-open'); $('h3', x).setAttribute('aria-expanded', 'false') } });
+      notch(); panel.classList.toggle('open', open); a.classList.toggle('sp-open', open); h.setAttribute('aria-expanded', open);
+      if (open) setTimeout(() => panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }), 200);
+    };
+    h.onclick = toggle; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } };
+  });
+  subLabels();
+}
+SUBW.addEventListener('change', subDrawers);
+subDrawers();
 /* Filter bars: a fading edge and an arrow while more buttons sit off-screen; the chosen button scrolls into view */
 $$('.seg').forEach(seg => {
   const w = document.createElement('div'); w.className = 'segw'; seg.before(w); w.append(seg);
