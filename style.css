@@ -518,7 +518,7 @@ a.pub:hover img{transform:scale(1.05)}
 @media (min-width:721px){
   #projects>.sub,#projects>.subgrp,.sub-open{display:none}
   .proj.sp-on h3{cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .proj.sp-on h3:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+  .proj.sp-on .sp-t:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
   .sp-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 12px;border-radius:999px;border:1px solid #4a3e26;background:var(--goldsoft);color:var(--gold2);font:700 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
   .sp-badge i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .4s var(--ease),translate .4s var(--ease)}
   .proj.sp-on:hover .sp-badge{background:var(--gold);color:#120d02}

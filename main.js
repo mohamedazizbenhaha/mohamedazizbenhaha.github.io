@@ -321,7 +321,7 @@ const subWord = n => lang === 'fr' ? `${n} sous-projets` : `${n} subprojects`;
 function subLabels() { $$('#projects .sp-badge').forEach(b => b.innerHTML = `${subWord(b.dataset.n)}<i></i>`) }
 function subDrawers() {
   $$('#projects .sp-drawer, #projects .sp-badge').forEach(e => e.remove());
-  $$('#projects .proj').forEach(a => { a.classList.remove('sp-on', 'sp-open'); const h = $('h3', a); ['role', 'tabindex', 'aria-expanded'].forEach(n => h.removeAttribute(n)); h.onclick = h.onkeydown = null });
+  $$('#projects .proj').forEach(a => { a.classList.remove('sp-on', 'sp-open'); const h = $('h3', a); const t = $('.sp-t', h); if (t) t.replaceWith(...t.childNodes); h.onclick = null });
   if (!SUBW.matches) return;
   $$('#projects .proj[data-subs]').forEach(a => {
     const g = $(`#projects>.subgrp[data-subs="${a.dataset.subs}"]`), h = $('h3', a);
@@ -333,16 +333,16 @@ function subDrawers() {
     inner.style.setProperty('--cols', Math.min(n, 4));
     a.closest('.hl').after(panel);
     const badge = document.createElement('span'); badge.className = 'sp-badge'; badge.dataset.n = n; h.append(badge);
-    a.classList.add('sp-on'); h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+    a.classList.add('sp-on'); const t = document.createElement('span'); t.className = 'sp-t'; t.setAttribute('role', 'button'); t.tabIndex = 0; t.setAttribute('aria-expanded', 'false'); t.append(...[...h.childNodes].filter(n => n !== badge)); h.prepend(t);
     const notch = () => { const r = a.getBoundingClientRect(), pr = panel.getBoundingClientRect(); inner.style.setProperty('--nx', Math.round(r.left + r.width / 2 - pr.left) + 'px') };
     const toggle = () => {
       const open = !a.classList.contains('sp-open');
       $$('#projects .sp-drawer.open').forEach(d => { if (d !== panel) d.classList.remove('open') });
-      $$('#projects .proj.sp-open').forEach(x => { if (x !== a) { x.classList.remove('sp-open'); $('h3', x).setAttribute('aria-expanded', 'false') } });
-      notch(); panel.classList.toggle('open', open); a.classList.toggle('sp-open', open); h.setAttribute('aria-expanded', open);
+      $$('#projects .proj.sp-open').forEach(x => { if (x !== a) { x.classList.remove('sp-open'); $('.sp-t', x).setAttribute('aria-expanded', 'false') } });
+      notch(); panel.classList.toggle('open', open); a.classList.toggle('sp-open', open); t.setAttribute('aria-expanded', open);
       if (open) setTimeout(() => panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }), 200);
     };
-    h.onclick = toggle; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } };
+    h.onclick = toggle; t.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } };
   });
   subLabels();
 }
