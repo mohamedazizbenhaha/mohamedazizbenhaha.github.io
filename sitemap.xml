@@ -16,4 +16,708 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/"/>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/linux-bash-scripting-39h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/linux-bash-scripting-39h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/linux-et-scripting-bash-39h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/linux-bash-scripting-39h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/linux-et-scripting-bash-39h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/linux-bash-scripting-39h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/linux-et-scripting-bash-39h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/linux-bash-scripting-39h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-1-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-1-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-partie-1-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-1-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-partie-1-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-1-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-partie-1-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-1-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-2-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-partie-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-2-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-partie-2-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-partie-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-part-2-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/rhcsa-rapid-track-48h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-rapid-track-48h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-en-parcours-accelere-48h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-rapid-track-48h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-en-parcours-accelere-48h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-rapid-track-48h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/rhcsa-en-parcours-accelere-48h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/rhcsa-rapid-track-48h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/linux-automation-with-ansible-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/linux-automation-with-ansible-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/automatisation-linux-avec-ansible-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/linux-automation-with-ansible-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/automatisation-linux-avec-ansible-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/linux-automation-with-ansible-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/automatisation-linux-avec-ansible-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/linux-automation-with-ansible-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/linux-network-services-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/linux-network-services-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/services-reseau-linux-36h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/linux-network-services-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/services-reseau-linux-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/linux-network-services-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/services-reseau-linux-36h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/linux-network-services-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/enterprise-virtualization-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-virtualization-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/virtualisation-d-entreprise-36h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-virtualization-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/virtualisation-d-entreprise-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-virtualization-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/virtualisation-d-entreprise-36h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-virtualization-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/networking-for-cloud-and-devops-18h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/networking-for-cloud-and-devops-18h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/reseaux-pour-le-cloud-et-le-devops-18h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/networking-for-cloud-and-devops-18h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/reseaux-pour-le-cloud-et-le-devops-18h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/networking-for-cloud-and-devops-18h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/reseaux-pour-le-cloud-et-le-devops-18h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/networking-for-cloud-and-devops-18h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/introduction-to-networks-ccna-1-39h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/introduction-to-networks-ccna-1-39h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/introduction-aux-reseaux-ccna-1-39h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/introduction-to-networks-ccna-1-39h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/introduction-aux-reseaux-ccna-1-39h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/introduction-to-networks-ccna-1-39h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/introduction-aux-reseaux-ccna-1-39h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/introduction-to-networks-ccna-1-39h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/switching-routing-wireless-essentials-ccna-2-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/switching-routing-wireless-essentials-ccna-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/commutation-routage-et-sans-fil-ccna-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/switching-routing-wireless-essentials-ccna-2-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/commutation-routage-et-sans-fil-ccna-2-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/switching-routing-wireless-essentials-ccna-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/commutation-routage-et-sans-fil-ccna-2-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/switching-routing-wireless-essentials-ccna-2-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/enterprise-networking-security-automation-ccna-3-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-networking-security-automation-ccna-3-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/reseaux-d-entreprise-securite-et-automatisation-ccna-3-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-networking-security-automation-ccna-3-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/reseaux-d-entreprise-securite-et-automatisation-ccna-3-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-networking-security-automation-ccna-3-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/reseaux-d-entreprise-securite-et-automatisation-ccna-3-42h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/enterprise-networking-security-automation-ccna-3-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/docker-and-kubernetes-57h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/docker-and-kubernetes-57h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/docker-et-kubernetes-57h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/docker-and-kubernetes-57h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/docker-et-kubernetes-57h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/docker-and-kubernetes-57h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/docker-et-kubernetes-57h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/docker-and-kubernetes-57h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/kubernetes-administration-cka-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/kubernetes-administration-cka-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/administration-kubernetes-cka-36h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/kubernetes-administration-cka-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/administration-kubernetes-cka-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/kubernetes-administration-cka-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/administration-kubernetes-cka-36h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/kubernetes-administration-cka-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/devops-engineering-81h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/devops-engineering-81h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-devops-81h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/devops-engineering-81h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-devops-81h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/devops-engineering-81h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-devops-81h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/devops-engineering-81h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/devsecops-57h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/devsecops-57h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/devsecops-57h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/devsecops-57h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/devsecops-57h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/devsecops-57h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/devsecops-57h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/devsecops-57h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-cloud-practitioner-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-practitioner-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-cloud-practitioner-33h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-practitioner-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/aws-cloud-practitioner-33h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-practitioner-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-cloud-practitioner-33h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-practitioner-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-solutions-architect-associate-36h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-solutions-architect-associate-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-solutions-architect-associate-36h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-solutions-architect-associate-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/aws-solutions-architect-associate-36h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-solutions-architect-associate-36h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-solutions-architect-associate-36h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-solutions-architect-associate-36h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-cloud-security-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-security-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/securite-du-cloud-aws-33h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-security-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/securite-du-cloud-aws-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-security-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/securite-du-cloud-aws-33h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloud-security-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-cloudops-engineer-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloudops-engineer-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-cloudops-engineer-33h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloudops-engineer-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/aws-cloudops-engineer-33h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloudops-engineer-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-cloudops-engineer-33h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-cloudops-engineer-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-serverless-and-automation-projects-18h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-serverless-and-automation-projects-18h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/projets-aws-serverless-et-automatisation-18h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-serverless-and-automation-projects-18h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/projets-aws-serverless-et-automatisation-18h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-serverless-and-automation-projects-18h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/projets-aws-serverless-et-automatisation-18h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-serverless-and-automation-projects-18h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-data-engineering-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-data-engineering-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-des-donnees-sur-aws-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-data-engineering-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-des-donnees-sur-aws-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-data-engineering-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-des-donnees-sur-aws-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-data-engineering-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/azure-administrator-42h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/azure-administrator-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/azure-administrator-42h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/azure-administrator-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/azure-administrator-42h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/azure-administrator-42h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/azure-administrator-42h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/azure-administrator-42h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/azure-devops-engineer-45h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/azure-devops-engineer-45h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/azure-devops-engineer-45h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/azure-devops-engineer-45h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/azure-devops-engineer-45h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/azure-devops-engineer-45h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/azure-devops-engineer-45h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/azure-devops-engineer-45h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/system-design-fundamentals-21h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/system-design-fundamentals-21h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/fondamentaux-de-la-conception-de-systemes-21h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/system-design-fundamentals-21h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/fondamentaux-de-la-conception-de-systemes-21h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/system-design-fundamentals-21h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/fondamentaux-de-la-conception-de-systemes-21h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/system-design-fundamentals-21h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/data-engineering-with-spark-and-kafka-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/data-engineering-with-spark-and-kafka-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-des-donnees-avec-spark-et-kafka-33h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/data-engineering-with-spark-and-kafka-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-des-donnees-avec-spark-et-kafka-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/data-engineering-with-spark-and-kafka-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-des-donnees-avec-spark-et-kafka-33h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/data-engineering-with-spark-and-kafka-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/blockchain-for-business-12h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/blockchain-for-business-12h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/la-blockchain-pour-l-entreprise-12h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/blockchain-for-business-12h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/la-blockchain-pour-l-entreprise-12h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/blockchain-for-business-12h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/la-blockchain-pour-l-entreprise-12h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/blockchain-for-business-12h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/python-programming-fundamentals-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/python-programming-fundamentals-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/fondamentaux-de-la-programmation-python-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/python-programming-fundamentals-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/fondamentaux-de-la-programmation-python-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/python-programming-fundamentals-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/fondamentaux-de-la-programmation-python-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/python-programming-fundamentals-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/python-for-data-science-21h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/python-for-data-science-21h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/python-pour-la-data-science-21h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/python-for-data-science-21h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/python-pour-la-data-science-21h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/python-for-data-science-21h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/python-pour-la-data-science-21h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/python-for-data-science-21h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/machine-learning-and-deep-learning-75h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-and-deep-learning-75h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/machine-learning-et-deep-learning-75h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-and-deep-learning-75h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/machine-learning-et-deep-learning-75h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-and-deep-learning-75h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/machine-learning-et-deep-learning-75h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-and-deep-learning-75h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/llms-and-ai-agents-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/llms-and-ai-agents-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/llm-et-agents-d-ia-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/llms-and-ai-agents-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/llm-et-agents-d-ia-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/llms-and-ai-agents-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/llm-et-agents-d-ia-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/llms-and-ai-agents-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/claude-for-engineers-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-engineers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/claude-pour-les-ingenieurs-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-engineers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/claude-pour-les-ingenieurs-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-engineers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/claude-pour-les-ingenieurs-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-engineers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/claude-abc-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/claude-abc-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/claude-abc-30h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/claude-abc-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/claude-abc-30h-fr/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/claude-abc-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/claude-abc-30h-fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/claude-abc-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/claude-for-developers-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-developers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/claude-pour-les-developpeurs-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-developers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/claude-pour-les-developpeurs-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-developers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/claude-pour-les-developpeurs-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/claude-for-developers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/genai-for-trainers-and-teachers-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/genai-for-trainers-and-teachers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ia-generative-pour-formateurs-et-enseignants-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/genai-for-trainers-and-teachers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/ia-generative-pour-formateurs-et-enseignants-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/genai-for-trainers-and-teachers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ia-generative-pour-formateurs-et-enseignants-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/genai-for-trainers-and-teachers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/ai-for-researchers-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/ai-for-researchers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/l-ia-pour-les-chercheurs-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/ai-for-researchers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/l-ia-pour-les-chercheurs-30h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/ai-for-researchers-30h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/l-ia-pour-les-chercheurs-30h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/ai-for-researchers-30h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/classical-ai-90h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/classical-ai-90h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/intelligence-artificielle-classique-90h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/classical-ai-90h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/intelligence-artificielle-classique-90h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/classical-ai-90h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/intelligence-artificielle-classique-90h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/classical-ai-90h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/aws-ai-practitioner-and-generative-ai-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-ai-practitioner-and-generative-ai-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-ai-practitioner-et-ia-generative-33h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-ai-practitioner-and-generative-ai-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/aws-ai-practitioner-et-ia-generative-33h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/aws-ai-practitioner-and-generative-ai-33h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/aws-ai-practitioner-et-ia-generative-33h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/aws-ai-practitioner-and-generative-ai-33h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/machine-learning-engineer-on-aws-45h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-engineer-on-aws-45h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-du-machine-learning-sur-aws-45h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-engineer-on-aws-45h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-du-machine-learning-sur-aws-45h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-engineer-on-aws-45h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/ingenierie-du-machine-learning-sur-aws-45h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/machine-learning-engineer-on-aws-45h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/nlp-from-text-processing-to-transformers-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/nlp-from-text-processing-to-transformers-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/nlp-du-traitement-de-texte-aux-transformers-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/nlp-from-text-processing-to-transformers-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/nlp-du-traitement-de-texte-aux-transformers-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/nlp-from-text-processing-to-transformers-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/nlp-du-traitement-de-texte-aux-transformers-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/nlp-from-text-processing-to-transformers-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/cybersecurity-for-it-teams-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/cybersecurity-for-it-teams-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/cybersecurite-pour-les-equipes-it-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/cybersecurity-for-it-teams-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/cybersecurite-pour-les-equipes-it-27h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/cybersecurity-for-it-teams-27h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/cybersecurite-pour-les-equipes-it-27h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/cybersecurity-for-it-teams-27h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/soc-analyst-ccna-cybersecurity-57h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/soc-analyst-ccna-cybersecurity-57h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/analyste-soc-ccna-cybersecurity-57h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/soc-analyst-ccna-cybersecurity-57h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/analyste-soc-ccna-cybersecurity-57h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/soc-analyst-ccna-cybersecurity-57h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/analyste-soc-ccna-cybersecurity-57h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/soc-analyst-ccna-cybersecurity-57h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/network-security-51h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/network-security-51h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/securite-des-reseaux-51h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/network-security-51h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/securite-des-reseaux-51h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/network-security-51h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/securite-des-reseaux-51h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/network-security-51h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/zero-trust-and-cloud-security-15h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/zero-trust-and-cloud-security-15h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/zero-trust-et-securite-du-cloud-15h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/zero-trust-and-cloud-security-15h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/zero-trust-et-securite-du-cloud-15h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/zero-trust-and-cloud-security-15h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/zero-trust-et-securite-du-cloud-15h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/zero-trust-and-cloud-security-15h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/training/technical-and-academic-writing-18h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/technical-and-academic-writing-18h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/redaction-technique-et-academique-18h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/technical-and-academic-writing-18h/"/>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/fr/formation/redaction-technique-et-academique-18h/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedazizbenhaha.netlify.app/training/technical-and-academic-writing-18h/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedazizbenhaha.netlify.app/fr/formation/redaction-technique-et-academique-18h/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedazizbenhaha.netlify.app/training/technical-and-academic-writing-18h/"/>
+    <priority>0.7</priority>
+  </url>
 </urlset>

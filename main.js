@@ -131,12 +131,12 @@ const EXP = {
 
 /* ---------- training programmes: catalogue data PROGS in programmes.js (generated), labels here ---------- */
 const PUI = {
-  en: { kicker: 'Training programme', struct: 'Programme structure', open: 'View programme', pdf: 'Preview (PDF)', book: 'Book', cust: 'Customise',
+  en: { kicker: 'Training programme', struct: 'Programme structure', open: 'View programme', pdf: 'Preview (PDF)', page: 'Full page', book: 'Book', cust: 'Customise',
         aud: 'Audience', pre: 'Prerequisites', cert: 'Certification', buf: 'Buffer', bufF: 'Catch-up, revision, extra lab time', opt: 'optional', subj: 'Custom training request: ',
         bsubj: 'Booking request: ',
         bbody: t => `Hello Aziz,\n\nWe would like to book the "${t}" programme as described on your website.\n\nOrganisation:\nNumber of participants:\nFormat (on-site France / on-site Tunisia / remote):\nPreferred start date:\nContact person and phone:\n\nBest regards,\n`,
         body: t => `Hello Aziz,\n\nWe are interested in the "${t}" programme, adapted to our team.\n\nOrganisation:\nNumber of participants:\nCurrent level (beginner / intermediate / advanced):\nFormat (on-site France / on-site Tunisia / remote):\nTarget length and dates:\nTopics to add or remove:\n\nBest regards,\n` },
-  fr: { kicker: 'Programme de formation', struct: 'Structure du programme', open: 'Voir le programme', pdf: 'Aperçu (PDF)', book: 'Réserver', cust: 'Personnaliser',
+  fr: { kicker: 'Programme de formation', struct: 'Structure du programme', open: 'Voir le programme', pdf: 'Aperçu (PDF)', page: 'Page complète', book: 'Réserver', cust: 'Personnaliser',
         aud: 'Public', pre: 'Prérequis', cert: 'Certification', buf: 'Réserve', bufF: 'Rattrapage, révision, TP supplémentaires', opt: 'optionnel', subj: 'Demande de formation sur mesure : ',
         bsubj: 'Demande de réservation : ',
         bbody: t => `Bonjour Aziz,\n\nNous souhaitons réserver le programme « ${t} » tel que décrit sur votre site.\n\nOrganisation :\nNombre de participants :\nFormat (sur site France / sur site Tunisie / à distance) :\nDate de début souhaitée :\nPersonne à contacter et téléphone :\n\nCordialement,\n`,
@@ -155,7 +155,7 @@ $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
 const progDlg = $('#progDlg');
 const COURSE = {}; Object.values(PROGS).flat().forEach(c => COURSE[c.n] = c);
 const mailTo = (s, b, t) => `mailto:mohamedaziz.benhaha@gmail.com?subject=${encodeURIComponent(s + t)}&body=${encodeURIComponent(b(t))}`;
-const pmActions = (u, t, pdf) => `<div class="pm-actions">${pdf ? `<a class="btn btn-gold" href="${pdf}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>${u.pdf}</span></a>` : ''}<a class="btn ${pdf ? 'btn-ghost' : 'btn-gold'}" href="${mailTo(u.bsubj, u.bbody, t)}" target="_blank" rel="noopener"><svg><use href="#i-mail"/></svg><span>${u.book}</span></a><a class="btn btn-ghost" href="${mailTo(u.subj, u.body, t)}" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg><span>${u.cust}</span></a></div>`;
+const pmActions = (u, t, pdf, page) => `<div class="pm-actions">${pdf ? `<a class="btn btn-gold" href="${pdf}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>${u.pdf}</span></a>` : ''}<a class="btn ${pdf ? 'btn-ghost' : 'btn-gold'}" href="${mailTo(u.bsubj, u.bbody, t)}" target="_blank" rel="noopener"><svg><use href="#i-mail"/></svg><span>${u.book}</span></a><a class="btn btn-ghost" href="${mailTo(u.subj, u.body, t)}" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg><span>${u.cust}</span></a>${page ? `<a class="btn btn-ghost" href="${page}"><svg><use href="#i-link"/></svg><span>${u.page}</span></a>` : ''}</div>`;
 function showDlg(key) { progDlg.dataset.k = key; if (!progDlg.open) progDlg.showModal(); progDlg.scrollTop = 0; $('.pm-in', progDlg).scrollTop = 0 }
 function openProg(n, back) {
   const c = COURSE[n], u = PUI[lang], t = pick(c.title);
@@ -165,7 +165,7 @@ function openProg(n, back) {
     <dl class="pm-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <h3 class="pm-sub">${u.struct}</h3>
     <ol class="pm-phases">${c.ph.map(([n, fo, h, o]) => `<li><b>${pick(n)}${o ? ` <em>(${u.opt})</em>` : ''}</b><span>${pick(fo)}</span><i>${h} h</i></li>`).join('')}${c.buf ? `<li class="buf"><b>${u.buf}</b><span>${u.bufF}</span><i>${c.buf} h</i></li>` : ''}</ol>
-    ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
+    ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`, `${lang === 'fr' ? '/fr/formation/' : '/training/'}${c.file[lang].toLowerCase()}/`)}`;
   showDlg('c' + n + (back != null ? ':' + back : ''));
 }
 /* Career tracks (About, 1,000+ hours box): course numbers from PROGS; h is rounded up, the gap is a track project & review block */
@@ -231,12 +231,13 @@ function fitName() {
 
 /* ---------- language ---------- */
 let lang = location.pathname.startsWith('/fr') ? 'fr' : (store.get('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en'));  // /fr/ is the pre-rendered French page
-const EN = {};
-$$('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML });
+const EN = window.EN_COPY || {};  // /fr/ ships the English copy (its own HTML is French); / reads it from the page
+if (!window.EN_COPY) $$('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML });
 const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[lang] : v;
 
 function applyLang() {
   document.documentElement.lang = lang;
+  document.title = lang === 'fr' ? 'Mohamed Aziz BEN HAHA · Cloud, DevOps & IA' : 'Mohamed Aziz BEN HAHA · Cloud, DevOps & AI';
   $$('[data-cv]').forEach(a => a.href = `/res/CV-Mohamed-Aziz-Ben-Haha${lang === 'fr' ? '' : '-EN'}.pdf`);  // resume PDF in the page language
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (lang === 'fr' ? FR[k] : EN[k]) ?? EN[k] });
   const [en, fr] = $$('#lang span');
@@ -565,7 +566,7 @@ const revObs = new IntersectionObserver(es => es.forEach(e => {
   el.querySelectorAll('.count').forEach(countUp);
 }), { threshold: .15 });
 $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; revObs.observe(el) });
-const fmt = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US');
+const fmt = n => n.toLocaleString('fr-FR');  // "1 000" in both languages
 function countUp(el) {
   const to = +el.dataset.to, suf = el.dataset.suffix || '', t0 = performance.now(), d = 1600;
   (function f(t) {
