@@ -244,9 +244,10 @@ function applyLang() {
   const [en, fr] = $$('#lang span');
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
+  $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
   TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
-$('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash) } catch {} });
+$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash) } catch {} });
 
 /* ---------- experience tabs (group buttons, entry list, panel) ---------- */
 /* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
