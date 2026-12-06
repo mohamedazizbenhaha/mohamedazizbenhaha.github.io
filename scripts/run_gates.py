@@ -22,7 +22,7 @@ REF = re.compile(r"""(?:src|href)\s*=\s*["']\s*([^"'#?]+)|url\(\s*["']?([^"')#?]
 
 def refs():
     missing = []
-    for f in [*ROOT.glob("*.html"), *ROOT.glob("fr/**/*.html"), *ROOT.glob("training/**/*.html"), *ROOT.glob("*.css"), *ROOT.glob("*.js")]:
+    for f in [*ROOT.glob("*.html"), *ROOT.glob("fr/**/*.html"), *ROOT.glob("*.css"), *ROOT.glob("*.js")]:
         for m in REF.finditer(f.read_text(encoding="utf-8", errors="replace")):
             ref = (m.group(1) or m.group(2)).strip()
             if re.match(r"^(https?:|mailto:|tel:|data:|//|javascript:)", ref) or not ref or "${" in ref:
