@@ -241,6 +241,7 @@ def french_page(html, fr):
     html = html.replace('content="en_US"', 'content="fr_FR"', 1).replace('<meta property="og:locale:alternate" content="fr_FR">', '<meta property="og:locale:alternate" content="en_US">', 1)
     html = html.replace("CV-Mohamed-Aziz-Ben-Haha-EN.pdf", "CV-Mohamed-Aziz-Ben-Haha.pdf")
     html = html.replace('id="lang" href="/fr/" hreflang="fr" lang="fr"', 'id="lang" href="/" hreflang="en" lang="en"', 1)  # on /fr/ the switch leads back to English
+    html = html.replace('lang="en" aria-label="Passer en français"', 'lang="en" aria-label="Switch to English"', 1)
     # this page lives one folder down: make local links absolute
     html = re.sub(r'(\b(?:src|href)=")(res/|style\.css|main\.js|programmes\.js|favicon\.ico|googleb)', r"\1/\2", html)
     html = re.sub(r'(<a\b[^>]*?\bhref=")#', r"\1/fr/#", html)
