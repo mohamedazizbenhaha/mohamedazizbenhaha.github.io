@@ -195,3 +195,6 @@ Use only where they earn their tokens:
 - Phone "Desktop site" mode renders ~980px; the nav collapses below 1020px. If the user wants the full nav there, lower that breakpoint.
 - Main CV PDF says "500+ heures"; the site says 1,000+. The user should update the PDF.
 - Old Gmail app password: revoked by the user 2026-10-05 (done).
+
+## Moving to a new domain (prepared 2026-12-06)
+`python scripts/seo_build.py --domain https://new-domain.tld` rewrites index.html and robots.txt, then regenerates /fr/, the JSON-LD and sitemap.xml (tested both ways). By hand after that: regenerate the contact QR (`res/contact-qr.svg`), the share image (`res/og-card.jpg`, source `scripts/og/og-card.html`), the programme PDFs footer (`NAME, SITE` in `scripts/build_programmes.py`), then add the old address as a 301 redirect in the old host, add the new site in Google Search Console (Change of Address if it is a domain) and Bing, and re-run `python scripts/run_gates.py`.

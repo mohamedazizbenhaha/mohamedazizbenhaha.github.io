@@ -238,7 +238,7 @@ const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[lang] : 
 
 function applyLang() {
   document.documentElement.lang = lang;
-  document.title = lang === 'fr' ? 'Mohamed Aziz BEN HAHA · Cloud, DevOps & IA' : 'Mohamed Aziz BEN HAHA · Cloud, DevOps & AI';
+  document.title = lang === 'fr' ? 'Mohamed Aziz BEN HAHA · Formateur Cloud, DevOps & IA (Tunisie, France)' : 'Mohamed Aziz BEN HAHA · Cloud, DevOps & AI Trainer (Tunisia, France)';
   $$('[data-cv]').forEach(a => a.href = `/res/CV-Mohamed-Aziz-Ben-Haha${lang === 'fr' ? '' : '-EN'}.pdf`);  // resume PDF in the page language
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (lang === 'fr' ? FR[k] : EN[k]) ?? EN[k] });
   const [en, fr] = $$('#lang span');

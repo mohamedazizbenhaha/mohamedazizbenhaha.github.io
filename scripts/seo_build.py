@@ -3,6 +3,7 @@ SEO build: structured data, crawlable course list, French page and sitemap.
 
     python scripts/seo_build.py          # regenerate
     python scripts/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
+    python scripts/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
 
 Reads index.html (English master), the FR dictionary in main.js and PROGS in programmes.js.
 Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml.
@@ -19,7 +20,8 @@ import tempfile
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://mohamedazizbenhaha.netlify.app"
+SITE_FILE = ROOT / "scripts" / "site_url.txt"  # the live address; change it with --domain
+SITE = SITE_FILE.read_text(encoding="utf-8").strip().rstrip("/")
 PERSON = SITE + "/#person"
 SAME_AS = [
     "https://www.linkedin.com/in/mohamed-aziz-ben-haha/",
@@ -27,10 +29,23 @@ SAME_AS = [
     "https://sciprofiles.com/profile/mohamed-aziz-ben-haha",
     "https://www.youtube.com/@The_Thesis_Club",
 ]
-FR_TITLE = "Mohamed Aziz BEN HAHA · Cloud, DevOps & IA"
-FR_DESC = ("Mohamed Aziz BEN HAHA : ingénieur Cloud & DevOps (CKA, AWS), formateur avec plus de 1 000 heures dispensées, "
-           "doctorant en apprentissage automatique pour l’IoT embarqué (Sup’Com × École Centrale de Lyon).")
-FR_OG_DESC = "Ingénieur, formateur, chercheur. Cloud & DevOps (CKA, AWS), plus de 1 000 heures de formation, doctorat en ML pour l’IoT embarqué."
+FR_TITLE = "Mohamed Aziz BEN HAHA · Formateur Cloud, DevOps & IA (Tunisie, France)"
+FR_DESC = ("Mohamed Aziz BEN HAHA : ingénieur Cloud & DevOps (CKA, AWS) et formateur IT en Tunisie et en France : DevOps, Kubernetes, AWS, Azure, "
+           "Linux, réseaux, cybersécurité, IA et Claude, pour entreprises, centres de formation et universités. Doctorant en machine learning "
+           "pour l’IoT embarqué (Sup’Com × École Centrale de Lyon).")
+FR_OG_DESC = ("Formateur Cloud, DevOps et IA en Tunisie et en France. Ingénieur (CKA, AWS), plus de 1 000 heures de formation, "
+              "doctorat en ML pour l’IoT embarqué.")
+# mirrors the eight certificate cards in index.html (build() checks the count)
+CERTS = [
+    ("Certified Kubernetes Administrator (CKA)", "Linux Foundation"),
+    ("LPI DevOps Tools Engineer", "Linux Professional Institute"),
+    ("Red Hat Certified System Administrator (RHCSA)", "Red Hat"),
+    ("CCNAv7", "Cisco"),
+    ("Microsoft Azure Administrator Associate (AZ-104)", "Microsoft"),
+    ("AWS Certified Cloud Practitioner", "Amazon Web Services"),
+    ("AWS Certified Solutions Architect – Associate", "Amazon Web Services"),
+    ("AWS Certified SysOps Administrator – Associate", "Amazon Web Services"),
+]
 GROUPS = ["infra", "cloud", "data", "sec", "acad"]
 
 
@@ -55,23 +70,55 @@ def node_json(js_file, expr, start, end=None):
 def load():
     fr = node_json("main.js", "FR", "const FR = {", "\n};")  # literal ends at the first line that is just };
     progs = node_json("programmes.js", "PROGS", "const PROGS = {")
-    return fr, progs
+    exp = node_json("main.js", "EXP", "const EXP = {", "\n};")
+    return fr, progs, exp
 
 
-def graph(progs, lang):
+def pick(v, lang):
+    return v[lang] if isinstance(v, dict) else v
+
+
+def knows(progs, exp, lang):
+    """Topics: the course titles and every tool named in the work history."""
+    base = ["Cloud computing", "DevOps", "AWS", "Azure", "Kubernetes", "Linux", "Machine learning", "Large language models", "Embedded IoT"]
+    titles = [c["title"][lang] for g in GROUPS for c in progs[g]]
+    tools = [t for g in ("ind", "uni", "pro", "pfe") for e in exp[g] for t in e[4]]
+    return list(dict.fromkeys(base + titles + tools))
+
+
+def graph(progs, lang, exp):
     en = lang == "en"
     url = SITE + ("/" if en else "/fr/")
     person = {
         "@type": "Person", "@id": PERSON, "name": "Mohamed Aziz BEN HAHA", "url": SITE + "/",
         "image": SITE + "/res/portrait.jpg",
         "jobTitle": "Cloud & DevOps Engineer, trainer, PhD candidate" if en else "Ingénieur Cloud & DevOps, formateur, doctorant",
-        "description": ("Cloud & DevOps engineer (CKA, AWS), trainer and PhD candidate in machine learning for embedded IoT."
-                        if en else "Ingénieur Cloud & DevOps (CKA, AWS), formateur et doctorant en apprentissage automatique pour l’IoT embarqué."),
+        "description": ("Cloud & DevOps engineer (CKA, AWS), IT trainer in Tunisia and France (DevOps, Kubernetes, AWS, Azure, Linux, networking, "
+                        "cybersecurity, AI) and PhD candidate in machine learning for embedded IoT at Sup’Com and École Centrale de Lyon."
+                        if en else "Ingénieur Cloud & DevOps (CKA, AWS), formateur IT en Tunisie et en France (DevOps, Kubernetes, AWS, Azure, Linux, réseaux, "
+                        "cybersécurité, IA) et doctorant en machine learning pour l’IoT embarqué à Sup’Com et à l’École Centrale de Lyon."),
         "affiliation": [{"@type": "CollegeOrUniversity", "name": "Sup’Com, University of Carthage"},
-                        {"@type": "CollegeOrUniversity", "name": "École Centrale de Lyon"}],
-        "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certified Kubernetes Administrator (CKA)",
-                           "recognizedBy": {"@type": "Organization", "name": "Linux Foundation"}}],
-        "knowsAbout": ["Cloud computing", "DevOps", "AWS", "Azure", "Kubernetes", "Linux", "Machine learning", "Large language models", "Embedded IoT"],
+                        {"@type": "CollegeOrUniversity", "name": "École Centrale de Lyon"}]
+                       + [{"@type": "Organization", "name": n} for n in dict.fromkeys(
+                           pick(e[0], lang) for g in ("ind", "uni", "pro") for e in exp[g] if pick(e[0], lang) != "Sup'Com")],
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": "ESPRIT (École Supérieure Privée d’Ingénierie et de Technologies)"},
+                     {"@type": "CollegeOrUniversity", "name": "Faculté de Médecine de Tunis"}],
+        "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certificate",
+                           "recognizedBy": {"@type": "Organization", "name": o}} for n, o in CERTS],
+        "knowsAbout": knows(progs, exp, lang),
+        "makesOffer": [
+            {"@type": "Offer", "itemOffered": {
+                "@type": "Service", "serviceType": "IT training" if en else "Formation informatique",
+                "name": "Cloud, DevOps and AI training" if en else "Formation Cloud, DevOps et IA",
+                "description": ("Training programmes for companies, training centres and universities, on-site in France or Tunisia, or remote."
+                                if en else "Programmes de formation pour entreprises, centres de formation et universités, sur site en France ou en Tunisie, ou à distance."),
+                "areaServed": [{"@type": "Country", "name": "Tunisia"}, {"@type": "Country", "name": "France"}],
+                "provider": {"@id": PERSON}}},
+            {"@type": "Offer", "itemOffered": {
+                "@type": "Service", "serviceType": "Cloud and DevOps consulting" if en else "Conseil Cloud et DevOps",
+                "name": "Cloud, DevOps and AI missions" if en else "Missions Cloud, DevOps et IA",
+                "areaServed": [{"@type": "Country", "name": "Tunisia"}, {"@type": "Country", "name": "France"}],
+                "provider": {"@id": PERSON}}}],
         "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0003-8046-5085"},
         "sameAs": SAME_AS,
     }
@@ -82,6 +129,10 @@ def graph(progs, lang):
                 "@type": "Course", "name": c["title"][lang], "description": c["sub"][lang],
                 "provider": {"@id": PERSON}, "inLanguage": lang, "timeRequired": f"PT{c['h']}H",
                 "url": SITE + cpath(c, lang),
+                "audience": {"@type": "Audience", "audienceType": c["aud"][lang]},
+                "coursePrerequisites": c["pre"][lang],
+                "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "instructor": {"@id": PERSON}},
+                **({"educationalCredentialAwarded": "; ".join(c["cert"][lang])} if c.get("cert") else {}),
             })
     article = {
         "@type": "ScholarlyArticle",
@@ -100,15 +151,37 @@ def graph(progs, lang):
 
 
 def course_list(fr, progs, lang):
-    """Crawlable list of the catalogue. <noscript>: the JS catalogue replaces it for visitors who run scripts."""
-    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;")
+    """Crawlable catalogue with each outline (the programme dialog shows the same facts). <noscript>: JS users never see it."""
+    from html import escape as e
     names = {"en": {"infra": "Infrastructure", "cloud": "Cloud & DevOps", "data": "Data & AI", "sec": "Security", "acad": "Academic"},
              "fr": {g: fr["tr." + g] for g in GROUPS}}[lang]
+    L = {"en": ("Audience", "Prerequisites", "Certification", "Buffer", "optional"),
+         "fr": ("Public", "Prérequis", "Certification", "Réserve", "optionnel")}[lang]
     out = ["<noscript>"]
     for g in GROUPS:
         out.append(f"<h3>{names[g]}</h3><ul>")
         for c in progs[g]:
-            out.append(f"<li><a href=\"{cpath(c, lang)}\"><b>{esc(c['title'][lang])}</b></a> ({c['h']} h): {esc(c['sub'][lang])}</li>")
+            cert = f" {L[2]}: {e(' / '.join(c['cert'][lang]))}." if c.get("cert") else ""
+            ph = "".join(f"<li>{e(n[lang])}{' (' + L[4] + ')' if o else ''} ({h} h): {e(fo[lang])}</li>" for n, fo, h, o in c["ph"])
+            out.append(f"<li><a href=\"{cpath(c, lang)}\"><b>{e(c['title'][lang])}</b></a> ({c['h']} h): {e(c['sub'][lang])}. "
+                       f"{L[0]}: {e(c['aud'][lang])}. {L[1]}: {e(c['pre'][lang])}.{cert}<ol>{ph}</ol></li>")
+        out.append("</ul>")
+    out.append("</noscript>")
+    return "\n  ".join(out)
+
+
+def exp_list(fr, exp, lang):
+    """Crawlable copy of the Experience section (the page builds it with JS). <noscript>: same words, nothing new."""
+    from html import escape as e
+    names = {"en": {"ind": "Industry", "uni": "Universities", "pro": "Professional training", "pfe": "Supervision"},
+             "fr": {g: fr["exp." + g] for g in ("ind", "uni", "pro", "pfe")}}[lang]
+    out = ["<noscript>"]
+    for g in ("ind", "uni", "pro", "pfe"):
+        out.append(f"<h3>{names[g]}</h3><ul>")
+        for org, role, dates, pts, stack in exp[g]:
+            items = "".join(f"<li>{e(x)}</li>" for x in pick(pts, lang))
+            out.append(f"<li><b>{e(pick(org, lang))}</b> · {e(pick(role, lang))} · {e(pick(dates, lang))}<ul>{items}</ul>"
+                       f"<p>{e(', '.join(stack))}</p></li>")
         out.append("</ul>")
     out.append("</noscript>")
     return "\n  ".join(out)
@@ -189,11 +262,24 @@ def sitemap(progs):
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
 
 
+def bust(html):
+    """?v=<hash of the file> on style.css, main.js, programmes.js: a browser (Opera) never keeps a stale copy after an edit."""
+    import hashlib
+    def v(m):
+        f = ROOT / m.group(2)
+        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"'
+    return re.sub(r'((?:href|src)=")(style\.css|main\.js|programmes\.js)(?:\?v=\w+)?"', v, html)
+
+
 def build():
-    fr, progs = load()
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
-    en = inject(inject(html, "ld", ld_block(graph(progs, "en"))), "courses", course_list(fr, progs, "en"))
-    fr_html = french_page(inject(inject(en, "ld", ld_block(graph(progs, "fr"))), "courses", course_list(fr, progs, "fr")), fr)
+    fr, progs, exp = load()
+    html = bust((ROOT / "index.html").read_text(encoding="utf-8"))
+    assert html.count('<div class="cert ') == len(CERTS), "certificate cards on the page changed: update CERTS in seo_build.py"
+    def page(h, lang):
+        h = inject(h, "ld", ld_block(graph(progs, lang, exp)))
+        return inject(inject(h, "courses", course_list(fr, progs, lang)), "exp", exp_list(fr, exp, lang))
+    en = page(html, "en")
+    fr_html = french_page(page(en, "fr"), fr)
     old_sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
     sm = sitemap(progs)
     # keep lastmod stable when nothing else changed, so --check does not fail every midnight
@@ -203,7 +289,21 @@ def build():
     return files
 
 
+def move_domain(new):
+    new = new.rstrip("/")
+    if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", new):
+        sys.exit("usage: --domain https://your-domain.tld  (https, no path)")
+    for name in ("index.html", "robots.txt"):
+        f = ROOT / name
+        f.write_text(f.read_text(encoding="utf-8").replace(SITE, new), encoding="utf-8", newline="")
+    SITE_FILE.write_text(new + "\n", encoding="utf-8")
+    print(f"moved {SITE} -> {new}; regenerating")
+    sys.exit(subprocess.run([sys.executable, __file__]).returncode)
+
+
 def main():
+    if "--domain" in sys.argv:
+        move_domain(sys.argv[sys.argv.index("--domain") + 1])
     files = build()
     stale = [f for f, t in files.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
     if "--check" in sys.argv:
