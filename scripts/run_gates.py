@@ -6,6 +6,7 @@ Checks to pass before a commit or deploy.
 1. secrets  -- no plaintext credential in a tracked file (scripts/check_secrets.py)
 2. refs     -- every local src/href in the HTML/CSS/JS points at a file that exists
 3. facts    -- every number in the page text exists in content.md (scripts/check_facts.py)
+4. seo      -- fr/index.html, JSON-LD and sitemap.xml match scripts/seo_build.py
 
 Exit 0 if every gate passes.
 """
@@ -21,12 +22,12 @@ REF = re.compile(r"""(?:src|href)\s*=\s*["']\s*([^"'#?]+)|url\(\s*["']?([^"')#?]
 
 def refs():
     missing = []
-    for f in [*ROOT.glob("*.html"), *ROOT.glob("*.css"), *ROOT.glob("*.js")]:
+    for f in [*ROOT.glob("*.html"), *ROOT.glob("fr/*.html"), *ROOT.glob("*.css"), *ROOT.glob("*.js")]:
         for m in REF.finditer(f.read_text(encoding="utf-8", errors="replace")):
             ref = (m.group(1) or m.group(2)).strip()
             if re.match(r"^(https?:|mailto:|tel:|data:|//|javascript:)", ref) or not ref or "${" in ref:
                 continue
-            if not (ROOT / ref).exists():
+            if not (ROOT / ref.lstrip("/")).exists():
                 missing.append(f"{f.name}: {ref}")
     for line in missing:
         print("  missing", line)
@@ -42,7 +43,9 @@ def main():
     print("facts:", "ok" if f else "FAIL")
     t = subprocess.run([sys.executable, str(ROOT / "scripts/test_check_facts.py")], capture_output=True).returncode == 0
     print("facts tests:", "ok" if t else "FAIL")
-    sys.exit(0 if ok and r and f and t else 1)
+    q = subprocess.run([sys.executable, str(ROOT / "scripts/seo_build.py"), "--check"]).returncode == 0
+    print("seo files up to date:", "ok" if q else "FAIL")
+    sys.exit(0 if ok and r and f and t and q else 1)
 
 
 if __name__ == "__main__":

@@ -165,7 +165,7 @@ function openProg(n, back) {
     <dl class="pm-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <h3 class="pm-sub">${u.struct}</h3>
     <ol class="pm-phases">${c.ph.map(([n, fo, h, o]) => `<li><b>${pick(n)}${o ? ` <em>(${u.opt})</em>` : ''}</b><span>${pick(fo)}</span><i>${h} h</i></li>`).join('')}${c.buf ? `<li class="buf"><b>${u.buf}</b><span>${u.bufF}</span><i>${c.buf} h</i></li>` : ''}</ol>
-    ${pmActions(u, t, `res/programmes/pdf/${c.file[lang]}.pdf`)}`;
+    ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
   showDlg('c' + n + (back != null ? ':' + back : ''));
 }
 /* Career tracks (About, 1,000+ hours box): course numbers from PROGS; h is rounded up, the gap is a track project & review block */
@@ -230,21 +230,21 @@ function fitName() {
 }
 
 /* ---------- language ---------- */
-let lang = store.get('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
+let lang = location.pathname.startsWith('/fr') ? 'fr' : (store.get('lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en'));  // /fr/ is the pre-rendered French page
 const EN = {};
 $$('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.innerHTML });
 const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[lang] : v;
 
 function applyLang() {
   document.documentElement.lang = lang;
-  $$('[data-cv]').forEach(a => a.href = `res/CV-Mohamed-Aziz-Ben-Haha${lang === 'fr' ? '' : '-EN'}.pdf`);  // resume PDF in the page language
+  $$('[data-cv]').forEach(a => a.href = `/res/CV-Mohamed-Aziz-Ben-Haha${lang === 'fr' ? '' : '-EN'}.pdf`);  // resume PDF in the page language
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (lang === 'fr' ? FR[k] : EN[k]) ?? EN[k] });
   const [en, fr] = $$('#lang span');
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
-$('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang() });
+$('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash) } catch {} });
 
 /* ---------- experience tabs (group buttons, entry list, panel) ---------- */
 /* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */

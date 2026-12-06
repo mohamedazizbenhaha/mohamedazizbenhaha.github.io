@@ -39,7 +39,7 @@ def numbers(text: str) -> set[str]:
 
 def visible_text(raw: str, suffix: str) -> str:
     if suffix in (".html", ".htm"):
-        raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+        raw = re.sub(r"<(script|style|noscript)\b.*?</\1>", " ", raw, flags=re.S | re.I)
         raw = re.sub(r"<[^>]+>", " ", raw)
         raw = html.unescape(raw)
     return raw
