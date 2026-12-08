@@ -46,7 +46,7 @@ CERTS = [
     ("AWS Certified Solutions Architect – Associate", "Amazon Web Services"),
     ("AWS Certified SysOps Administrator – Associate", "Amazon Web Services"),
 ]
-GROUPS = ["infra", "cloud", "data", "sec", "acad"]
+GROUPS = ["infra", "cloud", "data", "sec", "claude"]
 
 
 def cpath(c, lang):
@@ -153,7 +153,7 @@ def graph(progs, lang, exp):
 def course_list(fr, progs, lang):
     """Crawlable catalogue with each outline (the programme dialog shows the same facts). <noscript>: JS users never see it."""
     from html import escape as e
-    names = {"en": {"infra": "Infrastructure", "cloud": "Cloud & DevOps", "data": "Data & AI", "sec": "Security", "acad": "Academic"},
+    names = {"en": {"infra": "Infrastructure", "cloud": "Cloud & DevOps", "data": "Data & AI", "sec": "Security", "claude": "Claude"},
              "fr": {g: fr["tr." + g] for g in GROUPS}}[lang]
     L = {"en": ("Audience", "Prerequisites", "Certification", "Buffer", "optional"),
          "fr": ("Public", "Prérequis", "Certification", "Réserve", "optionnel")}[lang]

@@ -1,9 +1,9 @@
 {
  "slug": "ai-for-researchers",
- "file": "AI-for-Researchers-30h.docx",
- "title": "AI for Researchers",
+ "file": "Claude-for-Researchers-30h.docx",
+ "title": "Claude for Researchers",
  "subtitle": "Literature, data, writing, review and communication with a research system that checks itself",
- "audience_line": "Doctoral students, researchers and supervisors in every field who want faster, verifiable research with Claude, ChatGPT or Gemini",
+ "audience_line": "Doctoral students, researchers and supervisors in every field who want faster, verifiable research with Claude",
  "certifications": [],
  "buffer": 3,
  "buffer_fixed": true,

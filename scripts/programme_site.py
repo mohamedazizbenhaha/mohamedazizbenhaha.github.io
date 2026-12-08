@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'programmes'
 HANDOFF = Path('W:/trainings-catalog/HANDOFF.md')
-# Website tabs (keys match data-group in index.html #training): last course number of each tab
-GROUPS = [('infra', 11), ('cloud', 23), ('data', 39), ('sec', 43), ('acad', 44)]
+# Website tabs (keys match data-group in index.html #training): last course number of each range, in course order (a tab may own several)
+GROUPS = [('infra', 11), ('cloud', 23), ('data', 30), ('claude', 35), ('data', 39), ('sec', 43)]
 
 
 def fact(g, label):
