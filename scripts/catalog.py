@@ -30,7 +30,7 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 NAME = "Mohamed Aziz BEN HAHA"
 # custom_label_0 = the website's Training tab of each course (French labels from main.js FR), for Meta sets
 GROUP_FR = {"infra": "Infrastructure", "cloud": "Cloud et DevOps", "data": "Data et IA", "sec": "Sécurité",
-            "acad": "Académique"}
+            "claude": "Claude"}
 
 
 def groups():

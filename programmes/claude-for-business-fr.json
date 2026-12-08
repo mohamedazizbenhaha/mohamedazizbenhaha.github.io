@@ -1,0 +1,336 @@
+{
+ "slug": "claude-for-business-fr",
+ "file": "Claude-pour-l-entreprise-18h.docx",
+ "title": "Claude pour l’entreprise",
+ "subtitle": "E-mails, réunions, suivi et rapports : les tâches quotidiennes de bureau avec Claude",
+ "audience_line": "Équipes d’entreprise qui utilisent Claude dans leur travail quotidien",
+ "certifications": [],
+ "buffer": 3,
+ "labels": {
+  "portfolio_kicker": "Ce que chaque participant emporte",
+  "portfolio": "Votre système de travail",
+  "portfolio_cols": [
+   "#",
+   "Composant",
+   "Rôle",
+   "Phase",
+   "TP"
+  ]
+ },
+ "overview": "Ce programme suit une journée de bureau ordinaire. Les participants apprennent à bien demander et à protéger les données, préparent e-mails, courriers et comptes rendus, relient messagerie, agenda et fichiers pour obtenir un résumé du matin et une liste de tâches, suivent les dossiers en cours et produisent rapports et diapositives. Claude prépare ; la personne vérifie et décide. Chacun termine avec un assistant construit pour son poste.",
+ "facts": [
+  {
+   "label": "Public",
+   "value": "Équipes de bureau mixtes : administration, RH, finance, achats, commercial, secrétariat, encadrement"
+  },
+  {
+   "label": "Prérequis",
+   "value": "Usage courant de la messagerie, de Word et d’Excel. Aucune base en code ni en IA"
+  },
+  {
+   "label": "Durée",
+   "value": "18 h : 15 h de chapitres + 3 h de réserve"
+  },
+  {
+   "label": "Format",
+   "value": "Un tiers d’explications et de démonstrations, deux tiers de pratique sur les tâches de chaque poste"
+  },
+  {
+   "label": "Environnement de TP",
+   "value": "Un portable par participant ; une offre Claude payante avec Claude Code et Cowork, fournie par l’entreprise ; messagerie, agenda, Drive et fichiers de démonstration du formateur. Comptes réels seulement si l’entreprise l’autorise"
+  },
+  {
+   "label": "Évaluation",
+   "value": "Un TP validé par phase et un projet final présenté en direct ; attestation de formation"
+  },
+  {
+   "label": "Résultat",
+   "value": "Les participants préparent e-mails et comptes rendus, reçoivent un résumé quotidien et leur liste de tâches, suivent les dossiers et produisent rapports et diapositives, avec des faits vérifiés et des données protégées"
+  }
+ ],
+ "phases": [
+  {
+   "name": "Bien travailler avec une IA",
+   "hours": 3.0,
+   "focus": "Limites, prompts, confidentialité, vérification",
+   "intro": "Ce que Claude fait bien, où il se trompe et les réflexes pour utiliser son travail sans risque au bureau.",
+   "chapters": [
+    {
+     "id": "1.1",
+     "title": "Ce qu’une IA sait faire ou non",
+     "content": "Comment un modèle de langage écrit. Forces et limites : faits inventés, date de coupure, contexte limité, complaisance. La méthode 4D : déléguer, décrire, discerner, rester responsable. Chat, Cowork ou Claude Code : lequel pour quelle tâche.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "1.2",
+     "title": "Demandes claires et données de l’entreprise",
+     "content": "Objectif, contexte, exemple, format, limites ; se faire poser les bonnes questions. Ce qui peut être partagé ou non : salaires, données personnelles, contrats. Réglages de confidentialité, règles internes, loi applicable sur les données personnelles. Vérifier noms, dates, chiffres et sources.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Savoir quand faire confiance et obtenir une réponse utilisable en un ou deux essais.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Trouver les limites",
+      "goal": "Savoir quand vérifier.",
+      "material": "Claude ; huit questions de bureau fournies par le formateur.",
+      "steps": "1) Prédire les échecs. 2) Tester faits, dates, totaux et sources. 3) Nommer chaque cause. 4) Réessayer avec un document. 5) Classer dix de ses tâches.",
+      "result": "Une carte de confiance : déléguer, vérifier ou garder."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Mes demandes, réécrites",
+      "goal": "Obtenir mieux dès le premier essai.",
+      "material": "Trois demandes réelles de son poste, sans donnée confidentielle.",
+      "steps": "1) Régler la confidentialité. 2) Réécrire les trois demandes. 3) Comparer les réponses. 4) Retirer ou remplacer les données sensibles. 5) Enregistrer les meilleurs prompts.",
+      "result": "Une première bibliothèque de prompts pour son poste."
+     }
+    ],
+    "validation": "Carte de confiance et trois prompts améliorés."
+   }
+  },
+  {
+   "name": "Écrire et réunir",
+   "hours": 3.0,
+   "focus": "E-mails, courriers, ordres du jour, comptes rendus",
+   "intro": "Les écrits qui remplissent la journée. Claude prépare ; le participant relit, corrige et envoie.",
+   "chapters": [
+    {
+     "id": "2.1",
+     "title": "E-mails, courriers et documents longs",
+     "content": "Réponses dans le bon ton, courriers officiels et notes internes sur le modèle de l’entreprise. Français, arabe et anglais. Synthèse de documents longs et de PDF, comparaison de deux versions, relecture.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "2.2",
+     "title": "La réunion, de la préparation au suivi",
+     "content": "Ordre du jour et note de préparation. Des notes ou d’une transcription au compte rendu : décisions, actions, responsables, échéances. E-mail de suivi. Accord des participants avant tout enregistrement.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Produire des écrits envoyables après une relecture attentive.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Le courrier du jour",
+      "goal": "Répondre plus vite sans perdre le ton juste.",
+      "material": "Huit e-mails de démonstration et un modèle de courrier.",
+      "steps": "1) Trier par urgence. 2) Préparer trois réponses. 3) Rédiger un courrier sur le modèle. 4) Résumer un PDF de dix pages. 5) Vérifier noms, dates et engagements.",
+      "result": "Trois réponses, un courrier et une synthèse vérifiée."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "De la réunion à l’e-mail de suivi",
+      "goal": "Sortir d’une réunion avec des actions claires.",
+      "material": "Notes brutes d’une réunion de démonstration.",
+      "steps": "1) Construire l’ordre du jour. 2) Transformer les notes en compte rendu. 3) Lister actions, responsables et dates. 4) Préparer l’e-mail de suivi. 5) Vérifier que rien n’a été inventé.",
+      "result": "Un compte rendu, une liste d’actions et un brouillon de suivi."
+     }
+    ],
+    "validation": "Réponses, compte rendu et liste d’actions validés en groupe."
+   }
+  },
+  {
+   "name": "Ma journée connectée",
+   "hours": 3.0,
+   "focus": "Messagerie, agenda, Drive, résumé du matin",
+   "intro": "Relier Claude aux outils de la journée, puis lui faire préparer chaque matin. Rien n’est envoyé sans validation.",
+   "chapters": [
+    {
+     "id": "3.1",
+     "title": "Relier messagerie, agenda et fichiers",
+     "content": "Connecteurs Gmail, Google Agenda et Drive, ou Microsoft 365 (accord de l’administrateur informatique). Retrouver un fichier, un e-mail ou une décision ancienne. Autorisations, brouillons avant envoi, e-mails qui tentent de donner des ordres à Claude.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "3.2",
+     "title": "Résumé du matin et liste de tâches",
+     "content": "Un brief quotidien : messages non lus, réunions, échéances et priorités. Tâches planifiées : ce qui tourne seul, ce que cela consomme, comment l’arrêter. Préparer la réunion suivante.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Commencer la journée avec un résumé et une liste de tâches plutôt qu’avec sa boîte de réception.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Retrouver en une minute",
+      "goal": "Chercher dans ses messages et fichiers en le demandant.",
+      "material": "Une messagerie, un agenda et un Drive de démonstration.",
+      "steps": "1) Connecter en gardant la validation. 2) Retrouver un fichier, une date et une décision. 3) Ouvrir chaque source pour vérifier. 4) Tester un e-mail piégé. 5) Déconnecter puis reconnecter.",
+      "result": "Trois réponses avec leurs sources."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Mon brief du matin",
+      "goal": "Planifier un résumé quotidien.",
+      "material": "Les mêmes comptes de démonstration.",
+      "steps": "1) Décrire le brief voulu. 2) Le lancer à la main. 3) Corriger format et priorités. 4) Le planifier. 5) Vérifier qu’il n’envoie rien.",
+      "result": "Un brief planifié avec sa liste de tâches."
+     }
+    ],
+    "validation": "Un brief quotidien qui fonctionne et une recherche sourcée."
+   }
+  },
+  {
+   "name": "Suivre et rendre compte",
+   "hours": 3.0,
+   "focus": "Tableau de suivi, Excel, rapport, diapositives",
+   "intro": "Suivre ce qui est en attente et transformer des chiffres en rapport. Claude Code travaille directement dans un dossier de fichiers ; aucune programmation n’est nécessaire.",
+   "chapters": [
+    {
+     "id": "4.1",
+     "title": "Tableau de suivi et relances",
+     "content": "Qui, quoi, échéance, état. Mettre à jour le tableau depuis les e-mails et comptes rendus avec Claude Code dans un dossier dédié. Brouillons de relance. Nettoyage de listes, formules simples expliquées, doublons et erreurs.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "4.2",
+     "title": "Rapports et présentations",
+     "content": "Totaux, tableaux et graphiques depuis Excel. Un rapport Word sur le modèle de l’entreprise. Une courte présentation PowerPoint tirée du rapport. Contrôler les chiffres sur le fichier source.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Produire le point hebdomadaire à partir des fichiers, avec des chiffres justes.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Qui doit quoi",
+      "goal": "Tenir un tableau de suivi à jour.",
+      "material": "Un dossier de démonstration : tableau, comptes rendus et e-mails enregistrés.",
+      "steps": "1) Donner accès à ce seul dossier. 2) Valider le plan. 3) Mettre le tableau à jour. 4) Vérifier les lignes modifiées. 5) Préparer les relances.",
+      "result": "Un tableau à jour et ses relances."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Le point hebdomadaire",
+      "goal": "Du tableau brut au rapport et aux diapositives.",
+      "material": "Un fichier Excel de démonstration et des modèles d’entreprise.",
+      "steps": "1) Nettoyer les données. 2) Calculer les totaux et un graphique. 3) Rédiger un rapport de deux pages. 4) Créer cinq diapositives. 5) Vérifier trois chiffres à la main.",
+      "result": "Un rapport et cinq diapositives aux chiffres vérifiés."
+     }
+    ],
+    "validation": "Tableau à jour, rapport et diapositives."
+   }
+  },
+  {
+   "name": "Projet final",
+   "hours": 3.0,
+   "focus": "Mon assistant sur une journée type",
+   "intro": "Assembler le travail précédent en un assistant pour son poste et le montrer sur une journée type.",
+   "chapters": [
+    {
+     "id": "5.1",
+     "title": "Construire mon assistant",
+     "content": "Un Projet avec instructions, documents de référence et modèles. Un skill réutilisable pour la tâche la plus répétée. Connexions et une routine.",
+     "format": "Projet",
+     "hours": 1.5
+    },
+    {
+     "id": "5.2",
+     "title": "Démonstration et plan de 30 jours",
+     "content": "Démonstration en direct, revue entre pairs, temps gagné par rapport à la méthode habituelle, règles respectées, habitudes des 30 prochains jours.",
+     "format": "Projet",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Prouver que l’on sait utiliser Claude seul, utilement et sans risque.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Mon assistant de travail",
+      "goal": "Couvrir une vraie tâche de bout en bout.",
+      "material": "Tout ce qui a été construit dans les phases 1 à 4.",
+      "steps": "1) Choisir la tâche et le critère de réussite. 2) Créer le Projet. 3) Ajouter modèles et un skill. 4) Le faire tourner sur une journée type. 5) Vérifier faits, données et autorisations.",
+      "result": "Un assistant qui fonctionne pour son poste."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Montrer et garder",
+      "goal": "Installer l’habitude.",
+      "material": "L’assistant du TP 5.1.",
+      "steps": "1) Présenter en cinq minutes. 2) Comparer le temps passé. 3) Nommer une tâche que l’on garde pour soi. 4) Écrire trois habitudes pour 30 jours.",
+      "result": "Une démonstration et un plan de 30 jours."
+     }
+    ],
+    "validation": "Assistant et plan de 30 jours présentés ; attestation avec les TP validés."
+   },
+   "project": {
+    "title": "Mon assistant de travail",
+    "brief": "Une vraie tâche de son poste menée avec Claude, du premier e-mail au rapport.",
+    "stack": "Application Claude, connecteurs, Claude Code, Projets, un skill",
+    "deliverable": "L’assistant, ses modèles, une comparaison de temps et une démonstration de cinq minutes"
+   }
+  }
+ ],
+ "portfolio": {
+  "intro": "Chaque phase ajoute un composant. Ensemble, ils forment un système que le participant garde.",
+  "rows": [
+   {
+    "name": "Bibliothèque de prompts",
+    "shows": "Demandes testées pour les tâches récurrentes",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Kit rédaction",
+    "shows": "Réponses, courriers et comptes rendus",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Brief du matin",
+    "shows": "Résumé et liste de tâches, rien envoyé seul",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Tableau de suivi",
+    "shows": "Dossiers en attente et relances",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Point hebdomadaire",
+    "shows": "Rapport et diapositives tirés des chiffres",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Assistant de travail",
+    "shows": "Projet, modèles et un skill",
+    "phase": "5",
+    "build": "5.1"
+   }
+  ]
+ },
+ "notes": [
+  "Cette formation est indépendante. Elle n’est ni affiliée à Anthropic, ni parrainée, ni approuvée par Anthropic. Claude et Claude Code sont des produits d’Anthropic PBC.",
+  "Claude évolue souvent : noms, offres et fonctions sont vérifiés avant chaque réalisation.",
+  "Les TP utilisent des comptes de démonstration et des copies de fichiers, jamais de données confidentielles."
+ ],
+ "lang": "fr"
+}

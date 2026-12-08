@@ -1,9 +1,9 @@
 {
  "slug": "ai-for-researchers-fr",
- "file": "L-IA-pour-les-chercheurs-30h.docx",
- "title": "L’IA pour les chercheurs",
+ "file": "Claude-pour-les-chercheurs-30h.docx",
+ "title": "Claude pour les chercheurs",
  "subtitle": "Littérature, données, rédaction, relecture et communication avec un système de recherche qui se vérifie",
- "audience_line": "Doctorants, chercheurs et encadrants de toutes disciplines qui veulent une recherche plus rapide et vérifiable avec Claude, ChatGPT ou Gemini",
+ "audience_line": "Doctorants, chercheurs et encadrants de toutes disciplines qui veulent une recherche plus rapide et vérifiable avec Claude",
  "certifications": [],
  "buffer": 3,
  "buffer_fixed": true,
