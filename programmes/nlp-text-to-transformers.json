@@ -60,7 +60,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants turn raw multilingual text into clean tokens and meaningful vectors.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "A preprocessing pipeline",
+      "goal": "Clean French and English text the same way every time.",
+      "material": "A corpus of French and English product reviews; spaCy, NLTK and regular expressions.",
+      "steps": "1) Tokenise and normalise the reviews, and clean noise with regular expressions. 2) Compare stemming and lemmatisation in both languages. 3) Wrap the steps into one reusable function and inspect what Arabic text needs in addition.",
+      "result": "A reusable bilingual preprocessing function."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "From words to vectors",
+      "goal": "Represent text as numbers and explore meaning.",
+      "material": "The cleaned corpus; scikit-learn; pretrained word2vec and GloVe vectors.",
+      "steps": "1) Build bag-of-words and TF-IDF matrices and find the top terms per class. 2) Load pretrained embeddings and find the nearest neighbours of chosen words. 3) Test a few analogies and note where the vectors fail.",
+      "result": "The validated lab of the phase: a preprocessing pipeline for French and English reviews, and the nearest neighbours of chosen words in an embedding space."
+     }
+    ],
+    "validation": "The trainer runs the pipeline on new reviews in both languages and asks for the neighbours of a new word."
+   }
   },
   {
    "name": "Classical NLP Tasks",
@@ -91,7 +115,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants classify text, extract entities and discover topics, and measure the results.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Sentiment classification",
+      "goal": "Build and compare classical and neural classifiers.",
+      "material": "The labelled reviews.",
+      "steps": "1) Train logistic regression and naive Bayes on TF-IDF. 2) Train a small neural classifier on embeddings. 3) Evaluate on a held-out set with precision, recall and a confusion matrix.",
+      "result": "A compared set of sentiment classifiers."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Entities, relations and topics",
+      "goal": "Pull structure out of a news corpus.",
+      "material": "A French and English news corpus; spaCy; gensim; BERTopic.",
+      "steps": "1) Extract named entities with spaCy and count the most frequent ones. 2) Extract simple relations with dependency patterns. 3) Find topics with LDA, then compare with BERTopic.",
+      "result": "The validated lab of the phase: a sentiment classifier evaluated on a held-out set, and the main topics of a news corpus found with LDA."
+     }
+    ],
+    "validation": "The trainer checks the classifier on the held-out set and asks for a reading of each topic."
+   }
   },
   {
    "name": "Transformers & LLMs",
@@ -122,7 +170,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants fine-tune Transformers on multilingual text and know when an LLM does the job better or cheaper.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Fine-tuning a multilingual model",
+      "goal": "Fine-tune a BERT-family model with Hugging Face.",
+      "material": "The labelled data in Arabic, French and English; a multilingual BERT-family model; a GPU notebook.",
+      "steps": "1) Tokenise the data with the model's tokenizer and look at Arabic tokens. 2) Fine-tune with the Trainer API and track the metrics. 3) Evaluate per language and translate a few errors to read them.",
+      "result": "A fine-tuned model with per-language scores."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "LLM versus fine-tuned model",
+      "goal": "Compare the two approaches on the same task.",
+      "material": "The fine-tuned model; an open or hosted LLM.",
+      "steps": "1) Solve the task with zero-shot and few-shot prompts. 2) Extract structured fields with the LLM. 3) Compare accuracy, speed and cost with the fine-tuned model.",
+      "result": "The validated lab of the phase: the same classification task solved by a fine-tuned multilingual model and by an LLM, with accuracy and cost compared."
+     }
+    ],
+    "validation": "The trainer reads the comparison table and asks which approach to choose for a given budget."
+   }
   },
   {
    "name": "Final Project",
@@ -158,9 +230,70 @@
     "brief": "An application that classifies text or extracts information from Arabic, French or English documents with a fine-tuned Transformer model, evaluated per language and compared with a baseline and an LLM.",
     "stack": "Python, spaCy, Hugging Face Transformers and Datasets, scikit-learn, PyTorch, JupyterLab",
     "deliverable": "Repository with notebooks and model, evaluation report, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build a multilingual NLP application and report its quality per language.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Corpus, baseline and model",
+      "goal": "Build the application of the brief.",
+      "material": "The brief and its corpus.",
+      "steps": "1) Read the brief and prepare the corpus. 2) Build a classical baseline. 3) Fine-tune a Transformer model.",
+      "result": "A baseline and a fine-tuned model."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Evaluate and document",
+      "goal": "Show how good it is, language by language.",
+      "material": "The models from 4.1; an LLM.",
+      "steps": "1) Evaluate per language and analyse the errors. 2) Compare with an LLM. 3) Write the short report.",
+      "result": "An evaluation report."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the application as to a product team.",
+      "material": "The application and the report.",
+      "steps": "1) Demo the application live on new text. 2) Answer questions from the trainer and the group.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer feeds new text in each language during the demo and grades the evaluation report."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a notebook or model in the participant's repository; the final project carries a new text task through the whole method.",
+  "rows": [
+   {
+    "name": "Preprocessing and embeddings",
+    "shows": "Bilingual pipeline, TF-IDF, nearest neighbours",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Classifiers and topics",
+    "shows": "Sentiment models, entities, LDA topics",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Fine-tuned vs LLM",
+    "shows": "Multilingual fine-tuning compared with an LLM",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Multilingual NLP application",
+    "shows": "Built, evaluated per language, demonstrated",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

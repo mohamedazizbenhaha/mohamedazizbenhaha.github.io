@@ -70,7 +70,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants expliquent les modèles et coûts du cloud et sécurisent correctement un compte AWS.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Le cloud ou pas, et à quel coût",
+      "goal": "Comparer les coûts sur site et dans le cloud pour un cas réel.",
+      "material": "Un scénario de petite entreprise ; l’AWS Pricing Calculator.",
+      "steps": "1) Classer les systèmes de l’entreprise par modèle de service et de déploiement. 2) Estimer le coût mensuel de la migration de deux d’entre eux, en comparant à la demande, Savings Plans et Spot. 3) Choisir une Région et justifier le choix.",
+      "result": "Une comparaison de coûts d’une page."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Sécuriser le compte",
+      "goal": "Mettre en place identité et maîtrise des coûts avant de construire.",
+      "material": "Le compte sandbox de l’équipe.",
+      "steps": "1) Créer un groupe d’administrateurs et des utilisateurs avec MFA. 2) Créer un rôle avec une politique à moindre privilège et le tester avec le simulateur de politiques. 3) Créer un budget avec alerte e-mail et explorer Cost Explorer.",
+      "result": "Le TP validé de la phase : MFA partout, un groupe admin, un rôle à moindre privilège et une alerte de budget."
+     }
+    ],
+    "validation": "Le formateur passe IAM en revue : MFA pour chaque utilisateur, aucune clé d’accès pour root, un rôle à moindre privilège fonctionnel et l’alerte de budget."
+   }
   },
   {
    "name": "Services essentiels",
@@ -108,7 +132,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants déploient une petite application web avec réseau, calcul, stockage et base de données.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Un VPC et un serveur web",
+      "goal": "Construire un réseau et y exécuter un serveur.",
+      "material": "Le compte sandbox ; la console et la CLI AWS.",
+      "steps": "1) Créer un VPC avec un sous-réseau public et un privé, une passerelle internet et des tables de routage. 2) Lancer un serveur web EC2 avec user data et un groupe de sécurité n’autorisant que HTTP. 3) Lui donner un nom dans Route 53 et placer CloudFront devant.",
+      "result": "Un serveur web joignable par son nom."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Fonctions, stockage et bases de données",
+      "goal": "Utiliser le bon service pour chaque besoin.",
+      "material": "Le VPC du 2.1.",
+      "steps": "1) Stocker des images dans S3 avec une règle de cycle de vie vers une classe plus froide. 2) Écrire une petite fonction Lambda déclenchée par un dépôt dans S3. 3) Créer une base RDS dans le sous-réseau privé et une table DynamoDB, et comparer leurs usages.",
+      "result": "Le TP validé de la phase : serveur web servant des images S3 avec sa base dans un sous-réseau privé."
+     }
+    ],
+    "validation": "Le formateur ouvre la page web, vérifie que les images viennent de S3 et que la base n’est pas joignable depuis internet."
+   }
   },
   {
    "name": "Architecture, exploitation et préparation à l’examen",
@@ -139,7 +187,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants rendent une architecture évolutive et auto-réparatrice, la supervisent et sont prêts pour l’examen CLF-C02.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Évoluer et se réparer",
+      "goal": "Survivre à la perte d’un serveur.",
+      "material": "Un modèle de lancement issu du serveur web.",
+      "steps": "1) Créer un groupe Auto Scaling sur deux zones de disponibilité derrière un Application Load Balancer. 2) Ajouter une alarme CloudWatch sur le CPU et une politique de mise à l’échelle. 3) Arrêter une instance et observer son remplacement ; revoir la conception au regard des piliers Well-Architected.",
+      "result": "Le TP validé de la phase : un groupe Auto Scaling qui remplace une instance arrêtée, avec une alarme."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Entraînement à l’examen",
+      "goal": "Se préparer au CLF-C02 sur ses quatre domaines.",
+      "material": "Une série chronométrée de questions d’entraînement.",
+      "steps": "1) Répondre à la série dans le temps de l’examen. 2) Revoir les questions manquées par domaine. 3) Couvrir les catégories de services non utilisées en TP.",
+      "result": "Une note par domaine et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur arrête une instance et vérifie son remplacement et le déclenchement de l’alarme ; la note d’entraînement est revue."
+   }
   },
   {
    "name": "Projet final",
@@ -175,9 +247,76 @@
     "brief": "Une application web qui survit à la perte d’un serveur : un VPC sur deux zones de disponibilité, un groupe Auto Scaling derrière un Application Load Balancer, une base RDS, du contenu statique sur S3, des alarmes CloudWatch et un budget, présentée avec son estimation de coût mensuel.",
     "stack": "AWS : VPC, EC2, Auto Scaling, Application Load Balancer, RDS, S3, CloudWatch, AWS Budgets, AWS Pricing Calculator",
     "deliverable": "Déploiement fonctionnel, schéma d’architecture, estimation de coût, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent déployer une application hautement disponible et justifier son coût mensuel.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Concevoir et déployer",
+      "goal": "Construire l’architecture du cahier des charges.",
+      "material": "Le cahier des charges et le compte sandbox.",
+      "steps": "1) Dessiner l’architecture. 2) Déployer le VPC, le groupe Auto Scaling et le répartiteur. 3) Ajouter RDS et S3.",
+      "result": "Une application déployée."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Superviser et estimer",
+      "goal": "Savoir comment elle tourne et ce qu’elle coûte.",
+      "material": "Le déploiement du 4.1.",
+      "steps": "1) Ajouter des alarmes CloudWatch et un budget. 2) Estimer le coût mensuel avec le Pricing Calculator. 3) Finaliser le schéma.",
+      "result": "Des alarmes, un budget et une estimation de coût."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et suppression",
+      "goal": "Présenter à un responsable et ne rien laisser tourner.",
+      "material": "Le déploiement de l’équipe.",
+      "steps": "1) Démontrer une panne d’instance. 2) Présenter le coût. 3) Supprimer toutes les ressources et vérifier la facture.",
+      "result": "Une démo réalisée, des retours et un compte vide."
+     }
+    ],
+    "validation": "Le formateur arrête une instance pendant la démo et évalue l’architecture, l’estimation et la suppression des ressources."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un élément fonctionnel dans le sandbox et une note des réglages ; le projet final les assemble en une application hautement disponible.",
+  "rows": [
+   {
+    "name": "Compte sécurisé",
+    "shows": "MFA, groupes, rôle à moindre privilège, budget",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Comparaison de coûts",
+    "shows": "Sur site face aux options tarifaires du cloud",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Pile d’application web",
+    "shows": "VPC, EC2, S3, Lambda, RDS, Route 53, CloudFront",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Niveau auto-réparateur",
+    "shows": "Auto Scaling, répartiteur, alarme CloudWatch",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Application web hautement disponible",
+    "shows": "Déployée, supervisée et chiffrée",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

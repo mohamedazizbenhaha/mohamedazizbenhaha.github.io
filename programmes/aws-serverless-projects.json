@@ -60,7 +60,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants provision a web stack with Terraform and deliver containers to Fargate through a keyless pipeline.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Project 1: scalable web app",
+      "goal": "Provision a full web stack from code.",
+      "material": "The starter Terraform repository; the sandbox account.",
+      "steps": "1) Read the starter code and complete the VPC, load balancer, Auto Scaling group and RDS modules. 2) Plan, apply and test through the load balancer. 3) Destroy and re-apply to prove it rebuilds from code.",
+      "result": "A web stack that answers behind its load balancer."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Project 2: CI/CD to ECS Fargate",
+      "goal": "Deliver containers on every commit without stored keys.",
+      "material": "A containerised application; GitHub Actions; ECR and ECS.",
+      "steps": "1) Create an IAM role trusted by GitHub OIDC for the repository. 2) Write a workflow that builds, pushes to ECR and updates the Fargate service. 3) Push a change and watch it go live.",
+      "result": "A commit that reaches Fargate through the pipeline."
+     }
+    ],
+    "validation": "The trainer opens the load balancer URL and pushes a commit that must reach Fargate; the repository must contain no AWS keys."
+   }
   },
   {
    "name": "Serverless & Security Automation",
@@ -98,7 +122,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build serverless and event-driven systems and automate security responses.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Project 3: serverless API",
+      "goal": "Build a CRUD API with no servers.",
+      "material": "Starter code for Lambda handlers; Terraform.",
+      "steps": "1) Create the DynamoDB table with a suitable key. 2) Deploy the Lambda functions behind API Gateway routes. 3) Test create, read, update and delete with curl.",
+      "result": "A working serverless API."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Project 4: image processing pipeline",
+      "goal": "React to uploads automatically.",
+      "material": "Two S3 buckets; an image library in a Lambda layer.",
+      "steps": "1) Trigger a Lambda function on each upload. 2) Create thumbnails in the output bucket. 3) Send a notification when processing ends or fails.",
+      "result": "Thumbnails created on upload, with notifications."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Project 5: incident response automation",
+      "goal": "Respond to threats without waiting for a human.",
+      "material": "GuardDuty, CloudWatch alarms, EventBridge, SNS.",
+      "steps": "1) Route GuardDuty findings and alarms to EventBridge rules. 2) Call a Lambda function that tags and isolates the resource. 3) Notify the team by SNS and test with sample findings.",
+      "result": "An automated response triggered by a sample finding."
+     },
+     {
+      "id": "2.4",
+      "type": "Lab",
+      "title": "Project 6: container security pipeline",
+      "goal": "Stop vulnerable images before deployment.",
+      "material": "The pipeline from project 2; ECR enhanced scanning with Amazon Inspector.",
+      "steps": "1) Enable enhanced scanning on the repository. 2) Add a pipeline step that reads the findings and fails on critical ones. 3) Push a vulnerable image, then a fixed one.",
+      "result": "The validated projects of the phase: all four running and demonstrated with a test event."
+     }
+    ],
+    "validation": "The trainer sends a test event to each of the four projects and checks the expected result."
+   }
   },
   {
    "name": "Final Project",
@@ -127,9 +193,73 @@
     "brief": "The six projects combined into one documented architecture: a web tier and containers on Fargate, a serverless API and event pipeline, incident automation and image scanning gates, all rebuilt from code and reviewed for cost.",
     "stack": "AWS: VPC, ALB, Auto Scaling, RDS, ECR, ECS Fargate, Lambda, API Gateway, DynamoDB, S3, EventBridge, SNS, GuardDuty, Inspector; Terraform, GitHub Actions",
     "deliverable": "Git repository with IaC and pipelines, architecture diagram, cost review, live demo"
+   },
+   "labs": {
+    "goal": "Participants prove they can combine the six projects into one architecture that another engineer could rebuild.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Project",
+      "title": "Integrate and document",
+      "goal": "One repository, one architecture.",
+      "material": "The six project repositories.",
+      "steps": "1) Combine the projects in one repository with shared Terraform modules. 2) Draw the architecture diagram. 3) Write the README.",
+      "result": "A documented portfolio repository."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and leave the account clean.",
+      "material": "The team deployment and documents.",
+      "steps": "1) Show a cost review and a live demo, then run terraform destroy. 2) Answer questions from the trainer and the group. 3) Delete every resource and check nothing is left running.",
+      "result": "A completed demo, feedback and an empty account."
+     }
+    ],
+    "validation": "The trainer rebuilds part of the architecture from the README and grades the documentation and cost review."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab is a self-contained project in the participant's GitHub; the final project combines all six into one portfolio architecture.",
+  "rows": [
+   {
+    "name": "Scalable web app",
+    "shows": "Terraform VPC, ALB, Auto Scaling, RDS",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Keyless CI/CD to Fargate",
+    "shows": "GitHub OIDC, ECR, ECS Fargate",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Serverless API",
+    "shows": "Lambda, API Gateway, DynamoDB",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Image pipeline",
+    "shows": "S3 events, Lambda, notifications",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Security automation",
+    "shows": "GuardDuty response, image scanning gate",
+    "phase": "2",
+    "build": "2.3-2.4"
+   },
+   {
+    "name": "Portfolio architecture",
+    "shows": "Six projects in one documented repository",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

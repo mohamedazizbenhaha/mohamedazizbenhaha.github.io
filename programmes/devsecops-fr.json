@@ -75,7 +75,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants modélisent les menaces d’une application et arrêtent dans le pipeline les failles de code, de dépendances et d’exécution.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Modèle de menaces et plan des contrôles",
+      "goal": "Décider quoi protéger et où placer chaque contrôle.",
+      "material": "Le schéma d’architecture de l’application du cours ; une grille STRIDE.",
+      "steps": "1) Dessiner les flux de données et les frontières de confiance. 2) Lister les menaces par élément avec STRIDE et les classer. 3) Associer chaque menace à un contrôle du pipeline et fixer son seuil d’échec.",
+      "result": "Un modèle de menaces et un plan de contrôles utilisés pour le reste du cours."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Une analyse statique utile",
+      "goal": "Détecter les injections dans le code en limitant le bruit.",
+      "material": "Le dépôt du cours avec une injection SQL plantée ; SonarQube et Semgrep.",
+      "steps": "1) Lancer les règles de sécurité SonarQube et Semgrep dans le pipeline. 2) Écrire une règle Semgrep personnalisée pour le motif de requête dangereux de l’équipe. 3) Trier les résultats : corriger, marquer faux positif avec justification, ou accepter.",
+      "result": "Un pipeline qui échoue sur l’injection SQL et un journal de tri."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Dépendances et licences",
+      "goal": "Bloquer les bibliothèques vulnérables connues et les licences non souhaitées.",
+      "material": "Le dépôt avec une bibliothèque vulnérable obsolète ; OWASP Dependency-Check.",
+      "steps": "1) Ajouter Dependency-Check avec un seuil CVSS au pipeline. 2) Mettre à jour la dépendance vulnérable et vérifier que le build passe. 3) Ajouter un contrôle de licences qui refuse les licences copyleft non autorisées par la politique.",
+      "result": "Un contrôle des dépendances et un rapport de licences."
+     },
+     {
+      "id": "1.4",
+      "type": "TP",
+      "title": "Scans dynamiques",
+      "goal": "Tester l’application en marche comme le ferait un attaquant.",
+      "material": "L’application déployée en environnement de test par le pipeline ; ZAP.",
+      "steps": "1) Lancer un scan ZAP baseline après le déploiement. 2) Lancer un scan d’API à partir de la définition OpenAPI. 3) Ajuster le fichier de règles pour que les faux positifs connus n’échouent pas le build.",
+      "result": "Le TP validé de la phase : un pipeline qui échoue sur l’injection SQL, la dépendance vulnérable et un résultat ZAP."
+     }
+    ],
+    "validation": "Le formateur pousse les trois failles plantées et vérifie que chacune arrête le pipeline, puis relit les notes de tri."
+   }
   },
   {
    "name": "Conteneurs et chaîne d’approvisionnement",
@@ -106,7 +148,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants livrent des images durcies avec SBOM, signatures et provenance, et seules celles-ci tournent dans le cluster.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Durcir et scanner les images",
+      "goal": "Réduire ce qu’un attaquant peut utiliser dans un conteneur.",
+      "material": "Les Dockerfiles du cours ; Trivy.",
+      "steps": "1) Scanner les images actuelles et noter les vulnérabilités. 2) Passer à des bases minimales ou distroless avec un utilisateur non root. 3) Ajouter un contrôle Trivy sur les vulnérabilités élevées et critiques.",
+      "result": "Des images plus légères avec un tableau avant/après des vulnérabilités."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "SBOM et signature sans clé",
+      "goal": "Dire ce que contient chaque image et prouver qui l’a construite.",
+      "material": "Syft, Cosign, GitHub Actions avec OIDC, GitHub Container Registry.",
+      "steps": "1) Générer un SBOM avec Syft pour chaque image. 2) Signer l’image sans clé avec Cosign depuis le pipeline. 3) Vérifier la signature et examiner l’entrée du journal de transparence.",
+      "result": "Des images signées avec leurs SBOM attachés."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Provenance et admission",
+      "goal": "Ne laisser entrer dans le cluster que des builds signés et attestés.",
+      "material": "Le cluster kind avec le policy-controller de Sigstore.",
+      "steps": "1) Attacher la provenance SLSA et le SBOM en attestations. 2) Écrire une ClusterImagePolicy exigeant une signature de l’identité du workflow de l’équipe. 3) Déployer une image non signée et l’image signée et comparer.",
+      "result": "Le TP validé de la phase : l’image non signée refusée et le build signé et attesté admis."
+     }
+    ],
+    "validation": "Le formateur tente de déployer une image non signée (refusée) et le build signé (admis)."
+   }
   },
   {
    "name": "Infrastructure et secrets",
@@ -144,7 +219,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants bloquent le code d’infrastructure non sûr, imposent des politiques au cluster et retirent les secrets du code.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Scanner le code d’infrastructure",
+      "goal": "Trouver les erreurs de configuration avant toute création.",
+      "material": "Le code Terraform et les manifestes Kubernetes du cours avec des erreurs plantées ; Checkov et Trivy.",
+      "steps": "1) Scanner avec Checkov et Trivy IaC et comparer leurs résultats. 2) Corriger le bucket S3 public, le groupe de sécurité ouvert et le pod privilégié. 3) Ajouter les deux scanners comme contrôles du pipeline avec exceptions documentées.",
+      "result": "Des scans IaC propres et un fichier d’exceptions."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Politiques en code",
+      "goal": "Faire refuser au cluster ce que la politique interdit.",
+      "material": "Le cluster kind avec Kyverno.",
+      "steps": "1) Écrire des politiques Kyverno : pas de tag latest, labels obligatoires, pas de conteneur privilégié. 2) Les tester avec la CLI Kyverno, puis les exécuter en modes audit et enforce. 3) Vérifier les signatures d’images avec verifyImages et comparer avec Gatekeeper et ValidatingAdmissionPolicy.",
+      "result": "Des politiques testées appliquées dans le cluster."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Vault et secrets dynamiques",
+      "goal": "Remplacer les mots de passe stockés par des identifiants éphémères.",
+      "material": "HashiCorp Vault en mode développement ; un conteneur PostgreSQL.",
+      "steps": "1) Activer le moteur de secrets database et créer un rôle à durée de vie courte. 2) Écrire les politiques et activer l’authentification Kubernetes. 3) Lire des identifiants et les voir expirer et être révoqués.",
+      "result": "Des identifiants de base de données dynamiques délivrés à la demande."
+     },
+     {
+      "id": "3.4",
+      "type": "TP",
+      "title": "Les secrets hors du pipeline",
+      "goal": "Brancher Vault sur la livraison et stopper les fuites.",
+      "material": "Jenkins, le cluster et Vault ; gitleaks.",
+      "steps": "1) Injecter des secrets Vault dans un job Jenkins et dans les pods avec l’agent Vault. 2) Ajouter gitleaks en pre-commit et dans le pipeline et tester avec un faux secret. 3) Épingler les GitHub Actions tierces par SHA de commit.",
+      "result": "Le TP validé de la phase : bucket public et mot de passe bloqués, application lisant des identifiants éphémères depuis Vault."
+     }
+    ],
+    "validation": "Le formateur commite un bucket public et un mot de passe (tous deux bloqués) et vérifie que l’application obtient des identifiants éphémères depuis Vault."
+   }
   },
   {
    "name": "Kubernetes et exécution",
@@ -168,7 +285,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants durcissent le cluster et détectent les attaques en cours.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Durcir le cluster",
+      "goal": "Fermer les chemins faciles à un attaquant.",
+      "material": "Le cluster qui exécute l’application du cours.",
+      "steps": "1) Appliquer le Pod Security Standard restricted et corriger les pods refusés. 2) Retirer les droits RBAC excessifs trouvés avec kubectl auth can-i --list. 3) Appliquer des NetworkPolicies de refus par défaut avec autorisations explicites.",
+      "result": "Un namespace durci avec la liste des droits retirés."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Détection à l’exécution avec Falco",
+      "goal": "Voir une attaque pendant qu’elle se produit.",
+      "material": "Falco installé avec Helm ; un script d’attaque du formateur.",
+      "steps": "1) Lancer l’attaque : shell dans un conteneur, lecture de /etc/shadow, connexion sortante inattendue. 2) Lire les alertes Falco par défaut et écrire une règle personnalisée pour l’application. 3) Envoyer les alertes vers un canal de discussion ou un webhook.",
+      "result": "Le TP validé de la phase : un shell dans un conteneur détecté par Falco et une alerte levée."
+     }
+    ],
+    "validation": "Le formateur ouvre un shell dans un conteneur en marche et vérifie que Falco lève l’alerte."
+   }
   },
   {
    "name": "Projet final",
@@ -211,9 +352,97 @@
     "brief": "Une chaîne avec un contrôle de sécurité à chaque étape : code, dépendances, application en fonctionnement, images, code d’infrastructure, secrets et exécution sur Kubernetes, des images signées admises dans le cluster, et un rapport de sécurité qui précise ce qui est corrigé et le risque qui reste.",
     "stack": "GitHub Actions ou Jenkins, SonarQube, Semgrep, OWASP Dependency-Check, ZAP, Trivy, Syft, Cosign, Checkov, Kyverno ou OPA Gatekeeper, HashiCorp Vault, gitleaks, Falco, Kubernetes",
     "deliverable": "Dépôt avec la chaîne et les politiques, modèle de menaces, rapport de sécurité, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent sécuriser un pipeline de livraison complet et énoncer honnêtement le risque résiduel.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Modèle de menaces et contrôles",
+      "goal": "Planifier la sécurité d’une nouvelle application.",
+      "material": "Le cahier des charges et une application fournie.",
+      "steps": "1) Modéliser les menaces. 2) Choisir les contrôles et leurs seuils. 3) Convenir du backlog.",
+      "result": "Un modèle de menaces et un plan de contrôles."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Construire le pipeline sécurisé",
+      "goal": "Placer un contrôle à chaque étape.",
+      "material": "Le dépôt d’équipe et les TP des phases.",
+      "steps": "1) Ajouter SAST, SCA et DAST. 2) Scanner, signer et attester les images. 3) Scanner l’IaC et lire les secrets depuis Vault.",
+      "result": "Un pipeline avec tous les contrôles actifs."
+     },
+     {
+      "id": "5.3",
+      "type": "Projet",
+      "title": "Exécution et rapport",
+      "goal": "Protéger le cluster et rendre compte du risque.",
+      "material": "Le pipeline et le cluster.",
+      "steps": "1) Appliquer les politiques du cluster et les règles Falco. 2) Rédiger le rapport de sécurité : constats, corrections, risques acceptés.",
+      "result": "Une protection à l’exécution et un rapport de sécurité."
+     },
+     {
+      "id": "5.4",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter à un responsable de la sécurité.",
+      "material": "Le pipeline de l’équipe.",
+      "steps": "1) Pousser un changement vulnérable et montrer où il s’arrête. 2) Présenter les risques résiduels. 3) Répondre aux questions.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur pousse un changement vulnérable pendant la démo et évalue le pipeline, le modèle de menaces et le rapport de sécurité."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute un contrôle de sécurité à un même pipeline mené tout au long du cours ; le projet final les applique tous à une nouvelle application.",
+  "rows": [
+   {
+    "name": "Modèle de menaces",
+    "shows": "Analyse STRIDE associée aux contrôles du pipeline",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Contrôles de sécurité applicative",
+    "shows": "SAST, SCA, licences et DAST avec tri",
+    "phase": "1",
+    "build": "1.2-1.4"
+   },
+   {
+    "name": "Chaîne d’approvisionnement signée",
+    "shows": "Images durcies, SBOM, Cosign, SLSA, admission",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Contrôles IaC et politiques",
+    "shows": "Checkov, Trivy IaC, politiques Kyverno",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Gestion des secrets",
+    "shows": "Secrets dynamiques Vault, gitleaks, actions épinglées",
+    "phase": "3",
+    "build": "3.3-3.4"
+   },
+   {
+    "name": "Protection à l’exécution",
+    "shows": "Pods restricted, RBAC, NetworkPolicies, Falco",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Pipeline de livraison sécurisé",
+    "shows": "Tous les contrôles sur une nouvelle application, rapport de sécurité",
+    "phase": "5",
+    "build": "5.1-5.4"
+   }
+  ]
+ },
  "notes": []
 }

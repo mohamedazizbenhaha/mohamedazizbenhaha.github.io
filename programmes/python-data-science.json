@@ -67,7 +67,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants write data-oriented Python, keep notebooks reproducible and compute with NumPy.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Python for data and reproducible notebooks",
+      "goal": "Use the features data code relies on, in a notebook others can rerun.",
+      "material": "JupyterLab and Colab; a small CSV.",
+      "steps": "1) Rewrite loops as comprehensions and generators and add type hints. 2) Write a timing decorator and use %timeit. 3) Export the notebook with nbconvert and run it in Colab.",
+      "result": "A clean notebook that reruns anywhere."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Simulate with NumPy",
+      "goal": "Replace loops with vectorised array code.",
+      "material": "NumPy in JupyterLab.",
+      "steps": "1) Simulate a year of daily sales for 100 shops with random generators. 2) Compute statistics with vectorisation and broadcasting. 3) Solve a small linear system and compare speed with pure Python.",
+      "result": "The validated exercise of the phase: a vectorised simulation notebook that reruns cleanly."
+     }
+    ],
+    "validation": "The trainer restarts the kernel and runs the notebook from top to bottom."
+   }
   },
   {
    "name": "Pandas, SQL & Visualisation",
@@ -98,7 +122,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants clean and analyse data in pandas and SQL and show results with the right chart.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Clean and reshape with pandas",
+      "goal": "Turn a messy dataset into an analysable table.",
+      "material": "A real sales dataset with missing values and duplicates.",
+      "steps": "1) Load the data and inspect types and missing values. 2) Clean, filter and merge with a product table. 3) Group, pivot and save the result.",
+      "result": "A clean sales table and a summary."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Ask the database",
+      "goal": "Answer questions in SQL and bring them into pandas.",
+      "material": "SQLite and the organiser's PostgreSQL database.",
+      "steps": "1) Write SELECT, JOIN and GROUP BY queries for the business questions. 2) Rank products per month with a window function. 3) Run the queries from Python into DataFrames and compare with the pandas answers.",
+      "result": "The same answers from SQL and pandas."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Choose the right chart",
+      "goal": "Show a finding clearly.",
+      "material": "Matplotlib, Seaborn and Plotly; the results from 2.1 and 2.2.",
+      "steps": "1) Draw the same result as three chart types and pick the clearest. 2) Fix labels, scales and colours for readability. 3) Make one interactive Plotly chart.",
+      "result": "The validated exercise of the phase: one question answered in SQL and pandas and shown in a clear chart."
+     }
+    ],
+    "validation": "The trainer compares the SQL and pandas answers and asks why the chart type was chosen."
+   }
   },
   {
    "name": "Final Project",
@@ -127,9 +184,67 @@
     "brief": "A real public dataset loaded, cleaned, queried with SQL and pandas, and explored with charts, delivered as a Jupyter notebook that states the questions, the method and the findings.",
     "stack": "Python 3, JupyterLab, pandas, NumPy, SQLite or PostgreSQL, Matplotlib, Seaborn, Plotly",
     "deliverable": "Jupyter notebook report, presentation of the findings"
+   },
+   "labs": {
+    "goal": "Participants prove they can analyse a real dataset and present findings a manager can act on.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Project",
+      "title": "Explore and analyse",
+      "goal": "Answer the brief's questions from the data.",
+      "material": "A real public dataset and the brief.",
+      "steps": "1) Load and clean the dataset. 2) Answer the questions with SQL and pandas. 3) Build the charts.",
+      "result": "An analysis with charts."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The participant's deliverables.",
+      "steps": "1) Present the notebook report and the findings as to a manager. 2) Answer questions from the trainer and the group.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The trainer reruns the notebook and grades the findings and the presentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each exercise leaves a notebook in the participant's portfolio; the final project is a full report on a real dataset.",
+  "rows": [
+   {
+    "name": "Reproducible notebook",
+    "shows": "Data-oriented Python, NumPy simulation",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Clean sales table",
+    "shows": "pandas cleaning, merging and pivoting",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "SQL analysis",
+    "shows": "Joins, window functions, results in pandas",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Chart set",
+    "shows": "Clear static and interactive charts",
+    "phase": "2",
+    "build": "2.3"
+   },
+   {
+    "name": "EDA report",
+    "shows": "A real dataset analysed and presented",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

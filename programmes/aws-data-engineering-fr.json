@@ -70,7 +70,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants conçoivent un lac de données et y ingèrent des données en lot et en flux.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Organisation du lac et formats",
+      "goal": "Organiser les données pour qu’elles restent peu coûteuses et rapides à interroger.",
+      "material": "Le jeu de données partagé en CSV ; un bucket S3.",
+      "steps": "1) Concevoir les zones brute, nettoyée et analytique avec un schéma de partitionnement. 2) Convertir un échantillon en Parquet et comparer taille et coût de scan Athena avec le CSV. 3) Créer une table Apache Iceberg et tester un changement de schéma.",
+      "result": "Une organisation du lac et une comparaison des formats."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Ingestion en flux",
+      "goal": "Capturer un flux de clics en continu.",
+      "material": "Un script générateur de clics ; Kinesis et Firehose.",
+      "steps": "1) Créer un flux Kinesis et envoyer des événements avec le générateur. 2) Les livrer avec Firehose en fichiers partitionnés par date dans la zone brute. 3) Comparer avec un import par lot DMS ou AppFlow et discuter de la place de MSK.",
+      "result": "Le TP validé de la phase : le flux de clics livré en fichiers partitionnés par date."
+     }
+    ],
+    "validation": "Le formateur envoie des événements de test et vérifie qu’ils arrivent dans la bonne partition de date de la zone brute."
+   }
   },
   {
    "name": "Traitement et entreposage",
@@ -94,7 +118,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants transforment les données brutes en tables nettoyées et les servent depuis un entrepôt.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Cataloguer et transformer avec Glue",
+      "goal": "Nettoyer les données brutes en table nettoyée.",
+      "material": "La zone brute de la phase 1.",
+      "steps": "1) Lancer un crawler et examiner le Data Catalog. 2) Écrire un job ETL Glue qui déduplique, type et enrichit les données dans une table Iceberg. 3) Discuter des cas où EMR serait préférable.",
+      "result": "Une table Iceberg nettoyée construite par un job Glue."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Un entrepôt pour les analystes",
+      "goal": "Modéliser et charger les données pour des requêtes rapides.",
+      "material": "Redshift Serverless à capacité minimale.",
+      "steps": "1) Concevoir les tables de faits et de dimensions. 2) Charger les données nettoyées avec COPY. 3) Écrire les requêtes clés des analystes et comparer avec Athena sur le lac.",
+      "result": "Le TP validé de la phase : données nettoyées chargées dans Redshift Serverless et interrogées."
+     }
+    ],
+    "validation": "Le formateur lance le job Glue sur de nouveaux fichiers bruts et interroge le résultat dans Redshift."
+   }
   },
   {
    "name": "Gouvernance, orchestration et analyse",
@@ -132,7 +180,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants gouvernent, contrôlent, orchestrent et analysent les données, et préparent le DEA-C01.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Gouverné, contrôlé et orchestré",
+      "goal": "Exécuter le pipeline en sécurité et contrôler l’accès.",
+      "material": "Le lac, le job Glue et l’entrepôt ; Lake Formation ; Step Functions.",
+      "steps": "1) Donner à un rôle analyste des permissions par colonne avec Lake Formation. 2) Ajouter des règles Glue Data Quality au job. 3) Orchestrer ingestion, transformation, contrôle et chargement avec Step Functions, en s’arrêtant sur une règle en échec ; comparer avec un DAG MWAA.",
+      "result": "Une exécution orchestrée qui s’arrête sur des données erronées et un accès par colonne."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Analyse et entraînement à l’examen",
+      "goal": "Répondre aux questions avec les données, puis vérifier sa préparation.",
+      "material": "Athena, Managed Service for Apache Flink, QuickSight ; questions d’entraînement.",
+      "steps": "1) Interroger le lac avec Athena sous le rôle analyste. 2) Calculer un comptage glissant sur le flux avec une application Flink. 3) Construire un visuel QuickSight, puis répondre à une série chronométrée de questions DEA-C01.",
+      "result": "Le TP validé de la phase : l’exécution orchestrée, l’accès Athena restreint, un visuel et une note d’entraînement."
+     }
+    ],
+    "validation": "Le formateur injecte des données erronées (l’exécution doit s’arrêter) et interroge avec le rôle analyste (colonnes autorisées uniquement)."
+   }
   },
   {
    "name": "Projet final",
@@ -168,9 +240,76 @@
     "brief": "Des données ingérées avec Kinesis et S3, cataloguées et transformées avec Glue, interrogées avec Athena, chargées dans Redshift Serverless et affichées sur un tableau de bord QuickSight, l’ensemble orchestré par Step Functions et supprimé après la démonstration.",
     "stack": "AWS : S3, Kinesis Data Streams, Amazon Data Firehose, Glue, Athena, Redshift Serverless, Lake Formation, Step Functions, QuickSight ; Python, SQL",
     "deliverable": "Code du pipeline, schéma d’architecture, tableau de bord, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire un pipeline de données de bout en bout et le présenter à un responsable data.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Ingérer et transformer",
+      "goal": "Construire la première moitié du pipeline.",
+      "material": "Le jeu de données fourni et le cahier des charges.",
+      "steps": "1) Ingérer avec Kinesis et S3. 2) Cataloguer et transformer avec Glue. 3) Interroger avec Athena.",
+      "result": "Des données nettoyées et interrogeables."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Servir et orchestrer",
+      "goal": "Terminer le pipeline et son tableau de bord.",
+      "material": "Les données du 4.1.",
+      "steps": "1) Charger Redshift Serverless. 2) Construire le tableau de bord QuickSight. 3) Orchestrer avec Step Functions et dessiner le schéma.",
+      "result": "Un tableau de bord alimenté par un pipeline orchestré."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et laisser le compte propre.",
+      "material": "Le déploiement et les documents de l’équipe.",
+      "steps": "1) Exécuter le pipeline en direct et présenter le tableau de bord. 2) Répondre aux questions du formateur et du groupe. 3) Supprimer toutes les ressources et vérifier que rien ne tourne encore.",
+      "result": "Une démo réalisée, des retours et un compte vide."
+     }
+    ],
+    "validation": "Le formateur exécute le pipeline en direct et évalue le tableau de bord, le schéma et la suppression des ressources."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute une étape à un même pipeline sur un jeu de données partagé ; le projet final le reconstruit de bout en bout sur un nouveau jeu.",
+  "rows": [
+   {
+    "name": "Conception du lac",
+    "shows": "Zones, partitions, Parquet et Iceberg",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Ingestion en flux",
+    "shows": "Kinesis et Firehose vers la zone brute",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Tables nettoyées et entrepôt",
+    "shows": "ETL Glue vers Iceberg, modèle Redshift Serverless",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Orchestration gouvernée",
+    "shows": "Lake Formation, Data Quality, Step Functions",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Pipeline de bout en bout",
+    "shows": "De l’ingestion au tableau de bord, orchestré puis supprimé",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

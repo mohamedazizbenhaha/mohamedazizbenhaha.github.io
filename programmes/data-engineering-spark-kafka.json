@@ -67,7 +67,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants understand how Spark runs work and transform data with DataFrames and SQL.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Watch Spark plan and run",
+      "goal": "See jobs, stages and lazy evaluation.",
+      "material": "The Docker Compose stack with Spark and MinIO; the course dataset in object storage.",
+      "steps": "1) Read the dataset from MinIO and run transformations without an action. 2) Trigger an action and follow jobs and stages in the Spark UI. 3) Read the physical plan with explain and spot the shuffle.",
+      "result": "Annotated Spark UI screenshots and plan."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Clean and aggregate",
+      "goal": "Write a real transformation job.",
+      "material": "The course dataset.",
+      "steps": "1) Clean types, nulls and duplicates with the DataFrame API. 2) Write the same aggregates in Spark SQL. 3) Add a UDF, then replace it with built-in functions and compare speed.",
+      "result": "The validated lab of the phase: a job that cleans and aggregates the dataset from object storage."
+     }
+    ],
+    "validation": "The trainer runs the job on a new day of data and compares the aggregates with a reference."
+   }
   },
   {
    "name": "Lakehouse Tables & Performance",
@@ -91,7 +115,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants store results in lakehouse tables and make Spark jobs faster.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Transactions on object storage",
+      "goal": "Use table formats for safe updates and history.",
+      "material": "The Iceberg REST catalog and Delta Lake in the stack.",
+      "steps": "1) Write the curated data as an Iceberg table and a Delta table. 2) Apply a MERGE of corrections and evolve the schema. 3) Read the table as of an earlier version.",
+      "result": "A lakehouse table with merge, schema change and time travel."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Make it faster",
+      "goal": "Find and remove the bottleneck of a slow job.",
+      "material": "A deliberately slow job provided by the trainer.",
+      "steps": "1) Find the bottleneck in the Spark UI: skew, spill or a large shuffle. 2) Fix it with partitioning, a broadcast join and caching. 3) Turn on adaptive query execution and measure each change.",
+      "result": "The validated lab of the phase: a merged, time-travelled table and a measurably faster job."
+     }
+    ],
+    "validation": "The trainer queries an earlier table version and compares the before/after run times."
+   }
   },
   {
    "name": "Streaming, Integration & Orchestration",
@@ -129,7 +177,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants process event streams, connect systems with schemas and orchestrate checked pipelines.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Kafka hands-on",
+      "goal": "Produce and consume events and see how partitions behave.",
+      "material": "Kafka 4 on KRaft in the stack.",
+      "steps": "1) Create a topic with several partitions and produce keyed events. 2) Run a consumer group, add and remove consumers and watch rebalancing. 3) Compare at-most-once, at-least-once and idempotent producers.",
+      "result": "A note on partitions, ordering and delivery guarantees."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Streaming aggregation",
+      "goal": "Aggregate events per minute, handling late data.",
+      "material": "An event generator that also sends late events.",
+      "steps": "1) Read the topic with Structured Streaming. 2) Aggregate in one-minute windows with a watermark. 3) Write exactly-once to a lakehouse table with checkpoints and restart the query.",
+      "result": "Per-minute aggregates in a lakehouse table."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Connect, check and schedule",
+      "goal": "Bring data in with schemas and run pipelines on a schedule.",
+      "material": "Kafka Connect, Schema Registry and Airflow 3.",
+      "steps": "1) Register an Avro schema and test a compatible and an incompatible change. 2) Load a database table into Kafka with a source connector. 3) Write an Airflow DAG that runs the batch job and fails on a data quality check.",
+      "result": "The validated lab of the phase: the per-minute stream aggregation with late events handled, plus a checked DAG."
+     }
+    ],
+    "validation": "The trainer sends late and out-of-order events and checks the per-minute table is correct."
+   }
   },
   {
    "name": "Final Project",
@@ -165,9 +246,82 @@
     "brief": "Order events produced to Kafka with a registered schema, aggregated by Spark Structured Streaming into Delta or Iceberg tables, completed by a daily batch job scheduled in Airflow, checked by data quality tests and shown on a dashboard.",
     "stack": "Apache Kafka (KRaft), Schema Registry, Apache Spark (Structured Streaming, Spark SQL), Delta Lake or Apache Iceberg, MinIO, Apache Airflow, Python, Jupyter",
     "deliverable": "Pipeline code, design note, dashboard, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build a real-time analytics pipeline and present it to a data team lead.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Stream the orders",
+      "goal": "Build the real-time half of the pipeline.",
+      "material": "The brief; an order generator.",
+      "steps": "1) Produce order events with a registered schema. 2) Aggregate them with Structured Streaming. 3) Write to Delta or Iceberg tables.",
+      "result": "Live order aggregates in lakehouse tables."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Schedule, check, document",
+      "goal": "Complete the batch side and explain the design.",
+      "material": "The tables from 4.1.",
+      "steps": "1) Schedule a daily batch job in Airflow. 2) Add data quality checks. 3) Build the notebook dashboard and write the design note.",
+      "result": "A scheduled, checked pipeline with dashboard and design note."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The team's deliverables.",
+      "steps": "1) Run the pipeline live through a burst of orders. 2) Answer questions from the trainer and the group.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer sends a burst of orders during the demo and grades the code, design note and dashboard."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a stage to one pipeline on the course dataset; the final project builds a new real-time pipeline from them.",
+  "rows": [
+   {
+    "name": "Batch transformation job",
+    "shows": "DataFrames, Spark SQL, plan reading",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Lakehouse table",
+    "shows": "Iceberg and Delta: merge, schema evolution, time travel",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Tuned job",
+    "shows": "Bottleneck found and removed, measured",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Streaming aggregation",
+    "shows": "Kafka, windows, watermarks, exactly-once sink",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Orchestrated pipeline",
+    "shows": "Schema Registry, Connect, Airflow with quality checks",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Real-time order analytics",
+    "shows": "Stream and batch pipeline with dashboard",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

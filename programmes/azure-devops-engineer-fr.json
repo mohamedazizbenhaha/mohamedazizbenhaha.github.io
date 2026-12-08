@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants planifient le travail avec des tableaux et gèrent le code avec des stratégies de branche et des pull requests relues.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Planifier le travail",
+      "goal": "Transformer les besoins de l’application du cours en backlog suivi.",
+      "material": "Les organisations Azure DevOps et GitHub de l’équipe.",
+      "steps": "1) Créer epics, fonctionnalités et user stories dans Azure Boards et planifier un sprint. 2) Reproduire une partie dans GitHub Projects et comparer. 3) Ajouter un tableau de bord avec le temps de cycle et une page wiki avec un schéma Mermaid.",
+      "result": "Un sprint planifié, un tableau de bord de flux et une page wiki."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Stratégies de branche et pull requests",
+      "goal": "Protéger main et relire chaque changement.",
+      "material": "Le dépôt du cours importé dans Azure Repos.",
+      "steps": "1) Choisir une stratégie de branches et fixer des stratégies : relecteurs, éléments de travail liés, validation de build. 2) Créer une branche depuis un élément du backlog, ouvrir et terminer une pull request. 3) Purger un gros fichier commité avec Git LFS et la réécriture de l’historique.",
+      "result": "Le TP validé de la phase : un élément du backlog lié à une branche, une pull request relue et main protégée."
+     }
+    ],
+    "validation": "Le formateur suit un élément du backlog jusqu’à sa branche et sa pull request fusionnée et tente un push direct sur main (refusé)."
+   }
   },
   {
    "name": "Intégration continue",
@@ -94,7 +118,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent, testent et empaquettent l’application avec des pipelines à modèles et des artefacts versionnés.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Un pipeline YAML avec quality gates",
+      "goal": "Construire et tester à chaque changement.",
+      "material": "Azure Pipelines avec agents hébergés par Microsoft.",
+      "steps": "1) Écrire un pipeline YAML multi-étapes avec déclencheurs et jobs. 2) Lancer les tests unitaires, publier résultats et couverture de code. 3) Faire échouer le build sous un seuil de couverture.",
+      "result": "Un pipeline qui valide les pull requests."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Modèles et builds de conteneurs",
+      "goal": "Réutiliser le code de pipeline et livrer des images.",
+      "material": "Le pipeline du 2.1 ; Azure Container Registry.",
+      "steps": "1) Extraire étapes et jobs dans des modèles. 2) Construire et pousser une image multi-étapes vers ACR avec un tag en version sémantique. 3) Utiliser le modèle depuis un second dépôt.",
+      "result": "Des images versionnées dans ACR construites par modèles."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Paquets et GitHub Actions",
+      "goal": "Publier des bibliothèques et lancer le build depuis GitHub.",
+      "material": "Azure Artifacts ; un dépôt GitHub ; une application Entra avec identifiants fédérés.",
+      "steps": "1) Créer un flux avec source amont et vues, et publier un paquet en SemVer. 2) Écrire un workflow GitHub Actions qui déploie sur Azure avec OpenID Connect. 3) Fixer la rétention et consulter les rapports de santé des pipelines.",
+      "result": "Le TP validé de la phase : un pipeline à modèles qui publie une image dans ACR et un paquet dans un flux."
+     }
+    ],
+    "validation": "Le formateur ouvre une pull request (validée par le pipeline), la fusionne et vérifie le nouveau tag d’image dans ACR et la version du paquet dans le flux."
+   }
   },
   {
    "name": "Infrastructure et déploiement",
@@ -125,7 +182,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants créent l’infrastructure depuis les pipelines, déploient sur AKS et livrent en sécurité.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "L’infrastructure depuis le pipeline",
+      "goal": "Créer l’environnement en code.",
+      "material": "Bicep et Terraform ; une connexion de service.",
+      "steps": "1) Écrire en Bicep le groupe de ressources, ACR, Key Vault et AKS. 2) Faire la même couche réseau en Terraform avec état distant. 3) Lancer les deux depuis une étape de pipeline avec what-if et plan avant apply ; assigner une politique Machine Configuration à une VM.",
+      "result": "L’environnement créé par le pipeline."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Déployer sur AKS",
+      "goal": "Livrer le conteneur sur le cluster depuis le pipeline.",
+      "material": "Le cluster AKS et ACR du 3.1.",
+      "steps": "1) Attacher ACR à AKS. 2) Déployer des manifestes ou un chart Helm depuis un environnement de pipeline. 3) Mettre à l’échelle le déploiement et le pool de nœuds.",
+      "result": "L’application en fonctionnement sur AKS."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Des livraisons sûres",
+      "goal": "Livrer progressivement et activer des fonctionnalités sans déployer.",
+      "material": "Le déploiement AKS ; Azure App Configuration.",
+      "steps": "1) Ajouter un environnement avec approbations et contrôles. 2) Mener une livraison canary et la promouvoir après approbation. 3) Cacher une fonctionnalité derrière un flag et l’activer à l’exécution ; comparer avec blue-green et les emplacements.",
+      "result": "Le TP validé de la phase : un canary sur AKS promu après approbation, sur une infrastructure créée par le pipeline."
+     }
+    ],
+    "validation": "Le formateur approuve l’étape canary et vérifie le déplacement du trafic, puis en refuse une pour vérifier que rien n’est promu."
+   }
   },
   {
    "name": "Sécurité et supervision",
@@ -156,7 +246,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants sécurisent les pipelines, bouclent la rétroaction par la supervision et préparent l’AZ-400.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Aucun identifiant stocké",
+      "goal": "Retirer les secrets des pipelines et analyser le code.",
+      "material": "Key Vault ; GitHub Advanced Security pour Azure DevOps ; Defender for Cloud.",
+      "steps": "1) Passer les connexions de service à la fédération d’identité de charge de travail. 2) Lire les secrets applicatifs dans Key Vault au déploiement. 3) Activer l’analyse des secrets avec protection des push, l’analyse des dépendances et du code, et revoir les résultats dans Defender for Cloud.",
+      "result": "Un pipeline sans identifiant stocké et une analyse active."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Supervision et rétroaction",
+      "goal": "Voir comment les versions se comportent en production.",
+      "material": "Application Insights et Container insights.",
+      "steps": "1) Instrumenter l’application avec Application Insights. 2) Écrire des requêtes KQL pour le taux d’échec et la latence et construire un tableau de bord. 3) Créer une alerte sur le taux d’échec reliée à un élément de travail.",
+      "result": "Le TP validé de la phase : déploiement sans clé, push de secret bloqué et alerte sur le taux d’échec."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Entraînement AZ-400",
+      "goal": "Se préparer à l’examen.",
+      "material": "Une série chronométrée de questions d’entraînement.",
+      "steps": "1) Répondre dans le temps de l’examen. 2) Revoir les erreurs par domaine. 3) Écrire une liste de révision.",
+      "result": "Une note par domaine et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur vérifie qu’aucun secret n’est stocké dans le pipeline, pousse un faux secret (bloqué) et provoque des erreurs pour déclencher l’alerte."
+   }
   },
   {
    "name": "Projet final",
@@ -192,9 +315,82 @@
     "brief": "Un élément de backlog planifié dans Azure Boards, développé sous stratégies de branche, construit par un pipeline YAML vers ACR, déployé sur AKS sur une infrastructure créée avec Bicep ou Terraform, livré en canary après approbation, avec les secrets dans Key Vault et l’état suivi dans Application Insights.",
     "stack": "Azure Boards, Azure Repos ou GitHub, Azure Pipelines, Azure Container Registry, Bicep ou Terraform, AKS, Key Vault, Application Insights",
     "deliverable": "Dépôts avec le code du pipeline et de l’infrastructure, schéma d’architecture, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent mener une application du backlog à une livraison canary sur Azure.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Planifier, coder et construire",
+      "goal": "Mettre en place la chaîne de livraison.",
+      "material": "Le cahier des charges et une application fournie.",
+      "steps": "1) Mettre en place le backlog Boards et Repos avec stratégies de branche. 2) Écrire le pipeline YAML vers ACR. 3) Écrire l’infrastructure en Bicep ou Terraform.",
+      "result": "Une chaîne de build fonctionnelle et le code d’infrastructure."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Livrer et superviser",
+      "goal": "Déployer en sécurité et observer le résultat.",
+      "material": "La chaîne du 5.1.",
+      "steps": "1) Déployer sur AKS avec approbations et canary. 2) Lire les secrets dans Key Vault. 3) Ajouter Application Insights et rédiger le README et le schéma.",
+      "result": "Une livraison canary avec supervision et documentation."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Aller en direct d’un élément du backlog à une livraison canary. 2) Répondre aux questions du formateur et du groupe. 3) Supprimer les ressources Azure.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur suit un élément du backlog jusqu’en production pendant la démo et évalue les dépôts et le schéma."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute une étape à une même chaîne de livraison de l’application du cours ; le projet final la reconstruit pour une nouvelle application.",
+  "rows": [
+   {
+    "name": "Backlog planifié et dépôt protégé",
+    "shows": "Boards, wiki, stratégies de branche, pull requests",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "CI avec artefacts",
+    "shows": "Modèles YAML, seuil de couverture, ACR, flux Artifacts",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Infrastructure et livraison AKS",
+    "shows": "Bicep, Terraform, AKS depuis les pipelines",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Livraison sûre",
+    "shows": "Approbations, canary, feature flags",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Pipeline sécurisé et supervisé",
+    "shows": "Identité de charge, protection des push, alerte App Insights",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Du backlog à la livraison canary",
+    "shows": "Chaîne complète pour une nouvelle application",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

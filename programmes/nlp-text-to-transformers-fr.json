@@ -61,7 +61,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants transforment un texte multilingue brut en tokens propres et en vecteurs porteurs de sens.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Un pipeline de prétraitement",
+      "goal": "Nettoyer les textes français et anglais toujours de la même façon.",
+      "material": "Un corpus d’avis produits en français et en anglais ; spaCy, NLTK et expressions régulières.",
+      "steps": "1) Tokeniser et normaliser les avis, et nettoyer le bruit par expressions régulières. 2) Comparer racinisation et lemmatisation dans les deux langues. 3) Réunir les étapes dans une fonction réutilisable et voir ce que le texte arabe demande en plus.",
+      "result": "Une fonction de prétraitement bilingue réutilisable."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Des mots aux vecteurs",
+      "goal": "Représenter le texte par des nombres et explorer le sens.",
+      "material": "Le corpus nettoyé ; scikit-learn ; des vecteurs word2vec et GloVe pré-entraînés.",
+      "steps": "1) Construire les matrices sac de mots et TF-IDF et trouver les termes principaux par classe. 2) Charger des embeddings pré-entraînés et trouver les plus proches voisins de mots choisis. 3) Tester quelques analogies et noter où les vecteurs échouent.",
+      "result": "Le TP validé de la phase : un pipeline de prétraitement pour des avis en français et en anglais, et les plus proches voisins de mots choisis dans un espace d’embeddings."
+     }
+    ],
+    "validation": "Le formateur lance le pipeline sur de nouveaux avis dans les deux langues et demande les voisins d’un nouveau mot."
+   }
   },
   {
    "name": "Tâches classiques du NLP",
@@ -92,7 +116,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants classent des textes, extraient des entités et découvrent des thèmes, et mesurent les résultats.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Classification de sentiment",
+      "goal": "Construire et comparer des classifieurs classiques et neuronaux.",
+      "material": "Les avis étiquetés.",
+      "steps": "1) Entraîner régression logistique et Bayes naïf sur TF-IDF. 2) Entraîner un petit classifieur neuronal sur des embeddings. 3) Évaluer sur un jeu réservé avec précision, rappel et matrice de confusion.",
+      "result": "Un ensemble comparé de classifieurs de sentiment."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Entités, relations et thèmes",
+      "goal": "Extraire de la structure d’un corpus d’actualités.",
+      "material": "Un corpus d’actualités en français et en anglais ; spaCy ; gensim ; BERTopic.",
+      "steps": "1) Extraire les entités nommées avec spaCy et compter les plus fréquentes. 2) Extraire des relations simples par motifs de dépendances. 3) Trouver les thèmes avec LDA, puis comparer avec BERTopic.",
+      "result": "Le TP validé de la phase : un classifieur de sentiment évalué sur un jeu réservé, et les principaux thèmes d’un corpus d’actualités trouvés avec LDA."
+     }
+    ],
+    "validation": "Le formateur vérifie le classifieur sur le jeu réservé et demande une lecture de chaque thème."
+   }
   },
   {
    "name": "Transformers et LLM",
@@ -123,7 +171,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants affinent des Transformers sur du texte multilingue et savent quand un LLM fait mieux ou moins cher.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Affiner un modèle multilingue",
+      "goal": "Affiner un modèle de la famille BERT avec Hugging Face.",
+      "material": "Les données étiquetées en arabe, français et anglais ; un modèle multilingue de la famille BERT ; un notebook GPU.",
+      "steps": "1) Tokeniser les données avec le tokenizer du modèle et examiner les tokens arabes. 2) Affiner avec l’API Trainer et suivre les métriques. 3) Évaluer par langue et traduire quelques erreurs pour les lire.",
+      "result": "Un modèle affiné avec scores par langue."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "LLM contre modèle affiné",
+      "goal": "Comparer les deux approches sur la même tâche.",
+      "material": "Le modèle affiné ; un LLM ouvert ou hébergé.",
+      "steps": "1) Résoudre la tâche par consignes zero-shot et few-shot. 2) Extraire des champs structurés avec le LLM. 3) Comparer exactitude, vitesse et coût avec le modèle affiné.",
+      "result": "Le TP validé de la phase : la même tâche de classification résolue par un modèle multilingue affiné et par un LLM, exactitude et coût comparés."
+     }
+    ],
+    "validation": "Le formateur lit le tableau comparatif et demande quelle approche choisir pour un budget donné."
+   }
   },
   {
    "name": "Projet final",
@@ -159,9 +231,70 @@
     "brief": "Une application qui classe des textes ou en extrait l’information dans des documents en arabe, en français ou en anglais avec un modèle Transformer affiné, évaluée par langue et comparée à une référence et à un LLM.",
     "stack": "Python, spaCy, Hugging Face Transformers et Datasets, scikit-learn, PyTorch, JupyterLab",
     "deliverable": "Dépôt avec notebooks et modèle, rapport d’évaluation, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire une application NLP multilingue et rendre compte de sa qualité par langue.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Corpus, référence et modèle",
+      "goal": "Construire l’application du cahier des charges.",
+      "material": "Le cahier des charges et son corpus.",
+      "steps": "1) Lire le cahier des charges et préparer le corpus. 2) Construire une référence classique. 3) Affiner un modèle Transformer.",
+      "result": "Une référence et un modèle affiné."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Évaluer et documenter",
+      "goal": "Montrer sa qualité, langue par langue.",
+      "material": "Les modèles du 4.1 ; un LLM.",
+      "steps": "1) Évaluer par langue et analyser les erreurs. 2) Comparer avec un LLM. 3) Rédiger le court rapport.",
+      "result": "Un rapport d’évaluation."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter l’application comme à une équipe produit.",
+      "material": "L’application et le rapport.",
+      "steps": "1) Faire la démo de l’application en direct sur de nouveaux textes. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur soumet de nouveaux textes dans chaque langue pendant la démo et évalue le rapport d’évaluation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un notebook ou un modèle dans le dépôt du participant ; le projet final applique toute la méthode à une nouvelle tâche textuelle.",
+  "rows": [
+   {
+    "name": "Prétraitement et embeddings",
+    "shows": "Pipeline bilingue, TF-IDF, plus proches voisins",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Classifieurs et thèmes",
+    "shows": "Modèles de sentiment, entités, thèmes LDA",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Modèle affiné contre LLM",
+    "shows": "Affinage multilingue comparé à un LLM",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Application NLP multilingue",
+    "shows": "Construite, évaluée par langue, démontrée",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

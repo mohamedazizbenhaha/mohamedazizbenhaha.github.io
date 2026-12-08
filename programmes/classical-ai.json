@@ -67,7 +67,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, students describe any AI problem as an agent in an environment and simulate simple agents.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "AI in the wild",
+      "goal": "Separate real AI from marketing and spot the ethical stakes.",
+      "material": "A set of short case studies of deployed systems.",
+      "steps": "1) Classify each case by technique: search, logic, probability, learning. 2) Identify who benefits and who could be harmed. 3) Discuss one case as a group and report back.",
+      "result": "A classified case list with ethical notes."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Environments and PEAS",
+      "goal": "Describe agents precisely before building them.",
+      "material": "The course Python grid environment.",
+      "steps": "1) Write the PEAS description of three agents. 2) Classify each environment: observable, deterministic, episodic, static, discrete. 3) Run the provided random agent and measure its performance.",
+      "result": "Three PEAS descriptions and a baseline score."
+     },
+     {
+      "id": "1.3",
+      "type": "Project",
+      "title": "Mini-project: a simple agent",
+      "goal": "Design and compare agent architectures.",
+      "material": "The grid environment and its baseline.",
+      "steps": "1) Implement a simple reflex agent. 2) Implement a model-based agent that remembers what it has seen. 3) Compare both with the random agent over many runs.",
+      "result": "The validated lab of the phase: a simple agent designed and simulated in a grid environment."
+     }
+    ],
+    "validation": "The lecturer runs the agent in a new grid layout and asks students to classify its environment."
+   }
   },
   {
    "name": "Search & Problem Solving",
@@ -119,7 +152,58 @@
     }
    ],
    "math": "Graph theory (state spaces, paths) · Complexity (time and space of search algorithms) · Optimisation (objective functions, local optima, annealing schedules)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, students formulate problems as search and choose the method that fits.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Uninformed search on a map",
+      "goal": "Implement the classic searches and measure them.",
+      "material": "A road map graph and the 8-puzzle in Python.",
+      "steps": "1) Formulate both problems: states, actions, goal test, cost. 2) Implement BFS, DFS, uniform-cost and iterative deepening. 3) Count expanded nodes and compare path costs.",
+      "result": "Four search algorithms with measured costs."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "A* and heuristics",
+      "goal": "See how a good heuristic cuts the search.",
+      "material": "The same problems.",
+      "steps": "1) Implement greedy best-first and A*. 2) Design two heuristics for the 8-puzzle and check admissibility. 3) Compare nodes expanded for each heuristic.",
+      "result": "A* with two heuristics compared."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Local search and evolution",
+      "goal": "Optimise when the path does not matter.",
+      "material": "The N-queens problem and a travelling-salesman instance.",
+      "steps": "1) Solve N-queens with hill climbing and simulated annealing. 2) Solve the travelling salesman with a genetic algorithm. 3) Try particle swarm on a continuous function and plot convergence.",
+      "result": "Convergence plots for four optimisers."
+     },
+     {
+      "id": "2.4",
+      "type": "Lab",
+      "title": "Constraint satisfaction",
+      "goal": "Solve puzzles with constraints instead of brute force.",
+      "material": "Map colouring and Sudoku instances.",
+      "steps": "1) Formulate both as CSPs. 2) Solve with backtracking, then add arc consistency and variable ordering. 3) Measure the speed-up.",
+      "result": "A CSP solver with measured speed-ups."
+     },
+     {
+      "id": "2.5",
+      "type": "Project",
+      "title": "Mini-project: search",
+      "goal": "Apply search to a real planning or optimisation problem.",
+      "material": "A problem chosen from the lecturer's list (timetabling, routing, packing).",
+      "steps": "1) Formulate the problem. 2) Solve it with at least two methods from the phase. 3) Compare solution quality and run time.",
+      "result": "The validated lab of the phase: a planning or optimisation problem solved and compared with at least two search methods."
+     }
+    ],
+    "validation": "The lecturer reviews the comparison table and asks students to justify the best method for the problem."
+   }
   },
   {
    "name": "Game Playing",
@@ -143,7 +227,31 @@
     }
    ],
    "math": "Game theory (zero-sum games, minimax value) · Probability (Monte Carlo estimates, UCB1 in MCTS)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, students build agents that play against an opponent.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Minimax and alpha-beta",
+      "goal": "Search a game tree efficiently.",
+      "material": "Tic-tac-toe and Connect Four in Python.",
+      "steps": "1) Implement minimax for tic-tac-toe. 2) Add alpha-beta pruning and count the nodes saved. 3) Write an evaluation function for Connect Four with a depth limit.",
+      "result": "A pruned game search with node counts."
+     },
+     {
+      "id": "3.2",
+      "type": "Project",
+      "title": "Mini-project: game agent",
+      "goal": "Build and evaluate a competitive agent.",
+      "material": "A game chosen from the lecturer's list; random and greedy baseline players.",
+      "steps": "1) Build the agent with alpha-beta or Monte Carlo tree search. 2) Play many games against the baselines. 3) Report win rates and thinking time.",
+      "result": "The validated lab of the phase: a game-playing agent evaluated against baseline players."
+     }
+    ],
+    "validation": "The lecturer runs a small tournament between student agents and the baselines."
+   }
   },
   {
    "name": "Knowledge Representation & Logic",
@@ -188,7 +296,49 @@
     }
    ],
    "math": "Formal logic (syntax, semantics, entailment, soundness and completeness) · Satisfiability · Unification",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, students represent knowledge in logic and derive new facts automatically.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Propositional logic in practice",
+      "goal": "Encode a world in logic and check entailment.",
+      "material": "The Wumpus world; aima-python.",
+      "steps": "1) Encode the Wumpus world rules in propositional logic. 2) Check entailment with truth tables. 3) Run DPLL and forward chaining and compare.",
+      "result": "An encoded world with entailment checks."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Resolution by hand and by code",
+      "goal": "Understand the proof engine.",
+      "material": "A set of exercises and the resolution code.",
+      "steps": "1) Convert sentences to clause form. 2) Prove two queries by resolution on paper. 3) Run the same proofs in code and compare the steps.",
+      "result": "Two proofs by hand and by machine."
+     },
+     {
+      "id": "4.3",
+      "type": "Lab",
+      "title": "First-order knowledge",
+      "goal": "Model a domain with objects and relations.",
+      "material": "A family or course-prerequisite domain.",
+      "steps": "1) Write the domain in first-order logic. 2) Implement unification. 3) Answer queries with forward and backward chaining.",
+      "result": "A first-order knowledge base answering queries."
+     },
+     {
+      "id": "4.4",
+      "type": "Project",
+      "title": "Mini-project: knowledge-based agent",
+      "goal": "Build a reasoner for a chosen domain.",
+      "material": "A domain chosen by the student and approved by the lecturer.",
+      "steps": "1) Engineer the knowledge base. 2) Build the reasoner and its query interface. 3) Test it on a set of questions with known answers.",
+      "result": "The validated lab of the phase: a small knowledge base and reasoner that answers queries in a chosen domain."
+     }
+    ],
+    "validation": "The lecturer asks new queries of the knowledge base and checks the answers and the proofs."
+   }
   },
   {
    "name": "Probabilistic Reasoning",
@@ -233,7 +383,49 @@
     }
    ],
    "math": "Probability (axioms, conditional probability, Bayes' rule, independence) · Sampling and Markov chain Monte Carlo",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, students model uncertainty with Bayesian networks and answer queries exactly and by sampling.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Lab",
+      "title": "Bayes in practice",
+      "goal": "Reason with probabilities correctly.",
+      "material": "Medical test and spam exercises; Python.",
+      "steps": "1) Compute posteriors with Bayes' rule for a diagnostic test. 2) Build a naive Bayes spam filter from counts. 3) Check independence assumptions on the data.",
+      "result": "Correct posteriors and a working naive Bayes filter."
+     },
+     {
+      "id": "5.2",
+      "type": "Lab",
+      "title": "Building and querying a network",
+      "goal": "Model dependencies and answer queries exactly.",
+      "material": "pgmpy; a classic alarm network.",
+      "steps": "1) Build the network structure and its tables. 2) Read conditional independences from the graph. 3) Answer queries by enumeration and variable elimination and compare the cost.",
+      "result": "A Bayesian network with exact answers."
+     },
+     {
+      "id": "5.3",
+      "type": "Lab",
+      "title": "Sampling methods",
+      "goal": "Approximate when exact inference is too costly.",
+      "material": "The same network.",
+      "steps": "1) Implement rejection sampling and likelihood weighting. 2) Run Gibbs sampling (MCMC). 3) Plot how each estimate converges to the exact answer.",
+      "result": "Convergence plots for three samplers."
+     },
+     {
+      "id": "5.4",
+      "type": "Project",
+      "title": "Mini-project: Bayesian network",
+      "goal": "Model a real decision problem.",
+      "material": "A dataset for a decision problem chosen from the lecturer's list.",
+      "steps": "1) Design the network with the domain logic. 2) Learn its tables from data. 3) Query it for the decision and check predictions against held-out data.",
+      "result": "The validated lab of the phase: a Bayesian network for a real decision problem, queried and checked against data."
+     }
+    ],
+    "validation": "The lecturer checks the network against the data and compares exact and sampled answers."
+   }
   },
   {
    "name": "Reasoning over Time",
@@ -264,7 +456,40 @@
     }
    ],
    "math": "Markov chains · Dynamic programming (forward-backward, Viterbi)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, students infer hidden states in processes that change over time.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Lab",
+      "title": "Markov chains and HMMs",
+      "goal": "Model a process and its hidden states.",
+      "material": "A weather or robot-position toy problem; hmmlearn.",
+      "steps": "1) Simulate a Markov chain and find its stationary distribution. 2) Define an HMM with transition and emission tables. 3) Generate sequences from it.",
+      "result": "A specified HMM and generated sequences."
+     },
+     {
+      "id": "6.2",
+      "type": "Lab",
+      "title": "Filtering, smoothing and Viterbi",
+      "goal": "Infer the hidden states.",
+      "material": "The HMM from 6.1.",
+      "steps": "1) Implement forward filtering. 2) Implement forward-backward smoothing. 3) Implement Viterbi and compare with the true states.",
+      "result": "Three inference algorithms checked against the truth."
+     },
+     {
+      "id": "6.3",
+      "type": "Project",
+      "title": "Mini-project: HMM",
+      "goal": "Apply an HMM to real sequences.",
+      "material": "Part-of-speech tagged sentences or a tracking dataset.",
+      "steps": "1) Train the HMM from data. 2) Decode new sequences with Viterbi. 3) Report accuracy and the typical errors.",
+      "result": "The validated lab of the phase: sequence labelling or tracking with a hidden Markov model."
+     }
+    ],
+    "validation": "The lecturer runs the model on a new sequence and checks the decoded states."
+   }
   },
   {
    "name": "Final Project",
@@ -307,9 +532,97 @@
     "brief": "An AI system that combines at least two of the course's methods (search, game playing, logic, probabilistic or temporal reasoning) to solve a problem chosen by the team, evaluated against a baseline and explained in a written report.",
     "stack": "Python 3, Jupyter, NumPy, aima-python, NetworkX, pgmpy, hmmlearn",
     "deliverable": "Proposal, code repository, written report, presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can combine course methods into one AI system and evaluate it honestly.",
+    "items": [
+     {
+      "id": "7.1",
+      "type": "Project",
+      "title": "Proposal and design",
+      "goal": "Agree a feasible project.",
+      "material": "The team's mini-projects.",
+      "steps": "1) Write the problem statement. 2) Choose at least two course methods and design the system. 3) Plan the evaluation against a baseline and get the lecturer's approval.",
+      "result": "An approved proposal."
+     },
+     {
+      "id": "7.2",
+      "type": "Project",
+      "title": "Development and experiments",
+      "goal": "Build the system and run the experiments.",
+      "material": "The approved design.",
+      "steps": "1) Implement the system, reusing mini-project code. 2) Run the planned experiments. 3) Compare against the baseline.",
+      "result": "A working system with results."
+     },
+     {
+      "id": "7.3",
+      "type": "Project",
+      "title": "Report",
+      "goal": "Explain the results in writing.",
+      "material": "The results from 7.2.",
+      "steps": "1) Write the methods and results. 2) Discuss limits and what the baseline shows.",
+      "result": "A written report."
+     },
+     {
+      "id": "7.4",
+      "type": "Workshop",
+      "title": "Presentation",
+      "goal": "Present the system and defend it.",
+      "material": "The system and the report.",
+      "steps": "1) Present to the class with a live demo. 2) Answer questions from the lecturer and the class.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The lecturer grades the proposal, the repository, the report and the presentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each mini-project is a small working program kept in the student's repository; the final project combines at least two of them into one system.",
+  "rows": [
+   {
+    "name": "Grid agent",
+    "shows": "Reflex and model-based agents compared",
+    "phase": "1",
+    "build": "1.3"
+   },
+   {
+    "name": "Search solver",
+    "shows": "A real problem solved with two search methods",
+    "phase": "2",
+    "build": "2.5"
+   },
+   {
+    "name": "Game agent",
+    "shows": "Alpha-beta or MCTS agent with win rates",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Knowledge-based agent",
+    "shows": "Knowledge base and reasoner for a domain",
+    "phase": "4",
+    "build": "4.4"
+   },
+   {
+    "name": "Bayesian network",
+    "shows": "Decision model learnt and checked against data",
+    "phase": "5",
+    "build": "5.4"
+   },
+   {
+    "name": "HMM tagger or tracker",
+    "shows": "Sequence decoding with measured accuracy",
+    "phase": "6",
+    "build": "6.3"
+   },
+   {
+    "name": "Capstone AI system",
+    "shows": "Two course methods combined, evaluated, presented",
+    "phase": "7",
+    "build": "7.1-7.4"
+   }
+  ]
+ },
  "notes": []
 }

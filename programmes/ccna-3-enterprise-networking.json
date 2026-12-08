@@ -62,7 +62,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants route several sites with single-area OSPF and troubleshoot it.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "OSPF across three sites",
+      "goal": "Replace static routes with OSPF.",
+      "material": "Packet Tracer with three routers and their LANs.",
+      "steps": "1) Enable OSPFv2 with router IDs and passive interfaces. 2) Check neighbours and the link-state database. 3) Remove a link and watch convergence.",
+      "result": "Three sites routed by OSPF."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "OSPF tuning and faults",
+      "goal": "Control elections, costs and the default route.",
+      "material": "The OSPF topology with a shared segment and an internet edge router.",
+      "steps": "1) Influence the DR and BDR election with priorities. 2) Tune costs to prefer a path. 3) Propagate a default route and fix three injected OSPF faults.",
+      "result": "The validated lab of the phase: every router learns the default route to the internet."
+     }
+    ],
+    "validation": "The trainer checks neighbours, the DR election and the default route on every router."
+   }
   },
   {
    "name": "Security, ACLs & NAT",
@@ -100,7 +124,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants turn a security policy into ACLs and connect private networks to the internet with NAT.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Workshop",
+      "title": "From threats to policy",
+      "goal": "Decide what traffic should be allowed.",
+      "material": "A company scenario with its servers and user groups.",
+      "steps": "1) List the threats and attack types that apply. 2) Write the security policy as a flow table: source, destination, service, allow or deny. 3) Decide where each ACL goes and practise wildcard masks.",
+      "result": "A flow table ready to configure."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "ACLs in practice",
+      "goal": "Implement the policy and protect device access.",
+      "material": "The OSPF topology and the flow table.",
+      "steps": "1) Configure standard, extended and named ACLs. 2) Restrict VTY access to the admin subnet. 3) Test every flow and fix the order of entries.",
+      "result": "A policy enforced and tested."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "NAT to the internet",
+      "goal": "Give private hosts internet access and publish a server.",
+      "material": "The edge router and a simulated internet.",
+      "steps": "1) Publish a web server with static NAT. 2) Configure a dynamic NAT pool, then PAT. 3) Read the translation table.",
+      "result": "The validated lab of the phase: the ACL policy tested and users reaching the internet through PAT."
+     }
+    ],
+    "validation": "The trainer tests allowed and denied flows from the flow table and checks the NAT translations."
+   }
   },
   {
    "name": "WAN, VPN & Network Management",
@@ -138,7 +195,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants choose WAN and VPN options, explain QoS and manage devices centrally.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Workshop",
+      "title": "WAN, VPN and QoS choices",
+      "goal": "Pick connectivity and protection for each site.",
+      "material": "Three site profiles (head office, branch, home workers) with needs and budgets.",
+      "steps": "1) Choose a WAN technology for each, including SD-WAN where it fits. 2) Choose site-to-site or remote-access VPN and explain IPsec and GRE. 3) Classify the traffic and propose QoS treatment for voice.",
+      "result": "A one-page connectivity design."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Network management",
+      "goal": "See and maintain all devices from one place.",
+      "material": "The enterprise topology with a management server.",
+      "steps": "1) Map neighbours with CDP and LLDP. 2) Synchronise routers with NTP and send syslog and SNMP to the server. 3) Back up configurations and an IOS image to TFTP.",
+      "result": "The validated lab of the phase: NTP, syslog and SNMP working and configurations backed up."
+     }
+    ],
+    "validation": "The trainer checks NTP status, the syslog and SNMP data on the server and the configuration backups."
+   }
   },
   {
    "name": "Design, Automation & CCNA Review",
@@ -176,7 +257,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants design and troubleshoot scalable networks, read device data through an API and check their CCNA readiness.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Workshop",
+      "title": "Design and troubleshooting",
+      "goal": "Apply hierarchical design and a troubleshooting method.",
+      "material": "A flat network that has outgrown itself; a faulty topology.",
+      "steps": "1) Redesign the flat network into access, distribution and core layers. 2) Troubleshoot the faulty topology with a written method. 3) Discuss where SDN and controllers would change the work.",
+      "result": "A redesign proposal and a troubleshooting log."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Read the network through an API",
+      "goal": "Get device data with Python instead of the CLI.",
+      "material": "The Packet Tracer network controller and Python 3.",
+      "steps": "1) Explore the controller's REST API and its JSON responses. 2) Get a token and list the devices with a short Python script. 3) Write the result to a YAML or CSV file.",
+      "result": "The validated lab of the phase: a script listing the devices known to the controller."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "CCNA practice exam",
+      "goal": "Measure readiness across the three courses.",
+      "material": "A timed practice exam covering CCNA 1, 2 and 3.",
+      "steps": "1) Take the exam in the time limit. 2) Debrief the missed questions by topic. 3) Write a revision plan.",
+      "result": "A score and a revision plan."
+     }
+    ],
+    "validation": "The trainer runs the Python script against the controller and grades the practice exam."
+   }
   },
   {
    "name": "Final Project",
@@ -212,9 +326,76 @@
     "brief": "A branch connected to its head office: OSPF between sites, an ACL security policy, PAT to the internet, a site-to-site VPN design, SNMP, syslog and NTP management, and a Python script that reads device data through a REST API; documented and tested.",
     "stack": "Cisco Packet Tracer and its network controller, Cisco IOS routers and switches, OSPFv2, ACLs, NAT, SNMP, syslog, NTP, REST API, Python",
     "deliverable": "Packet Tracer file, Python script, design document, test results, live demo"
+   },
+   "labs": {
+    "goal": "Participants prove they can connect, secure, manage and automate a branch network.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Connect and secure",
+      "goal": "Build routing, policy and internet access.",
+      "material": "The brief; Packet Tracer.",
+      "steps": "1) Configure OSPF between sites. 2) Apply the ACL policy. 3) Configure PAT to the internet.",
+      "result": "A routed, secured branch."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Manage, automate, document",
+      "goal": "Make the network observable and documented.",
+      "material": "The network from 5.1 and the controller.",
+      "steps": "1) Configure SNMP, syslog and NTP. 2) Read device data with the Python script. 3) Write the VPN design, test plan and documentation.",
+      "result": "A managed network, a script and documentation."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Show the network working and defend the design.",
+      "material": "The Packet Tracer file and the documentation.",
+      "steps": "1) Run the test plan live. 2) Answer questions from the trainer and the group.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer runs the test plan and grades the network, the script and the design document."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a Packet Tracer file, a script or a design note; the final project combines them into one branch network.",
+  "rows": [
+   {
+    "name": "OSPF network",
+    "shows": "Three sites, tuned costs, default route",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Security policy",
+    "shows": "Flow table as ACLs, PAT and static NAT",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Managed network",
+    "shows": "NTP, syslog, SNMP, configuration backups",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "API script",
+    "shows": "Device inventory from the controller in Python",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Enterprise branch network",
+    "shows": "Connected, secured, managed and tested",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

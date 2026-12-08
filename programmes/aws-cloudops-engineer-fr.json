@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants rendent une charge observable et laissent l’automatisation corriger les problèmes courants.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Voir la charge",
+      "goal": "Collecter métriques, journaux et traces qui répondent à de vraies questions.",
+      "material": "Une charge web d’exemple sur EC2 avec une base de données.",
+      "steps": "1) Installer l’agent CloudWatch pour la mémoire, le disque et les journaux applicatifs. 2) Écrire des requêtes Logs Insights pour les erreurs et requêtes lentes, et construire un tableau de bord avec alarmes. 3) Tracer les requêtes avec X-Ray et appliquer une recommandation de Compute Optimizer.",
+      "result": "Un tableau de bord, des alarmes et des traces pour la charge."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Auto-réparation et correctifs",
+      "goal": "Remplacer les corrections manuelles par des runbooks.",
+      "material": "La charge du 1.1 ; Systems Manager.",
+      "steps": "1) Remplacer SSH par Session Manager et fermer le port 22. 2) Écrire un runbook Automation qui nettoie le disque, déclenché par l’alarme via EventBridge. 3) Mettre à jour la flotte avec Patch Manager et lancer une commande sur plusieurs instances.",
+      "result": "Le TP validé de la phase : une alarme de disque plein qui lance un runbook de nettoyage, avec Session Manager à la place de SSH."
+     }
+    ],
+    "validation": "Le formateur remplit le disque d’une instance et vérifie que l’alarme lance le runbook ; le port SSH 22 doit être fermé."
+   }
   },
   {
    "name": "Fiabilité et déploiement",
@@ -87,7 +111,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants maintiennent la charge disponible, la restaurent dans les objectifs fixés et la déploient en code par un pipeline.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Sauvegarde et reprise",
+      "goal": "Respecter des objectifs de reprise fixés.",
+      "material": "La charge ; AWS Backup.",
+      "steps": "1) Passer le niveau en multi-AZ avec Auto Scaling et un répartiteur. 2) Créer un plan de sauvegarde avec coffre et règles de rétention. 3) Restaurer la base, chronométrer et comparer avec le RTO et le RPO.",
+      "result": "Une restauration chronométrée dans les objectifs."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Infrastructure en code par un pipeline",
+      "goal": "Ne déployer que par modèles et pipeline.",
+      "material": "Un modèle CloudFormation de la charge ; un dépôt GitHub connecté via CodeConnections.",
+      "steps": "1) Déployer la pile avec des jeux de modifications et détecter la dérive après un changement manuel. 2) Construire un CodePipeline avec validation et déploiement par CodeBuild. 3) Déployer le modèle sur un second compte avec StackSets.",
+      "result": "Le TP validé de la phase : une pile déployée par CodePipeline et une base restaurée dans son objectif."
+     }
+    ],
+    "validation": "Le formateur pousse un changement du modèle et vérifie que CodePipeline le déploie ; le temps de restauration est comparé au RTO."
+   }
   },
   {
    "name": "Sécurité, réseau et préparation à l’examen",
@@ -118,7 +166,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants exploitent sécurité, conformité et coûts, dépannent la connectivité et sont prêts pour le SOA-C03.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Conformité et coûts",
+      "goal": "Détecter les écarts à la politique et voir où va l’argent.",
+      "material": "Le compte de la charge.",
+      "steps": "1) Ajouter des règles Config pour les volumes chiffrés et les buckets publics avec remédiation automatique. 2) Revoir les contrôles de Security Hub CSPM et de Trusted Advisor. 3) Trouver les principaux postes de coût dans Cost Explorer et fixer des budgets.",
+      "result": "Des règles de conformité et un court rapport de coûts."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Dépannage de la connectivité",
+      "goal": "Trouver pourquoi le trafic n’arrive pas.",
+      "material": "Trois scénarios de connectivité cassée préparés par le formateur.",
+      "steps": "1) Analyser les VPC Flow Logs pour le trafic rejeté. 2) Utiliser Reachability Analyzer pour trouver le composant bloquant. 3) Corriger tables de routage, groupes de sécurité et un enregistrement Route 53, puis vérifier le cache CloudFront.",
+      "result": "Le TP validé de la phase : l’instance injoignable réparée et la ressource non conforme signalée."
+     },
+     {
+      "id": "3.3",
+      "type": "Atelier",
+      "title": "Entraînement SOA-C03",
+      "goal": "Se préparer à l’examen.",
+      "material": "Une série chronométrée de questions d’entraînement.",
+      "steps": "1) Répondre dans le temps de l’examen. 2) Revoir les erreurs par domaine. 3) Écrire une liste de révision.",
+      "result": "Une note par domaine et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur casse une route et vérifie que le participant la trouve avec Reachability Analyzer ; la règle Config signale la ressource plantée."
+   }
   },
   {
    "name": "Projet final",
@@ -154,9 +235,82 @@
     "brief": "Une charge de travail déployée avec CloudFormation via CodePipeline, suivie par des tableaux de bord et des alarmes, corrigée et mise à jour automatiquement, rétablie lors d’un test de reprise après sinistre, et présentée avec son coût mensuel.",
     "stack": "AWS : CloudFormation, CodePipeline, CodeBuild, CloudWatch, EventBridge, Systems Manager, AWS Backup, Auto Scaling, Elastic Load Balancing, Cost Explorer",
     "deliverable": "Modèles et pipeline, tableaux de bord, runbook, résultats du test de reprise, rapport de coût, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent prendre en charge une charge et l’exploiter avec automatisation, reprise et maîtrise des coûts.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Déployer et observer",
+      "goal": "Prendre en charge la charge fournie.",
+      "material": "Le cahier des charges et les modèles de la charge.",
+      "steps": "1) Déployer avec CloudFormation via CodePipeline. 2) Construire tableaux de bord et alarmes.",
+      "result": "Une charge déployée et observable."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Automatiser et restaurer",
+      "goal": "Prouver qu’elle tourne seule et qu’elle revient.",
+      "material": "La charge du 4.1.",
+      "steps": "1) Ajouter remédiation et correctifs automatisés. 2) Mener un test de sauvegarde et de reprise après sinistre. 3) Rédiger le rapport de coûts et le runbook.",
+      "result": "Automatisation, résultats de reprise, rapport de coûts et runbook."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et laisser le compte propre.",
+      "material": "Le déploiement et les documents de l’équipe.",
+      "steps": "1) Montrer un incident traité par l’automatisation et les résultats de reprise. 2) Répondre aux questions du formateur et du groupe. 3) Supprimer toutes les ressources et vérifier que rien ne tourne encore.",
+      "result": "Une démo réalisée, des retours et un compte vide."
+     }
+    ],
+    "validation": "Le formateur provoque un incident pendant la démo et évalue le runbook, les résultats de reprise et le rapport de coûts."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute une capacité d’exploitation à une même charge ; le projet final exploite une nouvelle charge avec toutes.",
+  "rows": [
+   {
+    "name": "Observabilité",
+    "shows": "Agent CloudWatch, Logs Insights, tableaux de bord, X-Ray",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Runbooks d’auto-réparation",
+    "shows": "Alarme vers EventBridge vers Automation, Session Manager",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Plan de reprise",
+    "shows": "AWS Backup, restauration chronométrée selon RTO et RPO",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Pipeline de déploiement",
+    "shows": "CloudFormation, dérive, CodePipeline, StackSets",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Conformité et dépannage",
+    "shows": "Règles Config, rapport de coûts, Reachability Analyzer",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Charge exploitée",
+    "shows": "Déployée, automatisée, restaurée et chiffrée",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

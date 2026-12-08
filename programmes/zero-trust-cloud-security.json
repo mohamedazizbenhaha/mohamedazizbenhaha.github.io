@@ -53,7 +53,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants explain zero trust in practice and rate an organisation's maturity.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Trust boundaries in the case",
+      "goal": "Find where the case organisation trusts too much.",
+      "material": "The organisation case and the NIST SP 800-207 tenets.",
+      "steps": "1) Draw the main access flows of the organisation. 2) Mark every place where access is granted by network location alone. 3) Rewrite two flows with a policy decision point and identity checks.",
+      "result": "An annotated access diagram."
+     },
+     {
+      "id": "1.2",
+      "type": "Workshop",
+      "title": "Maturity rating",
+      "goal": "Rate the organisation with CISA ZTMM v2.0.",
+      "material": "The assessment template.",
+      "steps": "1) Rate each of the five pillars on the four maturity stages. 2) Note the cross-cutting capabilities. 3) Agree the ratings as a team with evidence.",
+      "result": "The validated exercise of the phase: the case organisation rated on the five CISA pillars."
+     }
+    ],
+    "validation": "The trainer compares the teams' ratings and asks for the evidence behind each."
+   }
   },
   {
    "name": "Cloud Data & AI Security",
@@ -77,7 +101,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants design data protection for the cloud and decide how AI helps and threatens security.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Workshop",
+      "title": "Data protection plan",
+      "goal": "Protect the most sensitive data set.",
+      "material": "The case data inventory; trainer demonstration of KMS and Macie.",
+      "steps": "1) Classify the data sets and pick the most sensitive. 2) Choose encryption and who holds the keys, and where DLP applies. 3) Check the design against residency rules.",
+      "result": "The validated exercise of the phase: a data protection plan for the case organisation's most sensitive data set."
+     },
+     {
+      "id": "2.2",
+      "type": "Workshop",
+      "title": "AI on both sides",
+      "goal": "Use AI in defence and secure the organisation's AI.",
+      "material": "An AI assistant used by the case organisation; a threat list for AI systems.",
+      "steps": "1) List where AI can speed up detection and response for the organisation. 2) Model threats against its AI assistant: prompt injection, data leakage, poisoning. 3) Choose controls for the top three threats.",
+      "result": "An AI threat model with controls."
+     }
+    ],
+    "validation": "The trainer challenges the data protection plan on key ownership and residency."
+   }
   },
   {
    "name": "Final Project",
@@ -106,9 +154,61 @@
     "brief": "A zero trust roadmap for a given organisation: current maturity on the CISA pillars, target state, prioritised initiatives for identity, data and AI systems, and milestones.",
     "stack": "NIST SP 800-207, CISA Zero Trust Maturity Model, assessment templates",
     "deliverable": "Maturity assessment, roadmap, presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can build a zero trust roadmap and defend it before an executive committee.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Project",
+      "title": "Assess and plan",
+      "goal": "Build the roadmap.",
+      "material": "The workshop exercises and the given organisation.",
+      "steps": "1) Record current maturity and the target state. 2) Prioritise initiatives for identity, data and AI systems. 3) Set milestones.",
+      "result": "A maturity assessment and roadmap."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Present and review",
+      "goal": "Present the roadmap as to an executive committee.",
+      "material": "The roadmap.",
+      "steps": "1) Present the roadmap. 2) Answer questions from the trainer and the group.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The trainer grades the maturity assessment, the roadmap and the presentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each exercise produces a written deliverable on the same organisation case; the final roadmap brings them together.",
+  "rows": [
+   {
+    "name": "Maturity assessment",
+    "shows": "Access diagram and CISA pillar ratings",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Data protection plan",
+    "shows": "Encryption, keys, DLP, residency",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "AI threat model",
+    "shows": "AI in defence and controls for AI systems",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Zero trust roadmap",
+    "shows": "Target state, initiatives, milestones, presentation",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

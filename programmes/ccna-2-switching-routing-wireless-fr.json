@@ -70,7 +70,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants segmentent un réseau commuté en VLAN et routent entre eux.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Gestion sécurisée des commutateurs",
+      "goal": "Préparer les commutateurs à la gestion à distance.",
+      "material": "Packet Tracer avec deux commutateurs.",
+      "steps": "1) Configurer SSH, un VLAN de gestion et une passerelle par défaut. 2) Observer la transmission des trames et les domaines de collision et de diffusion en simulation. 3) Enregistrer et vérifier la configuration.",
+      "result": "Des commutateurs gérés en SSH."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "VLAN et trunks",
+      "goal": "Découper le réseau par service.",
+      "material": "Les deux commutateurs et six hôtes.",
+      "steps": "1) Créer trois VLAN et affecter les ports d’accès. 2) Configurer un trunk 802.1Q avec un VLAN natif non par défaut et DTP désactivé. 3) Vérifier l’isolation entre les VLAN.",
+      "result": "Trois VLAN isolés sur deux commutateurs."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Routage inter-VLAN de deux façons",
+      "goal": "Router entre VLAN avec un routeur et avec un commutateur de niveau 3.",
+      "material": "La topologie VLAN, un routeur et un commutateur de niveau 3.",
+      "steps": "1) Configurer un router-on-a-stick avec sous-interfaces. 2) Le remplacer par des SVI sur un commutateur de niveau 3. 3) Comparer les deux et dépanner une sous-interface mal configurée.",
+      "result": "Le TP validé de la phase : trois VLAN qui communiquent par les deux méthodes."
+     }
+    ],
+    "validation": "Le formateur envoie des pings entre les trois VLAN par chaque méthode de routage et vérifie les paramètres des trunks."
+   }
   },
   {
    "name": "Redondance et services d’adressage",
@@ -115,7 +148,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent un LAN qui survit aux pannes de lien et de passerelle et adresse les hôtes automatiquement.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Boucles et agrégats",
+      "goal": "Utiliser des liens redondants sans boucle.",
+      "material": "Trois commutateurs interconnectés.",
+      "steps": "1) Observer STP choisir le pont racine et les ports bloqués. 2) Configurer Rapid PVST+ avec une racine choisie par VLAN, PortFast et BPDU guard. 3) Agréger deux liens en EtherChannel LACP et tester une panne de lien.",
+      "result": "Un LAN sans boucle avec un EtherChannel."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Adressage automatique",
+      "goal": "Adresser les hôtes en IPv4 et IPv6 sans travail manuel.",
+      "material": "Le LAN du 2.1 et un routeur.",
+      "steps": "1) Configurer un serveur DHCPv4 sur le routeur et un relais pour un VLAN distant. 2) Configurer SLAAC, puis DHCPv6 sans état et avec état. 3) Vérifier ce que chaque hôte a reçu.",
+      "result": "Des hôtes adressés automatiquement dans les deux versions."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Passerelle redondante",
+      "goal": "Maintenir la passerelle par défaut quand un routeur tombe.",
+      "material": "Deux routeurs sur les VLAN utilisateurs.",
+      "steps": "1) Configurer HSRP avec priorités et préemption. 2) Lancer un ping continu et arrêter le routeur actif. 3) Noter la durée de la bascule.",
+      "result": "Le TP validé de la phase : un LAN qui continue de transmettre malgré les pannes de lien et de passerelle."
+     }
+    ],
+    "validation": "Le formateur coupe un lien et arrête la passerelle active pendant un ping, puis vérifie l’adressage dans les deux versions IP."
+   }
   },
   {
    "name": "Sécurité du LAN et sans-fil",
@@ -139,7 +205,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants protègent les ports des commutateurs contre les attaques de niveau 2 et déploient un réseau sans fil sécurisé.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Attaques de niveau 2 et défenses",
+      "goal": "Bloquer les attaques auxquelles un commutateur est exposé.",
+      "material": "Le LAN du campus ; un serveur DHCP pirate et un portable attaquant dans Packet Tracer.",
+      "steps": "1) Configurer la sécurité des ports avec MAC sticky et arrêt en cas de violation. 2) Activer le DHCP snooping et l’inspection ARP dynamique. 3) Contrer le saut de VLAN et les attaques STP.",
+      "result": "Un serveur DHCP pirate bloqué et un port arrêté sur violation."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "WLAN géré par contrôleur",
+      "goal": "Déployer un accès sans fil géré centralement.",
+      "material": "Un contrôleur WLAN, des points d’accès légers et un serveur RADIUS.",
+      "steps": "1) Associer les points d’accès au contrôleur. 2) Créer un WLAN WPA2-Personal et un WLAN WPA2-Enterprise avec RADIUS. 3) Connecter des clients sans fil et vérifier leur VLAN.",
+      "result": "Le TP validé de la phase : DHCP pirate bloqué, sécurité des ports active et les deux WLAN sur le contrôleur."
+     }
+    ],
+    "validation": "Le formateur branche un serveur DHCP pirate et un appareil inconnu, puis se connecte aux deux WLAN."
+   }
   },
   {
    "name": "Routage",
@@ -170,7 +260,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants routent entre sites avec des routes statiques, les dépannent et intègrent tout le campus.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Routes statiques et flottantes",
+      "goal": "Relier deux sites avec un chemin de secours.",
+      "material": "Deux sites avec un lien principal et un lien de secours.",
+      "steps": "1) Lire la table de routage et la sélection de chemin. 2) Configurer des routes statiques et par défaut IPv4 et IPv6. 3) Ajouter des routes statiques flottantes et tester la bascule.",
+      "result": "Deux sites avec bascule automatique."
+     },
+     {
+      "id": "4.2",
+      "type": "Atelier",
+      "title": "Dépanner et intégrer",
+      "goal": "Trouver des pannes de routage et assembler le campus.",
+      "material": "Une topologie avec cinq pannes de routage ; les TP des phases 1 à 3.",
+      "steps": "1) Trouver et corriger les pannes avec méthode. 2) Raccorder les TP VLAN, redondance et sans-fil aux sites routés. 3) Tester de bout en bout.",
+      "result": "Le TP validé de la phase : le campus intégré avec routes statiques flottantes."
+     }
+    ],
+    "validation": "Le formateur coupe le lien principal et vérifie que la route flottante prend le relais dans les deux versions IP."
+   }
   },
   {
    "name": "Projet final",
@@ -206,9 +320,76 @@
     "brief": "Un réseau de campus avec VLAN et trunks, routage inter-VLAN, STP et EtherChannel, HSRP, DHCPv4 et DHCPv6, sécurité du LAN, un WLAN géré par contrôleur et un routage statique vers l’opérateur, qui reste opérationnel quand un lien ou une passerelle tombe.",
     "stack": "Cisco Packet Tracer, commutateurs et routeurs Cisco IOS, contrôleur WLAN, IPv4, IPv6",
     "deliverable": "Fichier Packet Tracer, schéma de topologie, table d’adressage, démonstration de bascule"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent construire un réseau de campus résilient d’après un cahier des charges et défendre sa conception.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Construire le campus",
+      "goal": "Commutation, redondance et routage d’après le cahier des charges.",
+      "material": "Le cahier des charges ; Packet Tracer.",
+      "steps": "1) Construire VLAN, trunks et routage inter-VLAN. 2) Ajouter STP, EtherChannel et HSRP. 3) Configurer le routage statique vers le fournisseur.",
+      "result": "Un campus routé et redondant."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Services, sécurité et documentation",
+      "goal": "Compléter le réseau.",
+      "material": "Le campus du 5.1.",
+      "steps": "1) Ajouter DHCPv4 et DHCPv6. 2) Appliquer la sécurité du LAN et ajouter le WLAN. 3) Dessiner la topologie et écrire le tableau d’adressage.",
+      "result": "Un campus complet et documenté."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Montrer le réseau en fonctionnement et défendre la conception.",
+      "material": "Le fichier Packet Tracer et la documentation.",
+      "steps": "1) Montrer en direct une panne de lien et une panne de passerelle. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur lance les tests de bascule et évalue le réseau et la documentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un fichier Packet Tracer qui devient une brique du campus final.",
+  "rows": [
+   {
+    "name": "Réseau segmenté",
+    "shows": "VLAN, trunks, deux méthodes de routage inter-VLAN",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "LAN résilient",
+    "shows": "Rapid PVST+, EtherChannel, bascule HSRP",
+    "phase": "2",
+    "build": "2.1, 2.3"
+   },
+   {
+    "name": "Services d’adressage",
+    "shows": "DHCPv4 avec relais, SLAAC, DHCPv6",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "LAN et WLAN sécurisés",
+    "shows": "Sécurité des ports, DHCP snooping, DAI, WPA2-Enterprise",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Réseau de campus",
+    "shows": "Campus complet avec démo de bascule",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

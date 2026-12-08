@@ -61,7 +61,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants expliquent le fonctionnement d’une blockchain et la différence entre réseaux publics et permissionnés.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Tracer une transaction",
+      "goal": "Voir une vraie écriture de registre de bout en bout.",
+      "material": "Un explorateur de blocs public ; un identifiant de transaction donné par le formateur.",
+      "steps": "1) Trouver la transaction, son bloc et ses confirmations. 2) Identifier émetteur, destinataire, frais et le lien du bloc avec le précédent. 3) Expliquer simplement pourquoi l’écriture ne peut pas être modifiée discrètement.",
+      "result": "Une trace annotée d’une transaction."
+     },
+     {
+      "id": "1.2",
+      "type": "Atelier",
+      "title": "Public ou permissionné",
+      "goal": "Comparer les deux familles de réseaux.",
+      "material": "La démonstration par le formateur du réseau de test Hyperledger Fabric.",
+      "steps": "1) Observer qui peut rejoindre, lire et valider sur chaque réseau. 2) Comparer consensus, vitesse, confidentialité et gouvernance dans un tableau. 3) Présenter la comparaison à un autre groupe.",
+      "result": "L’exercice validé de la phase : la transaction tracée et la comparaison expliquée par chaque groupe."
+     }
+    ],
+    "validation": "Chaque groupe explique au formateur sa transaction tracée et la comparaison public/permissionné."
+   }
   },
   {
    "name": "Valeur métier et cas d’usage",
@@ -85,7 +109,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants jugent où un registre partagé apporte de la valeur et où une base de données est préférable.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Atelier",
+      "title": "Les frictions d’un processus réel",
+      "goal": "Trouver les problèmes qu’un registre partagé pourrait supprimer.",
+      "material": "Un processus métier du secteur des participants, cartographié sur papier.",
+      "steps": "1) Cartographier les parties, documents et passages de relais. 2) Marquer les frictions d’information, d’interaction et d’innovation. 3) Noter celles que la confiance entre parties résoudrait.",
+      "result": "Une carte des frictions d’un processus."
+     },
+     {
+      "id": "2.2",
+      "type": "Atelier",
+      "title": "Blockchain ou base de données",
+      "goal": "Appliquer honnêtement une grille de décision.",
+      "material": "Trois projets proposés ; la grille de décision ; les cas TradeLens et we.trade.",
+      "steps": "1) Appliquer la grille à chaque projet. 2) Comparer avec les raisons de l’arrêt des consortiums. 3) Décider et justifier : blockchain, base partagée ou rien.",
+      "result": "L’exercice validé de la phase : trois projets évalués avec la grille."
+     }
+    ],
+    "validation": "Le formateur revoit les réponses de chaque groupe à la grille pour les trois projets."
+   }
   },
   {
    "name": "Projet final",
@@ -114,9 +162,61 @@
     "brief": "Un processus métier évalué selon la grille de l’atelier, avec une décision argumentée pour ou contre la blockchain et, lorsqu’elle convient, la conception du réseau : participants, permissions et contrats intelligents.",
     "stack": "Grille de décision, canevas de conception de réseau, explorateur de blocs public",
     "deliverable": "Évaluation et recommandation, conception du réseau, présentation"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent évaluer un processus métier et recommander ou non la blockchain à un comité de pilotage.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Projet",
+      "title": "Évaluer et concevoir",
+      "goal": "Décider et, si c’est pertinent, concevoir le réseau.",
+      "material": "La grille et un canevas de conception de réseau.",
+      "steps": "1) Choisir un processus métier. 2) Décider blockchain ou non avec la grille. 3) Concevoir participants, permissions et smart contracts si pertinent.",
+      "result": "Une analyse et, si pertinent, une conception de réseau."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables du participant.",
+      "steps": "1) Présenter la recommandation comme à un comité de pilotage. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur évalue l’analyse, la conception du réseau et la présentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque exercice laisse un document réutilisable quand un projet blockchain est proposé au travail.",
+  "rows": [
+   {
+    "name": "Trace de transaction",
+    "shows": "Comment une écriture est enregistrée et sécurisée",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Comparaison de réseaux",
+    "shows": "Réseaux publics et permissionnés côte à côte",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Résultats de la grille de décision",
+    "shows": "Trois projets jugés blockchain ou non",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Analyse de cas d’usage",
+    "shows": "Recommandation et conception de réseau",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

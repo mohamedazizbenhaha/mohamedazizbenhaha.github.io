@@ -69,7 +69,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants install and register RHEL 10 and manage files from the command line.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Install and register RHEL 10",
+      "goal": "Get a working, registered server and find help on it.",
+      "material": "The RHEL 10 ISO, the participant's Red Hat Developer Subscription, the lab laptop.",
+      "steps": "1) Install RHEL 10 with a custom partition layout. 2) Register it with subscription-manager and enable the web console. 3) Answer five questions using man, info and /usr/share/doc only. 4) Edit a configuration file with vim and save the original with a redirection.",
+      "result": "A registered server reachable through Cockpit and a help sheet."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "A directory tree from a specification",
+      "goal": "Create, copy, move and link files precisely.",
+      "material": "A written specification of a project tree with 20 entries.",
+      "steps": "1) Build the tree with mkdir, touch, cp and mv, using globbing. 2) Create the required hard and symbolic links. 3) Check the result with ls -l and find. 4) Document every command in a script that rebuilds the tree.",
+      "result": "The validated lab of the phase: the tree built and documented entirely from the command line."
+     }
+    ],
+    "validation": "The trainer checks the registration, the directory tree and the links on the participant's machine."
+   }
   },
   {
    "name": "Users, Groups & Permissions",
@@ -93,7 +117,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants manage local accounts, sudo rights and file permissions for a team.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Accounts and sudo policy",
+      "goal": "Create users and groups and delegate administration safely.",
+      "material": "The RHEL 10 machine; a list of staff with roles.",
+      "steps": "1) Create the users and groups from the list. 2) Set password ageing: maximum 90 days, warning 7 days. 3) Lock a departed user's account. 4) Allow the helpdesk group to restart one service only, through a file in /etc/sudoers.d.",
+      "result": "Accounts that match the list and a tested sudo rule."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "The team directory",
+      "goal": "Use standard and special permissions to share files safely.",
+      "material": "The accounts from the previous lab.",
+      "steps": "1) Create a team directory owned by the group with SGID. 2) Add the sticky bit so members cannot delete each other's files. 3) Set a umask for the group members. 4) Find every SUID file on the system and explain one of them.",
+      "result": "The validated lab of the phase: members collaborate, others cannot read, one user runs selected commands through sudo."
+     }
+    ],
+    "validation": "The trainer logs in as each account and checks what it can and cannot read, change and run."
+   }
   },
   {
    "name": "Processes & Services",
@@ -117,7 +165,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants find and control processes and manage services and boot targets with systemd.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Hunting a runaway process",
+      "goal": "Read the load and act on the right process.",
+      "material": "A script from the trainer that starts CPU-hungry and stuck processes.",
+      "steps": "1) Read the load average and find the culprits with top and ps. 2) Move jobs between foreground and background. 3) Lower a process priority with renice. 4) Stop processes with the right signal, from TERM to KILL.",
+      "result": "A short incident note: what was running, what was done, why."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Services and boot targets",
+      "goal": "Control what starts at boot.",
+      "material": "The RHEL 10 machine with httpd and chronyd.",
+      "steps": "1) Install httpd, start and enable it; check its status and unit file. 2) Mask a service and explain the difference with disable. 3) Change the default target to multi-user and back. 4) Reboot and verify every change.",
+      "result": "The validated lab of the phase: a service enabled at boot and a default target that survive a reboot."
+     }
+    ],
+    "validation": "The trainer starts a hidden load on the machine and checks the participant finds and stops it, then reboots to check services and target."
+   }
   },
   {
    "name": "Remote Access & Logging",
@@ -148,7 +220,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants administer servers remotely with SSH, move archives between them and trace events in the logs.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Key-only SSH",
+      "goal": "Harden remote access between the two lab machines.",
+      "material": "Both RHEL 10 machines.",
+      "steps": "1) Generate a key pair and copy it to the second machine. 2) Disable password and root login in sshd and reload it. 3) Keep a second session open while testing so you are never locked out. 4) Copy a compressed archive with scp and synchronise a directory with rsync.",
+      "result": "Key-only access and a directory kept in sync."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Logs and time",
+      "goal": "Keep logs across reboots and keep the clock right.",
+      "material": "The RHEL 10 machine.",
+      "steps": "1) Make the journal persistent and reboot. 2) Find the last boot's failed logins with journalctl filters. 3) Send a test message with logger and find it in rsyslog files. 4) Point chrony at a time server and check synchronisation.",
+      "result": "The validated lab of the phase: an event traced in the persistent journal and the clock synchronised."
+     }
+    ],
+    "validation": "The trainer tries password login (it must fail), checks the archive on the second machine and asks for one event from the persistent journal."
+   }
   },
   {
    "name": "Networking, Software & Filesystems",
@@ -179,7 +275,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants configure static networking, install software from repositories and Flatpak, and manage mounted filesystems.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Lab",
+      "title": "Static networking with nmcli",
+      "goal": "Give the server a permanent identity on the network.",
+      "material": "The RHEL 10 machine; an addressing plan for IPv4 and IPv6.",
+      "steps": "1) Create a connection profile with static IPv4 and IPv6 addresses, gateway and DNS. 2) Set the hostname and add local name resolution. 3) Test with ping, ip and a name lookup. 4) Reboot and verify.",
+      "result": "A network configuration that survives a reboot."
+     },
+     {
+      "id": "5.2",
+      "type": "Lab",
+      "title": "Software and disks",
+      "goal": "Install from the right source and keep an eye on disk space.",
+      "material": "A local repository prepared by the trainer; a second virtual disk.",
+      "steps": "1) Configure the local repository and install a package from it with dnf. 2) Query a package's files and history with rpm and dnf. 3) Add a Flatpak remote and install an application. 4) Mount a filesystem, find the biggest directories with du and locate a file.",
+      "result": "The validated lab of the phase: a package from the configured repository and a filesystem mounted and checked."
+     }
+    ],
+    "validation": "The trainer reboots the machine and checks addresses, hostname, the installed package and the mounted filesystem."
+   }
   },
   {
    "name": "Final Project",
@@ -215,9 +335,82 @@
     "brief": "A RHEL 10 server configured from a written brief: users and groups policy, file permissions, services enabled at boot, hardened SSH access, static networking, persistent logs and archived backups, all still correct after a reboot.",
     "stack": "RHEL 10, Bash, systemd, OpenSSH, NetworkManager, dnf, journald, rsyslog, chrony, tar, rsync",
     "deliverable": "Configured server, administration guide, graded checklist"
+   },
+   "labs": {
+    "goal": "Participants prove they can build a RHEL 10 server from a written brief that stays correct after a reboot.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Project",
+      "title": "Build the server",
+      "goal": "Apply the brief: accounts, permissions, services, SSH and networking.",
+      "material": "The written brief and a fresh RHEL 10 machine.",
+      "steps": "1) Read the brief and list the tasks. 2) Configure users, groups and permissions. 3) Enable the services and harden SSH. 4) Configure static networking.",
+      "result": "A server configured to the brief."
+     },
+     {
+      "id": "6.2",
+      "type": "Project",
+      "title": "Logs, backups and guide",
+      "goal": "Make the server maintainable.",
+      "material": "The server from 6.1 and the second machine.",
+      "steps": "1) Make logging persistent. 2) Archive the configuration and data and copy them to the second machine. 3) Write a short administration guide.",
+      "result": "Backups on the second machine and an administration guide."
+     },
+     {
+      "id": "6.3",
+      "type": "Workshop",
+      "title": "Checklist review",
+      "goal": "Check the server as an exam grader would.",
+      "material": "The grading checklist.",
+      "steps": "1) Reboot the server. 2) Go through the checklist with the trainer. 3) Fix and explain any item that fails.",
+      "result": "A graded checklist and feedback."
+     }
+    ],
+    "validation": "The trainer reboots the server and grades it against the checklist."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a configured piece of the server and a note of the commands used; the final project rebuilds them from a brief.",
+  "rows": [
+   {
+    "name": "Registered RHEL 10 server",
+    "shows": "Install, subscription, web console",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Team access policy",
+    "shows": "Accounts, ageing, sudo rule, SGID and sticky bit",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Services and boot",
+    "shows": "Enabled services and default target after reboot",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Remote access and logs",
+    "shows": "Key-only SSH, rsync, persistent journal, chrony",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Network and software",
+    "shows": "Static IPv4/IPv6, repository, Flatpak, mounts",
+    "phase": "5",
+    "build": "5.1-5.2"
+   },
+   {
+    "name": "Server ready for service",
+    "shows": "A full server built from a brief and graded",
+    "phase": "6",
+    "build": "6.1-6.3"
+   }
+  ]
+ },
  "notes": []
 }

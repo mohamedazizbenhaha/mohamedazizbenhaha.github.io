@@ -69,7 +69,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants have a working control node, a Git repository and an inventory that reaches the whole fleet.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Tooling and repository",
+      "goal": "Set up the environment used for the whole course.",
+      "material": "The RHEL 10 control node, VS Code with the Ansible development container, the trainer's Git server.",
+      "steps": "1) Install ansible-core and ansible-navigator and write ansible.cfg and ansible-navigator.yml. 2) Open the repository in the VS Code development container. 3) Clone, commit and push a first change.",
+      "result": "A repository with the project configuration pushed to Git."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Inventory and ad hoc commands",
+      "goal": "Describe the fleet and act on it in one line.",
+      "material": "The three managed nodes.",
+      "steps": "1) Write a YAML inventory with web and db groups and group variables. 2) Distribute SSH keys and configure privilege escalation. 3) Run ad hoc commands with the ping, dnf and user modules, finding options with ansible-doc.",
+      "result": "The validated lab of the phase: an inventory in Git that reaches every node with privilege escalation."
+     }
+    ],
+    "validation": "The trainer clones the participant's repository and runs an ad hoc ping with privilege escalation against every group."
+   }
   },
   {
    "name": "Writing Playbooks",
@@ -100,7 +124,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants write idempotent playbooks that adapt to each host and handle errors.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "A web server playbook",
+      "goal": "Describe a server's desired state.",
+      "material": "The web group of the inventory.",
+      "steps": "1) Write a play that installs httpd, deploys a page and opens the firewall. 2) Add a handler that restarts httpd only when the configuration changes. 3) Run it in check mode, then for real, then again.",
+      "result": "A playbook that reports no change on the second run."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Variables and facts",
+      "goal": "Adapt one playbook to different hosts.",
+      "material": "The playbook from 2.1.",
+      "steps": "1) Move settings to group_vars and host_vars and check precedence. 2) Use facts to write the host name and memory into the page. 3) Register a command result and use it in a later task.",
+      "result": "One playbook producing a different page on each host."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Loops, conditions and failure",
+      "goal": "Control what runs and recover from errors.",
+      "material": "A list of users and packages; a node with a broken repository.",
+      "steps": "1) Create users and install packages with loops. 2) Run tasks only on matching distributions or groups. 3) Wrap risky tasks in block and rescue, and tag them.",
+      "result": "The validated lab of the phase: the web playbook restarting only on change and idempotent on a second run."
+     }
+    ],
+    "validation": "The trainer runs the web playbook twice: the second run must report no change."
+   }
   },
   {
    "name": "Templates, Secrets & Roles",
@@ -131,7 +188,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants template configurations, keep secrets encrypted and package their work as roles.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Templates and Vault",
+      "goal": "Generate configuration per host and protect passwords.",
+      "material": "The web playbook; a database password.",
+      "steps": "1) Write a Jinja2 template for the virtual host with filters and a loop. 2) Encrypt the password with ansible-vault and use it in a task. 3) Use two vault IDs for development and production.",
+      "result": "A templated configuration and no clear-text secret in Git."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "From playbook to role",
+      "goal": "Make the automation reusable.",
+      "material": "The playbook from 3.1; a public collection.",
+      "steps": "1) Create a role with ansible-galaxy init and move tasks, handlers, templates and defaults into it. 2) Install collections from a requirements.yml. 3) Call the role from a short site playbook.",
+      "result": "The validated lab of the phase: the web server as a role with a template, a Vault password and its collections."
+     }
+    ],
+    "validation": "The trainer checks no secret is readable in the repository, installs the requirements and runs the role on a fresh node."
+   }
   },
   {
    "name": "Administration Tasks & Exam Practice",
@@ -169,7 +250,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants automate the full administration baseline, debug playbooks and work at exam speed.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Baseline with system roles",
+      "goal": "Apply time, SELinux, network and storage settings with Red Hat's roles.",
+      "material": "The rhel-system-roles package; spare disks on the nodes.",
+      "steps": "1) Configure time with the timesync role and SELinux with the selinux role. 2) Create a logical volume and filesystem with the storage role. 3) Add users, firewall rules, a cron job and an archive with modules.",
+      "result": "A baseline playbook applied to every node."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Fix the broken playbooks",
+      "goal": "Debug quickly with the right tools.",
+      "material": "Five broken playbooks prepared by the trainer.",
+      "steps": "1) Run each one with -vvv, check and diff modes. 2) Use the debug module and ansible-navigator's interactive mode to find the cause. 3) Fix and rerun until green.",
+      "result": "Five fixed playbooks and a note on each cause."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Mock EX294 exam",
+      "goal": "Solve exam tasks against the clock.",
+      "material": "A timed task list on fresh nodes.",
+      "steps": "1) Complete the tasks within the time limit. 2) Run everything a second time to check idempotency. 3) Debrief the failed tasks.",
+      "result": "A score and a list of topics to rework."
+     }
+    ],
+    "validation": "The trainer runs the baseline on a fresh node and grades the mock exam."
+   }
   },
   {
    "name": "Final Project",
@@ -205,9 +319,76 @@
     "brief": "Web, application and database servers configured entirely from a Git repository with roles, content collections, Vault-protected secrets, templates and RHEL system roles; a second run reports no changes.",
     "stack": "RHEL 10, Ansible, ansible-navigator, execution environments, Ansible Vault, RHEL system roles, Jinja2, Git, VS Code",
     "deliverable": "Git repository with playbooks and roles, README, live run"
+   },
+   "labs": {
+    "goal": "Participants prove they can build and maintain a three-tier environment entirely from Git.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Design and automate",
+      "goal": "Automate web, application and database tiers.",
+      "material": "The brief; fresh managed nodes; the phase roles.",
+      "steps": "1) Design the inventory and roles. 2) Automate each tier with collections, Vault and templates. 3) Apply the baseline with system roles.",
+      "result": "Roles and playbooks for the three tiers."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Prove and document",
+      "goal": "Show the automation is complete and repeatable.",
+      "material": "The repository from 5.1.",
+      "steps": "1) Run it on fresh nodes. 2) Run it again and check for zero changes. 3) Write the README and role documentation.",
+      "result": "A clean run, an idempotent second run and documentation."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the environment to an operations team.",
+      "material": "The repository and the nodes.",
+      "steps": "1) Run the site playbook live from Git. 2) Change a variable and show the targeted change. 3) Answer questions.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer runs the repository on fresh nodes twice and grades the result and the documentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Everything lives in the participant's Git repository; each lab adds a playbook or role, and the final project combines them.",
+  "rows": [
+   {
+    "name": "Project repository and inventory",
+    "shows": "Navigator config, groups, variables, privilege escalation",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Idempotent web playbook",
+    "shows": "Handlers, facts, loops, conditions, rescue",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Web server role",
+    "shows": "Jinja2 template, Vault secret, collections",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Baseline playbook",
+    "shows": "System roles, storage, users, firewall, cron",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Three-tier environment as code",
+    "shows": "Full environment from Git, idempotent",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

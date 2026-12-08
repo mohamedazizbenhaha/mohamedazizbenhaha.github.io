@@ -67,7 +67,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants manage their sources in Zotero, summarise papers and use sources honestly.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "A Zotero library",
+      "goal": "Build a library and cite from it.",
+      "material": "Zotero 7 and its word-processor plugin; five papers on the participant's topic.",
+      "steps": "1) Install Zotero and the plugin and import five papers by DOI. 2) Organise them with collections and tags and fix bad metadata. 3) Insert citations and a bibliography in a document and switch styles.",
+      "result": "A clean library and a document with generated citations."
+     },
+     {
+      "id": "1.2",
+      "type": "Workshop",
+      "title": "Summarise honestly",
+      "goal": "Read a paper fast and summarise it without plagiarism.",
+      "material": "One paper from the library; examples of acceptable and unacceptable paraphrase.",
+      "steps": "1) Read the paper in passes: abstract, figures, conclusion, then method. 2) Judge the paraphrase examples as a group. 3) Write a one-page summary with citations and swap it for peer feedback.",
+      "result": "The validated exercise of the phase: a one-page summary of a paper with correctly generated citations."
+     }
+    ],
+    "validation": "The trainer checks the summary's citations against the Zotero library and the chosen style."
+   }
   },
   {
    "name": "Writing & Figures",
@@ -98,7 +122,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants write clear, precise, concise text and design figures that make one point each.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Workshop",
+      "title": "Rewrite for clarity",
+      "goal": "Apply the writing rules to real text.",
+      "material": "Weak paragraphs from technical texts, or the participant's own draft.",
+      "steps": "1) Cut wordiness and vague words. 2) Choose active or passive voice on purpose, sentence by sentence. 3) Rewrite one paragraph and compare versions with a peer.",
+      "result": "A paragraph rewritten for clarity."
+     },
+     {
+      "id": "2.2",
+      "type": "Workshop",
+      "title": "Redesign a figure",
+      "goal": "Make a figure say one thing.",
+      "material": "A cluttered chart and its data; a spreadsheet or Python with Matplotlib.",
+      "steps": "1) State the one point the figure should make. 2) Rebuild it: chart type, labels, colour, no clutter. 3) Write a caption that stands on its own.",
+      "result": "The validated exercise of the phase: a paragraph rewritten for clarity and a figure redesigned from a cluttered original."
+     }
+    ],
+    "validation": "The trainer compares the original and rewritten paragraph and figure and asks what each change fixed."
+   }
   },
   {
    "name": "Final Project",
@@ -127,9 +175,61 @@
     "brief": "A short paper or report section with citations managed in Zotero and one figure, reviewed by a peer and revised.",
     "stack": "Zotero 7 with its word-processor plugin, a word processor, a spreadsheet or Python (Matplotlib)",
     "deliverable": "Revised section, peer-review notes"
+   },
+   "labs": {
+    "goal": "Each participant proves they can write a cited, illustrated section and improve it through peer review.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Project",
+      "title": "Write the section",
+      "goal": "Write a short section of a paper or report.",
+      "material": "The participant's Zotero library and course exercises.",
+      "steps": "1) Write the section with Zotero citations. 2) Add one figure with its caption.",
+      "result": "A draft section."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Peer review and revision",
+      "goal": "Give and use useful feedback.",
+      "material": "A peer's section and a review checklist.",
+      "steps": "1) Review a peer's section with the checklist. 2) Revise one's own section from the feedback received.",
+      "result": "A revised section and peer-review notes."
+     }
+    ],
+    "validation": "The trainer reads the revised section and the peer-review notes."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each exercise produces a piece of real writing on the participant's own topic; the final section brings them together.",
+  "rows": [
+   {
+    "name": "Reference library",
+    "shows": "Zotero library and generated citations",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Paper summary",
+    "shows": "One-page summary, honest paraphrase",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Rewritten paragraph and figure",
+    "shows": "Clarity rules and a one-point figure",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Paper section",
+    "shows": "Cited, illustrated, peer-reviewed and revised",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

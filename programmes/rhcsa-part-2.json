@@ -69,7 +69,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants automate routine checks with scripts, schedule them and tune the system.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "An admin report script",
+      "goal": "Write a script that collects facts about the server.",
+      "material": "The RHEL 10 machine; a list of facts to report (disk, failed units, last logins, users without password ageing).",
+      "steps": "1) Write the script with positional parameters and a loop over the checks. 2) Filter command output with grep and regular expressions. 3) Exit with an error code when a check fails.",
+      "result": "A report script tested by hand."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Schedule and tune",
+      "goal": "Run work at the right time and the system in the right profile.",
+      "material": "The script from 1.1.",
+      "steps": "1) Run a one-off job with at and a recurring one with cron. 2) Write a systemd service and timer for the nightly report and check it in the journal. 3) Clean temporary files with systemd-tmpfiles. 4) Switch tuned profiles and renice a background job.",
+      "result": "The validated lab of the phase: the report run every night by a systemd timer, its output in the journal."
+     }
+    ],
+    "validation": "The trainer lists the timers, triggers the report and reads its output in the journal."
+   }
   },
   {
    "name": "SELinux & Storage",
@@ -100,7 +124,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants fix SELinux denials without disabling it and build storage from raw disks to logical volumes.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Web content in a custom directory",
+      "goal": "Solve a denial the right way.",
+      "material": "The RHEL 10 machine with httpd; three SELinux faults prepared by the trainer.",
+      "steps": "1) Serve a site from /srv/web and read the denial in the audit log. 2) Fix it with semanage fcontext and restorecon. 3) Fix the other faults with a boolean and a context, never with setenforce 0.",
+      "result": "Three denials solved and explained."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Disks, filesystems and swap",
+      "goal": "Prepare raw disks and mount them for good.",
+      "material": "Two spare virtual disks.",
+      "steps": "1) Partition one disk with GPT and the other with MBR. 2) Create XFS, ext4 and VFAT filesystems and a swap partition. 3) Mount them persistently by UUID and label in /etc/fstab. 4) Reboot and check with lsblk, findmnt and swapon.",
+      "result": "Filesystems and swap that come back after a reboot."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Grow a volume while it is used",
+      "goal": "Extend storage with no downtime.",
+      "material": "A spare disk; the web server from 2.1.",
+      "steps": "1) Create a physical volume, a volume group and a logical volume, and move the web content onto it. 2) Fill it close to full. 3) Add a disk to the group and extend the volume and its filesystem while mounted.",
+      "result": "The validated lab of the phase: the site served from an extended logical volume with SELinux enforcing."
+     }
+    ],
+    "validation": "The trainer checks SELinux is enforcing, the web content is served, and the logical volume was extended without unmounting."
+   }
   },
   {
    "name": "Access Control, Network Storage & Boot",
@@ -131,7 +188,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants solve permission problems with ACLs, automount network storage and recover a server that does not boot.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "ACLs and automounted homes",
+      "goal": "Grant exact access and mount shares on demand.",
+      "material": "Both machines; the second one exports NFS shares.",
+      "steps": "1) Diagnose a permission problem and give one extra user access with setfacl, including a default ACL. 2) Mount an NFS share by hand, then through autofs with a wildcard map for home directories. 3) Log in as a network user and check the home is mounted only when used.",
+      "result": "Exact ACLs and home directories automounted from NFS."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Boot and recovery",
+      "goal": "Follow the boot and bring a broken system back.",
+      "material": "The RHEL 10 machine; faults set by the trainer (lost root password, bad fstab line).",
+      "steps": "1) Change the default target and a kernel argument with grubby. 2) Reset the lost root password from the boot menu and relabel for SELinux. 3) Repair the bad fstab entry from the emergency target.",
+      "result": "The validated lab of the phase: a reset root password and a machine that boots cleanly again."
+     }
+    ],
+    "validation": "The trainer logs in as a network user to check the automount, then sets a root password the participant must reset."
+   }
   },
   {
    "name": "Firewall, Containers & Mock Exam",
@@ -162,7 +243,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants expose only the needed services, run containers as services and work at exam speed.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "A service on a non-standard port",
+      "goal": "Open exactly what is needed, with SELinux enforcing.",
+      "material": "The web server from phase 2.",
+      "steps": "1) Move the site to port 8090. 2) Label the port with semanage port. 3) Open it in the right firewalld zone, permanently. 4) Test from the second machine and close everything else.",
+      "result": "The site reachable on port 8090 only."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Rootless containers as services",
+      "goal": "Run a container that starts at boot without root.",
+      "material": "Podman; a public web server image.",
+      "steps": "1) Pull an image and run it rootless with a published port and a volume. 2) Write a Quadlet unit and enable it for the user, with lingering. 3) Reboot and check the container is running.",
+      "result": "A containerised service started at boot."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Mock EX200 exam",
+      "goal": "Work through exam tasks under time pressure.",
+      "material": "A timed task list on fresh machines, in exam conditions.",
+      "steps": "1) Complete the tasks within the time limit. 2) Reboot and self-check before time runs out. 3) Debrief each failed task with the trainer.",
+      "result": "A score and a personal list of weak topics."
+     }
+    ],
+    "validation": "The trainer reaches the web service on its custom port from the second machine, reboots to check the container service, and grades the mock exam."
+   }
   },
   {
    "name": "Final Project",
@@ -198,9 +312,76 @@
     "brief": "A RHEL 10 host with LVM storage and swap, an NFS automount, a web service running with SELinux enforcing behind firewalld, a maintenance job on a systemd timer and a Podman container started at boot, recovered by its builder after a broken boot.",
     "stack": "RHEL 10, Bash, systemd timers, SELinux, LVM, XFS, NFS, autofs, firewalld, GRUB 2, Podman",
     "deliverable": "Configured host, runbook, graded checklist including the recovery"
+   },
+   "labs": {
+    "goal": "Participants prove they can build a production-ready RHEL 10 host and recover it when its boot breaks.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Build the host",
+      "goal": "Apply the brief: storage, NFS, SELinux web service, firewall.",
+      "material": "The brief and a bare RHEL 10 machine with spare disks.",
+      "steps": "1) Build LVM storage and swap. 2) Set up the NFS automount. 3) Deploy the web service with SELinux enforcing behind firewalld.",
+      "result": "A host built to the brief."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Automate and document",
+      "goal": "Add maintenance and a containerised service.",
+      "material": "The host from 5.1.",
+      "steps": "1) Add a maintenance job on a systemd timer. 2) Run a Podman container as a systemd service. 3) Write a short runbook.",
+      "result": "Timer, container service and runbook."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Recovery and review",
+      "goal": "Recover from a fault you did not set.",
+      "material": "The host after the trainer breaks its boot.",
+      "steps": "1) Diagnose and repair the boot. 2) Go through the checklist with the trainer. 3) Explain the choices made.",
+      "result": "A recovered host, a graded checklist and feedback."
+     }
+    ],
+    "validation": "The trainer grades the host against the checklist, including the recovery."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a working configuration and the commands behind it; the final project rebuilds them on a bare machine.",
+  "rows": [
+   {
+    "name": "Nightly report on a timer",
+    "shows": "Script, regex, systemd timer, journal",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "SELinux-enforcing web storage",
+    "shows": "Contexts, booleans, LVM extended online",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Automounts and recovery",
+    "shows": "ACLs, NFS with autofs, root password reset",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Firewall and containers",
+    "shows": "Custom port, firewalld, Podman service at boot",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Production-ready host",
+    "shows": "A full host built, broken and recovered",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

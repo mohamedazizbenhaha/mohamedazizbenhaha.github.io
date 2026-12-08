@@ -62,7 +62,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants speak the language of AI and ML and chain ready-made AWS AI services without training a model.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Which kind of ML is it?",
+      "goal": "Match business problems to ML types and metrics.",
+      "material": "A set of short business cases.",
+      "steps": "1) Classify each case as supervised, unsupervised or reinforcement learning, or as no ML needed. 2) Choose a model metric and a business metric for each. 3) Place each case on the ML lifecycle.",
+      "result": "A classified case sheet."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Documents to voice",
+      "goal": "Chain AI services into a small workflow.",
+      "material": "A scanned document in S3; Textract, Comprehend, Polly and Translate in the console.",
+      "steps": "1) Extract the text and a table from the document with Textract. 2) Detect entities and sentiment with Comprehend and translate a summary. 3) Have Polly read the result aloud, then try Rekognition on an image.",
+      "result": "The validated lab of the phase: a document processed by Textract, its entities and sentiment detected by Comprehend, and the result read aloud by Polly."
+     }
+    ],
+    "validation": "The trainer gives a new document and checks the extracted text, the detected entities and the audio file."
+   }
   },
   {
    "name": "Generative AI & Amazon Bedrock",
@@ -93,7 +117,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants prompt foundation models well and ground their answers in company documents with Bedrock.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Prompts and parameters",
+      "goal": "Compare models and see how prompts and parameters change the output.",
+      "material": "The Bedrock playgrounds.",
+      "steps": "1) Run the same task on two models and compare quality and cost. 2) Improve a weak prompt with role, examples and output format. 3) Change temperature and top-p and observe the effect, including a hallucination.",
+      "result": "A prompt sheet with before-and-after results."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "A Knowledge Base with sources",
+      "goal": "Build retrieval-augmented generation on company documents.",
+      "material": "A set of company documents in S3; Bedrock Knowledge Bases on S3 Vectors.",
+      "steps": "1) Create the Knowledge Base and sync the documents. 2) Ask questions and check the cited sources. 3) Compare with the model answering alone and note the difference; delete the vector store.",
+      "result": "The validated lab of the phase: a Bedrock Knowledge Base that answers questions over a set of company documents with cited sources."
+     }
+    ],
+    "validation": "The trainer asks questions with known answers and checks that every answer cites the right document."
+   }
   },
   {
    "name": "Tools, Responsible AI & Exam Preparation",
@@ -138,7 +186,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants use no-code ML tools, apply responsible AI controls and secure AI workloads, then are ready for AIF-C01.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "No-code models",
+      "goal": "Build and deploy models without writing code.",
+      "material": "SageMaker Canvas with a tabular dataset; SageMaker JumpStart.",
+      "steps": "1) Build a prediction model in Canvas and read its metrics. 2) Deploy a pretrained JumpStart model and test it. 3) Delete the endpoint and log out of Canvas.",
+      "result": "A Canvas model and a tested JumpStart endpoint, cleaned up."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Guardrails and governance",
+      "goal": "Protect the assistant and show who did what.",
+      "material": "The phase 2 Knowledge Base; Bedrock Guardrails; CloudTrail.",
+      "steps": "1) Create a Guardrail with a denied topic and personal data masking. 2) Attach it to the assistant and test allowed and blocked requests. 3) Find the model calls in CloudTrail and list the governance controls that apply.",
+      "result": "The validated lab of the phase: a Bedrock Guardrail that blocks a denied topic and masks personal data in the assistant's answers."
+     },
+     {
+      "id": "3.3",
+      "type": "Workshop",
+      "title": "AIF-C01 practice",
+      "goal": "Check readiness for the exam.",
+      "material": "A timed practice exam.",
+      "steps": "1) Sit the practice exam under exam conditions. 2) Review every wrong answer with the trainer. 3) List the weak domains to revise.",
+      "result": "A practice score and a revision list."
+     }
+    ],
+    "validation": "The trainer tries a denied topic and a request containing personal data, and checks the practice exam score."
+   }
   },
   {
    "name": "Final Project",
@@ -174,9 +255,76 @@
     "brief": "An assistant that answers questions over company documents through a Bedrock Knowledge Base, reads scanned documents with an AI service such as Textract, is protected by Guardrails and comes with a cost estimate.",
     "stack": "AWS: Amazon Bedrock (Knowledge Bases, Guardrails), S3, Textract, AWS Pricing Calculator",
     "deliverable": "Working assistant, test questions and results, cost estimate, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build a protected generative AI assistant and justify its cost to a business sponsor.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Build the assistant",
+      "goal": "Build the assistant of the brief.",
+      "material": "The brief and the company documents.",
+      "steps": "1) Read the brief. 2) Build the Knowledge Base over the documents. 3) Connect Textract for the scanned documents.",
+      "result": "A working assistant."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Guard and estimate",
+      "goal": "Make it safe and know what it costs.",
+      "material": "The assistant from 4.1; the AWS Pricing Calculator.",
+      "steps": "1) Add Guardrails. 2) Run the test questions and record the results. 3) Write the cost estimate and draw the architecture.",
+      "result": "Test results, cost estimate and architecture diagram."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the system as to a sponsor and clean up.",
+      "material": "The team's deliverables.",
+      "steps": "1) Demo the assistant live, including a blocked request. 2) Delete the endpoints, vector stores and other billed resources. 3) Answer questions from the trainer and the group.",
+      "result": "A completed demo, an empty account and feedback."
+     }
+    ],
+    "validation": "The trainer asks test questions, tries a blocked request during the demo and checks the account is empty afterwards."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a working piece of the assistant in the team's sandbox account and notes; the final project assembles a new assistant from a brief.",
+  "rows": [
+   {
+    "name": "AI services workflow",
+    "shows": "Textract, Comprehend and Polly chained",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Prompt sheet",
+    "shows": "Model and parameter comparisons",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Knowledge Base",
+    "shows": "RAG over company documents with sources",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Guarded assistant",
+    "shows": "Denied topic and personal data masking",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Generative AI assistant",
+    "shows": "Built, guarded, costed and demonstrated",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

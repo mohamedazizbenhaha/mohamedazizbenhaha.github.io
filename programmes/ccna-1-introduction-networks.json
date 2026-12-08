@@ -62,7 +62,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants describe a network with the OSI and TCP/IP models and configure a switch from the IOS command line.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Map a real network",
+      "goal": "Recognise components and layers in a network you know.",
+      "material": "A diagram of the training centre network; Packet Tracer.",
+      "steps": "1) Identify devices, media and topologies on the diagram. 2) Place each protocol you know on the OSI and TCP/IP models. 3) Rebuild the diagram in Packet Tracer.",
+      "result": "An annotated diagram and a Packet Tracer topology."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "First switch configuration",
+      "goal": "Navigate IOS and configure a switch.",
+      "material": "Packet Tracer with a switch and two PCs.",
+      "steps": "1) Move between IOS modes and use help and abbreviations. 2) Set hostname, passwords, banner and a management SVI. 3) Configure the PCs and test with ping. 4) Save the running configuration and check after a reload.",
+      "result": "The validated lab of the phase: a switch reachable from a PC with a saved configuration."
+     }
+    ],
+    "validation": "The trainer reloads the switch and checks the saved configuration and access from the PC."
+   }
   },
   {
    "name": "From Links to Packets",
@@ -86,7 +110,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants follow a frame and a packet through a network and explain how addresses are resolved.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "How a switch learns",
+      "goal": "Watch Ethernet frames and the MAC table.",
+      "material": "Packet Tracer in simulation mode with two switches and four hosts.",
+      "steps": "1) Clear the MAC tables and send a ping. 2) Follow each frame and note flooding and forwarding. 3) Read the MAC tables and explain each entry.",
+      "result": "A step-by-step note of the frames and the MAC tables."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "ARP and Neighbor Discovery",
+      "goal": "See how IPv4 and IPv6 find the next hop.",
+      "material": "A topology with hosts in two networks behind a router, addressed in advance by the trainer.",
+      "steps": "1) Capture an ARP request and reply. 2) Capture an IPv6 neighbor solicitation and advertisement. 3) Compare local and remote destinations.",
+      "result": "The validated lab of the phase: a captured exchange showing the MAC table, ARP and IPv6 neighbor solicitation."
+     }
+    ],
+    "validation": "The trainer asks the participant to replay the simulation and explain each event."
+   }
   },
   {
    "name": "Routers & IP Addressing",
@@ -124,7 +172,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants configure a router as gateway and design and implement a dual-stack VLSM plan.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Router as default gateway",
+      "goal": "Connect two LANs through a router.",
+      "material": "Packet Tracer with one router, two switches and hosts.",
+      "steps": "1) Configure the router interfaces and basic settings. 2) Set the default gateway on the hosts. 3) Test with ping and traceroute.",
+      "result": "Two LANs reaching each other."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Subnetting drills",
+      "goal": "Subnet fast and without a calculator.",
+      "material": "A sheet of 20 subnetting and VLSM problems.",
+      "steps": "1) Convert addresses and masks to binary. 2) Solve the problems in pairs against the clock. 3) Correct together and note the traps.",
+      "result": "A corrected sheet and a personal method."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Dual-stack VLSM site",
+      "goal": "Implement an addressing plan in IPv4 and IPv6.",
+      "material": "A brief for a site with four LANs of different sizes.",
+      "steps": "1) Design the VLSM plan and IPv6 /64 subnets. 2) Configure the router and hosts, with SLAAC for IPv6. 3) Verify with ping and traceroute in both versions.",
+      "result": "The validated lab of the phase: a dual-stack VLSM site verified end to end."
+     }
+    ],
+    "validation": "The trainer checks the plan by hand and pings every LAN over IPv4 and IPv6."
+   }
   },
   {
    "name": "Transport, Services & Security",
@@ -148,7 +229,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants provide DHCP and DNS to a small network and manage every device over SSH only.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Services on the network",
+      "goal": "See transport and application protocols at work.",
+      "material": "Packet Tracer with a server running DHCP, DNS and HTTP.",
+      "steps": "1) Configure DHCP and DNS on the server. 2) Follow the DHCP exchange and a TCP handshake in simulation mode. 3) Browse the web server by name.",
+      "result": "Hosts addressed by DHCP reaching the web server by name."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Harden the devices",
+      "goal": "Protect the network's devices against common threats.",
+      "material": "The network from 4.1.",
+      "steps": "1) Encrypt passwords and set a minimum length. 2) Configure SSH and disable Telnet on all VTY lines. 3) Shut unused ports and add a warning banner.",
+      "result": "The validated lab of the phase: DHCP and DNS working, every device managed over SSH only."
+     }
+    ],
+    "validation": "The trainer connects a new PC, browses the server by name and tries a Telnet login, which must fail."
+   }
   },
   {
    "name": "Final Project",
@@ -184,9 +289,76 @@
     "brief": "The network of a small business with a VLSM addressing plan, IPv4 and IPv6 connectivity, hardened Cisco devices managed over SSH, and documentation that lets another technician troubleshoot it.",
     "stack": "Cisco Packet Tracer, Cisco IOS switches and routers, IPv4, IPv6, SSH",
     "deliverable": "Packet Tracer file, addressing table, topology diagram, device configurations"
+   },
+   "labs": {
+    "goal": "Participants prove they can design, build, document and troubleshoot a small business network.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Design and build",
+      "goal": "Turn the brief into a working network.",
+      "material": "The written brief; Packet Tracer.",
+      "steps": "1) Write the VLSM addressing plan. 2) Build the topology. 3) Configure IPv4 and IPv6.",
+      "result": "A working dual-stack network."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Harden and document",
+      "goal": "Make the network secure and maintainable.",
+      "material": "The network from 5.1.",
+      "steps": "1) Harden devices and enable SSH. 2) Write the addressing table and draw the topology. 3) Save the configurations.",
+      "result": "A hardened, documented network."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Troubleshoot and review",
+      "goal": "Find faults you did not create.",
+      "material": "The network after the trainer injects faults.",
+      "steps": "1) Locate each fault with show commands, ping and traceroute. 2) Fix it and explain the cause.",
+      "result": "Faults fixed and feedback."
+     }
+    ],
+    "validation": "The trainer injects faults and grades the network, the documentation and the fixes."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a Packet Tracer file and notes; the final project reuses them to build a complete small network.",
+  "rows": [
+   {
+    "name": "Configured switch",
+    "shows": "IOS basics, management SVI, saved configuration",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Frame and packet trace",
+    "shows": "MAC learning, ARP and Neighbor Discovery explained",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Dual-stack VLSM site",
+    "shows": "Addressing plan implemented and verified",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Secured small network",
+    "shows": "DHCP, DNS, SSH-only management",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Small business network",
+    "shows": "Designed, documented and troubleshot",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

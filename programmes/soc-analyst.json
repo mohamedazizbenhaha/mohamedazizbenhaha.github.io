@@ -76,7 +76,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants know how a SOC works and can read Windows and Linux from the analyst's side.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "A day in the SOC",
+      "goal": "See how alerts move through the tiers and how risk is scored.",
+      "material": "A queue of sample alerts and two CVE descriptions.",
+      "steps": "1) Route each alert to tier 1, 2 or 3 and justify the choice. 2) Score the two vulnerabilities with CVSS. 3) Name the CIA property each alert threatens.",
+      "result": "A routed alert queue with CVSS scores."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Windows from the analyst's side",
+      "goal": "Find what ran and who ran it on Windows.",
+      "material": "The analyst workstation VM with prepared activity.",
+      "steps": "1) List processes and their parents with Task Manager, PowerShell and Sysinternals. 2) Check autorun registry keys and services for persistence. 3) Filter the Security event log for logons and process creation.",
+      "result": "A list of suspicious Windows artefacts."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Linux logs and the full trace",
+      "goal": "Trace the suspicious activity across both systems.",
+      "material": "A Linux VM with prepared activity.",
+      "steps": "1) Read auth, syslog and journal entries for the suspicious session. 2) Check permissions, cron jobs and services for persistence. 3) Write a short timeline linking the Windows and Linux evidence.",
+      "result": "The validated lab of the phase: a suspicious process and the user who started it traced through Windows event logs and Linux logs."
+     }
+    ],
+    "validation": "The trainer asks each participant to name the process, its parent and the user from the logs alone."
+   }
   },
   {
    "name": "Network Security & Monitoring",
@@ -114,7 +147,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants read network traffic and spot common attacks in it.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Protocols and defences",
+      "goal": "Read normal traffic and see where defences sit.",
+      "material": "A capture of normal traffic; a diagram of the lab network.",
+      "steps": "1) Follow a DNS lookup, a TCP handshake and an HTTP request in Wireshark. 2) Place firewall, IPS and proxy on the diagram and say what each would see. 3) Note the 5-tuple of each flow.",
+      "result": "An annotated normal capture and defence map."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Generate the attacks",
+      "goal": "See attacks from the attacker's side in an isolated lab.",
+      "material": "Kali Linux and a target VM on the isolated network.",
+      "steps": "1) Run an Nmap scan against the target. 2) Run a brute-force attempt against a lab service. 3) Exfiltrate a test file over DNS or HTTP while capturing with tcpdump.",
+      "result": "A capture of three attacks you generated."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Find the attacks in the traffic",
+      "goal": "Analyse a capture as an analyst would.",
+      "material": "A trainer capture; Wireshark filters; NetFlow data; regular expressions.",
+      "steps": "1) Find the scan with display filters and statistics. 2) Find the brute force and the exfiltration in the flows. 3) Write down the evidence: packets, data type and 5-tuple.",
+      "result": "The validated lab of the phase: a packet capture in which each participant identifies a scan, a brute-force attempt and data exfiltration."
+     }
+    ],
+    "validation": "The trainer gives a new capture and checks each participant finds the three attacks with packet evidence."
+   }
   },
   {
    "name": "Cryptography, Endpoints & Malware",
@@ -145,7 +211,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants understand encrypted traffic, assess endpoints and analyse malware safely.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Hashes, certificates and TLS",
+      "goal": "Check integrity and see what encryption hides.",
+      "material": "OpenSSL; a TLS capture.",
+      "steps": "1) Hash files and detect a tampered one. 2) Inspect a certificate chain and spot an invalid certificate. 3) Look at a TLS capture and list what is still visible: SNI, JA3, timing.",
+      "result": "Integrity checks and notes on encrypted traffic."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Endpoint and vulnerability assessment",
+      "goal": "Assess a host for weaknesses and signs of compromise.",
+      "material": "The lab VMs; an open-source vulnerability scanner.",
+      "steps": "1) Scan a VM for vulnerabilities and rank them by CVSS. 2) Review host-based evidence: running processes, network connections, new accounts. 3) Note what an EDR would have flagged.",
+      "result": "A ranked vulnerability list and host findings."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Malware in a sandbox",
+      "goal": "Extract indicators from a sample safely.",
+      "material": "A known training sample; an isolated sandbox; endpoint logs.",
+      "steps": "1) Hash the sample and run static analysis: strings, imports. 2) Run it in the sandbox and record files, registry and network activity. 3) Search the endpoint logs for the extracted indicators of compromise.",
+      "result": "The validated lab of the phase: a malware sample analysed in a sandbox, its indicators of compromise extracted and searched for in the endpoint logs."
+     }
+    ],
+    "validation": "The trainer checks the extracted indicators and the endpoint log hits."
+   }
   },
   {
    "name": "Detection & Threat Intelligence",
@@ -183,7 +282,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants triage alerts in a SIEM, write detections and enrich them with intelligence.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Working in Security Onion",
+      "goal": "Find your way around the SIEM.",
+      "material": "The team's Security Onion server with the course attack ingested.",
+      "steps": "1) Check the log sources: Zeek, Suricata, endpoint logs. 2) Pivot from a Suricata alert to the Zeek logs and the packets. 3) Build a dashboard of the top alerts.",
+      "result": "A working SIEM dashboard and pivot notes."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Triage and Sigma detection",
+      "goal": "Separate true from false positives and write a detection.",
+      "material": "The alert queue; MITRE ATT&CK Navigator; Sigma and its converter.",
+      "steps": "1) Triage ten alerts as true or false positives with evidence. 2) Map the true positives to ATT&CK techniques. 3) Write a Sigma rule for one technique, convert it for the SIEM and test it against the course attack.",
+      "result": "The validated lab of the phase: a Sigma rule written for an attack technique, converted for the SIEM and tested against the course attack."
+     },
+     {
+      "id": "4.3",
+      "type": "Lab",
+      "title": "Intelligence and AI-assisted triage",
+      "goal": "Enrich alerts and judge AI help.",
+      "material": "Public threat intelligence feeds; an AI assistant.",
+      "steps": "1) Enrich the indicators with threat intelligence sources. 2) Ask an AI assistant to summarise an alert and check its answer against the evidence. 3) Note one benefit and one risk of AI triage.",
+      "result": "Enriched indicators and a judged AI summary."
+     }
+    ],
+    "validation": "The trainer replays the course attack and checks the Sigma rule fires without flooding false positives."
+   }
   },
   {
    "name": "Incident Response & Policies",
@@ -207,7 +339,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants investigate an incident properly and work inside SOC procedures.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Lab",
+      "title": "Reconstruct the attack",
+      "goal": "Build the incident timeline from the evidence.",
+      "material": "All evidence gathered on the course attack.",
+      "steps": "1) Record evidence with hashes and a chain-of-custody log. 2) Build the timeline along the kill chain. 3) Summarise the attack with the diamond model.",
+      "result": "An evidence log and a timeline."
+     },
+     {
+      "id": "5.2",
+      "type": "Workshop",
+      "title": "Playbook and metrics",
+      "goal": "Run the response as the procedure says.",
+      "material": "An incident handling playbook; the asset inventory.",
+      "steps": "1) Complete the playbook step for the course attack. 2) Identify the affected assets and their owners. 3) Compute time to detect, contain and respond.",
+      "result": "The validated lab of the phase: an incident timeline and a playbook step completed for the course attack."
+     }
+    ],
+    "validation": "The trainer checks the timeline against the attack and the evidence log against chain-of-custody rules."
+   }
   },
   {
    "name": "Final Project",
@@ -243,9 +399,82 @@
     "brief": "The alerts of a captured attack investigated end to end: triage of true and false positives, network and host evidence, an attack timeline mapped to MITRE ATT&CK, indicators of compromise and an incident report with recommendations.",
     "stack": "Security Onion (Elastic, Zeek, Suricata), Wireshark, Sigma, MITRE ATT&CK Navigator",
     "deliverable": "Incident report with timeline and indicators, debrief presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can run a SOC shift on a new attack and brief a SOC manager.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Project",
+      "title": "Triage and investigation",
+      "goal": "Work the alerts of a new captured attack.",
+      "material": "Security Onion with the new attack.",
+      "steps": "1) Triage the alerts. 2) Investigate network and host evidence.",
+      "result": "Investigated alerts with evidence."
+     },
+     {
+      "id": "6.2",
+      "type": "Project",
+      "title": "Timeline and report",
+      "goal": "Write up the incident.",
+      "material": "The investigation results.",
+      "steps": "1) Build the timeline mapped to MITRE ATT&CK. 2) List the indicators of compromise. 3) Write the incident report with recommendations.",
+      "result": "An incident report."
+     },
+     {
+      "id": "6.3",
+      "type": "Workshop",
+      "title": "Debrief and review",
+      "goal": "Brief the group as a SOC manager.",
+      "material": "The incident report.",
+      "steps": "1) Present the findings and recommendations. 2) Answer questions from the trainer and the group.",
+      "result": "A completed debrief and feedback."
+     }
+    ],
+    "validation": "The trainer grades the incident report and the debrief."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "One attack scenario runs through the labs, so each phase adds evidence and skills to the same investigation; the final project works a new attack end to end.",
+  "rows": [
+   {
+    "name": "Host trace",
+    "shows": "Windows and Linux logs tied to a user",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Traffic analysis",
+    "shows": "Scan, brute force and exfiltration found",
+    "phase": "2",
+    "build": "2.2-2.3"
+   },
+   {
+    "name": "Malware analysis",
+    "shows": "Sandbox run, indicators, log search",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Sigma detection",
+    "shows": "Triage, ATT&CK mapping, tested rule",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Incident timeline",
+    "shows": "Evidence log, kill chain, playbook step",
+    "phase": "5",
+    "build": "5.1-5.2"
+   },
+   {
+    "name": "SOC simulation report",
+    "shows": "New attack investigated and briefed",
+    "phase": "6",
+    "build": "6.1-6.3"
+   }
+  ]
+ },
  "notes": []
 }

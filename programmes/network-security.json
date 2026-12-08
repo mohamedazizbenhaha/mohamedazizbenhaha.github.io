@@ -74,7 +74,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants lock down device access, centralise authentication and enforce policy with ACLs.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Secure device management",
+      "goal": "Make routers manageable only in secure ways.",
+      "material": "A Packet Tracer topology with routers, a switch and servers.",
+      "steps": "1) Set strong passwords, disable Telnet and enable SSH only. 2) Create privilege levels and role-based views. 3) Send NTP-synchronised logs to the syslog server and secure SNMP.",
+      "result": "Routers managed over SSH with central logs."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "AAA with RADIUS and TACACS+",
+      "goal": "Authenticate admins against a server.",
+      "material": "The same topology with an AAA server.",
+      "steps": "1) Configure local AAA as a fallback. 2) Authenticate logins through RADIUS, then TACACS+. 3) Check accounting records on the server.",
+      "result": "Server-based AAA with a local fallback."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "ACLs that enforce policy",
+      "goal": "Turn a written policy into ACLs.",
+      "material": "A security policy and the topology.",
+      "steps": "1) Translate the policy into standard and extended ACLs. 2) Place them on the right interfaces and directions. 3) Test allowed and denied traffic and read the hit counters.",
+      "result": "The validated lab of the phase: routers managed only over SSH with AAA through a server, sending NTP-synchronised logs to a syslog server, and ACLs that enforce the security policy."
+     }
+    ],
+    "validation": "The trainer tries Telnet and a local login, checks the AAA server and syslog entries, and tests flows against the ACLs."
+   }
   },
   {
    "name": "Firewalls & IPS",
@@ -112,7 +145,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build Cisco and open-source firewalls and stop attacks with an IPS.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Zone-based policy firewall",
+      "goal": "Build a stateful Cisco firewall.",
+      "material": "A Packet Tracer topology with inside, outside and DMZ.",
+      "steps": "1) Create the zones and zone pairs. 2) Write class maps and policy maps for the allowed traffic. 3) Test return traffic and blocked connections.",
+      "result": "A working zone-based firewall."
+     },
+     {
+      "id": "2.2",
+      "type": "Workshop",
+      "title": "NGFW and IPS design",
+      "goal": "Decide what next-generation features and signatures to use.",
+      "material": "Feature sheets for Cisco Secure Firewall concepts; sample IPS signatures.",
+      "steps": "1) Choose application control and URL filtering rules for a company policy. 2) Decide where TLS inspection is acceptable and where it is not. 3) Read and tune two IPS signatures.",
+      "result": "An NGFW and IPS policy sheet."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "pfSense or OPNsense with Suricata",
+      "goal": "Deploy a vendor-neutral firewall that segments and blocks.",
+      "material": "pfSense or OPNsense and Linux VMs; Kali for the test attack.",
+      "steps": "1) Create three VLANs with rules between them. 2) Configure NAT for outbound traffic. 3) Enable Suricata in blocking mode and launch the test attack.",
+      "result": "The validated lab of the phase: a pfSense or OPNsense firewall that segments three VLANs and blocks a test attack with Suricata."
+     }
+    ],
+    "validation": "The trainer tests flows between the VLANs and launches the test attack to see Suricata block it."
+   }
   },
   {
    "name": "Endpoint, Layer 2 & Cryptography",
@@ -136,7 +202,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants stop Layer 2 attacks and apply the cryptography VPNs rely on.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Layer 2 protections",
+      "goal": "Block attacks on the switched network.",
+      "material": "A Packet Tracer switched topology.",
+      "steps": "1) Configure port security with sticky MAC addresses. 2) Enable DHCP snooping and dynamic ARP inspection. 3) Simulate a rogue DHCP server and check it is blocked.",
+      "result": "A protected switch verified with show commands."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "A lab certificate authority",
+      "goal": "Issue and verify certificates.",
+      "material": "OpenSSL on a Linux VM.",
+      "steps": "1) Hash and sign a file and verify the signature. 2) Create a lab certificate authority. 3) Issue a device certificate and verify the chain.",
+      "result": "The validated lab of the phase: a switch configured with port security, DHCP snooping and dynamic ARP inspection, verified with show commands, and a certificate issued by the lab certificate authority."
+     }
+    ],
+    "validation": "The trainer reads the show commands and checks the certificate chain."
+   }
   },
   {
    "name": "VPNs, Zero Trust & Testing",
@@ -174,7 +264,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants connect sites and users securely and prove what the network exposes.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Site-to-site IPsec",
+      "goal": "Join two sites over an encrypted tunnel.",
+      "material": "A Packet Tracer topology with two sites and the internet.",
+      "steps": "1) Define the IKE and IPsec policies. 2) Configure crypto maps and the interesting traffic. 3) Bring the tunnel up and verify encryption counters.",
+      "result": "A working site-to-site tunnel."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Remote access and ZTNA",
+      "goal": "Connect remote users and compare with zero trust access.",
+      "material": "pfSense or OPNsense with WireGuard; a remote Linux VM.",
+      "steps": "1) Configure a WireGuard server and a remote peer. 2) Restrict the remote user to the needed services. 3) Compare this VPN with a ZTNA approach in a short table.",
+      "result": "A remote user connected over WireGuard."
+     },
+     {
+      "id": "4.3",
+      "type": "Lab",
+      "title": "Test the defences",
+      "goal": "Prove only the intended services are exposed.",
+      "material": "Nmap from Kali on the isolated network.",
+      "steps": "1) Scan the segments from outside and inside. 2) Compare open ports with the intended list. 3) Write a short scan report with any fixes.",
+      "result": "The validated lab of the phase: two sites joined by an IPsec VPN, a remote user connected over WireGuard, and a scan report that confirms only the intended services are exposed."
+     }
+    ],
+    "validation": "The trainer checks the tunnel status, connects as the remote user and reads the scan report."
+   }
   },
   {
    "name": "Final Project",
@@ -210,9 +333,76 @@
     "brief": "A branch network secured end to end: AAA for device access, ACLs, a zone-based firewall or pfSense with IPS, Layer 2 protections and a site-to-site IPsec VPN to head office, each control proved by a validation test.",
     "stack": "Cisco Packet Tracer, Cisco IOS, RADIUS or TACACS+, pfSense or OPNsense, Suricata, IPsec, Nmap",
     "deliverable": "Configurations, network diagram, validation test plan and results, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can secure a branch network end to end and demonstrate every control.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Build the branch security",
+      "goal": "Deploy the controls of the brief.",
+      "material": "The brief and its topology.",
+      "steps": "1) Read the brief. 2) Deploy AAA, ACLs, a zone-based firewall or pfSense, IPS and Layer 2 security.",
+      "result": "A secured branch network."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "VPN and validation",
+      "goal": "Connect to head office and prove each control.",
+      "material": "The secured branch.",
+      "steps": "1) Build the site-to-site IPsec VPN to head office. 2) Write and run the validation tests: show commands, simulation, Nmap.",
+      "result": "A validation test plan and results."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Prove the work in front of the group.",
+      "material": "The team's deliverables.",
+      "steps": "1) Run the tests live in front of the group. 2) Answer questions from the trainer and the group.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer runs the validation tests live and grades the configurations and test plan."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves saved configurations and test evidence; the final project secures a new branch network with all of them.",
+  "rows": [
+   {
+    "name": "Hardened device access",
+    "shows": "SSH, AAA, syslog and ACLs",
+    "phase": "1",
+    "build": "1.1-1.3"
+   },
+   {
+    "name": "Firewalls and IPS",
+    "shows": "Zone-based firewall, VLANs, Suricata blocking",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Layer 2 and PKI",
+    "shows": "Port security, DHCP snooping, lab CA",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "VPNs and scan report",
+    "shows": "IPsec, WireGuard, Nmap validation",
+    "phase": "4",
+    "build": "4.1-4.3"
+   },
+   {
+    "name": "Secured branch network",
+    "shows": "Every control built and proved live",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

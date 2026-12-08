@@ -75,7 +75,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants verrouillent l’accès aux équipements, centralisent l’authentification et appliquent la politique par des ACL.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Gestion sécurisée des équipements",
+      "goal": "Rendre les routeurs administrables uniquement de façon sûre.",
+      "material": "Une topologie Packet Tracer avec routeurs, commutateur et serveurs.",
+      "steps": "1) Définir des mots de passe robustes, désactiver Telnet et n’autoriser que SSH. 2) Créer des niveaux de privilège et des vues par rôle. 3) Envoyer des journaux synchronisés par NTP au serveur syslog et sécuriser SNMP.",
+      "result": "Des routeurs administrés en SSH avec journaux centralisés."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "AAA avec RADIUS et TACACS+",
+      "goal": "Authentifier les administrateurs auprès d’un serveur.",
+      "material": "La même topologie avec un serveur AAA.",
+      "steps": "1) Configurer l’AAA local en secours. 2) Authentifier les connexions par RADIUS, puis TACACS+. 3) Vérifier les enregistrements de traçabilité sur le serveur.",
+      "result": "Un AAA par serveur avec secours local."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Des ACL qui appliquent la politique",
+      "goal": "Traduire une politique écrite en ACL.",
+      "material": "Une politique de sécurité et la topologie.",
+      "steps": "1) Traduire la politique en ACL standard et étendues. 2) Les placer sur les bonnes interfaces et dans le bon sens. 3) Tester le trafic autorisé et refusé et lire les compteurs.",
+      "result": "Le TP validé de la phase : des routeurs administrés uniquement en SSH avec AAA par serveur, envoyant des journaux synchronisés par NTP à un serveur syslog, et des ACL qui appliquent la politique de sécurité."
+     }
+    ],
+    "validation": "Le formateur essaie Telnet et une connexion locale, vérifie le serveur AAA et les entrées syslog, et teste les flux face aux ACL."
+   }
   },
   {
    "name": "Pare-feu et IPS",
@@ -113,7 +146,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent des pare-feu Cisco et open source et arrêtent des attaques avec un IPS.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Pare-feu à politique par zones",
+      "goal": "Construire un pare-feu Cisco à états.",
+      "material": "Une topologie Packet Tracer avec zones interne, externe et DMZ.",
+      "steps": "1) Créer les zones et les paires de zones. 2) Écrire class maps et policy maps pour le trafic autorisé. 3) Tester le trafic retour et les connexions bloquées.",
+      "result": "Un pare-feu par zones fonctionnel."
+     },
+     {
+      "id": "2.2",
+      "type": "Atelier",
+      "title": "Conception NGFW et IPS",
+      "goal": "Décider quelles fonctions de nouvelle génération et signatures utiliser.",
+      "material": "Des fiches sur les concepts Cisco Secure Firewall ; des signatures IPS d’exemple.",
+      "steps": "1) Choisir des règles de contrôle applicatif et de filtrage d’URL pour une politique d’entreprise. 2) Décider où l’inspection TLS est acceptable et où elle ne l’est pas. 3) Lire et ajuster deux signatures IPS.",
+      "result": "Une fiche de politique NGFW et IPS."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "pfSense ou OPNsense avec Suricata",
+      "goal": "Déployer un pare-feu indépendant de l’éditeur qui segmente et bloque.",
+      "material": "pfSense ou OPNsense et des VM Linux ; Kali pour l’attaque test.",
+      "steps": "1) Créer trois VLAN avec des règles entre eux. 2) Configurer le NAT pour le trafic sortant. 3) Activer Suricata en mode blocage et lancer l’attaque test.",
+      "result": "Le TP validé de la phase : un pare-feu pfSense ou OPNsense qui segmente trois VLAN et bloque une attaque test avec Suricata."
+     }
+    ],
+    "validation": "Le formateur teste les flux entre VLAN et lance l’attaque test pour voir Suricata la bloquer."
+   }
   },
   {
    "name": "Terminaux, niveau 2 et cryptographie",
@@ -137,7 +203,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants arrêtent les attaques de couche 2 et appliquent la cryptographie dont dépendent les VPN.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Protections de couche 2",
+      "goal": "Bloquer les attaques sur le réseau commuté.",
+      "material": "Une topologie commutée Packet Tracer.",
+      "steps": "1) Configurer la sécurité de port avec adresses MAC sticky. 2) Activer le DHCP snooping et l’inspection ARP dynamique. 3) Simuler un serveur DHCP pirate et vérifier qu’il est bloqué.",
+      "result": "Un commutateur protégé vérifié par commandes show."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Une autorité de certification de TP",
+      "goal": "Émettre et vérifier des certificats.",
+      "material": "OpenSSL sur une VM Linux.",
+      "steps": "1) Calculer l’empreinte d’un fichier, le signer et vérifier la signature. 2) Créer une autorité de certification de TP. 3) Émettre un certificat d’équipement et vérifier la chaîne.",
+      "result": "Le TP validé de la phase : un commutateur configuré avec sécurité de port, DHCP snooping et inspection ARP dynamique, vérifié par commandes show, et un certificat émis par l’autorité de certification du TP."
+     }
+    ],
+    "validation": "Le formateur lit les commandes show et vérifie la chaîne de certificats."
+   }
   },
   {
    "name": "VPN, zero trust et tests",
@@ -175,7 +265,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants relient sites et utilisateurs de façon sûre et prouvent ce que le réseau expose.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "IPsec site à site",
+      "goal": "Relier deux sites par un tunnel chiffré.",
+      "material": "Une topologie Packet Tracer avec deux sites et internet.",
+      "steps": "1) Définir les politiques IKE et IPsec. 2) Configurer les crypto maps et le trafic concerné. 3) Monter le tunnel et vérifier les compteurs de chiffrement.",
+      "result": "Un tunnel site à site fonctionnel."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Accès distant et ZTNA",
+      "goal": "Connecter des utilisateurs distants et comparer avec l’accès zero trust.",
+      "material": "pfSense ou OPNsense avec WireGuard ; une VM Linux distante.",
+      "steps": "1) Configurer un serveur WireGuard et un pair distant. 2) Limiter l’utilisateur distant aux services nécessaires. 3) Comparer ce VPN avec une approche ZTNA dans un court tableau.",
+      "result": "Un utilisateur distant connecté par WireGuard."
+     },
+     {
+      "id": "4.3",
+      "type": "TP",
+      "title": "Tester les défenses",
+      "goal": "Prouver que seuls les services prévus sont exposés.",
+      "material": "Nmap depuis Kali sur le réseau isolé.",
+      "steps": "1) Scanner les segments depuis l’extérieur et l’intérieur. 2) Comparer les ports ouverts avec la liste prévue. 3) Rédiger un court rapport de scan avec les corrections.",
+      "result": "Le TP validé de la phase : deux sites reliés par un VPN IPsec, un utilisateur distant connecté par WireGuard, et un rapport de scan qui confirme que seuls les services prévus sont exposés."
+     }
+    ],
+    "validation": "Le formateur vérifie l’état du tunnel, se connecte comme l’utilisateur distant et lit le rapport de scan."
+   }
   },
   {
    "name": "Projet final",
@@ -211,9 +334,76 @@
     "brief": "Le réseau d’une agence sécurisé de bout en bout : AAA pour l’accès aux équipements, ACL, pare-feu par zones ou pfSense avec IPS, protections de niveau 2 et VPN IPsec site à site vers le siège, chaque contrôle étant prouvé par un test de validation.",
     "stack": "Cisco Packet Tracer, Cisco IOS, RADIUS ou TACACS+, pfSense ou OPNsense, Suricata, IPsec, Nmap",
     "deliverable": "Configurations, schéma réseau, plan et résultats des tests de validation, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent sécuriser un réseau d’agence de bout en bout et démontrer chaque contrôle.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Construire la sécurité de l’agence",
+      "goal": "Déployer les contrôles du cahier des charges.",
+      "material": "Le cahier des charges et sa topologie.",
+      "steps": "1) Lire le cahier des charges. 2) Déployer AAA, ACL, pare-feu par zones ou pfSense, IPS et sécurité de couche 2.",
+      "result": "Un réseau d’agence sécurisé."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "VPN et validation",
+      "goal": "Se relier au siège et prouver chaque contrôle.",
+      "material": "L’agence sécurisée.",
+      "steps": "1) Construire le VPN IPsec site à site vers le siège. 2) Écrire et exécuter les tests de validation : commandes show, simulation, Nmap.",
+      "result": "Un plan de test de validation et ses résultats."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Prouver le travail devant le groupe.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Lancer les tests en direct devant le groupe. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur lance les tests de validation en direct et évalue les configurations et le plan de test."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse des configurations sauvegardées et des preuves de test ; le projet final sécurise un nouveau réseau d’agence avec l’ensemble.",
+  "rows": [
+   {
+    "name": "Accès aux équipements durci",
+    "shows": "SSH, AAA, syslog et ACL",
+    "phase": "1",
+    "build": "1.1-1.3"
+   },
+   {
+    "name": "Pare-feu et IPS",
+    "shows": "Pare-feu par zones, VLAN, blocage Suricata",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Couche 2 et PKI",
+    "shows": "Sécurité de port, DHCP snooping, AC de TP",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "VPN et rapport de scan",
+    "shows": "IPsec, WireGuard, validation Nmap",
+    "phase": "4",
+    "build": "4.1-4.3"
+   },
+   {
+    "name": "Réseau d’agence sécurisé",
+    "shows": "Chaque contrôle construit et prouvé en direct",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

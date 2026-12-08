@@ -74,7 +74,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants threat-model an application and stop code, dependency and runtime flaws in the pipeline.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Threat model and gate plan",
+      "goal": "Decide what to protect and where each check goes.",
+      "material": "The course application's architecture diagram; a STRIDE worksheet.",
+      "steps": "1) Draw the data flows and trust boundaries. 2) List threats per element with STRIDE and rank them. 3) Map each threat to a pipeline gate and set its failure threshold.",
+      "result": "A threat model and a gate plan used for the rest of the course."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Static analysis that matters",
+      "goal": "Catch injection flaws in code and keep noise low.",
+      "material": "The course repository with a planted SQL injection; SonarQube and Semgrep.",
+      "steps": "1) Run SonarQube security rules and Semgrep in the pipeline. 2) Write a custom Semgrep rule for the team's unsafe query pattern. 3) Triage the findings: fix, mark false positive with a reason, or accept.",
+      "result": "A pipeline that fails on the SQL injection and a triage log."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Dependencies and licences",
+      "goal": "Block known-vulnerable libraries and unwanted licences.",
+      "material": "The repository with an outdated vulnerable library; OWASP Dependency-Check.",
+      "steps": "1) Add Dependency-Check with a CVSS threshold to the pipeline. 2) Update the vulnerable dependency and confirm the build passes. 3) Add a licence check that refuses copyleft licences not allowed by policy.",
+      "result": "A dependency gate and a licence report."
+     },
+     {
+      "id": "1.4",
+      "type": "Lab",
+      "title": "Dynamic scans",
+      "goal": "Test the running application as an attacker would.",
+      "material": "The application deployed to a test environment by the pipeline; ZAP.",
+      "steps": "1) Run a ZAP baseline scan after deployment. 2) Run an API scan from the OpenAPI definition. 3) Tune the rules file so known false positives do not fail the build.",
+      "result": "The validated lab of the phase: a pipeline that fails on the SQL injection, the vulnerable dependency and a ZAP finding."
+     }
+    ],
+    "validation": "The trainer pushes the three planted flaws and checks each one stops the pipeline, and reviews the triage notes."
+   }
   },
   {
    "name": "Container & Supply Chain Security",
@@ -105,7 +147,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants ship hardened images with an SBOM, signatures and provenance, and only those run in the cluster.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Harden and scan images",
+      "goal": "Reduce what an attacker can use inside a container.",
+      "material": "The course Dockerfiles; Trivy.",
+      "steps": "1) Scan the current images and record the findings. 2) Move to minimal or distroless bases with a non-root user. 3) Add a Trivy gate on high and critical findings.",
+      "result": "Smaller images with a before/after findings table."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "SBOM and keyless signing",
+      "goal": "Say what is in each image and prove who built it.",
+      "material": "Syft, Cosign, GitHub Actions with OIDC, GitHub Container Registry.",
+      "steps": "1) Generate an SBOM with Syft for each image. 2) Sign the image keylessly with Cosign from the pipeline. 3) Verify the signature and inspect the transparency log entry.",
+      "result": "Signed images with attached SBOMs."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Provenance and admission",
+      "goal": "Let only signed, attested builds into the cluster.",
+      "material": "The kind cluster with the Sigstore policy-controller.",
+      "steps": "1) Attach SLSA provenance and the SBOM as attestations. 2) Write a ClusterImagePolicy requiring a signature from the team's workflow identity. 3) Deploy an unsigned image and the signed one and compare.",
+      "result": "The validated lab of the phase: the unsigned image rejected and the signed, attested build admitted."
+     }
+    ],
+    "validation": "The trainer tries to deploy an unsigned image (refused) and the signed build (admitted)."
+   }
   },
   {
    "name": "Infrastructure & Secrets",
@@ -143,7 +218,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants block insecure infrastructure code, enforce cluster policies and remove secrets from code.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Scan infrastructure code",
+      "goal": "Find misconfigurations before anything is created.",
+      "material": "The course Terraform and Kubernetes manifests with planted misconfigurations; Checkov and Trivy.",
+      "steps": "1) Scan with Checkov and Trivy IaC and compare their findings. 2) Fix the public S3 bucket, open security group and privileged pod. 3) Add both scanners as pipeline gates with documented exceptions.",
+      "result": "Clean IaC scans and an exceptions file."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Policy as code",
+      "goal": "Make the cluster refuse what policy forbids.",
+      "material": "The kind cluster with Kyverno.",
+      "steps": "1) Write Kyverno policies: no latest tag, required labels, no privileged containers. 2) Test them with the Kyverno CLI, then run in audit and enforce modes. 3) Verify image signatures with verifyImages and compare with Gatekeeper and ValidatingAdmissionPolicy.",
+      "result": "Tested policies enforced in the cluster."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Vault and dynamic secrets",
+      "goal": "Replace stored passwords with short-lived credentials.",
+      "material": "HashiCorp Vault in development mode; a PostgreSQL container.",
+      "steps": "1) Enable the database secrets engine and create a role with a short TTL. 2) Write policies and enable Kubernetes authentication. 3) Read credentials and watch them expire and get revoked.",
+      "result": "Dynamic database credentials issued per request."
+     },
+     {
+      "id": "3.4",
+      "type": "Lab",
+      "title": "Secrets out of the pipeline",
+      "goal": "Wire Vault into delivery and stop leaks.",
+      "material": "Jenkins, the cluster and Vault; gitleaks.",
+      "steps": "1) Inject secrets from Vault into a Jenkins job and into pods with the Vault agent. 2) Add gitleaks to pre-commit and to the pipeline and test with a fake secret. 3) Pin third-party GitHub Actions by commit SHA.",
+      "result": "The validated lab of the phase: public bucket and password blocked, application reading short-lived credentials from Vault."
+     }
+    ],
+    "validation": "The trainer commits a public bucket and a password (both blocked) and checks the application gets short-lived credentials from Vault."
+   }
   },
   {
    "name": "Kubernetes & Runtime Security",
@@ -167,7 +284,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants harden the cluster and detect attacks while they happen.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Harden the cluster",
+      "goal": "Close the easy paths for an attacker.",
+      "material": "The cluster running the course application.",
+      "steps": "1) Apply the restricted Pod Security Standard and fix the pods it rejects. 2) Remove excessive RBAC rights found with kubectl auth can-i --list. 3) Apply default-deny NetworkPolicies with explicit allows.",
+      "result": "A hardened namespace with a list of removed rights."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Runtime detection with Falco",
+      "goal": "See an attack as it happens.",
+      "material": "Falco installed with Helm; an attack script from the trainer.",
+      "steps": "1) Run the attack: shell in a container, read of /etc/shadow, unexpected outbound connection. 2) Read the default Falco alerts and write a custom rule for the application. 3) Send alerts to a chat channel or webhook.",
+      "result": "The validated lab of the phase: a shell in a container detected by Falco and an alert raised."
+     }
+    ],
+    "validation": "The trainer opens a shell in a running container and checks Falco raises the alert."
+   }
   },
   {
    "name": "Final Project",
@@ -210,9 +351,97 @@
     "brief": "A pipeline with a security gate at every stage: code, dependencies, running application, images, infrastructure code, secrets and Kubernetes runtime, with signed images admitted to the cluster and a security report that states what is fixed and what risk remains.",
     "stack": "GitHub Actions or Jenkins, SonarQube, Semgrep, OWASP Dependency-Check, ZAP, Trivy, Syft, Cosign, Checkov, Kyverno or OPA Gatekeeper, HashiCorp Vault, gitleaks, Falco, Kubernetes",
     "deliverable": "Repository with pipeline and policies, threat model, security report, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can secure a full delivery pipeline and state the residual risk honestly.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Threat model and gates",
+      "goal": "Plan the security of a new application.",
+      "material": "The brief and a provided application.",
+      "steps": "1) Model the threats. 2) Choose the gates and their thresholds. 3) Agree the backlog.",
+      "result": "A threat model and a gate plan."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Build the secure pipeline",
+      "goal": "Put a gate at every stage.",
+      "material": "The team repository and the phase labs.",
+      "steps": "1) Add SAST, SCA and DAST. 2) Scan, sign and attest images. 3) Scan IaC and read secrets from Vault.",
+      "result": "A pipeline with all gates working."
+     },
+     {
+      "id": "5.3",
+      "type": "Project",
+      "title": "Runtime and report",
+      "goal": "Protect the cluster and report the risk.",
+      "material": "The pipeline and the cluster.",
+      "steps": "1) Apply cluster policies and Falco rules. 2) Write the security report: findings, fixes, accepted risks.",
+      "result": "Runtime protection and a security report."
+     },
+     {
+      "id": "5.4",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present to a security officer.",
+      "material": "The team pipeline.",
+      "steps": "1) Push a vulnerable change and show where it stops. 2) Present the residual risks. 3) Answer questions.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer pushes a vulnerable change during the demo and grades the pipeline, the threat model and the security report."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a security gate to one pipeline carried through the course; the final project applies them all to a new application.",
+  "rows": [
+   {
+    "name": "Threat model",
+    "shows": "STRIDE analysis mapped to pipeline gates",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Application security gates",
+    "shows": "SAST, SCA, licences and DAST with triage",
+    "phase": "1",
+    "build": "1.2-1.4"
+   },
+   {
+    "name": "Signed supply chain",
+    "shows": "Hardened images, SBOM, Cosign, SLSA, admission",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "IaC and policy gates",
+    "shows": "Checkov, Trivy IaC, Kyverno policies",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Secrets management",
+    "shows": "Vault dynamic secrets, gitleaks, pinned actions",
+    "phase": "3",
+    "build": "3.3-3.4"
+   },
+   {
+    "name": "Runtime protection",
+    "shows": "Restricted pods, RBAC, NetworkPolicies, Falco",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Secure delivery pipeline",
+    "shows": "All gates on a new application, security report",
+    "phase": "5",
+    "build": "5.1-5.4"
+   }
+  ]
+ },
  "notes": []
 }

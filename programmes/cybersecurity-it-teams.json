@@ -60,7 +60,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants recognise the common attacks and shrink the network attack surface.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Anatomy of an attack",
+      "goal": "Follow a real attack step by step and spot where it could have been stopped.",
+      "material": "A written incident case and a set of phishing emails.",
+      "steps": "1) Map the incident onto the kill chain. 2) Sort the phishing emails into real and fake and name the clues. 3) For each stage, name one control that would have stopped it.",
+      "result": "An annotated kill chain with controls."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "A segmented network on pfSense",
+      "goal": "Separate users, servers and guests and allow only what is needed.",
+      "material": "The local pfSense firewall and virtual machines.",
+      "steps": "1) Create user, server and guest networks. 2) Write firewall rules that allow only the listed flows and log the rest. 3) Test allowed and blocked flows from each zone and secure the wireless settings.",
+      "result": "The validated lab of the phase: a segmented network on pfSense where only the allowed flows pass between users, servers and guests."
+     }
+    ],
+    "validation": "The trainer tests flows from each zone and checks that only the allowed ones pass."
+   }
   },
   {
    "name": "Endpoints & Access",
@@ -84,7 +108,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants harden machines, control administrative access and protect data with encryption.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Harden Windows and Linux",
+      "goal": "Bring two servers up to a security checklist.",
+      "material": "A Windows Server and a Linux virtual machine; a hardening checklist.",
+      "steps": "1) Check both servers against the checklist and note the gaps. 2) Remove unused services, apply updates and set password and lockout policies. 3) Enable the host firewall and audit logging.",
+      "result": "Two servers passing the checklist."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Access and encryption",
+      "goal": "Limit who can administer and protect data in transit.",
+      "material": "The hardened servers.",
+      "steps": "1) Create separate admin accounts with least privilege and SSH keys. 2) Check that admin logins appear in the logs. 3) Issue a certificate from a small internal CA and enable TLS on a service.",
+      "result": "The validated lab of the phase: a Windows and a Linux server hardened against a checklist, with administrative access limited and logged."
+     }
+    ],
+    "validation": "The trainer runs the checklist on both servers and looks for the admin logins in the logs."
+   }
   },
   {
    "name": "Operations, Response & Governance",
@@ -115,7 +163,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants detect, respond to and recover from an incident, and frame security as governance.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Logs and backups",
+      "goal": "See the alerts that matter and make backups that survive ransomware.",
+      "material": "The lab servers and a backup target.",
+      "steps": "1) Collect logs from both servers in one place and find a failed-login burst. 2) Set up a backup with an offline or immutable copy. 3) Restore a deleted folder and time it.",
+      "result": "Central logs and a tested restore."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Ransomware tabletop",
+      "goal": "Practise the response before it is needed.",
+      "material": "A ransomware scenario with timed injects; the NIST SP 800-61 Rev. 3 phases.",
+      "steps": "1) Work through the scenario as a team, deciding each step. 2) Draft the internal and external messages. 3) Restore from the backup made in the previous lab.",
+      "result": "The validated exercise of the phase: a ransomware tabletop exercise worked through by each team, with the restore tested."
+     },
+     {
+      "id": "3.3",
+      "type": "Workshop",
+      "title": "Policies and frameworks",
+      "goal": "Turn controls into governance.",
+      "material": "Excerpts of ISO/IEC 27001:2022 Annex A, NIST CSF 2.0, GDPR and Organic Law 2004-63.",
+      "steps": "1) Map the controls from the labs to ISO/IEC 27001 and NIST CSF. 2) Draft an acceptable-use policy for the case company. 3) List the personal data obligations that apply.",
+      "result": "A control map and a draft policy."
+     }
+    ],
+    "validation": "The trainer injects events during the tabletop and checks the restored files."
+   }
   },
   {
    "name": "Final Project",
@@ -151,9 +232,76 @@
     "brief": "A small company assessed from its brief and lab network: risks, prioritised controls mapped to ISO/IEC 27001 and NIST CSF, key policies and an incident response checklist, presented as a hardening plan.",
     "stack": "pfSense, Windows Server, Linux, risk register, ISO/IEC 27001:2022 and NIST CSF 2.0 references",
     "deliverable": "Risk register, hardening plan, policies, incident response checklist, presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can assess a small company's security and convince its management with a prioritised plan.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Assessment",
+      "goal": "Find the company's real risks.",
+      "material": "The brief and its lab network.",
+      "steps": "1) Inventory the assets. 2) Identify and rate the risks in a register. 3) Check the lab network against the course controls.",
+      "result": "A risk register with findings."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Plan and policies",
+      "goal": "Decide what to fix first.",
+      "material": "The risk register.",
+      "steps": "1) Prioritise controls mapped to ISO/IEC 27001 and NIST CSF. 2) Write the key policies. 3) Write the incident response checklist.",
+      "result": "A hardening plan, policies and checklist."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Presentation and review",
+      "goal": "Present the plan as to management.",
+      "material": "The team's deliverables.",
+      "steps": "1) Present the plan to the group as to management. 2) Answer questions from the trainer and the group.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The trainer grades the risk register, the plan and the presentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a hardened configuration or a written deliverable the participant can reuse at work; the final project assembles them into a full assessment.",
+  "rows": [
+   {
+    "name": "Segmented network",
+    "shows": "pfSense zones and least-flow rules",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Hardened servers",
+    "shows": "Checklist, limited admin access, TLS",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Response and recovery",
+    "shows": "Central logs, tested restore, tabletop",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Control map and policy",
+    "shows": "ISO/IEC 27001 and NIST CSF mapping",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Company security assessment",
+    "shows": "Risk register, plan, policies, presentation",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

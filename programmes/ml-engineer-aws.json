@@ -69,7 +69,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants set up the ML platform and turn raw data into checked, reusable features.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "The ML platform",
+      "goal": "Prepare the infrastructure every later lab uses.",
+      "material": "The team's sandbox account.",
+      "steps": "1) Open the SageMaker AI domain and create a least-privilege execution role. 2) Create the S3 layout for raw, prepared and model data. 3) Check GPU quotas and set the budget alert.",
+      "result": "A ready domain, role and bucket layout."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Ingest and prepare",
+      "goal": "Clean and reshape the raw data.",
+      "material": "A raw CSV dataset in S3; Glue DataBrew; Data Wrangler in Canvas.",
+      "steps": "1) Profile the data and fix quality problems in DataBrew. 2) Build a Data Wrangler flow and export Parquet. 3) Read how streaming data would arrive through Kinesis.",
+      "result": "Clean Parquet data and a reusable flow."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Features and bias",
+      "goal": "Store features and check bias before training.",
+      "material": "The prepared data; Feature Store; Clarify.",
+      "steps": "1) Engineer features, handle class imbalance and remove personal data. 2) Create a feature group and ingest the features. 3) Run a Clarify pre-training bias report.",
+      "result": "The validated lab of the phase: a feature group in Feature Store built from raw data, with a Clarify pre-training bias report."
+     }
+    ],
+    "validation": "The trainer queries the feature group and reads the Clarify bias report with the team."
+   }
   },
   {
    "name": "Model Development",
@@ -93,7 +126,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants train, tune, evaluate and explain models the managed way.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Training jobs",
+      "goal": "Train with built-in and own code, cheaply.",
+      "material": "The feature group; SageMaker training; managed MLflow.",
+      "steps": "1) Train a baseline with a built-in algorithm (XGBoost). 2) Train the same model in script mode with own code on managed spot instances. 3) Log both runs in MLflow and read SageMaker Debugger output.",
+      "result": "Two tracked training jobs."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Tune, evaluate, explain",
+      "goal": "Find a better model and show why it predicts.",
+      "material": "The script-mode job; automatic model tuning; Clarify.",
+      "steps": "1) Run an automatic tuning job on the key hyperparameters. 2) Evaluate the best model on the held-out data. 3) Produce a Clarify explainability report.",
+      "result": "The validated lab of the phase: a tuning job whose best model beats the baseline on the evaluation metric, with a Clarify explainability report."
+     }
+    ],
+    "validation": "The trainer compares the best tuning job with the baseline in MLflow and reads the explainability report."
+   }
   },
   {
    "name": "Deployment & MLOps",
@@ -124,7 +181,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants deploy models the right way, automate their lifecycle and watch them in production.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Inference options",
+      "goal": "Choose the endpoint that fits the traffic.",
+      "material": "The tuned model.",
+      "steps": "1) Deploy a real-time endpoint with autoscaling and test it. 2) Deploy a serverless endpoint and run a batch transform; compare latency and cost. 3) Delete every endpoint.",
+      "result": "A comparison of inference options, cleaned up."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Pipelines and the registry",
+      "goal": "Automate training to deployment.",
+      "material": "SageMaker Pipelines; Model Registry; EventBridge.",
+      "steps": "1) Build a pipeline: process, train, evaluate, register. 2) Deploy automatically when a model is approved, through EventBridge. 3) Run the pipeline end to end.",
+      "result": "A pipeline that deploys approved models."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Monitoring and drift",
+      "goal": "Catch problems in production.",
+      "material": "The deployed endpoint; Model Monitor; CloudWatch.",
+      "steps": "1) Capture endpoint data and create a data quality baseline. 2) Schedule Model Monitor and send drifted data. 3) Raise a CloudWatch alarm and check the cost in Cost Explorer.",
+      "result": "The validated lab of the phase: a pipeline that registers a model, deploys it after approval and raises an alert when the input data drifts."
+     }
+    ],
+    "validation": "The trainer approves a model in the registry, watches it deploy, sends drifted data and checks the alert fires."
+   }
   },
   {
    "name": "Security, Generative AI & Exam Preparation",
@@ -155,7 +245,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants run ML workloads in isolation, bring generative AI into production and are ready for MLA-C01.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Isolated, encrypted ML",
+      "goal": "Run training and inference with no internet path.",
+      "material": "A VPC with private subnets and endpoints; KMS keys.",
+      "steps": "1) Configure network isolation and VPC endpoints for S3 and SageMaker. 2) Encrypt data and model artifacts with a KMS key. 3) Run a training job and an endpoint in the VPC and prove there is no internet access.",
+      "result": "The validated lab of the phase: a training job and endpoint running without internet access inside a VPC, with encrypted data and model artifacts."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Generative AI in production",
+      "goal": "Customise and ground a foundation model.",
+      "material": "Amazon Bedrock; a small training set; a document set.",
+      "steps": "1) Run a small fine-tuning job and call the custom model on demand. 2) Build a Knowledge Base over the documents. 3) Wire both into an Agent with one action.",
+      "result": "A custom model and a grounded agent."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "MLA-C01 practice",
+      "goal": "Check readiness for the exam.",
+      "material": "A timed practice exam.",
+      "steps": "1) Sit the practice exam under exam conditions. 2) Review every wrong answer with the trainer. 3) List the weak domains to revise.",
+      "result": "A practice score and a revision list."
+     }
+    ],
+    "validation": "The trainer checks the jobs run with no internet access and encrypted artifacts, and reviews the practice exam score."
+   }
   },
   {
    "name": "Final Project",
@@ -191,9 +314,76 @@
     "brief": "A SageMaker pipeline from data preparation to the Model Registry, automated deployment to an endpoint, drift alerts in production, and a feature backed by Amazon Bedrock.",
     "stack": "AWS: SageMaker AI (Studio, Pipelines, Model Registry, Model Monitor, Clarify, Feature Store), Glue, S3, CloudWatch, Amazon Bedrock",
     "deliverable": "Pipeline code, architecture diagram, monitoring dashboard, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build and run a production ML system and explain it to a head of data.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Build the pipeline",
+      "goal": "Carry the use case from data to the registry.",
+      "material": "The brief and its dataset.",
+      "steps": "1) Read the brief. 2) Build the pipeline from data preparation to the Model Registry.",
+      "result": "A pipeline that registers a model."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Deploy and monitor",
+      "goal": "Put the model in production and watch it.",
+      "material": "The pipeline from 5.1.",
+      "steps": "1) Automate deployment on approval. 2) Add drift alerts and a Bedrock-backed feature. 3) Draw the architecture.",
+      "result": "A deployed, monitored system and its diagram."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the system as to a sponsor and clean up.",
+      "material": "The team's deliverables.",
+      "steps": "1) Run the pipeline live and trigger a drift alert. 2) Delete the endpoints, vector stores and other billed resources. 3) Answer questions from the trainer and the group.",
+      "result": "A completed demo, an empty account and feedback."
+     }
+    ],
+    "validation": "The trainer runs the pipeline live, triggers a drift alert and checks the account is empty afterwards."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "One model is carried through every lab, so each phase adds a production capability to it; the final project rebuilds the whole system for a new use case.",
+  "rows": [
+   {
+    "name": "Feature group",
+    "shows": "Prepared data, features and bias report",
+    "phase": "1",
+    "build": "1.1-1.3"
+   },
+   {
+    "name": "Tuned model",
+    "shows": "Tracked training, tuning, explainability",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "MLOps pipeline",
+    "shows": "Registry, approval deployment, drift alerts",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Secure ML and GenAI",
+    "shows": "Isolated jobs, fine-tuned model, grounded agent",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Production ML system",
+    "shows": "Built, deployed, monitored and demonstrated",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

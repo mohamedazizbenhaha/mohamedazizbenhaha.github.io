@@ -69,7 +69,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants operate a RHEL 10 server quickly: accounts, permissions, services, logs, networking and SSH.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Essentials sprint",
+      "goal": "Bring everyone to the same level fast.",
+      "material": "The RHEL 10 machines; a sheet of 15 short tasks on files, links, users and permissions.",
+      "steps": "1) Complete the tasks without notes, using man pages only. 2) Create users with password ageing and a shared SGID directory. 3) Compare answers and fix the gaps.",
+      "result": "The sheet done and a list of topics to review."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Operate the system",
+      "goal": "Control processes, services, logs and time.",
+      "material": "A machine with a planted runaway process.",
+      "steps": "1) Find and stop the runaway process; renice another. 2) Select a tuned profile. 3) Enable a service at boot and make the journal persistent. 4) Synchronise time with chrony.",
+      "result": "A system under control after a reboot."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Network and SSH against the clock",
+      "goal": "Configure networking and secure access in a set time.",
+      "material": "Both machines; an IPv4 and IPv6 addressing plan.",
+      "steps": "1) Set static addresses, hostname and resolution with nmcli. 2) Set up key-based SSH and disable password login. 3) Copy files with scp and sftp.",
+      "result": "The validated lab of the phase: the full server built in the set time."
+     }
+    ],
+    "validation": "The trainer checks the timed build against its task list and tries a password SSH login, which must fail."
+   }
   },
   {
    "name": "Software, Automation & Firewall",
@@ -107,7 +140,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants install software, schedule scripted jobs and open services through the firewall.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Archive script on a timer",
+      "goal": "Write and schedule the kind of script the exam asks for.",
+      "material": "A local repository and Flatpak remote prepared by the trainer.",
+      "steps": "1) Install a package from the local repository and an application from Flatpak. 2) Write a script that takes a directory as argument, checks it and archives it with tar and compression. 3) Schedule it with a systemd timer; add a one-off at job and a cron entry.",
+      "result": "An archive created on schedule and visible in the journal."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Open a service",
+      "goal": "Allow exactly one service through firewalld.",
+      "material": "The machine with httpd installed.",
+      "steps": "1) Check the active zone and its services. 2) Add http permanently and reload. 3) Test from the second machine and remove a service that should not be open.",
+      "result": "The validated lab of the phase: the archive timer and a service reachable through the firewall."
+     }
+    ],
+    "validation": "The trainer triggers the timer, checks the archive, and reaches the service from the second machine."
+   }
   },
   {
    "name": "Security & Storage",
@@ -145,7 +202,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants fix SELinux denials, build and extend storage, automount NFS and solve permission problems.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "SELinux troubleshooting",
+      "goal": "Fix denials with the right tool.",
+      "material": "Four SELinux faults prepared by the trainer (file context, boolean, port label, wrong mode).",
+      "steps": "1) Read each denial in the audit log. 2) Fix it with restorecon, semanage or setsebool. 3) Serve a site on a custom port with SELinux enforcing.",
+      "result": "Four faults fixed, none by disabling SELinux."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Storage from raw disks",
+      "goal": "Partition, format, mount and extend.",
+      "material": "Two spare virtual disks.",
+      "steps": "1) Create GPT partitions, an LVM volume group and a logical volume with XFS. 2) Add swap and a VFAT partition, all mounted by UUID. 3) Extend the logical volume while mounted.",
+      "result": "Storage that survives a reboot and an extended volume."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "NFS homes and ACLs",
+      "goal": "Mount on demand and grant exact access.",
+      "material": "An NFS server on the second machine.",
+      "steps": "1) Configure autofs for home directories from NFS. 2) Diagnose a permission problem on a shared file. 3) Grant one extra user access with an ACL and a default ACL.",
+      "result": "The validated lab of the phase: extended volume, automounted homes and the custom-port site with SELinux enforcing."
+     }
+    ],
+    "validation": "The trainer checks SELinux is enforcing, the volume size, a network user's home and the ACL on the shared file."
+   }
   },
   {
    "name": "Boot, Containers & Mock Exams",
@@ -183,7 +273,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants recover a system that does not boot, run containers as services and pass a mock exam in time.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Boot recovery and containers",
+      "goal": "Bring a server back and run a container at boot.",
+      "material": "Machines with a lost root password; Podman.",
+      "steps": "1) Reset the root password from the boot menu and relabel. 2) Change the default target and a kernel argument. 3) Run a rootless container as a Quadlet systemd service and check it after a reboot.",
+      "result": "A recovered machine and a container service at boot."
+     },
+     {
+      "id": "4.2",
+      "type": "Workshop",
+      "title": "Mock exam 1",
+      "goal": "Find the weak points under exam conditions.",
+      "material": "A timed EX200-style task list on fresh machines.",
+      "steps": "1) Complete the tasks in the time limit. 2) Reboot and self-check. 3) Debrief each failed task.",
+      "result": "A score and a list of topics to rework."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Mock exam 2",
+      "goal": "Confirm progress on a new task set.",
+      "material": "A second, different timed task list.",
+      "steps": "1) Complete the tasks in the time limit. 2) Compare with the first score. 3) Agree a final revision plan.",
+      "result": "The validated lab of the phase: a mock exam passed within the time limit."
+     }
+    ],
+    "validation": "The trainer grades both mock exams against the official objectives."
+   }
   },
   {
    "name": "Final Project",
@@ -219,9 +342,76 @@
     "brief": "A bare RHEL 10 virtual machine turned into a working server from a written task list covering the RHCSA objectives, with every task still correct after a reboot.",
     "stack": "RHEL 10, Bash, systemd, NetworkManager, dnf, SELinux, LVM, XFS, NFS, autofs, firewalld",
     "deliverable": "Configured server, self-check notes, graded task list"
+   },
+   "labs": {
+    "goal": "Participants prove they can build a server from an exam-style task list that stays correct after a reboot.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Work the task list",
+      "goal": "Build a full server from bare.",
+      "material": "A bare RHEL 10 machine and the written task list.",
+      "steps": "1) Configure networking and users. 2) Build storage and NFS mounts. 3) Configure SELinux, firewall and scheduling.",
+      "result": "All tasks attempted."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Verify and document",
+      "goal": "Check your own work before the grader does.",
+      "material": "The server from 5.1.",
+      "steps": "1) Reboot and check every task. 2) Fix what failed. 3) Note the choices made.",
+      "result": "Self-check notes."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Grading and exam plan",
+      "goal": "Know exactly what to revise before the exam.",
+      "material": "The graded task list.",
+      "steps": "1) Review each failed task with the trainer. 2) Write a personal plan for the exam.",
+      "result": "A graded task list and an exam plan."
+     }
+    ],
+    "validation": "The trainer grades the server against the task list."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a working configuration and a note of the commands used; together they cover every RHCSA objective.",
+  "rows": [
+   {
+    "name": "Core server",
+    "shows": "Accounts, services, persistent journal, static network, key-only SSH",
+    "phase": "1",
+    "build": "1.1-1.3"
+   },
+   {
+    "name": "Scheduled archive script",
+    "shows": "Script with arguments on a systemd timer, firewall rule",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Secure storage",
+    "shows": "SELinux fixes, LVM extended online, NFS automount, ACLs",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Recovery and containers",
+    "shows": "Root password reset, Podman service at boot",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "RHCSA-style server build",
+    "shows": "Full task list on a bare machine, graded",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

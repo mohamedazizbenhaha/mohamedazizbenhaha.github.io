@@ -68,7 +68,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants gèrent leurs sources dans Zotero, résument des articles et utilisent les sources honnêtement.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Une bibliothèque Zotero",
+      "goal": "Construire une bibliothèque et citer à partir d’elle.",
+      "material": "Zotero 7 et son extension de traitement de texte ; cinq articles sur le sujet du participant.",
+      "steps": "1) Installer Zotero et l’extension et importer cinq articles par DOI. 2) Les organiser par collections et étiquettes et corriger les métadonnées erronées. 3) Insérer citations et bibliographie dans un document et changer de style.",
+      "result": "Une bibliothèque propre et un document aux citations générées."
+     },
+     {
+      "id": "1.2",
+      "type": "Atelier",
+      "title": "Résumer honnêtement",
+      "goal": "Lire un article vite et le résumer sans plagiat.",
+      "material": "Un article de la bibliothèque ; des exemples de paraphrases acceptables et inacceptables.",
+      "steps": "1) Lire l’article en plusieurs passes : résumé, figures, conclusion, puis méthode. 2) Juger les exemples de paraphrase en groupe. 3) Rédiger un résumé d’une page avec citations et l’échanger pour un retour entre pairs.",
+      "result": "L’exercice validé de la phase : un résumé d’une page d’un article avec des citations correctement générées."
+     }
+    ],
+    "validation": "Le formateur vérifie les citations du résumé par rapport à la bibliothèque Zotero et au style choisi."
+   }
   },
   {
    "name": "Écriture et figures",
@@ -99,7 +123,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants écrivent un texte clair, précis et concis et conçoivent des figures qui portent chacune un seul message.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Atelier",
+      "title": "Réécrire pour la clarté",
+      "goal": "Appliquer les règles d’écriture à un vrai texte.",
+      "material": "Des paragraphes faibles tirés de textes techniques, ou le brouillon du participant.",
+      "steps": "1) Supprimer les longueurs et les mots vagues. 2) Choisir voix active ou passive à dessein, phrase par phrase. 3) Réécrire un paragraphe et comparer les versions avec un pair.",
+      "result": "Un paragraphe réécrit pour la clarté."
+     },
+     {
+      "id": "2.2",
+      "type": "Atelier",
+      "title": "Refaire une figure",
+      "goal": "Faire dire une seule chose à une figure.",
+      "material": "Un graphique encombré et ses données ; un tableur ou Python avec Matplotlib.",
+      "steps": "1) Énoncer le message unique que la figure doit porter. 2) La reconstruire : type de graphique, libellés, couleur, sans encombrement. 3) Rédiger une légende qui se suffit à elle-même.",
+      "result": "L’exercice validé de la phase : un paragraphe réécrit pour la clarté et une figure refaite à partir d’un original encombré."
+     }
+    ],
+    "validation": "Le formateur compare paragraphe et figure d’origine et réécrits et demande ce que chaque changement a corrigé."
+   }
   },
   {
    "name": "Projet final",
@@ -128,9 +176,61 @@
     "brief": "Une courte section d’article ou de rapport avec des citations gérées dans Zotero et une figure, relue par un pair puis révisée.",
     "stack": "Zotero 7 et son module pour traitement de texte, un traitement de texte, un tableur ou Python (Matplotlib)",
     "deliverable": "Section révisée, notes de relecture"
+   },
+   "labs": {
+    "goal": "Chaque participant prouve qu’il sait rédiger une section citée et illustrée et l’améliorer par la relecture entre pairs.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Projet",
+      "title": "Rédiger la section",
+      "goal": "Rédiger une courte section d’article ou de rapport.",
+      "material": "La bibliothèque Zotero du participant et les exercices du cours.",
+      "steps": "1) Rédiger la section avec des citations Zotero. 2) Ajouter une figure avec sa légende.",
+      "result": "Une section en brouillon."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Relecture et révision",
+      "goal": "Donner et exploiter des retours utiles.",
+      "material": "La section d’un pair et une grille de relecture.",
+      "steps": "1) Relire la section d’un pair avec la grille. 2) Réviser sa propre section à partir des retours reçus.",
+      "result": "Une section révisée et des notes de relecture."
+     }
+    ],
+    "validation": "Le formateur lit la section révisée et les notes de relecture."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque exercice produit un vrai texte sur le sujet du participant ; la section finale les réunit.",
+  "rows": [
+   {
+    "name": "Bibliothèque de références",
+    "shows": "Bibliothèque Zotero et citations générées",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Résumé d’article",
+    "shows": "Résumé d’une page, paraphrase honnête",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Paragraphe et figure refaits",
+    "shows": "Règles de clarté et figure à message unique",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Section d’article",
+    "shows": "Citée, illustrée, relue et révisée",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

@@ -103,7 +103,49 @@
     }
    ],
    "math": "Algèbre linéaire (vecteurs, matrices, équation normale) · Analyse (dérivées, dérivation en chaîne, gradient) · Statistiques (maximum de vraisemblance, entropie croisée, biais et variance) · Théorie de l’information (entropie, gain d’information) · Optimisation (convexité, descente de gradient, pénalités L1 et L2, optimisation sous contraintes pour la marge des SVM, noyaux)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent, évaluent et règlent honnêtement des modèles supervisés et tracent chaque expérience.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "La régression linéaire de trois façons",
+      "goal": "Relier les mathématiques au code.",
+      "material": "Un jeu de données de prix immobiliers ; NumPy et scikit-learn.",
+      "steps": "1) Découper les données sans fuite et ajuster par l’équation normale en NumPy. 2) Implémenter la descente de gradient et tracer la perte, puis ajouter ridge et lasso. 3) Comparer avec scikit-learn et vérifier que les coefficients concordent.",
+      "result": "Trois modèles concordants et une courbe de perte."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Classification et bonne métrique",
+      "goal": "Entraîner des classifieurs et les juger avec la métrique qui compte.",
+      "material": "Un jeu de données de churn déséquilibré.",
+      "steps": "1) Entraîner une régression logistique et lire la perte d’entropie croisée. 2) Calculer précision, rappel et ROC, et choisir un seuil selon le coût métier. 3) Expliquer pourquoi l’exactitude trompe ici.",
+      "result": "Un classifieur avec un seuil justifié."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Arbres, ensembles et SVM",
+      "goal": "Comparer des familles de modèles sur le même problème.",
+      "material": "Le jeu de données de churn.",
+      "steps": "1) Faire pousser un arbre de décision, lire ses découpages et limiter le surapprentissage. 2) Entraîner une forêt aléatoire et un modèle de gradient boosting. 3) Entraîner un SVM avec deux noyaux et comparer tous les modèles par validation croisée.",
+      "result": "Un tableau comparatif des familles de modèles."
+     },
+     {
+      "id": "1.4",
+      "type": "TP",
+      "title": "Pipeline, réglage et traçabilité",
+      "goal": "Construire un modèle comme une équipe le maintiendrait.",
+      "material": "Les pipelines scikit-learn ; MLflow.",
+      "steps": "1) Réunir encodage, mise à l’échelle et modèle dans un pipeline. 2) Le régler par recherche aléatoire et bayésienne dans la validation croisée. 3) Tracer chaque exécution dans MLflow et évaluer le meilleur une seule fois sur le jeu de test.",
+      "result": "Le TP validé de la phase : un pipeline réglé qui bat deux références sur le jeu de test, toutes les exécutions dans MLflow."
+     }
+    ],
+    "validation": "Le formateur vérifie que le jeu de test est resté intact jusqu’à la fin et compare les exécutions MLflow aux scores annoncés."
+   }
   },
   {
    "name": "Apprentissage non supervisé",
@@ -155,7 +197,40 @@
     }
    ],
    "math": "Probabilités (gaussienne multivariée, espérance-maximisation) · Algèbre linéaire (matrice de covariance, décomposition en valeurs propres) · Distances et mesures de similarité",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants trouvent une structure dans des données non étiquetées et justifient leurs choix.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Méthodes de clustering comparées",
+      "goal": "Voir comment chaque algorithme définit un cluster.",
+      "material": "Des jeux synthétiques de formes différentes et un jeu de clients.",
+      "steps": "1) Lancer un clustering hiérarchique et lire le dendrogramme. 2) Lancer DBSCAN et K-Means sur chaque forme et comparer. 3) Ajuster un mélange gaussien par EM et lire les affectations souples.",
+      "result": "Une comparaison visuelle des méthodes de clustering."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Segmentation de clients",
+      "goal": "Segmenter des clients et montrer le résultat.",
+      "material": "Le jeu de clients.",
+      "steps": "1) Réduire les dimensions par ACP et lire la variance expliquée. 2) Choisir le nombre de clusters avec le coude, la silhouette et le BIC. 3) Tracer les segments après ACP et UMAP et décrire chacun.",
+      "result": "Le TP validé de la phase : une segmentation K-Means et mélange gaussien avec un nombre de clusters justifié."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Anomalies et recommandations",
+      "goal": "Repérer les valeurs aberrantes et suggérer des produits.",
+      "material": "Un jeu de transactions.",
+      "steps": "1) Signaler les transactions inhabituelles avec une isolation forest. 2) Extraire des règles d’association et lire support, confiance et lift. 3) Construire un recommandeur simple par filtrage collaboratif.",
+      "result": "Une liste d’anomalies et un recommandeur."
+     }
+    ],
+    "validation": "Le formateur demande les éléments justifiant le nombre de clusters choisi et une lecture métier de chaque segment."
+   }
   },
   {
    "name": "Deep learning",
@@ -200,7 +275,49 @@
     }
    ],
    "math": "Analyse (dérivation en chaîne sur les graphes de calcul) · Algèbre linéaire (produits matriciels, convolution) · Optimisation (descente de gradient stochastique, Adam) · Probabilités (softmax, entropie croisée)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants comprennent les réseaux de neurones de l’intérieur et entraînent des modèles modernes avec PyTorch.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Un réseau à partir de zéro",
+      "goal": "Voir chaque étape d’une propagation avant et arrière.",
+      "material": "NumPy ; un petit jeu de chiffres manuscrits.",
+      "steps": "1) Implémenter la propagation avant d’un perceptron à deux couches. 2) Dériver et coder la rétropropagation et vérifier les gradients numériquement. 3) L’entraîner et observer la disparition du gradient avec un réseau sigmoïde profond.",
+      "result": "Un réseau NumPy fonctionnel aux gradients vérifiés."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Entraîner avec PyTorch",
+      "goal": "Passer à un framework et entraîner correctement.",
+      "material": "PyTorch sur Colab ou le serveur GPU.",
+      "steps": "1) Réécrire le réseau avec tenseurs et autograd. 2) Écrire une boucle d’entraînement avec SGD et Adam, dropout et arrêt anticipé. 3) Sauvegarder et recharger des checkpoints.",
+      "result": "Une boucle d’entraînement PyTorch avec checkpoints."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Transfer learning pour les images",
+      "goal": "Affiner un CNN pré-entraîné sur une nouvelle tâche.",
+      "material": "Un petit jeu d’images de quelques classes ; un CNN pré-entraîné.",
+      "steps": "1) Entraîner un petit CNN à partir de zéro comme référence. 2) Affiner le modèle pré-entraîné, d’abord la tête, puis davantage de couches. 3) Comparer courbes et exactitude et examiner les images mal classées.",
+      "result": "Le TP validé de la phase : un classifieur d’images affiné avec courbes et checkpoints."
+     },
+     {
+      "id": "3.4",
+      "type": "TP",
+      "title": "Séquences et attention",
+      "goal": "Modéliser des séquences et voir l’attention à l’œuvre.",
+      "material": "Un court jeu de textes ou de séries temporelles.",
+      "steps": "1) Entraîner un LSTM sur la tâche de séquence. 2) Implémenter l’attention par produit scalaire normalisé en quelques lignes. 3) Construire un petit bloc Transformer et visualiser ses poids d’attention.",
+      "result": "Une référence LSTM et une visualisation de l’attention."
+     }
+    ],
+    "validation": "Le formateur recharge le checkpoint, évalue le classifieur sur des images réservées et lit les courbes d’entraînement."
+   }
   },
   {
    "name": "IA responsable",
@@ -224,7 +341,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants expliquent les prédictions, mesurent l’équité et documentent un modèle pour la gouvernance.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Expliquer le modèle",
+      "goal": "Montrer pourquoi le modèle prédit ce qu’il prédit.",
+      "material": "Le pipeline réglé de la phase 1 ; SHAP et LIME.",
+      "steps": "1) Calculer l’importance globale des variables et les graphiques de synthèse SHAP. 2) Expliquer trois prédictions individuelles avec SHAP et LIME. 3) Noter où les deux méthodes divergent.",
+      "result": "Des explications globales et locales."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Équité et fiche modèle",
+      "goal": "Mesurer les biais et documenter le modèle.",
+      "material": "Le même modèle avec un attribut sensible ; un modèle de fiche modèle.",
+      "steps": "1) Calculer les métriques d’équité entre groupes. 2) Essayer une mesure d’atténuation et mesurer son coût en exactitude. 3) Rédiger la fiche modèle avec usage prévu, limites et niveau de risque selon l’AI Act.",
+      "result": "Le TP validé de la phase : explication SHAP et rapport d’équité résumés dans une fiche modèle."
+     }
+    ],
+    "validation": "Le formateur examine la fiche modèle au regard de la liste de contrôle AI Act utilisée dans le cours."
+   }
   },
   {
    "name": "Apprentissage par renforcement",
@@ -270,7 +411,31 @@
     }
    ],
    "math": "Probabilités (processus de décision markoviens, espérances) · Programmation dynamique (équations de Bellman) · Analyse (théorème du gradient de politique, astuce de la log-dérivée)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de ce module optionnel, les participants résolvent des problèmes de décision par la planification et par l’apprentissage à partir de l’expérience.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "TP",
+      "title": "Planifier dans un monde connu",
+      "goal": "Résoudre un MDP quand les règles sont connues.",
+      "material": "Un environnement grille dans Gymnasium.",
+      "steps": "1) Écrire le MDP : états, actions, récompenses. 2) Le résoudre par itération de la valeur et de la politique. 3) Visualiser la fonction de valeur et la politique.",
+      "result": "Une politique optimale trouvée par programmation dynamique."
+     },
+     {
+      "id": "5.2",
+      "type": "TP",
+      "title": "Apprendre par l’expérience",
+      "goal": "Entraîner des agents qui découvrent les règles eux-mêmes.",
+      "material": "Des environnements Gymnasium ; PyTorch.",
+      "steps": "1) Entraîner des agents Q-learning et SARSA et comparer leur comportement. 2) Entraîner un DQN avec replay d’expérience et réseau cible. 3) Essayer une méthode de gradient de politique et comparer toutes les courbes d’apprentissage.",
+      "result": "Le TP validé de la phase : agents Q-learning et DQN avec courbes d’apprentissage comparées."
+     }
+    ],
+    "validation": "Le formateur compare les courbes d’apprentissage Q-learning et DQN et lance l’agent entraîné."
+   }
   },
   {
    "name": "Projet final",
@@ -313,9 +478,91 @@
     "brief": "Un problème de machine learning mené de la formulation et de l’exploration à un pipeline de variables, une comparaison de modèles classiques avec un modèle de deep learning, un rapport d’explicabilité et une model card, chaque expérience étant suivie.",
     "stack": "Python, pandas, scikit-learn, XGBoost ou LightGBM, PyTorch, MLflow, SHAP, JupyterLab",
     "deliverable": "Dépôt avec notebooks et code du pipeline, exécutions MLflow, rapport d’explicabilité, model card, présentation"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent mener un problème de machine learning du cadrage à l’explication et le présenter honnêtement.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Projet",
+      "title": "Cadrer et explorer",
+      "goal": "Démarrer le projet sur des bases solides.",
+      "material": "Un jeu de données et un cahier des charges fournis.",
+      "steps": "1) Cadrer le problème et choisir la métrique. 2) Explorer les données. 3) Choisir la stratégie de découpage.",
+      "result": "Une note de cadrage et un notebook d’exploration."
+     },
+     {
+      "id": "6.2",
+      "type": "Projet",
+      "title": "Modèles et expériences",
+      "goal": "Comparer équitablement modèles classiques et profonds.",
+      "material": "Le problème cadré du 6.1.",
+      "steps": "1) Construire le pipeline de variables. 2) Comparer des modèles classiques avec un modèle de deep learning. 3) Tout tracer dans MLflow.",
+      "result": "Une comparaison de modèles tracée."
+     },
+     {
+      "id": "6.3",
+      "type": "Projet",
+      "title": "Expliquer et documenter",
+      "goal": "Rendre le résultat digne de confiance.",
+      "material": "Le meilleur modèle du 6.2.",
+      "steps": "1) Rédiger le rapport d’explicabilité. 2) Rédiger la fiche modèle. 3) Rédiger un court rapport technique.",
+      "result": "Rapport d’explicabilité, fiche modèle et rapport technique."
+     },
+     {
+      "id": "6.4",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Présenter les résultats et leurs limites comme à une équipe produit. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur évalue le dépôt, les exécutions MLflow, la fiche modèle et la présentation des résultats et limites."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un notebook ou un modèle dans le dépôt du participant ; le projet final applique toute la méthode à un nouveau problème.",
+  "rows": [
+   {
+    "name": "Pipeline supervisé",
+    "shows": "Modèles depuis les maths, réglage, traçabilité MLflow",
+    "phase": "1",
+    "build": "1.1-1.4"
+   },
+   {
+    "name": "Segmentation de clients",
+    "shows": "Clustering, ACP et UMAP, segments justifiés",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Réseaux de neurones",
+    "shows": "Réseau NumPy, entraînement PyTorch, CNN affiné",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Rapport d’IA responsable",
+    "shows": "SHAP, métriques d’équité, fiche modèle",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Agents RL (optionnel)",
+    "shows": "Programmation dynamique, Q-learning, DQN",
+    "phase": "5",
+    "build": "5.1-5.2"
+   },
+   {
+    "name": "Projet ML de bout en bout",
+    "shows": "Du cadrage à la fiche modèle sur un nouveau jeu",
+    "phase": "6",
+    "build": "6.1-6.4"
+   }
+  ]
+ },
  "notes": []
 }

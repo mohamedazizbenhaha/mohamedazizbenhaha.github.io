@@ -61,7 +61,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants planifient l’adressage d’une application et expliquent chaque étape d’une requête web.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Plan d’adressage d’une application trois niveaux",
+      "goal": "Transformer les règles CIDR en plan réel.",
+      "material": "Un cahier des charges pour des niveaux web, application et base sur deux zones de disponibilité ; un calculateur de sous-réseaux pour vérification uniquement.",
+      "steps": "1) Découper un /16 en sous-réseaux publics et privés par niveau et par zone, à la main. 2) Vérifier les tailles au regard du nombre d’hôtes et prévoir la croissance. 3) Comparer avec le plan d’un collègue et résoudre les chevauchements.",
+      "result": "Un tableau de plan d’adressage."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Tracer une requête",
+      "goal": "Voir DNS, TLS et HTTP en action.",
+      "material": "La stack web conteneurisée ; dig, openssl et curl.",
+      "steps": "1) Résoudre le nom du site avec dig et suivre la délégation. 2) Inspecter la poignée de main TLS et la chaîne de certificats avec openssl s_client. 3) Envoyer des requêtes avec curl -v et lire en-têtes, codes de statut et redirections.",
+      "result": "L’exercice validé de la phase : une trace annotée, de la résolution DNS à la réponse HTTP."
+     }
+    ],
+    "validation": "Le formateur vérifie l’absence de chevauchement dans le plan d’adressage et demande à chaque participant de raconter sa requête tracée."
+   }
   },
   {
    "name": "Routage, trafic et dépannage",
@@ -92,7 +116,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants suivent le trafic à travers routeurs, NAT, pare-feu et répartiteurs de charge et le dépannent couche par couche.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Bordures et répartition de charge",
+      "goal": "Observer NAT, filtrage et répartition sur du vrai trafic.",
+      "material": "La stack avec HAProxy devant deux conteneurs web.",
+      "steps": "1) Cartographier les routes et le NAT entre les réseaux de conteneurs. 2) Bloquer puis autoriser un port et observer le résultat. 3) Basculer HAProxy entre répartition de couche 4 et de couche 7 et voir les requêtes se répartir ; relier chaque élément à son équivalent cloud.",
+      "result": "Un schéma du chemin avec ses équivalents cloud."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Dépannage couche par couche",
+      "goal": "Trouver une panne avec une méthode, pas au hasard.",
+      "material": "La stack avec un backend cassé derrière le répartiteur.",
+      "steps": "1) Vérifier chaque couche avec ip, ss, dig, curl et traceroute. 2) Capturer le trafic avec tcpdump sur le répartiteur. 3) Trouver la cause dans la capture et la corriger.",
+      "result": "L’exercice validé de la phase : une capture qui montre pourquoi la requête échoue."
+     }
+    ],
+    "validation": "Le formateur examine la capture de paquets et l’explication de la panne par le participant."
+   }
   },
   {
    "name": "Projet final",
@@ -121,9 +169,67 @@
     "brief": "Un déploiement web multiniveau qui ne répond plus : les participants suivent le chemin du client à la base de données, trouvent les pannes DNS, TLS, de répartiteur de charge et de pare-feu injectées, et rétablissent le service.",
     "stack": "Linux, Docker, CoreDNS, HAProxy, Nginx, OpenSSL, ip, ss, dig, curl, traceroute, tcpdump",
     "deliverable": "Déploiement fonctionnel, notes d’incident avec la cause de chaque panne"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent sauver un déploiement cassé et expliquer les causes.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Projet",
+      "title": "Diagnostiquer",
+      "goal": "Localiser chaque panne injectée.",
+      "material": "Le rapport d’incident et le déploiement cassé.",
+      "steps": "1) Cartographier le déploiement. 2) Tester couche par couche du client à la base. 3) Lister chaque panne avec ses preuves.",
+      "result": "Une liste de pannes avec preuves."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Corriger et débriefer",
+      "goal": "Rétablir le service et expliquer les causes.",
+      "material": "La liste de pannes du 3.1.",
+      "steps": "1) Corriger les pannes DNS, TLS, répartiteur et pare-feu. 2) Rédiger les notes d’incident. 3) Présenter les causes au groupe.",
+      "result": "Un déploiement fonctionnel et des notes d’incident."
+     }
+    ],
+    "validation": "Le formateur vérifie que le service fonctionne de nouveau et évalue les notes d’incident."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque exercice laisse un document réutilisable au travail ; le projet final met la méthode à l’épreuve.",
+  "rows": [
+   {
+    "name": "Plan d’adressage",
+    "shows": "Sous-réseaux publics et privés pour trois niveaux sur deux zones",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Trace de requête annotée",
+    "shows": "DNS, TLS et HTTP pas à pas",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Schéma du chemin du trafic",
+    "shows": "NAT, pare-feu, répartiteur et équivalents cloud",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Capture de dépannage",
+    "shows": "Panne trouvée avec tcpdump et une méthode par couches",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Notes d’incident",
+    "shows": "Causes d’un déploiement sauvé",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

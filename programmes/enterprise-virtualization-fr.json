@@ -68,7 +68,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants comprennent le fonctionnement d’un hyperviseur et disposent d’un nœud Proxmox VE avec son réseau et son stockage.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "KVM à la main",
+      "goal": "Voir ce que fait un hyperviseur avant d’utiliser une plateforme.",
+      "material": "La VM hôte KVM sur le serveur de TP de l’équipe ; une image cloud Linux.",
+      "steps": "1) Vérifier le support de la virtualisation et installer libvirt. 2) Créer une VM avec virt-install et la gérer avec virsh : démarrage, arrêt, console, snapshot. 3) Voir la même VM dans Cockpit et lire sa définition XML.",
+      "result": "Une VM créée et pilotée sans interface graphique, et une note sur les couches KVM, QEMU et libvirt."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Nœud Proxmox VE et réseau",
+      "goal": "Installer la plateforme et la raccorder correctement au réseau.",
+      "material": "La première VM nœud Proxmox VE ; un plan de VLAN.",
+      "steps": "1) Installer Proxmox VE et configurer dépôts et mises à jour. 2) Créer un bond, un bridge compatible VLAN et une zone SDN. 3) Gérer le nœud depuis l’interface web et avec pvesh et qm.",
+      "result": "Un nœud au réseau redondant et compatible VLAN."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Stockage local et partagé",
+      "goal": "Choisir le bon stockage pour chaque besoin.",
+      "material": "Des disques virtuels libres sur le nœud ; un serveur NFS et une cible iSCSI fournis dans le TP.",
+      "steps": "1) Créer un LVM-thin et un miroir ZFS et comparer snapshots et espace. 2) Ajouter le partage NFS et la cible iSCSI. 3) Placer un disque de VM sur chacun et mesurer avec un benchmark simple.",
+      "result": "Le TP validé de la phase : un nœud avec bridge VLAN, stockage ZFS et partage NFS, plus un tableau comparatif."
+     }
+    ],
+    "validation": "Le formateur crée une VM de test sur le nœud du participant, sur un VLAN étiqueté et sur chaque stockage, depuis l’interface web et la CLI."
+   }
   },
   {
    "name": "Machines virtuelles et conteneurs",
@@ -92,7 +125,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants créent VM et conteneurs efficacement à partir de modèles et automatisent la plateforme.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "VM Linux et Windows, modèles",
+      "goal": "Construire des images réutilisables.",
+      "material": "Une image cloud Linux, une ISO d’évaluation Windows et l’ISO des pilotes VirtIO.",
+      "steps": "1) Installer Windows avec les pilotes VirtIO disque et réseau et l’agent invité. 2) Transformer l’image cloud Linux en modèle cloud-init. 3) Faire des clones liés et complets, prendre et restaurer un snapshot.",
+      "result": "Une VM Windows avec VirtIO et un modèle cloud-init."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Conteneurs et automatisation",
+      "goal": "Exécuter des conteneurs LXC et piloter la plateforme par API.",
+      "material": "Un modèle LXC ; un jeton d’API ; Ansible avec les modules Proxmox de community.general.",
+      "steps": "1) Créer un conteneur LXC non privilégié et le comparer à une VM. 2) Interroger et créer des ressources avec pvesh et l’API REST. 3) Écrire un playbook Ansible qui clone le modèle en trois VM avec leurs paramètres cloud-init.",
+      "result": "Le TP validé de la phase : trois VM configurées créées par un playbook."
+     }
+    ],
+    "validation": "Le formateur lance le playbook du participant sur un nœud propre et vérifie que les trois VM démarrent configurées."
+   }
   },
   {
    "name": "Cluster, exploitation et migration",
@@ -130,7 +187,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants exploitent un cluster haute disponibilité, le sécurisent et le sauvegardent, et y migrent des charges.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Cluster, Ceph et HA",
+      "goal": "Survivre à la panne d’un nœud.",
+      "material": "Trois nœuds Proxmox VE avec des disques libres.",
+      "steps": "1) Créer le cluster et vérifier le quorum ; ajouter un QDevice. 2) Déployer Ceph avec moniteurs et OSD sur les trois nœuds et créer un pool. 3) Migrer une VM à chaud, puis la rendre hautement disponible et éteindre son nœud.",
+      "result": "Une VM sur Ceph qui redémarre sur un autre nœud."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Accès, pare-feu et sauvegarde",
+      "goal": "Exploiter le cluster en sécurité.",
+      "material": "Une VM Proxmox Backup Server ; un annuaire LDAP fourni dans le TP.",
+      "steps": "1) Connecter le domaine LDAP et donner à un groupe un rôle limité sur un pool. 2) Activer le pare-feu du cluster avec des règles par VM. 3) Planifier des sauvegardes vers Proxmox Backup Server, puis restaurer une VM et un fichier isolé.",
+      "result": "Des accès par rôle, des règles de pare-feu et une restauration testée."
+     },
+     {
+      "id": "3.3",
+      "type": "Atelier",
+      "title": "Migration et choix de plateforme",
+      "goal": "Faire entrer des charges et argumenter un choix de plateforme.",
+      "material": "Une VM hyperviseur source avec des charges de test ; un fichier OVA.",
+      "steps": "1) Importer une VM avec l’assistant d’import ESXi et une autre depuis une OVA. 2) Convertir un disque avec virt-v2v. 3) En groupes, comparer Proxmox VE, oVirt et OpenShift Virtualization pour un profil d’entreprise donné.",
+      "result": "Le TP validé de la phase : des VM migrées et une recommandation de plateforme d’une page."
+     }
+    ],
+    "validation": "Le formateur éteint un nœud et vérifie que la VM HA redémarre ailleurs, puis demande une restauration depuis Proxmox Backup Server."
+   }
   },
   {
    "name": "Projet final",
@@ -166,9 +256,82 @@
     "brief": "Un cluster Proxmox VE de trois nœuds avec Ceph ou un stockage partagé, des modèles, une machine virtuelle hautement disponible qui survit à la panne d’un nœud, la migration à chaud, un plan de sauvegarde et de restauration testé, et une machine virtuelle migrée depuis un autre hyperviseur.",
     "stack": "Proxmox VE, KVM, QEMU, LXC, Ceph ou NFS, ZFS, Corosync, Proxmox Backup Server, cloud-init, Ansible",
     "deliverable": "Cluster fonctionnel, schéma d’architecture, plan de sauvegarde et runbook, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent concevoir, déployer et défendre un cluster de virtualisation haute disponibilité.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Concevoir et construire",
+      "goal": "Construire le cluster à trois nœuds d’après le cahier des charges.",
+      "material": "Le cahier des charges et le serveur de TP de l’équipe.",
+      "steps": "1) Concevoir réseau et stockage. 2) Construire le cluster avec Ceph ou un stockage partagé. 3) Créer des modèles et une VM HA.",
+      "result": "Un cluster fonctionnel."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Migrer, sauvegarder, documenter",
+      "goal": "Compléter l’exploitation de la plateforme.",
+      "material": "Le cluster du 4.1 et l’hyperviseur source.",
+      "steps": "1) Migrer une VM depuis l’autre hyperviseur. 2) Lancer et restaurer une sauvegarde. 3) Rédiger le schéma d’architecture et le runbook.",
+      "result": "Une VM migrée, une restauration testée et la documentation."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Défendre la plateforme devant un responsable informatique.",
+      "material": "Le cluster de l’équipe.",
+      "steps": "1) Migrer une VM à chaud. 2) Survivre à une panne de nœud provoquée par le formateur. 3) Répondre aux questions sur la conception.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur provoque une panne de nœud pendant la démo et évalue le cluster, le plan de sauvegarde et le runbook."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute une couche à la plateforme de l’équipe ; le projet final la reconstruit de bout en bout comme une conception de production.",
+  "rows": [
+   {
+    "name": "Nœud Proxmox VE",
+    "shows": "Bond, bridge VLAN, ZFS, NFS et iSCSI",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Modèles et automatisation",
+    "shows": "Modèle cloud-init, Windows VirtIO, provisionnement Ansible",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Cluster HA sur Ceph",
+    "shows": "Quorum, migration à chaud, redémarrage automatique",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Exploitation et sauvegarde",
+    "shows": "Rôles LDAP, pare-feu, restauration Proxmox Backup Server",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Migration et recommandation",
+    "shows": "Imports ESXi et OVA, comparaison de plateformes",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Cluster haute disponibilité",
+    "shows": "Cluster complet conçu, construit et défendu",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

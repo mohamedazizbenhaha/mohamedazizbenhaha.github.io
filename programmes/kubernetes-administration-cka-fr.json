@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants installent un cluster haute disponibilité avec kubeadm, le mettent à jour et protègent son état.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Un cluster HA avec kubeadm",
+      "goal": "Construire un cluster comme l’attendent l’examen et la production.",
+      "material": "Les VM Ubuntu de l’équipe : trois nœuds de plan de contrôle, deux workers et un répartiteur de charge.",
+      "steps": "1) Préparer les nœuds : modules noyau, sysctl, containerd avec le pilote cgroup systemd. 2) Configurer le répartiteur pour le serveur d’API et lancer kubeadm init avec un endpoint de plan de contrôle. 3) Joindre les autres nœuds de plan de contrôle et les workers, installer un plugin CNI et vérifier que chaque nœud est Ready.",
+      "result": "Un cluster de cinq nœuds dont trois de plan de contrôle."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Mettre à jour et récupérer",
+      "goal": "Changer de version sans interruption et restaurer un état perdu.",
+      "material": "Le cluster du 1.1 avec une application d’exemple.",
+      "steps": "1) Mettre à jour le plan de contrôle un nœud à la fois avec kubeadm upgrade, puis drainer, mettre à jour et remettre en service chaque worker. 2) Prendre un snapshot etcd avec etcdctl et le vérifier. 3) Supprimer des ressources, restaurer le snapshot et vérifier le retour du cluster.",
+      "result": "Le TP validé de la phase : un cluster mis à jour sans interruption et restauré depuis etcd."
+     }
+    ],
+    "validation": "Le formateur vérifie les versions des nœuds et la santé du plan de contrôle, supprime un namespace et demande une restauration etcd."
+   }
   },
   {
    "name": "Sécurité et ordonnancement",
@@ -87,7 +111,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants appliquent le moindre privilège et contrôlent où et comment les pods s’exécutent.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Accès à moindre privilège",
+      "goal": "Donner aux utilisateurs et aux charges uniquement ce dont ils ont besoin.",
+      "material": "Le cluster ; un namespace d’équipe à créer.",
+      "steps": "1) Créer un certificat utilisateur signé par la CA du cluster et son kubeconfig. 2) Écrire un Role et un RoleBinding pour l’équipe et un ClusterRole en lecture seule sur les nœuds. 3) Donner à un ServiceAccount les droits de son job CI et exécuter des pods avec un contexte de sécurité restrictif.",
+      "result": "Un namespace d’équipe avec un RBAC à moindre privilège vérifié."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Ordonnancement sous pression",
+      "goal": "Décider où vont les pods et lesquels l’emportent.",
+      "material": "Deux workers, dont un étiqueté comme dédié.",
+      "steps": "1) Appliquer un taint au nœud dédié et ajouter tolérances et affinité de nœud à la charge. 2) Fixer requests, limits et un ResourceQuota. 3) Créer des classes de priorité et remplir le cluster pour observer la préemption ; revoir rollouts, ConfigMaps, Secrets et autoscaling.",
+      "result": "Le TP validé de la phase : RBAC à moindre privilège et une charge épinglée sur des nœuds dédiés qui garde sa priorité."
+     }
+    ],
+    "validation": "Le formateur lance kubectl auth can-i avec l’utilisateur d’équipe et vérifie où la charge épinglée a atterri et qu’elle résiste à la pression."
+   }
   },
   {
    "name": "Réseau, stockage et extensions",
@@ -118,7 +166,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants configurent le réseau et le stockage du cluster et l’étendent avec des paquets et des opérateurs.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Réseau du cluster",
+      "goal": "Router et isoler le trafic dans le cluster et vers lui.",
+      "material": "Le cluster avec MetalLB et Envoy Gateway ; un manifeste Ingress écrit pour ingress-nginx.",
+      "steps": "1) Déboguer la résolution des Services et de CoreDNS depuis un pod de test. 2) Écrire des NetworkPolicies : refus par défaut, puis autoriser frontend vers API vers base. 3) Exposer l’application avec une Gateway et une HTTPRoute, et convertir l’ancien Ingress vers la Gateway API.",
+      "result": "Une application routée par la Gateway API et isolée par des politiques."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Stockage et extensions",
+      "goal": "Provisionner des volumes à la demande et ajouter des capacités.",
+      "material": "local-path-provisioner ; Helm ; un opérateur d’exemple.",
+      "steps": "1) Créer un PersistentVolume statique, puis une StorageClass à provisionnement dynamique ; tester modes d’accès et politiques de récupération. 2) Installer un chart avec Helm et modifier un déploiement avec un overlay Kustomize. 3) Installer une CRD et son opérateur, créer une ressource personnalisée et observer ce qu’il gère.",
+      "result": "Le TP validé de la phase : routage par Gateway, NetworkPolicies et un volume provisionné dynamiquement."
+     }
+    ],
+    "validation": "Le formateur atteint l’application par la Gateway, teste un flux bloqué et vérifie le volume lié."
+   }
   },
   {
    "name": "Dépannage et préparation à l’examen",
@@ -142,7 +214,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants réparent méthodiquement des clusters en panne et travaillent au rythme de l’examen.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Exercice de pannes",
+      "goal": "Trouver et corriger ce qui casse dans de vrais clusters.",
+      "material": "Le cluster avec des pannes injectées par le formateur : kubelet arrêté, manifeste de pod statique erroné, CNI cassé, mauvais sélecteur de Service, disque plein.",
+      "steps": "1) Vérifier nœuds et composants avec kubectl, systemctl et journalctl. 2) Lire événements, journaux et données de metrics-server pour trouver chaque cause. 3) Corriger les pannes et rédiger une courte note sur chacune.",
+      "result": "Le TP validé de la phase : le cluster revenu à un état sain, avec un rapport de pannes."
+     },
+     {
+      "id": "4.2",
+      "type": "Atelier",
+      "title": "Examen blanc CKA",
+      "goal": "S’entraîner en conditions d’examen.",
+      "material": "Une série de tâches pratiques chronométrée sur plusieurs clusters.",
+      "steps": "1) Mettre en place alias, autocomplétion et commandes impératives avec --dry-run=client -o yaml. 2) Réaliser les tâches dans le temps imparti en changeant correctement de contexte. 3) Débriefer les tâches échouées.",
+      "result": "Une note et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur vérifie que le cluster est sain après l’exercice de pannes et note l’examen blanc."
+   }
   },
   {
    "name": "Projet final",
@@ -178,9 +274,76 @@
     "brief": "Un cluster hautement disponible construit avec kubeadm, sécurisé avec RBAC et des NetworkPolicies, sauvegardé et restauré depuis etcd, mis à niveau d’une version mineure, et remis en état après des pannes injectées par le formateur.",
     "stack": "Kubernetes, kubeadm, containerd, etcd, un plugin CNI, CoreDNS, Envoy Gateway, MetalLB, local-path-provisioner, Helm, Kustomize, kubectl",
     "deliverable": "Cluster fonctionnel, runbook (installation, sauvegarde, mise à niveau, reprise), rapport de pannes"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire, exploiter et réparer un cluster de type production.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Construire et sécuriser",
+      "goal": "Construire le cluster d’après le cahier des charges.",
+      "material": "Le cahier des charges et le serveur de TP de l’équipe.",
+      "steps": "1) Construire un cluster haute disponibilité avec kubeadm. 2) Le sécuriser avec RBAC. 3) Isoler les charges avec des NetworkPolicies.",
+      "result": "Un cluster HA sécurisé."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Exploiter et documenter",
+      "goal": "Prouver que le cluster est maintenable.",
+      "material": "Le cluster du 5.1.",
+      "steps": "1) Sauvegarder et restaurer etcd. 2) Mettre à jour le cluster d’une version mineure. 3) Rédiger le runbook : installation, sauvegarde, mise à jour, récupération.",
+      "result": "Un runbook testé."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Réparation et revue",
+      "goal": "Réparer des pannes qu’on n’a pas créées.",
+      "material": "Le cluster après l’injection de pannes par le formateur.",
+      "steps": "1) Diagnostiquer et corriger chaque panne. 2) Rédiger le rapport de pannes. 3) Présenter le runbook et répondre aux questions.",
+      "result": "Un cluster sain, un rapport de pannes et des retours."
+     }
+    ],
+    "validation": "Le formateur injecte des pannes et évalue le cluster, le runbook et le rapport de pannes."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une capacité de cluster fonctionnelle et les commandes associées ; le projet final les reconstruit en un cluster de type production.",
+  "rows": [
+   {
+    "name": "Cluster HA",
+    "shows": "kubeadm, trois nœuds de plan de contrôle, répartiteur",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Mise à jour et restauration etcd",
+    "shows": "Mise à jour sans interruption, snapshot testé",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Politique d’accès et d’ordonnancement",
+    "shows": "RBAC, contextes de sécurité, taints, priorités",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Réseau et stockage",
+    "shows": "Gateway API, NetworkPolicies, volumes dynamiques, opérateur",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Cluster de type production",
+    "shows": "Construit, exploité, documenté et réparé",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

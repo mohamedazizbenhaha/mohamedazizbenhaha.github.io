@@ -69,7 +69,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants design a data lake and ingest batch and streaming data into it.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Lake layout and formats",
+      "goal": "Organise data so it stays cheap and fast to query.",
+      "material": "The shared dataset in CSV; an S3 bucket.",
+      "steps": "1) Design raw, curated and analytics zones with a partition scheme. 2) Convert a sample to Parquet and compare size and Athena scan cost with CSV. 3) Create an Apache Iceberg table and try a schema change.",
+      "result": "A lake layout and a format comparison."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Streaming ingestion",
+      "goal": "Capture a clickstream continuously.",
+      "material": "A clickstream generator script; Kinesis and Firehose.",
+      "steps": "1) Create a Kinesis data stream and send events with the generator. 2) Deliver them with Firehose into date-partitioned files in the raw zone. 3) Compare with a DMS or AppFlow batch import and discuss when MSK fits.",
+      "result": "The validated lab of the phase: the clickstream delivered into date-partitioned files."
+     }
+    ],
+    "validation": "The trainer sends test events and checks they land in the right date partition of the raw zone."
+   }
   },
   {
    "name": "Processing & Warehousing",
@@ -93,7 +117,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants transform raw data into curated tables and serve them from a warehouse.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Catalogue and transform with Glue",
+      "goal": "Clean raw data into a curated table.",
+      "material": "The raw zone from phase 1.",
+      "steps": "1) Run a crawler and inspect the Data Catalog. 2) Write a Glue ETL job that deduplicates, types and enriches the data into an Iceberg table. 3) Discuss when EMR would be the better choice.",
+      "result": "A curated Iceberg table built by a Glue job."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "A warehouse for analysts",
+      "goal": "Model and load data for fast queries.",
+      "material": "Redshift Serverless at base capacity.",
+      "steps": "1) Design fact and dimension tables. 2) Load the curated data with COPY. 3) Write the analysts' key queries and compare with Athena on the lake.",
+      "result": "The validated lab of the phase: curated data loaded into Redshift Serverless and queried."
+     }
+    ],
+    "validation": "The trainer runs the Glue job on new raw files and queries the result in Redshift."
+   }
   },
   {
    "name": "Governance, Orchestration & Analytics",
@@ -131,7 +179,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants govern, check, orchestrate and analyse the data, and prepare for DEA-C01.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Governed, checked and orchestrated",
+      "goal": "Run the pipeline safely and control access.",
+      "material": "The lake, Glue job and warehouse; Lake Formation; Step Functions.",
+      "steps": "1) Grant an analyst role column-level permissions with Lake Formation. 2) Add Glue Data Quality rules to the job. 3) Orchestrate ingest, transform, check and load with Step Functions, stopping on a failed rule; compare with an MWAA DAG.",
+      "result": "An orchestrated run that stops on bad data and column-level access."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Analytics and exam practice",
+      "goal": "Answer questions from the data, then check exam readiness.",
+      "material": "Athena, Managed Service for Apache Flink, QuickSight; practice questions.",
+      "steps": "1) Query the lake with Athena as the analyst role. 2) Compute a rolling count on the stream with a Flink application. 3) Build a QuickSight visual, then answer a timed DEA-C01 question set.",
+      "result": "The validated lab of the phase: the orchestrated run, restricted Athena access, a visual and a practice score."
+     }
+    ],
+    "validation": "The trainer injects bad data (the run must stop) and queries as the analyst role (restricted columns only)."
+   }
   },
   {
    "name": "Final Project",
@@ -167,9 +239,76 @@
     "brief": "Data ingested with Kinesis and S3, catalogued and transformed with Glue, queried with Athena, loaded into Redshift Serverless and shown on a QuickSight dashboard, the whole run orchestrated by Step Functions and torn down after the demo.",
     "stack": "AWS: S3, Kinesis Data Streams, Amazon Data Firehose, Glue, Athena, Redshift Serverless, Lake Formation, Step Functions, QuickSight; Python, SQL",
     "deliverable": "Pipeline code, architecture diagram, dashboard, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build an end-to-end data pipeline and present it to a data team lead.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Ingest and transform",
+      "goal": "Build the first half of the pipeline.",
+      "material": "The provided dataset and the brief.",
+      "steps": "1) Ingest with Kinesis and S3. 2) Catalogue and transform with Glue. 3) Query with Athena.",
+      "result": "Curated, queryable data."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Serve and orchestrate",
+      "goal": "Finish the pipeline and its dashboard.",
+      "material": "The data from 4.1.",
+      "steps": "1) Load Redshift Serverless. 2) Build the QuickSight dashboard. 3) Orchestrate with Step Functions and draw the diagram.",
+      "result": "A dashboard fed by an orchestrated pipeline."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and leave the account clean.",
+      "material": "The team deployment and documents.",
+      "steps": "1) Run the pipeline live and walk through the dashboard. 2) Answer questions from the trainer and the group. 3) Delete every resource and check nothing is left running.",
+      "result": "A completed demo, feedback and an empty account."
+     }
+    ],
+    "validation": "The trainer runs the pipeline live and grades the dashboard, diagram and teardown."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a stage to one pipeline on a shared dataset; the final project rebuilds it end to end on a new dataset.",
+  "rows": [
+   {
+    "name": "Lake design",
+    "shows": "Zones, partitions, Parquet and Iceberg",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Streaming ingestion",
+    "shows": "Kinesis and Firehose into the raw zone",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Curated tables and warehouse",
+    "shows": "Glue ETL to Iceberg, Redshift Serverless model",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Governed orchestration",
+    "shows": "Lake Formation, Data Quality, Step Functions",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "End-to-end pipeline",
+    "shows": "Ingest to dashboard, orchestrated and torn down",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

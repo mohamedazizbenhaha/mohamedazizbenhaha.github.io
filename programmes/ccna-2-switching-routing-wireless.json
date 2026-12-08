@@ -69,7 +69,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants segment a switched network into VLANs and route between them.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Secure switch management",
+      "goal": "Prepare switches for remote management.",
+      "material": "Packet Tracer with two switches.",
+      "steps": "1) Configure SSH, a management VLAN and default gateway. 2) Observe frame forwarding and collision and broadcast domains in simulation. 3) Save and verify the configuration.",
+      "result": "Switches managed over SSH."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "VLANs and trunks",
+      "goal": "Split the network into departments.",
+      "material": "The two switches and six hosts.",
+      "steps": "1) Create three VLANs and assign access ports. 2) Configure an 802.1Q trunk with a non-default native VLAN and DTP off. 3) Verify isolation between VLANs.",
+      "result": "Three isolated VLANs across two switches."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Inter-VLAN routing two ways",
+      "goal": "Route between VLANs with a router and with a layer 3 switch.",
+      "material": "The VLAN topology, a router and a layer 3 switch.",
+      "steps": "1) Configure router-on-a-stick with subinterfaces. 2) Replace it with SVIs on a layer 3 switch. 3) Compare both and troubleshoot a misconfigured subinterface.",
+      "result": "The validated lab of the phase: three VLANs reaching each other through both methods."
+     }
+    ],
+    "validation": "The trainer pings between the three VLANs through each routing method and checks the trunk settings."
+   }
   },
   {
    "name": "Redundancy & Address Services",
@@ -114,7 +147,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build a LAN that survives link and gateway failures and addresses hosts automatically.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Loops and bundles",
+      "goal": "Use redundant links without loops.",
+      "material": "Three interconnected switches.",
+      "steps": "1) Observe STP choosing the root bridge and blocked ports. 2) Configure Rapid PVST+ with a chosen root per VLAN, PortFast and BPDU guard. 3) Bundle two links with LACP EtherChannel and test a link failure.",
+      "result": "A loop-free LAN with an EtherChannel."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Automatic addressing",
+      "goal": "Address hosts in IPv4 and IPv6 without manual work.",
+      "material": "The LAN from 2.1 and a router.",
+      "steps": "1) Configure a DHCPv4 server on the router and a relay for a remote VLAN. 2) Configure SLAAC, then stateless and stateful DHCPv6. 3) Check what each host received.",
+      "result": "Hosts addressed automatically in both versions."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Redundant gateway",
+      "goal": "Keep the default gateway up when a router fails.",
+      "material": "Two routers on the user VLANs.",
+      "steps": "1) Configure HSRP with priorities and preemption. 2) Run a continuous ping and shut the active router. 3) Note how long the failover takes.",
+      "result": "The validated lab of the phase: a LAN that keeps forwarding through link and gateway failures."
+     }
+    ],
+    "validation": "The trainer cuts a link and shuts the active gateway while a ping runs, then checks addressing in both IP versions."
+   }
   },
   {
    "name": "LAN Security & Wireless",
@@ -138,7 +204,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants protect switch ports against layer 2 attacks and deploy a secured wireless LAN.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Layer 2 attacks and defences",
+      "goal": "Stop the attacks a switch is exposed to.",
+      "material": "The campus LAN; a rogue DHCP server and an attacker laptop in Packet Tracer.",
+      "steps": "1) Configure port security with sticky MAC and shutdown on violation. 2) Enable DHCP snooping and dynamic ARP inspection. 3) Mitigate VLAN hopping and STP attacks.",
+      "result": "A rogue DHCP server blocked and a port shut on violation."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Controller-based WLAN",
+      "goal": "Deploy wireless access managed centrally.",
+      "material": "A wireless LAN controller, lightweight access points and a RADIUS server.",
+      "steps": "1) Join the access points to the controller. 2) Create a WPA2-Personal WLAN and a WPA2-Enterprise WLAN with RADIUS. 3) Connect wireless clients and check their VLAN.",
+      "result": "The validated lab of the phase: rogue DHCP blocked, port security working and both WLANs on the controller."
+     }
+    ],
+    "validation": "The trainer plugs in a rogue DHCP server and an unknown device, then joins both WLANs."
+   }
   },
   {
    "name": "Routing",
@@ -169,7 +259,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants route between sites with static routes, troubleshoot them and integrate the whole campus.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Static and floating routes",
+      "goal": "Join two sites with a backup path.",
+      "material": "Two sites with a primary and a backup link.",
+      "steps": "1) Read the routing table and path selection. 2) Configure IPv4 and IPv6 static and default routes. 3) Add floating static routes and test failover.",
+      "result": "Two sites with automatic failover."
+     },
+     {
+      "id": "4.2",
+      "type": "Workshop",
+      "title": "Troubleshoot and integrate",
+      "goal": "Find routing faults and assemble the campus.",
+      "material": "A topology with five routing faults; the labs of phases 1 to 3.",
+      "steps": "1) Find and fix the faults with a method. 2) Connect the VLAN, redundancy and wireless labs to the routed sites. 3) Test end to end.",
+      "result": "The validated lab of the phase: the integrated campus with floating static routes."
+     }
+    ],
+    "validation": "The trainer cuts the primary link and checks the floating route takes over in both IP versions."
+   }
   },
   {
    "name": "Final Project",
@@ -205,9 +319,76 @@
     "brief": "A campus network with VLANs and trunks, inter-VLAN routing, STP and EtherChannel, HSRP, DHCPv4 and DHCPv6, LAN security, a controller-based WLAN and static routing to the provider, which keeps working when a link or gateway fails.",
     "stack": "Cisco Packet Tracer, Cisco IOS switches and routers, wireless LAN controller, IPv4, IPv6",
     "deliverable": "Packet Tracer file, topology diagram, addressing table, failover demo"
+   },
+   "labs": {
+    "goal": "Participants prove they can build a resilient campus network from a brief and defend its design.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Build the campus",
+      "goal": "Switching, redundancy and routing from the brief.",
+      "material": "The brief; Packet Tracer.",
+      "steps": "1) Build VLANs, trunks and inter-VLAN routing. 2) Add STP, EtherChannel and HSRP. 3) Configure static routing to the provider.",
+      "result": "A routed, redundant campus."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Services, security and documentation",
+      "goal": "Complete the network.",
+      "material": "The campus from 5.1.",
+      "steps": "1) Add DHCPv4 and DHCPv6. 2) Apply LAN security and add the WLAN. 3) Draw the topology and write the addressing table.",
+      "result": "A complete, documented campus."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Show the network working and defend the design.",
+      "material": "The Packet Tracer file and the documentation.",
+      "steps": "1) Show a link failure and a gateway failure live. 2) Answer questions from the trainer and the group.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer runs the failover tests and grades the network and documentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a Packet Tracer file that becomes a building block of the final campus.",
+  "rows": [
+   {
+    "name": "Segmented network",
+    "shows": "VLANs, trunks, two inter-VLAN routing methods",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Resilient LAN",
+    "shows": "Rapid PVST+, EtherChannel, HSRP failover",
+    "phase": "2",
+    "build": "2.1, 2.3"
+   },
+   {
+    "name": "Address services",
+    "shows": "DHCPv4 with relay, SLAAC, DHCPv6",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Secured LAN and WLAN",
+    "shows": "Port security, DHCP snooping, DAI, WPA2-Enterprise",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Campus network",
+    "shows": "Full campus with failover demo",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

@@ -67,7 +67,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants estimate capacity, choose how services talk and decide where to cache.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Back-of-the-envelope estimate",
+      "goal": "Size a system before drawing it.",
+      "material": "A brief for a photo-sharing service with user numbers; a table of latency and storage figures.",
+      "steps": "1) Estimate requests per second, storage per year and bandwidth. 2) Identify read-heavy and write-heavy paths. 3) State which consistency each feature needs, using CAP.",
+      "result": "A one-page capacity estimate."
+     },
+     {
+      "id": "1.2",
+      "type": "Workshop",
+      "title": "API and cache design",
+      "goal": "Choose protocols, authentication and caching for the service.",
+      "material": "The estimate from 1.1; a Redis demonstration by the trainer.",
+      "steps": "1) Design the main endpoints and choose REST, GraphQL or gRPC for each client. 2) Choose OAuth 2.0 and OpenID Connect flows for web and mobile. 3) Decide what to cache, where (CDN, Redis), the eviction policy and how to invalidate.",
+      "result": "The validated exercise of the phase: capacity estimate plus an API with a caching strategy."
+     }
+    ],
+    "validation": "The trainer checks the estimate's arithmetic and asks each group to justify one API and one caching choice."
+   }
   },
   {
    "name": "Data, Messaging & Architecture",
@@ -98,7 +122,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants design data stores, asynchronous flows and reliability patterns.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Workshop",
+      "title": "Data model and sharding",
+      "goal": "Store an online shop's data so it scales.",
+      "material": "A brief for an online shop with growth figures.",
+      "steps": "1) Choose SQL or NoSQL per entity and write the data model. 2) Pick a sharding key and check it against hot spots. 3) Plan replicas and the indexes for the main queries.",
+      "result": "A data model with a sharding and replication plan."
+     },
+     {
+      "id": "2.2",
+      "type": "Workshop",
+      "title": "Order flow that survives failures",
+      "goal": "Decouple services and handle failure explicitly.",
+      "material": "The shop design; a Kafka demonstration by the trainer.",
+      "steps": "1) Draw the order flow with queues or topics and a saga for payment and stock. 2) Make consumers idempotent and add retries, a circuit breaker and rate limiting. 3) Define SLOs and the signals to observe.",
+      "result": "The validated exercise of the phase: data model, sharding key and order flow with failure handling."
+     }
+    ],
+    "validation": "Another group challenges the shop design with failure scenarios and the trainer reviews the answers."
+   }
   },
   {
    "name": "Case Studies",
@@ -115,7 +163,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants apply the whole method to classic problems and critique each other's designs.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Workshop",
+      "title": "Design a classic system",
+      "goal": "Go from requirements to architecture in a set time.",
+      "material": "One case per group: URL shortener, chat, payment system or news feed.",
+      "steps": "1) Write requirements and estimates. 2) Draw the architecture and data model. 3) List the weak points and how to address them.",
+      "result": "A case study design."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Cross-critique",
+      "goal": "Find the weak points in someone else's design.",
+      "material": "Another group's design.",
+      "steps": "1) Read the design and list questions. 2) Challenge it with load and failure scenarios. 3) Compare with the reference design discussed by the trainer.",
+      "result": "The validated exercise of the phase: one case designed by each group and critiqued by another."
+     }
+    ],
+    "validation": "The trainer moderates the critiques and checks each design states requirements, estimates and weak points."
+   }
   },
   {
    "name": "Final Project",
@@ -144,9 +216,67 @@
     "brief": "A system designed from a written brief, such as a ride-hailing application: requirements and capacity estimates, architecture diagram, APIs, data model, caching and messaging, a scaling plan and the trade-offs behind each choice.",
     "stack": "Architecture diagrams (Excalidraw or draw.io), capacity estimates, design document",
     "deliverable": "Design document with diagrams, data model and scaling plan, peer-review notes"
+   },
+   "labs": {
+    "goal": "Teams prove they can design a system from a brief and defend the trade-offs.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Design the system",
+      "goal": "Apply the method to a new brief.",
+      "material": "A written brief, such as a ride-hailing application.",
+      "steps": "1) Write requirements and estimates. 2) Draw the architecture and data model. 3) Write the scaling plan.",
+      "result": "A design document."
+     },
+     {
+      "id": "4.2",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The team's deliverables.",
+      "steps": "1) Present the design and its trade-offs, then review another team's design. 2) Answer questions from the trainer and the group.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer grades the design document and the peer-review notes."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each exercise leaves a design artefact the participant can reuse in interviews and at work; the final project combines the methods.",
+  "rows": [
+   {
+    "name": "Capacity estimate",
+    "shows": "Requests, storage and bandwidth for a real service",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "API and caching design",
+    "shows": "Protocols, OAuth flows, CDN and Redis strategy",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Shop data and order flow",
+    "shows": "Sharding, saga, idempotency, SLOs",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Case study",
+    "shows": "A classic system designed and critiqued",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "System design document",
+    "shows": "A new brief designed and peer-reviewed",
+    "phase": "4",
+    "build": "4.1-4.2"
+   }
+  ]
+ },
  "notes": []
 }

@@ -70,7 +70,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants automatisent les contrôles courants par des scripts, les planifient et règlent le système.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Un script de rapport d’administration",
+      "goal": "Écrire un script qui collecte des informations sur le serveur.",
+      "material": "La machine RHEL 10 ; une liste d’informations à rapporter (disque, unités en échec, dernières connexions, comptes sans vieillissement de mot de passe).",
+      "steps": "1) Écrire le script avec paramètres positionnels et une boucle sur les contrôles. 2) Filtrer les sorties avec grep et des expressions régulières. 3) Sortir avec un code d’erreur quand un contrôle échoue.",
+      "result": "Un script de rapport testé à la main."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Planifier et régler",
+      "goal": "Exécuter le travail au bon moment et le système dans le bon profil.",
+      "material": "Le script du 1.1.",
+      "steps": "1) Lancer une tâche unique avec at et une tâche récurrente avec cron. 2) Écrire un service et un timer systemd pour le rapport nocturne et le vérifier dans le journal. 3) Nettoyer les fichiers temporaires avec systemd-tmpfiles. 4) Changer de profil tuned et appliquer renice à une tâche de fond.",
+      "result": "Le TP validé de la phase : le rapport lancé chaque nuit par un timer systemd, sa sortie dans le journal."
+     }
+    ],
+    "validation": "Le formateur liste les timers, déclenche le rapport et lit sa sortie dans le journal."
+   }
   },
   {
    "name": "SELinux et stockage",
@@ -101,7 +125,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants corrigent les refus SELinux sans le désactiver et construisent le stockage, des disques bruts aux volumes logiques.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Contenu web dans un répertoire personnalisé",
+      "goal": "Résoudre un refus de la bonne manière.",
+      "material": "La machine RHEL 10 avec httpd ; trois pannes SELinux préparées par le formateur.",
+      "steps": "1) Servir un site depuis /srv/web et lire le refus dans le journal d’audit. 2) Le corriger avec semanage fcontext et restorecon. 3) Corriger les autres pannes avec un booléen et un contexte, jamais avec setenforce 0.",
+      "result": "Trois refus résolus et expliqués."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Disques, systèmes de fichiers et swap",
+      "goal": "Préparer des disques bruts et les monter durablement.",
+      "material": "Deux disques virtuels libres.",
+      "steps": "1) Partitionner un disque en GPT et l’autre en MBR. 2) Créer des systèmes de fichiers XFS, ext4 et VFAT et une partition swap. 3) Les monter de façon persistante par UUID et label dans /etc/fstab. 4) Redémarrer et vérifier avec lsblk, findmnt et swapon.",
+      "result": "Des systèmes de fichiers et un swap qui reviennent après redémarrage."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Agrandir un volume en service",
+      "goal": "Étendre le stockage sans interruption.",
+      "material": "Un disque libre ; le serveur web du 2.1.",
+      "steps": "1) Créer un volume physique, un groupe de volumes et un volume logique, et y déplacer le contenu web. 2) Le remplir presque entièrement. 3) Ajouter un disque au groupe et étendre le volume et son système de fichiers à chaud.",
+      "result": "Le TP validé de la phase : le site servi depuis un volume logique étendu avec SELinux en mode enforcing."
+     }
+    ],
+    "validation": "Le formateur vérifie que SELinux est en mode enforcing, que le contenu web est servi et que le volume logique a été étendu sans démontage."
+   }
   },
   {
    "name": "Contrôle d’accès, stockage réseau et démarrage",
@@ -132,7 +189,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants résolvent les problèmes de permissions avec les ACL, montent automatiquement le stockage réseau et récupèrent un serveur qui ne démarre plus.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "ACL et répertoires personnels automontés",
+      "goal": "Accorder un accès précis et monter les partages à la demande.",
+      "material": "Les deux machines ; la seconde exporte des partages NFS.",
+      "steps": "1) Diagnostiquer un problème de permissions et donner l’accès à un utilisateur de plus avec setfacl, y compris une ACL par défaut. 2) Monter un partage NFS à la main, puis via autofs avec une carte générique pour les répertoires personnels. 3) Se connecter avec un utilisateur réseau et vérifier que son répertoire n’est monté qu’à l’usage.",
+      "result": "Des ACL précises et des répertoires personnels automontés depuis NFS."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Démarrage et récupération",
+      "goal": "Suivre le démarrage et ramener un système cassé.",
+      "material": "La machine RHEL 10 ; pannes préparées par le formateur (mot de passe root perdu, ligne fstab erronée).",
+      "steps": "1) Changer la cible par défaut et un argument du noyau avec grubby. 2) Réinitialiser le mot de passe root perdu depuis le menu de démarrage et réétiqueter pour SELinux. 3) Réparer l’entrée fstab erronée depuis la cible emergency.",
+      "result": "Le TP validé de la phase : un mot de passe root réinitialisé et une machine qui redémarre proprement."
+     }
+    ],
+    "validation": "Le formateur se connecte avec un utilisateur réseau pour vérifier l’automontage, puis fixe un mot de passe root que le participant doit réinitialiser."
+   }
   },
   {
    "name": "Pare-feu, conteneurs et examen blanc",
@@ -163,7 +244,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants n’exposent que les services nécessaires, exécutent des conteneurs comme services et travaillent au rythme de l’examen.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Un service sur un port non standard",
+      "goal": "Ouvrir exactement le nécessaire, avec SELinux en mode enforcing.",
+      "material": "Le serveur web de la phase 2.",
+      "steps": "1) Déplacer le site sur le port 8090. 2) Étiqueter le port avec semanage port. 3) L’ouvrir dans la bonne zone firewalld, de façon permanente. 4) Tester depuis la seconde machine et fermer tout le reste.",
+      "result": "Le site accessible uniquement sur le port 8090."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Conteneurs rootless comme services",
+      "goal": "Exécuter un conteneur qui démarre au boot sans root.",
+      "material": "Podman ; une image publique de serveur web.",
+      "steps": "1) Récupérer une image et l’exécuter en rootless avec un port publié et un volume. 2) Écrire une unité Quadlet et l’activer pour l’utilisateur, avec le lingering. 3) Redémarrer et vérifier que le conteneur tourne.",
+      "result": "Un service conteneurisé démarré au boot."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Examen blanc EX200",
+      "goal": "Réaliser des tâches d’examen sous contrainte de temps.",
+      "material": "Une liste de tâches chronométrée sur des machines neuves, en conditions d’examen.",
+      "steps": "1) Réaliser les tâches dans le temps imparti. 2) Redémarrer et s’autocontrôler avant la fin. 3) Débriefer chaque tâche échouée avec le formateur.",
+      "result": "Une note et une liste personnelle de points faibles."
+     }
+    ],
+    "validation": "Le formateur atteint le service web sur son port personnalisé depuis la seconde machine, redémarre pour vérifier le service conteneur et note l’examen blanc."
+   }
   },
   {
    "name": "Projet final",
@@ -199,9 +313,76 @@
     "brief": "Un serveur RHEL 10 avec stockage LVM et swap, un montage automatique NFS, un service web qui tourne avec SELinux en mode enforcing derrière firewalld, une tâche de maintenance sur un timer systemd et un conteneur Podman lancé au démarrage, remis en service par son auteur après une panne de démarrage.",
     "stack": "RHEL 10, Bash, timers systemd, SELinux, LVM, XFS, NFS, autofs, firewalld, GRUB 2, Podman",
     "deliverable": "Serveur configuré, runbook, grille de contrôle notée incluant la remise en service"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent construire un hôte RHEL 10 prêt pour la production et le récupérer quand son démarrage casse.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Construire l’hôte",
+      "goal": "Appliquer le cahier des charges : stockage, NFS, service web SELinux, pare-feu.",
+      "material": "Le cahier des charges et une machine RHEL 10 nue avec des disques libres.",
+      "steps": "1) Construire le stockage LVM et le swap. 2) Mettre en place l’automontage NFS. 3) Déployer le service web avec SELinux en mode enforcing derrière firewalld.",
+      "result": "Un hôte construit selon le cahier des charges."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Automatiser et documenter",
+      "goal": "Ajouter la maintenance et un service conteneurisé.",
+      "material": "L’hôte du 5.1.",
+      "steps": "1) Ajouter une tâche de maintenance sur un timer systemd. 2) Exécuter un conteneur Podman comme service systemd. 3) Rédiger un court runbook.",
+      "result": "Timer, service conteneur et runbook."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Récupération et revue",
+      "goal": "Se remettre d’une panne qu’on n’a pas créée.",
+      "material": "L’hôte après que le formateur a cassé son démarrage.",
+      "steps": "1) Diagnostiquer et réparer le démarrage. 2) Parcourir la liste de contrôle avec le formateur. 3) Expliquer les choix faits.",
+      "result": "Un hôte récupéré, une liste de contrôle notée et des retours."
+     }
+    ],
+    "validation": "Le formateur évalue l’hôte avec la liste de contrôle, récupération comprise."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une configuration fonctionnelle et les commandes associées ; le projet final les reconstruit sur une machine nue.",
+  "rows": [
+   {
+    "name": "Rapport nocturne sur timer",
+    "shows": "Script, regex, timer systemd, journal",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Stockage web avec SELinux actif",
+    "shows": "Contextes, booléens, LVM étendu à chaud",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Automontages et récupération",
+    "shows": "ACL, NFS avec autofs, réinitialisation root",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Pare-feu et conteneurs",
+    "shows": "Port personnalisé, firewalld, service Podman au boot",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Hôte prêt pour la production",
+    "shows": "Un hôte complet construit, cassé et récupéré",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

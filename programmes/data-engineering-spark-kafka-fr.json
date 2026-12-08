@@ -68,7 +68,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants comprennent comment Spark exécute le travail et transforment des données avec DataFrames et SQL.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Voir Spark planifier et exécuter",
+      "goal": "Observer jobs, étapes et évaluation paresseuse.",
+      "material": "La stack Docker Compose avec Spark et MinIO ; le jeu de données du cours dans le stockage objet.",
+      "steps": "1) Lire le jeu de données depuis MinIO et lancer des transformations sans action. 2) Déclencher une action et suivre jobs et étapes dans l’interface Spark. 3) Lire le plan physique avec explain et repérer le shuffle.",
+      "result": "Des captures annotées de l’interface Spark et du plan."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Nettoyer et agréger",
+      "goal": "Écrire un vrai job de transformation.",
+      "material": "Le jeu de données du cours.",
+      "steps": "1) Nettoyer types, valeurs nulles et doublons avec l’API DataFrame. 2) Écrire les mêmes agrégats en Spark SQL. 3) Ajouter une UDF, puis la remplacer par des fonctions intégrées et comparer la vitesse.",
+      "result": "Le TP validé de la phase : un job qui nettoie et agrège le jeu de données depuis le stockage objet."
+     }
+    ],
+    "validation": "Le formateur exécute le job sur une nouvelle journée de données et compare les agrégats à une référence."
+   }
   },
   {
    "name": "Tables lakehouse et performances",
@@ -92,7 +116,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants stockent les résultats dans des tables lakehouse et accélèrent les jobs Spark.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Des transactions sur le stockage objet",
+      "goal": "Utiliser les formats de table pour des mises à jour sûres et un historique.",
+      "material": "Le catalogue REST Iceberg et Delta Lake de la stack.",
+      "steps": "1) Écrire les données nettoyées en table Iceberg et en table Delta. 2) Appliquer un MERGE de corrections et faire évoluer le schéma. 3) Lire la table à une version antérieure.",
+      "result": "Une table lakehouse avec merge, changement de schéma et voyage dans le temps."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "L’accélérer",
+      "goal": "Trouver et supprimer le goulot d’un job lent.",
+      "material": "Un job volontairement lent fourni par le formateur.",
+      "steps": "1) Trouver le goulot dans l’interface Spark : déséquilibre, débordement ou gros shuffle. 2) Le corriger par partitionnement, jointure broadcast et cache. 3) Activer l’exécution adaptative des requêtes et mesurer chaque changement.",
+      "result": "Le TP validé de la phase : une table fusionnée et versionnée et un job nettement plus rapide."
+     }
+    ],
+    "validation": "Le formateur interroge une version antérieure de la table et compare les temps d’exécution avant/après."
+   }
   },
   {
    "name": "Flux, intégration et orchestration",
@@ -130,7 +178,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants traitent des flux d’événements, relient des systèmes avec des schémas et orchestrent des pipelines contrôlés.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Kafka en pratique",
+      "goal": "Produire et consommer des événements et voir le comportement des partitions.",
+      "material": "Kafka 4 en KRaft dans la stack.",
+      "steps": "1) Créer un topic à plusieurs partitions et produire des événements avec clé. 2) Lancer un groupe de consommateurs, en ajouter et en retirer et observer le rééquilibrage. 3) Comparer producteurs at-most-once, at-least-once et idempotents.",
+      "result": "Une note sur partitions, ordre et garanties de livraison."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Agrégation en flux",
+      "goal": "Agréger les événements par minute en gérant les données en retard.",
+      "material": "Un générateur d’événements qui envoie aussi des événements en retard.",
+      "steps": "1) Lire le topic avec Structured Streaming. 2) Agréger par fenêtres d’une minute avec un watermark. 3) Écrire en exactly-once vers une table lakehouse avec points de contrôle et redémarrer la requête.",
+      "result": "Des agrégats par minute dans une table lakehouse."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Relier, contrôler et planifier",
+      "goal": "Faire entrer les données avec des schémas et lancer les pipelines selon un planning.",
+      "material": "Kafka Connect, Schema Registry et Airflow 3.",
+      "steps": "1) Enregistrer un schéma Avro et tester un changement compatible et un incompatible. 2) Charger une table de base dans Kafka avec un connecteur source. 3) Écrire un DAG Airflow qui lance le job batch et échoue sur un contrôle de qualité.",
+      "result": "Le TP validé de la phase : l’agrégation en flux par minute avec événements en retard gérés, plus un DAG contrôlé."
+     }
+    ],
+    "validation": "Le formateur envoie des événements en retard et désordonnés et vérifie que la table par minute est correcte."
+   }
   },
   {
    "name": "Projet final",
@@ -166,9 +247,82 @@
     "brief": "Des événements de commande produits dans Kafka avec un schéma enregistré, agrégés par Spark Structured Streaming dans des tables Delta ou Iceberg, complétés par un traitement par lots quotidien planifié dans Airflow, vérifiés par des tests de qualité des données et affichés sur un tableau de bord.",
     "stack": "Apache Kafka (KRaft), Schema Registry, Apache Spark (Structured Streaming, Spark SQL), Delta Lake ou Apache Iceberg, MinIO, Apache Airflow, Python, Jupyter",
     "deliverable": "Code du pipeline, note de conception, tableau de bord, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire un pipeline d’analyse en temps réel et le présenter à un responsable data.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Diffuser les commandes",
+      "goal": "Construire la partie temps réel du pipeline.",
+      "material": "Le cahier des charges ; un générateur de commandes.",
+      "steps": "1) Produire les événements de commande avec un schéma enregistré. 2) Les agréger avec Structured Streaming. 3) Écrire dans des tables Delta ou Iceberg.",
+      "result": "Des agrégats de commandes en direct dans des tables lakehouse."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Planifier, contrôler, documenter",
+      "goal": "Compléter la partie batch et expliquer la conception.",
+      "material": "Les tables du 4.1.",
+      "steps": "1) Planifier un job batch quotidien dans Airflow. 2) Ajouter des contrôles de qualité. 3) Construire le tableau de bord en notebook et rédiger la note de conception.",
+      "result": "Un pipeline planifié et contrôlé avec tableau de bord et note de conception."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Faire tourner le pipeline en direct pendant une rafale de commandes. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur envoie une rafale de commandes pendant la démo et évalue le code, la note de conception et le tableau de bord."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute une étape à un même pipeline sur le jeu de données du cours ; le projet final en tire un nouveau pipeline temps réel.",
+  "rows": [
+   {
+    "name": "Job de transformation batch",
+    "shows": "DataFrames, Spark SQL, lecture du plan",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Table lakehouse",
+    "shows": "Iceberg et Delta : merge, évolution de schéma, voyage dans le temps",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Job optimisé",
+    "shows": "Goulot trouvé et supprimé, mesuré",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Agrégation en flux",
+    "shows": "Kafka, fenêtres, watermarks, écriture exactly-once",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Pipeline orchestré",
+    "shows": "Schema Registry, Connect, Airflow avec contrôles qualité",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Analyse des commandes en temps réel",
+    "shows": "Pipeline flux et batch avec tableau de bord",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }
