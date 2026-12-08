@@ -70,7 +70,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants disposent d’un nœud de contrôle fonctionnel, d’un dépôt Git et d’un inventaire qui atteint toute la flotte.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Outillage et dépôt",
+      "goal": "Mettre en place l’environnement utilisé pendant tout le cours.",
+      "material": "Le nœud de contrôle RHEL 10, VS Code avec le conteneur de développement Ansible, le serveur Git du formateur.",
+      "steps": "1) Installer ansible-core et ansible-navigator et écrire ansible.cfg et ansible-navigator.yml. 2) Ouvrir le dépôt dans le conteneur de développement VS Code. 3) Cloner, valider et pousser un premier changement.",
+      "result": "Un dépôt avec la configuration du projet poussé dans Git."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Inventaire et commandes ad hoc",
+      "goal": "Décrire la flotte et agir dessus en une ligne.",
+      "material": "Les trois nœuds gérés.",
+      "steps": "1) Écrire un inventaire YAML avec des groupes web et db et des variables de groupe. 2) Distribuer les clés SSH et configurer l’élévation de privilèges. 3) Lancer des commandes ad hoc avec les modules ping, dnf et user, en trouvant les options avec ansible-doc.",
+      "result": "Le TP validé de la phase : un inventaire dans Git qui atteint chaque nœud avec élévation de privilèges."
+     }
+    ],
+    "validation": "Le formateur clone le dépôt du participant et lance un ping ad hoc avec élévation de privilèges sur chaque groupe."
+   }
   },
   {
    "name": "Écriture de playbooks",
@@ -101,7 +125,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants écrivent des playbooks idempotents qui s’adaptent à chaque hôte et gèrent les erreurs.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Un playbook de serveur web",
+      "goal": "Décrire l’état souhaité d’un serveur.",
+      "material": "Le groupe web de l’inventaire.",
+      "steps": "1) Écrire un play qui installe httpd, déploie une page et ouvre le pare-feu. 2) Ajouter un handler qui redémarre httpd uniquement si la configuration change. 3) Le lancer en mode check, puis réellement, puis à nouveau.",
+      "result": "Un playbook qui ne signale aucun changement au second passage."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Variables et facts",
+      "goal": "Adapter un même playbook à des hôtes différents.",
+      "material": "Le playbook du 2.1.",
+      "steps": "1) Placer les paramètres dans group_vars et host_vars et vérifier la précédence. 2) Utiliser les facts pour écrire le nom d’hôte et la mémoire dans la page. 3) Enregistrer le résultat d’une commande et l’utiliser dans une tâche suivante.",
+      "result": "Un seul playbook qui produit une page différente sur chaque hôte."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Boucles, conditions et échecs",
+      "goal": "Contrôler ce qui s’exécute et se remettre des erreurs.",
+      "material": "Une liste d’utilisateurs et de paquets ; un nœud au dépôt cassé.",
+      "steps": "1) Créer des utilisateurs et installer des paquets avec des boucles. 2) N’exécuter des tâches que sur les distributions ou groupes concernés. 3) Encadrer les tâches risquées par block et rescue, et les étiqueter.",
+      "result": "Le TP validé de la phase : le playbook web qui ne redémarre qu’en cas de changement et idempotent au second passage."
+     }
+    ],
+    "validation": "Le formateur lance le playbook web deux fois : le second passage ne doit signaler aucun changement."
+   }
   },
   {
    "name": "Templates, secrets et rôles",
@@ -132,7 +189,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants génèrent des configurations par modèles, chiffrent les secrets et empaquettent leur travail en rôles.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Modèles et Vault",
+      "goal": "Générer la configuration par hôte et protéger les mots de passe.",
+      "material": "Le playbook web ; un mot de passe de base de données.",
+      "steps": "1) Écrire un modèle Jinja2 pour l’hôte virtuel avec des filtres et une boucle. 2) Chiffrer le mot de passe avec ansible-vault et l’utiliser dans une tâche. 3) Utiliser deux vault IDs pour le développement et la production.",
+      "result": "Une configuration générée par modèle et aucun secret en clair dans Git."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Du playbook au rôle",
+      "goal": "Rendre l’automatisation réutilisable.",
+      "material": "Le playbook du 3.1 ; une collection publique.",
+      "steps": "1) Créer un rôle avec ansible-galaxy init et y déplacer tâches, handlers, modèles et valeurs par défaut. 2) Installer des collections depuis un requirements.yml. 3) Appeler le rôle depuis un court playbook site.",
+      "result": "Le TP validé de la phase : le serveur web en rôle avec un modèle, un mot de passe Vault et ses collections."
+     }
+    ],
+    "validation": "Le formateur vérifie qu’aucun secret n’est lisible dans le dépôt, installe les dépendances et lance le rôle sur un nœud neuf."
+   }
   },
   {
    "name": "Tâches d’administration et préparation à l’examen",
@@ -170,7 +251,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants automatisent toute la base d’administration, déboguent les playbooks et travaillent au rythme de l’examen.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Base avec les rôles système",
+      "goal": "Appliquer heure, SELinux, réseau et stockage avec les rôles de Red Hat.",
+      "material": "Le paquet rhel-system-roles ; des disques libres sur les nœuds.",
+      "steps": "1) Configurer l’heure avec le rôle timesync et SELinux avec le rôle selinux. 2) Créer un volume logique et un système de fichiers avec le rôle storage. 3) Ajouter utilisateurs, règles de pare-feu, une tâche cron et une archive avec des modules.",
+      "result": "Le TP validé de la phase : un playbook qui applique une configuration de référence complète (heure, SELinux, pare-feu, utilisateurs, stockage) à chaque nœud géré."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Réparer les playbooks cassés",
+      "goal": "Déboguer vite avec les bons outils.",
+      "material": "Cinq playbooks cassés préparés par le formateur.",
+      "steps": "1) Lancer chacun avec -vvv, en modes check et diff. 2) Utiliser le module debug et le mode interactif d’ansible-navigator pour trouver la cause. 3) Corriger et relancer jusqu’au succès.",
+      "result": "Cinq playbooks réparés et une note sur chaque cause."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Examen blanc EX294",
+      "goal": "Résoudre des tâches d’examen contre la montre.",
+      "material": "Une liste de tâches chronométrée sur des nœuds neufs.",
+      "steps": "1) Réaliser les tâches dans le temps imparti. 2) Tout relancer une seconde fois pour vérifier l’idempotence. 3) Débriefer les tâches échouées.",
+      "result": "Une note et une liste de points à retravailler."
+     }
+    ],
+    "validation": "Le formateur applique la base à un nœud neuf et note l’examen blanc."
+   }
   },
   {
    "name": "Projet final",
@@ -206,9 +320,76 @@
     "brief": "Des serveurs web, application et base de données configurés entièrement depuis un dépôt Git avec des rôles, des collections de contenu, des secrets protégés par Vault, des templates et les rôles système RHEL ; une seconde exécution n’indique aucun changement.",
     "stack": "RHEL 10, Ansible, ansible-navigator, environnements d’exécution, Ansible Vault, rôles système RHEL, Jinja2, Git, VS Code",
     "deliverable": "Dépôt Git avec playbooks et rôles, README, exécution en direct"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent construire et maintenir un environnement à trois niveaux entièrement depuis Git.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Concevoir et automatiser",
+      "goal": "Automatiser les niveaux web, application et base de données.",
+      "material": "Le cahier des charges ; des nœuds gérés neufs ; les rôles des phases.",
+      "steps": "1) Concevoir l’inventaire et les rôles. 2) Automatiser chaque niveau avec collections, Vault et modèles. 3) Appliquer la base avec les rôles système.",
+      "result": "Rôles et playbooks pour les trois niveaux."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Prouver et documenter",
+      "goal": "Montrer que l’automatisation est complète et répétable.",
+      "material": "Le dépôt du 5.1.",
+      "steps": "1) Le lancer sur des nœuds neufs. 2) Le relancer et vérifier zéro changement. 3) Écrire le README et la documentation des rôles.",
+      "result": "Un passage propre, un second passage idempotent et la documentation."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter l’environnement à une équipe d’exploitation.",
+      "material": "Le dépôt et les nœuds.",
+      "steps": "1) Lancer le playbook site en direct depuis Git. 2) Modifier une variable et montrer le changement ciblé. 3) Répondre aux questions.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur lance le dépôt deux fois sur des nœuds neufs et évalue le résultat et la documentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Tout est dans le dépôt Git du participant ; chaque TP ajoute un playbook ou un rôle, et le projet final les combine.",
+  "rows": [
+   {
+    "name": "Dépôt de projet et inventaire",
+    "shows": "Configuration navigator, groupes, variables, élévation de privilèges",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Playbook web idempotent",
+    "shows": "Handlers, facts, boucles, conditions, rescue",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Rôle serveur web",
+    "shows": "Modèle Jinja2, secret Vault, collections",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Playbook de base",
+    "shows": "Rôles système, stockage, utilisateurs, pare-feu, cron",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Environnement trois niveaux en code",
+    "shows": "Environnement complet depuis Git, idempotent",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

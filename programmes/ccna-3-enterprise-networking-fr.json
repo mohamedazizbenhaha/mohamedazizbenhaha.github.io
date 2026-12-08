@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants routent plusieurs sites avec OSPF en zone unique et le dépannent.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "OSPF sur trois sites",
+      "goal": "Remplacer les routes statiques par OSPF.",
+      "material": "Packet Tracer avec trois routeurs et leurs LAN.",
+      "steps": "1) Activer OSPFv2 avec router ID et interfaces passives. 2) Vérifier les voisins et la base de données d’état des liens. 3) Retirer un lien et observer la convergence.",
+      "result": "Trois sites routés par OSPF."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Réglages et pannes OSPF",
+      "goal": "Contrôler élections, coûts et route par défaut.",
+      "material": "La topologie OSPF avec un segment partagé et un routeur de bordure internet.",
+      "steps": "1) Influencer l’élection DR et BDR par les priorités. 2) Régler les coûts pour préférer un chemin. 3) Propager une route par défaut et corriger trois pannes OSPF injectées.",
+      "result": "Le TP validé de la phase : chaque routeur apprend la route par défaut vers internet."
+     }
+    ],
+    "validation": "Le formateur vérifie les voisins, l’élection du DR et la route par défaut sur chaque routeur."
+   }
   },
   {
    "name": "Sécurité, ACL et NAT",
@@ -101,7 +125,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants traduisent une politique de sécurité en ACL et relient les réseaux privés à internet avec NAT.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Atelier",
+      "title": "Des menaces à la politique",
+      "goal": "Décider quel trafic autoriser.",
+      "material": "Un scénario d’entreprise avec ses serveurs et groupes d’utilisateurs.",
+      "steps": "1) Lister les menaces et types d’attaques concernés. 2) Écrire la politique en tableau de flux : source, destination, service, autorisé ou refusé. 3) Décider de l’emplacement de chaque ACL et s’exercer aux masques génériques.",
+      "result": "Un tableau de flux prêt à configurer."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Les ACL en pratique",
+      "goal": "Mettre en œuvre la politique et protéger l’accès aux équipements.",
+      "material": "La topologie OSPF et le tableau de flux.",
+      "steps": "1) Configurer des ACL standard, étendues et nommées. 2) Restreindre l’accès VTY au sous-réseau d’administration. 3) Tester chaque flux et corriger l’ordre des entrées.",
+      "result": "Une politique appliquée et testée."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "NAT vers internet",
+      "goal": "Donner l’accès internet aux hôtes privés et publier un serveur.",
+      "material": "Le routeur de bordure et un internet simulé.",
+      "steps": "1) Publier un serveur web en NAT statique. 2) Configurer un pool NAT dynamique, puis PAT. 3) Lire la table de traduction.",
+      "result": "Le TP validé de la phase : la politique ACL testée et les utilisateurs sur internet via PAT."
+     }
+    ],
+    "validation": "Le formateur teste les flux autorisés et refusés du tableau de flux et vérifie les traductions NAT."
+   }
   },
   {
    "name": "WAN, VPN et administration du réseau",
@@ -139,7 +196,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants choisissent des options WAN et VPN, expliquent la QoS et gèrent les équipements de façon centralisée.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Atelier",
+      "title": "Choix WAN, VPN et QoS",
+      "goal": "Choisir la connectivité et la protection de chaque site.",
+      "material": "Trois profils de sites (siège, agence, télétravailleurs) avec besoins et budgets.",
+      "steps": "1) Choisir une technologie WAN pour chacun, y compris SD-WAN si pertinent. 2) Choisir VPN site à site ou accès distant et expliquer IPsec et GRE. 3) Classer le trafic et proposer un traitement QoS pour la voix.",
+      "result": "Une conception de connectivité d’une page."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Gestion du réseau",
+      "goal": "Voir et maintenir tous les équipements depuis un seul endroit.",
+      "material": "La topologie d’entreprise avec un serveur de gestion.",
+      "steps": "1) Cartographier les voisins avec CDP et LLDP. 2) Synchroniser les routeurs avec NTP et envoyer syslog et SNMP au serveur. 3) Sauvegarder configurations et image IOS sur TFTP.",
+      "result": "Le TP validé de la phase : NTP, syslog et SNMP fonctionnels et configurations sauvegardées."
+     }
+    ],
+    "validation": "Le formateur vérifie l’état NTP, les données syslog et SNMP sur le serveur et les sauvegardes de configuration."
+   }
   },
   {
    "name": "Conception, automatisation et révision CCNA",
@@ -177,7 +258,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants conçoivent et dépannent des réseaux évolutifs, lisent les données des équipements par API et vérifient leur préparation au CCNA.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Atelier",
+      "title": "Conception et dépannage",
+      "goal": "Appliquer la conception hiérarchique et une méthode de dépannage.",
+      "material": "Un réseau plat devenu trop grand ; une topologie en panne.",
+      "steps": "1) Reconcevoir le réseau plat en couches accès, distribution et cœur. 2) Dépanner la topologie avec une méthode écrite. 3) Discuter de ce que SDN et contrôleurs changeraient au travail.",
+      "result": "Une proposition de refonte et un journal de dépannage."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Lire le réseau par une API",
+      "goal": "Obtenir les données des équipements en Python au lieu de la CLI.",
+      "material": "Le contrôleur réseau de Packet Tracer et Python 3.",
+      "steps": "1) Explorer l’API REST du contrôleur et ses réponses JSON. 2) Obtenir un jeton et lister les équipements avec un court script Python. 3) Écrire le résultat dans un fichier YAML ou CSV.",
+      "result": "Le TP validé de la phase : un script qui liste les équipements connus du contrôleur."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Examen d’entraînement CCNA",
+      "goal": "Mesurer la préparation sur les trois cours.",
+      "material": "Un examen chronométré couvrant CCNA 1, 2 et 3.",
+      "steps": "1) Passer l’examen dans le temps imparti. 2) Débriefer les questions manquées par thème. 3) Écrire un plan de révision.",
+      "result": "Une note et un plan de révision."
+     }
+    ],
+    "validation": "Le formateur exécute le script Python sur le contrôleur et note l’examen d’entraînement."
+   }
   },
   {
    "name": "Projet final",
@@ -213,9 +327,76 @@
     "brief": "Un site distant relié à son siège : OSPF entre les sites, une politique de sécurité par ACL, la PAT vers Internet, la conception d’un VPN site à site, l’administration par SNMP, syslog et NTP, et un script Python qui lit les données des équipements via une API REST ; documenté et testé.",
     "stack": "Cisco Packet Tracer et son contrôleur réseau, routeurs et commutateurs Cisco IOS, OSPFv2, ACL, NAT, SNMP, syslog, NTP, API REST, Python",
     "deliverable": "Fichier Packet Tracer, script Python, document de conception, résultats des tests, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent relier, sécuriser, gérer et automatiser le réseau d’une agence.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Relier et sécuriser",
+      "goal": "Construire routage, politique et accès internet.",
+      "material": "Le cahier des charges ; Packet Tracer.",
+      "steps": "1) Configurer OSPF entre les sites. 2) Appliquer la politique ACL. 3) Configurer PAT vers internet.",
+      "result": "Une agence routée et sécurisée."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Gérer, automatiser, documenter",
+      "goal": "Rendre le réseau observable et documenté.",
+      "material": "Le réseau du 5.1 et le contrôleur.",
+      "steps": "1) Configurer SNMP, syslog et NTP. 2) Lire les données des équipements avec le script Python. 3) Rédiger la conception VPN, le plan de test et la documentation.",
+      "result": "Un réseau géré, un script et une documentation."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Montrer le réseau en fonctionnement et défendre la conception.",
+      "material": "Le fichier Packet Tracer et la documentation.",
+      "steps": "1) Dérouler le plan de test en direct. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur déroule le plan de test et évalue le réseau, le script et le document de conception."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un fichier Packet Tracer, un script ou une note de conception ; le projet final les combine en un réseau d’agence.",
+  "rows": [
+   {
+    "name": "Réseau OSPF",
+    "shows": "Trois sites, coûts réglés, route par défaut",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Politique de sécurité",
+    "shows": "Tableau de flux en ACL, PAT et NAT statique",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Réseau géré",
+    "shows": "NTP, syslog, SNMP, sauvegardes de configuration",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Script API",
+    "shows": "Inventaire des équipements depuis le contrôleur en Python",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Réseau d’agence d’entreprise",
+    "shows": "Relié, sécurisé, géré et testé",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

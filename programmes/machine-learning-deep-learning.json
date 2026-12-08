@@ -102,7 +102,49 @@
     }
    ],
    "math": "Linear algebra (vectors, matrices, normal equation) · Calculus (derivatives, chain rule, gradient) · Statistics (maximum likelihood, cross-entropy, bias and variance) · Information theory (entropy, information gain) · Optimisation (convexity, gradient descent, L1 and L2 penalties, constrained optimisation for the SVM margin, kernels)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build, evaluate and tune supervised models honestly and track every experiment.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Linear regression three ways",
+      "goal": "Connect the mathematics to working code.",
+      "material": "A housing price dataset; NumPy and scikit-learn.",
+      "steps": "1) Split the data without leakage and fit with the normal equation in NumPy. 2) Implement gradient descent and plot the loss, then add ridge and lasso. 3) Compare with scikit-learn and check the coefficients agree.",
+      "result": "Three matching models and a loss curve."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Classification and the right metric",
+      "goal": "Train classifiers and judge them with the metric that matters.",
+      "material": "An imbalanced churn dataset.",
+      "steps": "1) Train logistic regression and read the cross-entropy loss. 2) Compute precision, recall and ROC, and choose a threshold for the business cost. 3) Explain why accuracy misleads here.",
+      "result": "A classifier with a justified threshold."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Trees, ensembles and SVMs",
+      "goal": "Compare model families on the same problem.",
+      "material": "The churn dataset.",
+      "steps": "1) Grow a decision tree, read its splits and control overfitting. 2) Train a random forest and a gradient-boosted model. 3) Train an SVM with two kernels and compare all models with cross-validation.",
+      "result": "A comparison table of model families."
+     },
+     {
+      "id": "1.4",
+      "type": "Lab",
+      "title": "Pipeline, tuning and tracking",
+      "goal": "Build a model the way a team would maintain it.",
+      "material": "scikit-learn pipelines; MLflow.",
+      "steps": "1) Put encoding, scaling and the model into one pipeline. 2) Tune it with random and Bayesian search inside cross-validation. 3) Track every run in MLflow and evaluate the best on the held-out test set once.",
+      "result": "The validated lab of the phase: a tuned pipeline beating two baselines on the test set, all runs in MLflow."
+     }
+    ],
+    "validation": "The trainer checks the test set was untouched until the end and compares the MLflow runs with the reported scores."
+   }
   },
   {
    "name": "Unsupervised Learning",
@@ -154,7 +196,40 @@
     }
    ],
    "math": "Probability (multivariate Gaussian, expectation-maximisation) · Linear algebra (covariance matrix, eigendecomposition) · Distances and similarity measures",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants find structure in unlabelled data and justify their choices.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Clustering methods compared",
+      "goal": "See how each algorithm defines a cluster.",
+      "material": "Synthetic datasets of different shapes and a customer dataset.",
+      "steps": "1) Run hierarchical clustering and read the dendrogram. 2) Run DBSCAN and K-Means on each shape and compare. 3) Fit a Gaussian mixture with EM and read the soft assignments.",
+      "result": "A visual comparison of clustering methods."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Customer segmentation",
+      "goal": "Segment customers and show the result.",
+      "material": "The customer dataset.",
+      "steps": "1) Reduce dimensions with PCA and read the explained variance. 2) Choose the number of clusters with the elbow, silhouette and BIC. 3) Plot the segments after PCA and UMAP and describe each one.",
+      "result": "The validated lab of the phase: a K-Means and Gaussian mixture segmentation with a justified number of clusters."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Anomalies and recommendations",
+      "goal": "Spot outliers and suggest products.",
+      "material": "A transactions dataset.",
+      "steps": "1) Flag unusual transactions with an isolation forest. 2) Mine association rules and read support, confidence and lift. 3) Build a simple collaborative-filtering recommender.",
+      "result": "An anomaly list and a recommender."
+     }
+    ],
+    "validation": "The trainer asks for the evidence behind the chosen number of clusters and a business reading of each segment."
+   }
   },
   {
    "name": "Deep Learning",
@@ -199,7 +274,49 @@
     }
    ],
    "math": "Calculus (chain rule on computational graphs) · Linear algebra (matrix products, convolution) · Optimisation (stochastic gradient descent, Adam) · Probability (softmax, cross-entropy)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants understand neural networks from the inside and train modern models with PyTorch.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "A network from scratch",
+      "goal": "See every step of a forward and backward pass.",
+      "material": "NumPy; a small handwritten digits dataset.",
+      "steps": "1) Implement a two-layer perceptron forward pass. 2) Derive and code backpropagation and check gradients numerically. 3) Train it and observe vanishing gradients with a deep sigmoid network.",
+      "result": "A working NumPy network with checked gradients."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Training with PyTorch",
+      "goal": "Move to a framework and train properly.",
+      "material": "PyTorch on Colab or the GPU server.",
+      "steps": "1) Rewrite the network with tensors and autograd. 2) Write a training loop with SGD and Adam, dropout and early stopping. 3) Save and reload checkpoints.",
+      "result": "A PyTorch training loop with checkpoints."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Transfer learning for images",
+      "goal": "Fine-tune a pretrained CNN on a new task.",
+      "material": "A small image dataset of a few classes; a pretrained CNN.",
+      "steps": "1) Train a small CNN from scratch as a baseline. 2) Fine-tune the pretrained model, first the head, then more layers. 3) Compare curves and accuracy and inspect misclassified images.",
+      "result": "The validated lab of the phase: a fine-tuned image classifier with curves and checkpoints."
+     },
+     {
+      "id": "3.4",
+      "type": "Lab",
+      "title": "Sequences and attention",
+      "goal": "Model sequences and see attention at work.",
+      "material": "A short text or time-series dataset.",
+      "steps": "1) Train an LSTM on the sequence task. 2) Implement scaled dot-product attention in a few lines. 3) Build a tiny Transformer block and visualise its attention weights.",
+      "result": "An LSTM baseline and an attention visualisation."
+     }
+    ],
+    "validation": "The trainer reloads the checkpoint, evaluates the classifier on held-out images and reads the training curves."
+   }
   },
   {
    "name": "Responsible AI",
@@ -223,7 +340,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants explain predictions, measure fairness and document a model for governance.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Explain the model",
+      "goal": "Show why the model predicts what it does.",
+      "material": "The tuned pipeline from phase 1; SHAP and LIME.",
+      "steps": "1) Compute global feature importance and SHAP summary plots. 2) Explain three individual predictions with SHAP and LIME. 3) Note where the two methods disagree.",
+      "result": "Global and local explanations."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Fairness and the model card",
+      "goal": "Measure bias and document the model.",
+      "material": "The same model with a sensitive attribute; a model card template.",
+      "steps": "1) Compute fairness metrics across groups. 2) Try one mitigation and measure its cost in accuracy. 3) Write the model card with intended use, limits and the risk level under the EU AI Act.",
+      "result": "The validated lab of the phase: SHAP explanation and fairness report summarised in a model card."
+     }
+    ],
+    "validation": "The trainer reviews the model card against the EU AI Act checklist used in the course."
+   }
   },
   {
    "name": "Reinforcement Learning",
@@ -269,7 +410,31 @@
     }
    ],
    "math": "Probability (Markov decision processes, expectations) · Dynamic programming (Bellman equations) · Calculus (policy gradient theorem, log-derivative trick)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this optional module, participants solve decision problems by planning and by learning from experience.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Lab",
+      "title": "Plan in a known world",
+      "goal": "Solve an MDP when the rules are known.",
+      "material": "A grid-world environment in Gymnasium.",
+      "steps": "1) Write the MDP: states, actions, rewards. 2) Solve it with value iteration and policy iteration. 3) Visualise the value function and the policy.",
+      "result": "An optimal policy found by dynamic programming."
+     },
+     {
+      "id": "5.2",
+      "type": "Lab",
+      "title": "Learn from experience",
+      "goal": "Train agents that discover the rules themselves.",
+      "material": "Gymnasium environments; PyTorch.",
+      "steps": "1) Train Q-learning and SARSA agents and compare their behaviour. 2) Train a DQN with experience replay and a target network. 3) Try a policy-gradient method and compare all learning curves.",
+      "result": "The validated lab of the phase: Q-learning and DQN agents with compared learning curves."
+     }
+    ],
+    "validation": "The trainer compares the Q-learning and DQN learning curves and runs the trained agent."
+   }
   },
   {
    "name": "Final Project",
@@ -312,9 +477,91 @@
     "brief": "A machine learning problem carried from framing and exploration to a feature pipeline, a comparison of classical models with a deep learning model, an explainability report and a model card, with every experiment tracked.",
     "stack": "Python, pandas, scikit-learn, XGBoost or LightGBM, PyTorch, MLflow, SHAP, JupyterLab",
     "deliverable": "Repository with notebooks and pipeline code, MLflow runs, explainability report, model card, presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can carry a machine learning problem from framing to explanation and present it honestly.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Project",
+      "title": "Frame and explore",
+      "goal": "Start the project on solid ground.",
+      "material": "A provided dataset and brief.",
+      "steps": "1) Frame the problem and choose the metric. 2) Explore the data. 3) Choose the split strategy.",
+      "result": "A framing note and an exploration notebook."
+     },
+     {
+      "id": "6.2",
+      "type": "Project",
+      "title": "Models and experiments",
+      "goal": "Compare classical and deep models fairly.",
+      "material": "The framed problem from 6.1.",
+      "steps": "1) Build the feature pipeline. 2) Compare classical models with a deep learning model. 3) Track everything in MLflow.",
+      "result": "A tracked model comparison."
+     },
+     {
+      "id": "6.3",
+      "type": "Project",
+      "title": "Explain and document",
+      "goal": "Make the result trustworthy.",
+      "material": "The best model from 6.2.",
+      "steps": "1) Write the explainability report. 2) Write the model card. 3) Write a short technical report.",
+      "result": "Explainability report, model card and technical report."
+     },
+     {
+      "id": "6.4",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The team's deliverables.",
+      "steps": "1) Present the results and their limits as to a product team. 2) Answer questions from the trainer and the group.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The trainer grades the repository, the MLflow runs, the model card and the presentation of results and limits."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a notebook or model in the participant's repository; the final project carries a new problem through the whole method.",
+  "rows": [
+   {
+    "name": "Supervised pipeline",
+    "shows": "Models from the maths, tuning, MLflow tracking",
+    "phase": "1",
+    "build": "1.1-1.4"
+   },
+   {
+    "name": "Customer segmentation",
+    "shows": "Clustering, PCA and UMAP, justified segments",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Neural networks",
+    "shows": "NumPy network, PyTorch training, fine-tuned CNN",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Responsible AI report",
+    "shows": "SHAP, fairness metrics, model card",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "RL agents (optional)",
+    "shows": "Dynamic programming, Q-learning, DQN",
+    "phase": "5",
+    "build": "5.1-5.2"
+   },
+   {
+    "name": "End-to-end ML project",
+    "shows": "Framing to model card on a new dataset",
+    "phase": "6",
+    "build": "6.1-6.4"
+   }
+  ]
+ },
  "notes": []
 }

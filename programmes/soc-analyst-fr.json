@@ -77,7 +77,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants savent comment fonctionne un SOC et lisent Windows et Linux du point de vue de l’analyste.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Une journée au SOC",
+      "goal": "Voir comment les alertes circulent entre les niveaux et comment le risque est noté.",
+      "material": "Une file d’alertes d’exemple et deux descriptions de CVE.",
+      "steps": "1) Orienter chaque alerte vers le niveau 1, 2 ou 3 et justifier. 2) Noter les deux vulnérabilités avec le CVSS. 3) Nommer la propriété DIC menacée par chaque alerte.",
+      "result": "Une file d’alertes orientée avec scores CVSS."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Windows du côté de l’analyste",
+      "goal": "Trouver ce qui a tourné et qui l’a lancé sous Windows.",
+      "material": "La VM du poste analyste avec une activité préparée.",
+      "steps": "1) Lister les processus et leurs parents avec le Gestionnaire des tâches, PowerShell et Sysinternals. 2) Vérifier les clés de registre de démarrage et les services pour la persistance. 3) Filtrer le journal Sécurité sur les ouvertures de session et créations de processus.",
+      "result": "Une liste d’artefacts Windows suspects."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Journaux Linux et trace complète",
+      "goal": "Retracer l’activité suspecte sur les deux systèmes.",
+      "material": "Une VM Linux avec une activité préparée.",
+      "steps": "1) Lire les entrées auth, syslog et journal de la session suspecte. 2) Vérifier permissions, tâches cron et services pour la persistance. 3) Rédiger une courte chronologie reliant les éléments Windows et Linux.",
+      "result": "Le TP validé de la phase : un processus suspect et l’utilisateur qui l’a lancé retracés dans les journaux Windows et Linux."
+     }
+    ],
+    "validation": "Le formateur demande à chaque participant de nommer le processus, son parent et l’utilisateur à partir des seuls journaux."
+   }
   },
   {
    "name": "Sécurité et surveillance du réseau",
@@ -115,7 +148,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants lisent le trafic réseau et y repèrent les attaques courantes.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Protocoles et défenses",
+      "goal": "Lire un trafic normal et voir où se placent les défenses.",
+      "material": "Une capture de trafic normal ; un schéma du réseau du TP.",
+      "steps": "1) Suivre une résolution DNS, une poignée de main TCP et une requête HTTP dans Wireshark. 2) Placer pare-feu, IPS et proxy sur le schéma et dire ce que chacun verrait. 3) Noter le 5-tuple de chaque flux.",
+      "result": "Une capture normale annotée et une carte des défenses."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Générer les attaques",
+      "goal": "Voir les attaques du côté de l’attaquant dans un TP isolé.",
+      "material": "Kali Linux et une VM cible sur le réseau isolé.",
+      "steps": "1) Lancer un scan Nmap contre la cible. 2) Lancer une tentative de force brute contre un service du TP. 3) Exfiltrer un fichier test par DNS ou HTTP en capturant avec tcpdump.",
+      "result": "Une capture de trois attaques générées."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Trouver les attaques dans le trafic",
+      "goal": "Analyser une capture comme un analyste.",
+      "material": "Une capture du formateur ; les filtres Wireshark ; des données NetFlow ; des expressions régulières.",
+      "steps": "1) Trouver le scan avec filtres d’affichage et statistiques. 2) Trouver la force brute et l’exfiltration dans les flux. 3) Consigner les preuves : paquets, type de données et 5-tuple.",
+      "result": "Le TP validé de la phase : une capture de paquets dans laquelle chaque participant identifie un scan, une tentative de force brute et une exfiltration de données."
+     }
+    ],
+    "validation": "Le formateur donne une nouvelle capture et vérifie que chaque participant trouve les trois attaques, paquets à l’appui."
+   }
   },
   {
    "name": "Cryptographie et terminaux",
@@ -146,7 +212,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants comprennent le trafic chiffré, évaluent les postes et analysent un malware en sécurité.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Empreintes, certificats et TLS",
+      "goal": "Vérifier l’intégrité et voir ce que le chiffrement cache.",
+      "material": "OpenSSL ; une capture TLS.",
+      "steps": "1) Calculer des empreintes et détecter un fichier modifié. 2) Inspecter une chaîne de certificats et repérer un certificat invalide. 3) Examiner une capture TLS et lister ce qui reste visible : SNI, JA3, rythme.",
+      "result": "Des contrôles d’intégrité et des notes sur le trafic chiffré."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Évaluation des postes et des vulnérabilités",
+      "goal": "Évaluer un hôte pour ses faiblesses et signes de compromission.",
+      "material": "Les VM du TP ; un scanner de vulnérabilités open source.",
+      "steps": "1) Scanner une VM et classer les vulnérabilités par CVSS. 2) Examiner les éléments côté hôte : processus, connexions réseau, nouveaux comptes. 3) Noter ce qu’un EDR aurait signalé.",
+      "result": "Une liste de vulnérabilités classée et des constats sur l’hôte."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Un malware en sandbox",
+      "goal": "Extraire des indicateurs d’un échantillon en sécurité.",
+      "material": "Un échantillon d’entraînement connu ; une sandbox isolée ; les journaux des postes.",
+      "steps": "1) Calculer l’empreinte de l’échantillon et faire l’analyse statique : chaînes, imports. 2) L’exécuter dans la sandbox et noter l’activité fichiers, registre et réseau. 3) Chercher les indicateurs de compromission extraits dans les journaux des postes.",
+      "result": "Le TP validé de la phase : un échantillon de malware analysé en sandbox, ses indicateurs de compromission extraits et recherchés dans les journaux des postes."
+     }
+    ],
+    "validation": "Le formateur vérifie les indicateurs extraits et les correspondances dans les journaux des postes."
+   }
   },
   {
    "name": "Détection et renseignement",
@@ -184,7 +283,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants trient les alertes dans un SIEM, écrivent des détections et les enrichissent par le renseignement.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Travailler dans Security Onion",
+      "goal": "Prendre ses repères dans le SIEM.",
+      "material": "Le serveur Security Onion de l’équipe avec l’attaque du cours ingérée.",
+      "steps": "1) Vérifier les sources de journaux : Zeek, Suricata, journaux des postes. 2) Pivoter d’une alerte Suricata vers les journaux Zeek et les paquets. 3) Construire un tableau de bord des alertes principales.",
+      "result": "Un tableau de bord SIEM fonctionnel et des notes de pivot."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Tri et détection Sigma",
+      "goal": "Distinguer vrais et faux positifs et écrire une détection.",
+      "material": "La file d’alertes ; MITRE ATT&CK Navigator ; Sigma et son convertisseur.",
+      "steps": "1) Trier dix alertes en vrais ou faux positifs, preuves à l’appui. 2) Relier les vrais positifs aux techniques ATT&CK. 3) Écrire une règle Sigma pour une technique, la convertir pour le SIEM et la tester contre l’attaque du cours.",
+      "result": "Le TP validé de la phase : une règle Sigma écrite pour une technique d’attaque, convertie pour le SIEM et testée contre l’attaque du cours."
+     },
+     {
+      "id": "4.3",
+      "type": "TP",
+      "title": "Renseignement et tri assisté par IA",
+      "goal": "Enrichir les alertes et juger l’aide de l’IA.",
+      "material": "Des flux publics de renseignement sur les menaces ; un assistant d’IA.",
+      "steps": "1) Enrichir les indicateurs avec des sources de renseignement. 2) Demander à un assistant d’IA de résumer une alerte et vérifier sa réponse face aux preuves. 3) Noter un avantage et un risque du tri par IA.",
+      "result": "Des indicateurs enrichis et un résumé IA évalué."
+     }
+    ],
+    "validation": "Le formateur rejoue l’attaque du cours et vérifie que la règle Sigma se déclenche sans déluge de faux positifs."
+   }
   },
   {
    "name": "Réponse aux incidents",
@@ -208,7 +340,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants mènent correctement une investigation et travaillent dans le cadre des procédures du SOC.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "TP",
+      "title": "Reconstituer l’attaque",
+      "goal": "Construire la chronologie de l’incident à partir des preuves.",
+      "material": "Toutes les preuves réunies sur l’attaque du cours.",
+      "steps": "1) Consigner les preuves avec empreintes et registre de chaîne de possession. 2) Construire la chronologie le long de la kill chain. 3) Résumer l’attaque avec le modèle en diamant.",
+      "result": "Un registre des preuves et une chronologie."
+     },
+     {
+      "id": "5.2",
+      "type": "Atelier",
+      "title": "Playbook et indicateurs",
+      "goal": "Mener la réponse comme le prévoit la procédure.",
+      "material": "Un playbook de traitement d’incident ; l’inventaire des actifs.",
+      "steps": "1) Compléter l’étape du playbook pour l’attaque du cours. 2) Identifier les actifs touchés et leurs propriétaires. 3) Calculer les délais de détection, de confinement et de réponse.",
+      "result": "Le TP validé de la phase : une chronologie d’incident et une étape de playbook complétée pour l’attaque du cours."
+     }
+    ],
+    "validation": "Le formateur confronte la chronologie à l’attaque et le registre des preuves aux règles de chaîne de possession."
+   }
   },
   {
    "name": "Projet final",
@@ -244,9 +400,82 @@
     "brief": "Les alertes d’une attaque capturée étudiées de bout en bout : tri des vrais et faux positifs, éléments réseau et hôte, chronologie de l’attaque reliée à MITRE ATT&CK, indicateurs de compromission et rapport d’incident avec recommandations.",
     "stack": "Security Onion (Elastic, Zeek, Suricata), Wireshark, Sigma, MITRE ATT&CK Navigator",
     "deliverable": "Rapport d’incident avec chronologie et indicateurs, présentation du compte rendu"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent tenir un quart SOC sur une nouvelle attaque et faire un compte rendu au responsable SOC.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Projet",
+      "title": "Tri et investigation",
+      "goal": "Traiter les alertes d’une nouvelle attaque capturée.",
+      "material": "Security Onion avec la nouvelle attaque.",
+      "steps": "1) Trier les alertes. 2) Analyser les éléments réseau et hôte.",
+      "result": "Des alertes analysées avec preuves."
+     },
+     {
+      "id": "6.2",
+      "type": "Projet",
+      "title": "Chronologie et rapport",
+      "goal": "Rédiger le compte rendu de l’incident.",
+      "material": "Les résultats de l’investigation.",
+      "steps": "1) Construire la chronologie reliée à MITRE ATT&CK. 2) Lister les indicateurs de compromission. 3) Rédiger le rapport d’incident avec recommandations.",
+      "result": "Un rapport d’incident."
+     },
+     {
+      "id": "6.3",
+      "type": "Atelier",
+      "title": "Compte rendu et revue",
+      "goal": "Faire le compte rendu au groupe comme au responsable SOC.",
+      "material": "Le rapport d’incident.",
+      "steps": "1) Présenter constats et recommandations. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Un compte rendu réalisé et des retours."
+     }
+    ],
+    "validation": "Le formateur évalue le rapport d’incident et le compte rendu."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Un même scénario d’attaque traverse les TP, chaque phase ajoutant preuves et compétences à la même investigation ; le projet final traite une nouvelle attaque de bout en bout.",
+  "rows": [
+   {
+    "name": "Trace sur les hôtes",
+    "shows": "Journaux Windows et Linux reliés à un utilisateur",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Analyse de trafic",
+    "shows": "Scan, force brute et exfiltration trouvés",
+    "phase": "2",
+    "build": "2.2-2.3"
+   },
+   {
+    "name": "Analyse de malware",
+    "shows": "Exécution en sandbox, indicateurs, recherche dans les journaux",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Détection Sigma",
+    "shows": "Tri, correspondance ATT&CK, règle testée",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Chronologie d’incident",
+    "shows": "Registre des preuves, kill chain, étape de playbook",
+    "phase": "5",
+    "build": "5.1-5.2"
+   },
+   {
+    "name": "Rapport de simulation SOC",
+    "shows": "Nouvelle attaque analysée et présentée",
+    "phase": "6",
+    "build": "6.1-6.3"
+   }
+  ]
+ },
  "notes": []
 }

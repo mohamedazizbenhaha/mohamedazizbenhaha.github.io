@@ -61,7 +61,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants provisionnent une pile web avec Terraform et livrent des conteneurs sur Fargate par un pipeline sans clé.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Projet 1 : application web évolutive",
+      "goal": "Provisionner une pile web complète en code.",
+      "material": "Le dépôt Terraform de départ ; le compte sandbox.",
+      "steps": "1) Lire le code de départ et compléter les modules VPC, répartiteur, groupe Auto Scaling et RDS. 2) Planifier, appliquer et tester via le répartiteur. 3) Détruire et réappliquer pour prouver la reconstruction depuis le code.",
+      "result": "Une pile web qui répond derrière son répartiteur."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Projet 2 : CI/CD vers ECS Fargate",
+      "goal": "Livrer des conteneurs à chaque commit sans clé stockée.",
+      "material": "Une application conteneurisée ; GitHub Actions ; ECR et ECS.",
+      "steps": "1) Créer un rôle IAM approuvé par l’OIDC GitHub pour le dépôt. 2) Écrire un workflow qui construit, pousse vers ECR et met à jour le service Fargate. 3) Pousser un changement et le voir en ligne.",
+      "result": "Les projets validés de la phase : l’application web qui répond derrière son répartiteur de charge, et un commit qui atteint Fargate via le pipeline."
+     }
+    ],
+    "validation": "Le formateur ouvre l’URL du répartiteur et pousse un commit qui doit arriver sur Fargate ; le dépôt ne doit contenir aucune clé AWS."
+   }
   },
   {
    "name": "Serverless et automatisation de la sécurité",
@@ -99,7 +123,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent des systèmes serverless et événementiels et automatisent les réponses de sécurité.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Projet 3 : API serverless",
+      "goal": "Construire une API CRUD sans serveur.",
+      "material": "Code de départ des handlers Lambda ; Terraform.",
+      "steps": "1) Créer la table DynamoDB avec une clé adaptée. 2) Déployer les fonctions Lambda derrière des routes API Gateway. 3) Tester création, lecture, mise à jour et suppression avec curl.",
+      "result": "Une API serverless fonctionnelle."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Projet 4 : traitement d’images",
+      "goal": "Réagir automatiquement aux dépôts.",
+      "material": "Deux buckets S3 ; une bibliothèque d’images dans une couche Lambda.",
+      "steps": "1) Déclencher une fonction Lambda à chaque dépôt. 2) Créer des miniatures dans le bucket de sortie. 3) Envoyer une notification à la fin ou en cas d’échec.",
+      "result": "Des miniatures créées au dépôt, avec notifications."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Projet 5 : automatisation de la réponse aux incidents",
+      "goal": "Répondre aux menaces sans attendre un humain.",
+      "material": "GuardDuty, alarmes CloudWatch, EventBridge, SNS.",
+      "steps": "1) Router les résultats GuardDuty et les alarmes vers des règles EventBridge. 2) Appeler une fonction Lambda qui étiquette et isole la ressource. 3) Prévenir l’équipe par SNS et tester avec des exemples de résultats.",
+      "result": "Une réponse automatisée déclenchée par un exemple de résultat."
+     },
+     {
+      "id": "2.4",
+      "type": "TP",
+      "title": "Projet 6 : pipeline de sécurité des conteneurs",
+      "goal": "Arrêter les images vulnérables avant le déploiement.",
+      "material": "Le pipeline du projet 2 ; l’analyse avancée ECR avec Amazon Inspector.",
+      "steps": "1) Activer l’analyse avancée sur le dépôt. 2) Ajouter une étape qui lit les résultats et échoue sur les vulnérabilités critiques. 3) Pousser une image vulnérable, puis une image corrigée.",
+      "result": "Les projets validés de la phase : les quatre en fonctionnement et démontrés par un événement de test."
+     }
+    ],
+    "validation": "Le formateur envoie un événement de test à chacun des quatre projets et vérifie le résultat attendu."
+   }
   },
   {
    "name": "Projet final",
@@ -128,9 +194,73 @@
     "brief": "Les six projets réunis en une architecture documentée : un niveau web et des conteneurs sur Fargate, une API serverless et une chaîne événementielle, l’automatisation des incidents et des contrôles d’images, le tout reconstruit depuis le code et revu sous l’angle des coûts.",
     "stack": "AWS : VPC, ALB, Auto Scaling, RDS, ECR, ECS Fargate, Lambda, API Gateway, DynamoDB, S3, EventBridge, SNS, GuardDuty, Inspector ; Terraform, GitHub Actions",
     "deliverable": "Dépôt Git avec IaC et pipelines, schéma d’architecture, revue des coûts, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent combiner les six projets en une architecture qu’un autre ingénieur pourrait reconstruire.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Projet",
+      "title": "Intégrer et documenter",
+      "goal": "Un dépôt, une architecture.",
+      "material": "Les six dépôts de projets.",
+      "steps": "1) Combiner les projets dans un dépôt avec des modules Terraform partagés. 2) Dessiner le schéma d’architecture. 3) Écrire le README.",
+      "result": "Un dépôt de portfolio documenté."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et laisser le compte propre.",
+      "material": "Le déploiement et les documents de l’équipe.",
+      "steps": "1) Présenter une revue des coûts et une démo en direct, puis lancer terraform destroy. 2) Répondre aux questions du formateur et du groupe. 3) Supprimer toutes les ressources et vérifier que rien ne tourne encore.",
+      "result": "Une démo réalisée, des retours et un compte vide."
+     }
+    ],
+    "validation": "Le formateur reconstruit une partie de l’architecture à partir du README et évalue la documentation et la revue des coûts."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP est un projet autonome sur le GitHub du participant ; le projet final combine les six en une architecture de portfolio.",
+  "rows": [
+   {
+    "name": "Application web évolutive",
+    "shows": "VPC, ALB, Auto Scaling, RDS en Terraform",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "CI/CD sans clé vers Fargate",
+    "shows": "OIDC GitHub, ECR, ECS Fargate",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "API serverless",
+    "shows": "Lambda, API Gateway, DynamoDB",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Pipeline d’images",
+    "shows": "Événements S3, Lambda, notifications",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Automatisation de sécurité",
+    "shows": "Réponse GuardDuty, contrôle d’analyse d’images",
+    "phase": "2",
+    "build": "2.3-2.4"
+   },
+   {
+    "name": "Architecture de portfolio",
+    "shows": "Six projets dans un dépôt documenté",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

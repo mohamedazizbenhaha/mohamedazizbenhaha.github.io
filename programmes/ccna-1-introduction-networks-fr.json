@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants décrivent un réseau avec les modèles OSI et TCP/IP et configurent un commutateur en ligne de commande IOS.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Cartographier un réseau réel",
+      "goal": "Reconnaître composants et couches dans un réseau connu.",
+      "material": "Un schéma du réseau du centre de formation ; Packet Tracer.",
+      "steps": "1) Identifier équipements, supports et topologies sur le schéma. 2) Placer chaque protocole connu dans les modèles OSI et TCP/IP. 3) Reconstruire le schéma dans Packet Tracer.",
+      "result": "Un schéma annoté et une topologie Packet Tracer."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Première configuration d’un commutateur",
+      "goal": "Naviguer dans IOS et configurer un commutateur.",
+      "material": "Packet Tracer avec un commutateur et deux PC.",
+      "steps": "1) Passer d’un mode IOS à l’autre et utiliser l’aide et les abréviations. 2) Fixer nom d’hôte, mots de passe, bannière et une SVI de gestion. 3) Configurer les PC et tester avec ping. 4) Enregistrer la configuration et vérifier après un redémarrage.",
+      "result": "Le TP validé de la phase : un commutateur joignable depuis un PC avec une configuration enregistrée."
+     }
+    ],
+    "validation": "Le formateur redémarre le commutateur et vérifie la configuration enregistrée et l’accès depuis le PC."
+   }
   },
   {
    "name": "Du lien au paquet",
@@ -87,7 +111,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants suivent une trame et un paquet à travers un réseau et expliquent la résolution d’adresses.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Comment un commutateur apprend",
+      "goal": "Observer les trames Ethernet et la table MAC.",
+      "material": "Packet Tracer en mode simulation avec deux commutateurs et quatre hôtes.",
+      "steps": "1) Vider les tables MAC et envoyer un ping. 2) Suivre chaque trame et noter inondation et transmission. 3) Lire les tables MAC et expliquer chaque entrée.",
+      "result": "Une note pas à pas des trames et des tables MAC."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "ARP et Neighbor Discovery",
+      "goal": "Voir comment IPv4 et IPv6 trouvent le prochain saut.",
+      "material": "Une topologie avec des hôtes dans deux réseaux derrière un routeur, adressés à l’avance par le formateur.",
+      "steps": "1) Capturer une requête et une réponse ARP. 2) Capturer une sollicitation et une annonce de voisin IPv6. 3) Comparer destinations locales et distantes.",
+      "result": "Le TP validé de la phase : un échange capturé montrant la table MAC, ARP et la sollicitation de voisin IPv6."
+     }
+    ],
+    "validation": "Le formateur demande au participant de rejouer la simulation et d’expliquer chaque événement."
+   }
   },
   {
    "name": "Routeurs et adressage IP",
@@ -125,7 +173,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants configurent un routeur comme passerelle et conçoivent et mettent en œuvre un plan VLSM en double pile.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Le routeur comme passerelle",
+      "goal": "Relier deux LAN par un routeur.",
+      "material": "Packet Tracer avec un routeur, deux commutateurs et des hôtes.",
+      "steps": "1) Configurer les interfaces et les paramètres de base du routeur. 2) Fixer la passerelle par défaut sur les hôtes. 3) Tester avec ping et traceroute.",
+      "result": "Deux LAN qui communiquent."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Exercices de découpage",
+      "goal": "Découper vite et sans calculatrice.",
+      "material": "Une fiche de 20 problèmes de découpage et de VLSM.",
+      "steps": "1) Convertir adresses et masques en binaire. 2) Résoudre les problèmes en binôme contre la montre. 3) Corriger ensemble et noter les pièges.",
+      "result": "Une fiche corrigée et une méthode personnelle."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Site VLSM en double pile",
+      "goal": "Mettre en œuvre un plan d’adressage en IPv4 et IPv6.",
+      "material": "Un cahier des charges pour un site de quatre LAN de tailles différentes.",
+      "steps": "1) Concevoir le plan VLSM et les sous-réseaux IPv6 en /64. 2) Configurer le routeur et les hôtes, avec SLAAC en IPv6. 3) Vérifier avec ping et traceroute dans les deux versions.",
+      "result": "Le TP validé de la phase : un site VLSM en double pile vérifié de bout en bout."
+     }
+    ],
+    "validation": "Le formateur vérifie le plan à la main et envoie un ping à chaque LAN en IPv4 et IPv6."
+   }
   },
   {
    "name": "Transport, services et sécurité",
@@ -149,7 +230,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants fournissent DHCP et DNS à un petit réseau et gèrent chaque équipement uniquement en SSH.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Des services sur le réseau",
+      "goal": "Voir les protocoles de transport et d’application à l’œuvre.",
+      "material": "Packet Tracer avec un serveur DHCP, DNS et HTTP.",
+      "steps": "1) Configurer DHCP et DNS sur le serveur. 2) Suivre l’échange DHCP et une poignée de main TCP en mode simulation. 3) Consulter le serveur web par son nom.",
+      "result": "Des hôtes adressés par DHCP qui atteignent le serveur web par son nom."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Durcir les équipements",
+      "goal": "Protéger les équipements du réseau contre les menaces courantes.",
+      "material": "Le réseau du 4.1.",
+      "steps": "1) Chiffrer les mots de passe et fixer une longueur minimale. 2) Configurer SSH et désactiver Telnet sur toutes les lignes VTY. 3) Désactiver les ports inutilisés et ajouter une bannière d’avertissement.",
+      "result": "Le TP validé de la phase : DHCP et DNS fonctionnels, chaque équipement géré uniquement en SSH."
+     }
+    ],
+    "validation": "Le formateur branche un nouveau PC, consulte le serveur par son nom et tente une connexion Telnet, qui doit échouer."
+   }
   },
   {
    "name": "Projet final",
@@ -185,9 +290,76 @@
     "brief": "Le réseau d’une petite entreprise avec un plan d’adressage VLSM, une connectivité IPv4 et IPv6, des équipements Cisco durcis administrés en SSH, et une documentation qui permet à un autre technicien de le dépanner.",
     "stack": "Cisco Packet Tracer, commutateurs et routeurs Cisco IOS, IPv4, IPv6, SSH",
     "deliverable": "Fichier Packet Tracer, table d’adressage, schéma de topologie, configurations des équipements"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent concevoir, construire, documenter et dépanner le réseau d’une petite entreprise.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Concevoir et construire",
+      "goal": "Transformer le cahier des charges en réseau fonctionnel.",
+      "material": "Le cahier des charges ; Packet Tracer.",
+      "steps": "1) Écrire le plan d’adressage VLSM. 2) Construire la topologie. 3) Configurer IPv4 et IPv6.",
+      "result": "Un réseau double pile fonctionnel."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Durcir et documenter",
+      "goal": "Rendre le réseau sûr et maintenable.",
+      "material": "Le réseau du 5.1.",
+      "steps": "1) Durcir les équipements et activer SSH. 2) Écrire le tableau d’adressage et dessiner la topologie. 3) Enregistrer les configurations.",
+      "result": "Un réseau durci et documenté."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Dépanner et revoir",
+      "goal": "Trouver des pannes qu’on n’a pas créées.",
+      "material": "Le réseau après l’injection de pannes par le formateur.",
+      "steps": "1) Localiser chaque panne avec les commandes show, ping et traceroute. 2) La corriger et expliquer la cause.",
+      "result": "Des pannes corrigées et des retours."
+     }
+    ],
+    "validation": "Le formateur injecte des pannes et évalue le réseau, la documentation et les corrections."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un fichier Packet Tracer et des notes ; le projet final les réutilise pour construire un petit réseau complet.",
+  "rows": [
+   {
+    "name": "Commutateur configuré",
+    "shows": "Bases IOS, SVI de gestion, configuration enregistrée",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Trace de trames et de paquets",
+    "shows": "Apprentissage MAC, ARP et Neighbor Discovery expliqués",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Site VLSM double pile",
+    "shows": "Plan d’adressage mis en œuvre et vérifié",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Petit réseau sécurisé",
+    "shows": "DHCP, DNS, gestion en SSH uniquement",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Réseau de petite entreprise",
+    "shows": "Conçu, documenté et dépanné",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

@@ -67,7 +67,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants understand how a hypervisor works and have a Proxmox VE node with its networking and storage.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "KVM by hand",
+      "goal": "See what a hypervisor does before using a platform.",
+      "material": "The KVM host VM on the team lab server; a Linux cloud image.",
+      "steps": "1) Check virtualization support and install libvirt. 2) Create a VM with virt-install and manage it with virsh: start, stop, console, snapshot. 3) Look at the same VM in Cockpit and read its XML definition.",
+      "result": "A VM created and controlled without a GUI, and a note on the KVM, QEMU and libvirt layers."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Proxmox VE node and networking",
+      "goal": "Install the platform and connect it to the network properly.",
+      "material": "The first Proxmox VE node VM; a VLAN plan.",
+      "steps": "1) Install Proxmox VE and configure repositories and updates. 2) Create a bond, a VLAN-aware bridge and an SDN zone. 3) Manage the node from the web interface and with pvesh and qm.",
+      "result": "A node with redundant, VLAN-aware networking."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Local and shared storage",
+      "goal": "Choose the right storage for each need.",
+      "material": "Spare virtual disks on the node; an NFS server and an iSCSI target provided in the lab.",
+      "steps": "1) Create LVM-thin and a ZFS mirror and compare snapshots and space. 2) Add the NFS share and the iSCSI target. 3) Put a VM disk on each and measure with a simple benchmark.",
+      "result": "The validated lab of the phase: a node with VLAN-aware bridge, ZFS storage and an NFS share, plus a comparison table."
+     }
+    ],
+    "validation": "The trainer creates a test VM on the participant's node, on a tagged VLAN and on each storage, from the web interface and the CLI."
+   }
   },
   {
    "name": "Virtual Machines & Containers",
@@ -91,7 +124,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants create VMs and containers efficiently from templates and automate the platform.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Linux and Windows VMs, templates",
+      "goal": "Build reusable images.",
+      "material": "A Linux cloud image, a Windows evaluation ISO and the VirtIO drivers ISO.",
+      "steps": "1) Install Windows with VirtIO disk and network drivers and the guest agent. 2) Turn the Linux cloud image into a cloud-init template. 3) Make linked and full clones, take and roll back a snapshot.",
+      "result": "A Windows VM with VirtIO and a cloud-init template."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Containers and automation",
+      "goal": "Run LXC containers and drive the platform by API.",
+      "material": "An LXC template; an API token; Ansible with the community.general Proxmox modules.",
+      "steps": "1) Create an unprivileged LXC container and compare it with a VM. 2) Query and create resources with pvesh and the REST API. 3) Write an Ansible playbook that clones the template into three VMs with their cloud-init settings.",
+      "result": "The validated lab of the phase: three configured VMs created by a playbook."
+     }
+    ],
+    "validation": "The trainer runs the participant's playbook against a clean node and checks the three VMs boot configured."
+   }
   },
   {
    "name": "Clustering, Operations & Migration",
@@ -129,7 +186,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants run a highly available cluster, secure and back it up, and migrate workloads onto it.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Cluster, Ceph and HA",
+      "goal": "Survive a node failure.",
+      "material": "Three Proxmox VE nodes with spare disks.",
+      "steps": "1) Create the cluster and check quorum; add a QDevice. 2) Deploy Ceph with monitors and OSDs on the three nodes and create a pool. 3) Live-migrate a VM, then make it highly available and power off its node.",
+      "result": "A VM on Ceph that restarts on another node."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Access, firewall and backup",
+      "goal": "Operate the cluster safely.",
+      "material": "A Proxmox Backup Server VM; an LDAP directory provided in the lab.",
+      "steps": "1) Connect the LDAP realm and give a group a limited role on one pool. 2) Enable the cluster firewall with rules per VM. 3) Schedule backups to Proxmox Backup Server, then restore a VM and a single file.",
+      "result": "Role-based access, firewall rules and a tested restore."
+     },
+     {
+      "id": "3.3",
+      "type": "Workshop",
+      "title": "Migration and platform choice",
+      "goal": "Move workloads in and argue a platform decision.",
+      "material": "A source hypervisor VM with test workloads; an OVA file.",
+      "steps": "1) Import a VM with the ESXi import wizard and another from an OVA. 2) Convert a disk with virt-v2v. 3) In groups, compare Proxmox VE, oVirt and OpenShift Virtualization for a given company profile.",
+      "result": "The validated lab of the phase: migrated VMs and a one-page platform recommendation."
+     }
+    ],
+    "validation": "The trainer powers off a node and checks the HA VM restarts elsewhere, then asks for a restore from Proxmox Backup Server."
+   }
   },
   {
    "name": "Final Project",
@@ -165,9 +255,82 @@
     "brief": "A three-node Proxmox VE cluster with Ceph or shared storage, templates, a highly available virtual machine that survives a node failure, live migration, a tested backup and restore plan, and a virtual machine migrated from another hypervisor.",
     "stack": "Proxmox VE, KVM, QEMU, LXC, Ceph or NFS, ZFS, Corosync, Proxmox Backup Server, cloud-init, Ansible",
     "deliverable": "Working cluster, architecture diagram, backup plan and runbook, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can design, deploy and defend a highly available virtualization cluster.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Design and build",
+      "goal": "Build the three-node cluster from the brief.",
+      "material": "The brief and the team lab server.",
+      "steps": "1) Design network and storage. 2) Build the cluster with Ceph or shared storage. 3) Create templates and an HA VM.",
+      "result": "A working cluster."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Migrate, back up, document",
+      "goal": "Complete the platform's operations.",
+      "material": "The cluster from 4.1 and the source hypervisor.",
+      "steps": "1) Migrate a VM from the other hypervisor. 2) Run and restore a backup. 3) Write the architecture diagram and runbook.",
+      "result": "A migrated VM, a tested restore and documentation."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Defend the platform before an IT manager.",
+      "material": "The team cluster.",
+      "steps": "1) Live-migrate a VM. 2) Survive a node failure triggered by the trainer. 3) Answer questions on the design.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer triggers a node failure during the demo and grades the cluster, the backup plan and the runbook."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a layer to the team's platform; the final project rebuilds it end to end as a production design.",
+  "rows": [
+   {
+    "name": "Proxmox VE node",
+    "shows": "Bond, VLAN-aware bridge, ZFS, NFS and iSCSI",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Templates and automation",
+    "shows": "cloud-init template, Windows VirtIO, Ansible provisioning",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "HA cluster on Ceph",
+    "shows": "Quorum, live migration, automatic restart",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Operations and backup",
+    "shows": "LDAP roles, firewall, Proxmox Backup Server restore",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Migration and recommendation",
+    "shows": "ESXi and OVA imports, platform comparison",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Highly available cluster",
+    "shows": "Full cluster designed, built and defended",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

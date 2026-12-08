@@ -70,7 +70,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants exploitent rapidement un serveur RHEL 10 : comptes, permissions, services, journaux, réseau et SSH.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Sprint des bases",
+      "goal": "Mettre tout le monde au même niveau rapidement.",
+      "material": "Les machines RHEL 10 ; une fiche de 15 tâches courtes sur fichiers, liens, utilisateurs et permissions.",
+      "steps": "1) Réaliser les tâches sans notes, avec les pages man uniquement. 2) Créer des utilisateurs avec vieillissement des mots de passe et un répertoire partagé SGID. 3) Comparer les réponses et combler les lacunes.",
+      "result": "La fiche réalisée et une liste de points à revoir."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Exploiter le système",
+      "goal": "Contrôler processus, services, journaux et heure.",
+      "material": "Une machine avec un processus emballé placé exprès.",
+      "steps": "1) Trouver et arrêter le processus emballé ; appliquer renice à un autre. 2) Choisir un profil tuned. 3) Activer un service au démarrage et rendre le journal persistant. 4) Synchroniser l’heure avec chrony.",
+      "result": "Un système maîtrisé après redémarrage."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Réseau et SSH contre la montre",
+      "goal": "Configurer le réseau et sécuriser l’accès dans un temps fixé.",
+      "material": "Les deux machines ; un plan d’adressage IPv4 et IPv6.",
+      "steps": "1) Fixer adresses statiques, nom d’hôte et résolution avec nmcli. 2) Mettre en place SSH par clé et désactiver la connexion par mot de passe. 3) Copier des fichiers avec scp et sftp.",
+      "result": "Le TP validé de la phase : le serveur complet construit dans le temps fixé."
+     }
+    ],
+    "validation": "Le formateur vérifie la construction chronométrée avec sa liste de tâches et tente une connexion SSH par mot de passe, qui doit échouer."
+   }
   },
   {
    "name": "Logiciels, automatisation et pare-feu",
@@ -108,7 +141,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants installent des logiciels, planifient des tâches scriptées et ouvrent des services dans le pare-feu.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Script d’archivage sur timer",
+      "goal": "Écrire et planifier le type de script demandé à l’examen.",
+      "material": "Un dépôt local et un dépôt Flatpak préparés par le formateur.",
+      "steps": "1) Installer un paquet depuis le dépôt local et une application depuis Flatpak. 2) Écrire un script qui prend un répertoire en argument, le vérifie et l’archive avec tar et compression. 3) Le planifier avec un timer systemd ; ajouter une tâche at unique et une entrée cron.",
+      "result": "Une archive créée selon le planning et visible dans le journal."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Ouvrir un service",
+      "goal": "Laisser passer exactement un service dans firewalld.",
+      "material": "La machine avec httpd installé.",
+      "steps": "1) Vérifier la zone active et ses services. 2) Ajouter http de façon permanente et recharger. 3) Tester depuis la seconde machine et retirer un service qui ne devrait pas être ouvert.",
+      "result": "Le TP validé de la phase : le timer d’archivage et un service accessible à travers le pare-feu."
+     }
+    ],
+    "validation": "Le formateur déclenche le timer, vérifie l’archive et atteint le service depuis la seconde machine."
+   }
   },
   {
    "name": "Sécurité et stockage",
@@ -146,7 +203,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants corrigent les refus SELinux, construisent et étendent le stockage, automontent NFS et résolvent les problèmes de permissions.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Dépannage SELinux",
+      "goal": "Corriger les refus avec le bon outil.",
+      "material": "Quatre pannes SELinux préparées par le formateur (contexte de fichier, booléen, étiquette de port, mauvais mode).",
+      "steps": "1) Lire chaque refus dans le journal d’audit. 2) Le corriger avec restorecon, semanage ou setsebool. 3) Servir un site sur un port personnalisé avec SELinux en mode enforcing.",
+      "result": "Quatre pannes corrigées, aucune en désactivant SELinux."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Le stockage depuis des disques bruts",
+      "goal": "Partitionner, formater, monter et étendre.",
+      "material": "Deux disques virtuels libres.",
+      "steps": "1) Créer des partitions GPT, un groupe de volumes LVM et un volume logique en XFS. 2) Ajouter un swap et une partition VFAT, le tout monté par UUID. 3) Étendre le volume logique à chaud.",
+      "result": "Un stockage qui survit au redémarrage et un volume étendu."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Répertoires NFS et ACL",
+      "goal": "Monter à la demande et accorder un accès précis.",
+      "material": "Un serveur NFS sur la seconde machine.",
+      "steps": "1) Configurer autofs pour les répertoires personnels depuis NFS. 2) Diagnostiquer un problème de permissions sur un fichier partagé. 3) Donner l’accès à un utilisateur de plus avec une ACL et une ACL par défaut.",
+      "result": "Le TP validé de la phase : volume étendu, répertoires automontés et site sur port personnalisé avec SELinux actif."
+     }
+    ],
+    "validation": "Le formateur vérifie le mode enforcing de SELinux, la taille du volume, le répertoire d’un utilisateur réseau et l’ACL du fichier partagé."
+   }
   },
   {
    "name": "Démarrage, conteneurs et examens blancs",
@@ -184,7 +274,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants récupèrent un système qui ne démarre plus, exécutent des conteneurs comme services et réussissent un examen blanc dans le temps.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Récupération du démarrage et conteneurs",
+      "goal": "Ramener un serveur et lancer un conteneur au boot.",
+      "material": "Des machines au mot de passe root perdu ; Podman.",
+      "steps": "1) Réinitialiser le mot de passe root depuis le menu de démarrage et réétiqueter. 2) Changer la cible par défaut et un argument du noyau. 3) Exécuter un conteneur rootless comme service systemd Quadlet et le vérifier après redémarrage.",
+      "result": "Une machine récupérée et un service conteneur au démarrage."
+     },
+     {
+      "id": "4.2",
+      "type": "Atelier",
+      "title": "Examen blanc 1",
+      "goal": "Trouver les points faibles en conditions d’examen.",
+      "material": "Une liste de tâches chronométrée de type EX200 sur des machines neuves.",
+      "steps": "1) Réaliser les tâches dans le temps imparti. 2) Redémarrer et s’autocontrôler. 3) Débriefer chaque tâche échouée.",
+      "result": "Une note et une liste de points à retravailler."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Examen blanc 2",
+      "goal": "Confirmer les progrès sur une nouvelle série de tâches.",
+      "material": "Une seconde liste de tâches chronométrée, différente.",
+      "steps": "1) Réaliser les tâches dans le temps imparti. 2) Comparer avec la première note. 3) Convenir d’un plan de révision final.",
+      "result": "Le TP validé de la phase : un examen blanc réussi dans le temps imparti."
+     }
+    ],
+    "validation": "Le formateur note les deux examens blancs au regard des objectifs officiels."
+   }
   },
   {
    "name": "Projet final",
@@ -220,9 +343,76 @@
     "brief": "Une machine virtuelle RHEL 10 vierge transformée en serveur fonctionnel à partir d’une liste de tâches écrite couvrant les objectifs RHCSA, chaque tâche restant correcte après un redémarrage.",
     "stack": "RHEL 10, Bash, systemd, NetworkManager, dnf, SELinux, LVM, XFS, NFS, autofs, firewalld",
     "deliverable": "Serveur configuré, notes d’autocontrôle, liste de tâches notée"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent construire un serveur à partir d’une liste de tâches de type examen, toujours conforme après redémarrage.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Dérouler la liste de tâches",
+      "goal": "Construire un serveur complet à partir de zéro.",
+      "material": "Une machine RHEL 10 nue et la liste de tâches écrite.",
+      "steps": "1) Configurer réseau et utilisateurs. 2) Construire le stockage et les montages NFS. 3) Configurer SELinux, pare-feu et planification.",
+      "result": "Toutes les tâches traitées."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Vérifier et documenter",
+      "goal": "Contrôler son travail avant le correcteur.",
+      "material": "Le serveur du 5.1.",
+      "steps": "1) Redémarrer et contrôler chaque tâche. 2) Corriger ce qui a échoué. 3) Noter les choix faits.",
+      "result": "Des notes d’autocontrôle."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Notation et plan d’examen",
+      "goal": "Savoir exactement quoi réviser avant l’examen.",
+      "material": "La liste de tâches notée.",
+      "steps": "1) Revoir chaque tâche échouée avec le formateur. 2) Écrire un plan personnel pour l’examen.",
+      "result": "Une liste de tâches notée et un plan d’examen."
+     }
+    ],
+    "validation": "Le formateur évalue le serveur avec la liste de tâches."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une configuration fonctionnelle et une note des commandes utilisées ; ensemble, ils couvrent tous les objectifs RHCSA.",
+  "rows": [
+   {
+    "name": "Serveur de base",
+    "shows": "Comptes, services, journal persistant, réseau statique, SSH par clé",
+    "phase": "1",
+    "build": "1.1-1.3"
+   },
+   {
+    "name": "Script d’archivage planifié",
+    "shows": "Script avec arguments sur timer systemd, règle de pare-feu",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Stockage sécurisé",
+    "shows": "Corrections SELinux, LVM étendu à chaud, automontage NFS, ACL",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Récupération et conteneurs",
+    "shows": "Réinitialisation root, service Podman au boot",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Serveur de type RHCSA",
+    "shows": "Liste de tâches complète sur machine nue, notée",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

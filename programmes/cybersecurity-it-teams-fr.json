@@ -61,7 +61,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants reconnaissent les attaques courantes et réduisent la surface d’attaque du réseau.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Anatomie d’une attaque",
+      "goal": "Suivre une vraie attaque pas à pas et repérer où elle aurait pu être arrêtée.",
+      "material": "Un cas d’incident écrit et un ensemble d’e-mails d’hameçonnage.",
+      "steps": "1) Placer l’incident sur la kill chain. 2) Trier les e-mails en vrais et faux et nommer les indices. 3) Pour chaque étape, nommer un contrôle qui l’aurait arrêtée.",
+      "result": "Une kill chain annotée avec contrôles."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Un réseau segmenté sur pfSense",
+      "goal": "Séparer utilisateurs, serveurs et invités et n’autoriser que le nécessaire.",
+      "material": "Le pare-feu pfSense local et les machines virtuelles.",
+      "steps": "1) Créer les réseaux utilisateurs, serveurs et invités. 2) Écrire des règles de pare-feu qui n’autorisent que les flux listés et journalisent le reste. 3) Tester flux autorisés et bloqués depuis chaque zone et sécuriser les réglages sans fil.",
+      "result": "Le TP validé de la phase : un réseau segmenté sur pfSense où seuls les flux autorisés passent entre utilisateurs, serveurs et invités."
+     }
+    ],
+    "validation": "Le formateur teste les flux depuis chaque zone et vérifie que seuls les flux autorisés passent."
+   }
   },
   {
    "name": "Postes et accès",
@@ -85,7 +109,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants durcissent les machines, contrôlent les accès administrateur et protègent les données par le chiffrement.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Durcir Windows et Linux",
+      "goal": "Mettre deux serveurs en conformité avec une liste de contrôle.",
+      "material": "Un Windows Server et une machine virtuelle Linux ; une liste de contrôle de durcissement.",
+      "steps": "1) Vérifier les deux serveurs avec la liste et noter les écarts. 2) Retirer les services inutiles, appliquer les mises à jour et régler les politiques de mot de passe et de verrouillage. 3) Activer le pare-feu local et la journalisation d’audit.",
+      "result": "Deux serveurs conformes à la liste."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Accès et chiffrement",
+      "goal": "Limiter qui peut administrer et protéger les données en transit.",
+      "material": "Les serveurs durcis.",
+      "steps": "1) Créer des comptes administrateur séparés à moindre privilège et des clés SSH. 2) Vérifier que les connexions administrateur apparaissent dans les journaux. 3) Émettre un certificat depuis une petite AC interne et activer TLS sur un service.",
+      "result": "Le TP validé de la phase : un serveur Windows et un serveur Linux durcis selon une liste de contrôle, avec accès administrateur limité et journalisé."
+     }
+    ],
+    "validation": "Le formateur passe la liste de contrôle sur les deux serveurs et cherche les connexions administrateur dans les journaux."
+   }
   },
   {
    "name": "Opérations, réponse et gouvernance",
@@ -116,7 +164,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants détectent un incident, y répondent et s’en remettent, et posent la sécurité comme une question de gouvernance.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Journaux et sauvegardes",
+      "goal": "Voir les alertes qui comptent et faire des sauvegardes qui résistent au rançongiciel.",
+      "material": "Les serveurs du TP et une cible de sauvegarde.",
+      "steps": "1) Centraliser les journaux des deux serveurs et trouver une rafale d’échecs de connexion. 2) Mettre en place une sauvegarde avec une copie hors ligne ou immuable. 3) Restaurer un dossier supprimé et chronométrer.",
+      "result": "Des journaux centralisés et une restauration testée."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Exercice sur table rançongiciel",
+      "goal": "S’entraîner à la réponse avant d’en avoir besoin.",
+      "material": "Un scénario de rançongiciel avec injections minutées ; les phases de la NIST SP 800-61 Rev. 3.",
+      "steps": "1) Dérouler le scénario en équipe en décidant chaque étape. 2) Rédiger les messages internes et externes. 3) Restaurer depuis la sauvegarde du TP précédent.",
+      "result": "L’exercice validé de la phase : un exercice sur table rançongiciel déroulé par chaque équipe, avec restauration testée."
+     },
+     {
+      "id": "3.3",
+      "type": "Atelier",
+      "title": "Politiques et référentiels",
+      "goal": "Transformer les contrôles en gouvernance.",
+      "material": "Des extraits de l’annexe A de l’ISO/IEC 27001:2022, du NIST CSF 2.0, du RGPD et de la loi organique 2004-63.",
+      "steps": "1) Relier les contrôles des TP à l’ISO/IEC 27001 et au NIST CSF. 2) Rédiger une charte d’utilisation pour l’entreprise du cas. 3) Lister les obligations applicables aux données personnelles.",
+      "result": "Une cartographie des contrôles et une charte en brouillon."
+     }
+    ],
+    "validation": "Le formateur injecte des événements pendant l’exercice sur table et vérifie les fichiers restaurés."
+   }
   },
   {
    "name": "Projet final",
@@ -152,9 +233,76 @@
     "brief": "Une petite entreprise évaluée à partir de son cahier des charges et de son réseau de TP : risques, contrôles priorisés reliés à l’ISO/IEC 27001 et au NIST CSF, politiques clés et liste de contrôle de réponse aux incidents, présentés sous forme de plan de durcissement.",
     "stack": "pfSense, Windows Server, Linux, registre des risques, référentiels ISO/IEC 27001:2022 et NIST CSF 2.0",
     "deliverable": "Registre des risques, plan de durcissement, politiques, liste de contrôle de réponse aux incidents, présentation"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent évaluer la sécurité d’une petite entreprise et convaincre sa direction avec un plan priorisé.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Évaluation",
+      "goal": "Trouver les vrais risques de l’entreprise.",
+      "material": "Le cahier des charges et son réseau de TP.",
+      "steps": "1) Inventorier les actifs. 2) Identifier et coter les risques dans un registre. 3) Vérifier le réseau de TP au regard des contrôles du cours.",
+      "result": "Un registre des risques avec constats."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Plan et politiques",
+      "goal": "Décider quoi corriger en premier.",
+      "material": "Le registre des risques.",
+      "steps": "1) Prioriser les contrôles reliés à l’ISO/IEC 27001 et au NIST CSF. 2) Rédiger les politiques clés. 3) Rédiger la liste de réponse aux incidents.",
+      "result": "Un plan de durcissement, des politiques et une liste de réponse."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Présentation et revue",
+      "goal": "Présenter le plan comme à la direction.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Présenter le plan au groupe comme à la direction. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur évalue le registre des risques, le plan et la présentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une configuration durcie ou un livrable écrit réutilisable au travail ; le projet final les assemble en une évaluation complète.",
+  "rows": [
+   {
+    "name": "Réseau segmenté",
+    "shows": "Zones pfSense et règles de flux minimales",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Serveurs durcis",
+    "shows": "Liste de contrôle, accès admin limité, TLS",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Réponse et reprise",
+    "shows": "Journaux centralisés, restauration testée, exercice sur table",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Cartographie et charte",
+    "shows": "Correspondance ISO/IEC 27001 et NIST CSF",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Évaluation de sécurité d’entreprise",
+    "shows": "Registre des risques, plan, politiques, présentation",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

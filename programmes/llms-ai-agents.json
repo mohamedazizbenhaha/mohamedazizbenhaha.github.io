@@ -67,7 +67,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants understand how LLMs work and get reliable, structured output from hosted and local models.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Inside a language model",
+      "goal": "See tokens and next-token prediction at work.",
+      "material": "A tokenizer playground; a small open model in Ollama.",
+      "steps": "1) Tokenise texts in several languages and compare token counts and cost. 2) Change temperature and sampling and observe the outputs. 3) Compare a base model and an instruction-tuned model on the same prompt.",
+      "result": "A note on tokens, sampling and tuning."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Reliable structured extraction",
+      "goal": "Extract data as validated JSON from two kinds of models.",
+      "material": "Twenty invoices or emails; the hosted LLM API; Ollama; Pydantic.",
+      "steps": "1) Write a prompt with instructions and few-shot examples. 2) Request structured output against a Pydantic schema from the hosted API. 3) Do the same with a local open model and compare accuracy, speed and cost.",
+      "result": "The validated lab of the phase: the extraction solved with both models, returning validated JSON."
+     }
+    ],
+    "validation": "The trainer runs the extraction on new documents with both models and checks every output validates against the schema."
+   }
   },
   {
    "name": "RAG & Agents",
@@ -91,7 +115,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants ground answers in documents and let models act through tools.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Question answering with sources",
+      "goal": "Build a RAG assistant and measure it.",
+      "material": "A document set provided by the trainer; an embedding model and a vector store.",
+      "steps": "1) Chunk and embed the documents and store them. 2) Answer questions with retrieved passages and cite the sources. 3) Add hybrid retrieval and reranking and measure the gain on a small question set.",
+      "result": "An assistant that cites its sources, with retrieval scores."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "From assistant to agent",
+      "goal": "Let the model call tools and plan steps.",
+      "material": "The RAG assistant; LangGraph.",
+      "steps": "1) Define two tools with function-calling schemas (for example a calculator and a ticket lookup). 2) Build a LangGraph agent that plans and calls them. 3) Log every step and stop runaway loops.",
+      "result": "The validated lab of the phase: the cited-source assistant extended into an agent with two tools."
+     }
+    ],
+    "validation": "The trainer asks questions with known answers, checks the citations and gives a task that needs both tools."
+   }
   },
   {
    "name": "MCP, Security & Evaluation",
@@ -122,7 +170,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants expose tools through MCP, defend against attacks and measure quality before deployment.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "An MCP server and its defences",
+      "goal": "Expose a tool safely.",
+      "material": "The MCP Python SDK; a guardrails library; a set of attack prompts.",
+      "steps": "1) Wrap a tool as an MCP server and connect the agent to it. 2) Attack the agent with direct and indirect prompt injection from a poisoned document. 3) Add input and output guardrails and least-privilege tool permissions, then re-test.",
+      "result": "An MCP server and a blocked injection."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Evaluate, trace and serve",
+      "goal": "Know the quality and cost before going live.",
+      "material": "Ragas, Langfuse, FastAPI and Docker.",
+      "steps": "1) Build an evaluation set and score faithfulness and relevance, with an LLM-as-judge check. 2) Trace calls and cost per request. 3) Serve the agent as a FastAPI service in a container and run the evaluation in CI before deploying.",
+      "result": "The validated lab of the phase: MCP server, blocked injection and an evaluation report run before deployment."
+     }
+    ],
+    "validation": "The trainer attempts a prompt injection (blocked) and runs the evaluation before the container is deployed."
+   }
   },
   {
    "name": "Final Project",
@@ -158,9 +230,82 @@
     "brief": "An agent that answers from a document set with cited sources, acts through tools and an MCP server, is tested against prompt injection, is measured on an evaluation set with its cost per request, and runs as a containerised API.",
     "stack": "Python, an LLM API and an open model (Ollama), embeddings and a vector store, LangGraph, MCP, a guardrails library (e.g. NeMo Guardrails), Ragas, Langfuse, FastAPI, Docker",
     "deliverable": "Repository with code and evaluation set, evaluation report, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build an agent application and report its quality, security and cost to a product owner.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Design and build the agent",
+      "goal": "Build the application of the brief.",
+      "material": "The brief and its document set.",
+      "steps": "1) Design the agent. 2) Build RAG over the documents. 3) Add the tools and an MCP server.",
+      "result": "A working agent."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Evaluate and secure",
+      "goal": "Prove it is good, safe and affordable.",
+      "material": "The agent from 4.1.",
+      "steps": "1) Write the evaluation set and report. 2) Add guardrails. 3) Add tracing, cost per request and the containerised API.",
+      "result": "An evaluated, secured, containerised agent."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The team's deliverables.",
+      "steps": "1) Demo the agent live, including an attack attempt. 2) Answer questions from the trainer and the group.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The trainer attacks the application during the demo and grades the evaluation report."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a capability to one application carried through the course; the final project builds a new agent with all of them.",
+  "rows": [
+   {
+    "name": "Structured extraction",
+    "shows": "Validated JSON from hosted and local models",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "RAG assistant",
+    "shows": "Cited sources, hybrid retrieval, reranking",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Tool-using agent",
+    "shows": "LangGraph agent with two tools",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "MCP server and guardrails",
+    "shows": "Tool exposed safely, injection blocked",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Evaluated service",
+    "shows": "Ragas scores, tracing, cost, container",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Deployed agent application",
+    "shows": "Built, evaluated, secured and demonstrated",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

@@ -69,7 +69,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants explain cloud models and costs and secure an AWS account properly.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Cloud or not, and at what cost",
+      "goal": "Compare on-premises and cloud costs for a real case.",
+      "material": "A small company scenario; the AWS Pricing Calculator.",
+      "steps": "1) Classify the company's systems by service and deployment model. 2) Estimate the monthly cost of moving two of them, comparing on-demand, Savings Plans and Spot. 3) Choose a Region and explain the choice.",
+      "result": "A one-page cost comparison."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Secure the account",
+      "goal": "Set up identity and cost controls before building anything.",
+      "material": "The team sandbox account.",
+      "steps": "1) Create an administrators group and users with MFA. 2) Create a role with a least-privilege policy and test it with the policy simulator. 3) Create a budget with an email alert and look at Cost Explorer.",
+      "result": "The validated lab of the phase: MFA everywhere, an admin group, a least-privilege role and a budget alert."
+     }
+    ],
+    "validation": "The trainer reviews IAM: MFA on every user, no access keys for the root user, a working least-privilege role and the budget alert."
+   }
   },
   {
    "name": "Core Services",
@@ -107,7 +131,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants deploy a small web application with networking, compute, storage and a database.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "A VPC and a web server",
+      "goal": "Build a network and run a server in it.",
+      "material": "The sandbox account; the AWS console and CLI.",
+      "steps": "1) Create a VPC with a public and a private subnet, an internet gateway and route tables. 2) Launch an EC2 web server with user data and a security group allowing HTTP only. 3) Give it a name in Route 53 and put CloudFront in front.",
+      "result": "A web server reachable by name."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Functions, storage and databases",
+      "goal": "Use the right service for each job.",
+      "material": "The VPC from 2.1.",
+      "steps": "1) Store images in S3 with a lifecycle rule to a colder storage class. 2) Write a small Lambda function triggered by an S3 upload. 3) Create an RDS database in the private subnet and a DynamoDB table, and compare when to use each.",
+      "result": "The validated lab of the phase: web server serving S3 images with its database in a private subnet."
+     }
+    ],
+    "validation": "The trainer opens the web page, checks the images come from S3 and that the database is not reachable from the internet."
+   }
   },
   {
    "name": "Architecture, Operations & Exam Preparation",
@@ -138,7 +186,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants make an architecture scale and heal, monitor it and are ready for the CLF-C02 exam.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Scale and heal",
+      "goal": "Survive the loss of a server.",
+      "material": "A launch template from the web server.",
+      "steps": "1) Create an Auto Scaling group across two Availability Zones behind an Application Load Balancer. 2) Add a CloudWatch alarm on CPU and a scaling policy. 3) Stop an instance and watch it being replaced; review the design against the Well-Architected pillars.",
+      "result": "The validated lab of the phase: an Auto Scaling group that replaces a stopped instance, with an alarm."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Exam practice",
+      "goal": "Prepare for CLF-C02 across its four domains.",
+      "material": "A timed set of practice questions.",
+      "steps": "1) Answer the set in exam time. 2) Review missed questions by domain. 3) Cover the service categories not used in labs.",
+      "result": "A score by domain and a revision list."
+     }
+    ],
+    "validation": "The trainer stops an instance and checks it is replaced and the alarm fires; the practice score is reviewed."
+   }
   },
   {
    "name": "Final Project",
@@ -174,9 +246,76 @@
     "brief": "A web application that survives the loss of a server: a VPC across two Availability Zones, an Auto Scaling group behind an Application Load Balancer, an RDS database, static content on S3, CloudWatch alarms and a budget, presented with its monthly cost estimate.",
     "stack": "AWS: VPC, EC2, Auto Scaling, Application Load Balancer, RDS, S3, CloudWatch, AWS Budgets, AWS Pricing Calculator",
     "deliverable": "Working deployment, architecture diagram, cost estimate, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can deploy a highly available application and justify its monthly cost.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Design and deploy",
+      "goal": "Build the architecture of the brief.",
+      "material": "The brief and the sandbox account.",
+      "steps": "1) Draw the architecture. 2) Deploy the VPC, Auto Scaling group and load balancer. 3) Add RDS and S3.",
+      "result": "A deployed application."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Monitor and estimate",
+      "goal": "Know how it runs and what it costs.",
+      "material": "The deployment from 4.1.",
+      "steps": "1) Add CloudWatch alarms and a budget. 2) Estimate the monthly cost with the Pricing Calculator. 3) Finish the diagram.",
+      "result": "Alarms, a budget and a cost estimate."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and teardown",
+      "goal": "Present to a manager and leave nothing running.",
+      "material": "The team deployment.",
+      "steps": "1) Demonstrate an instance failure. 2) Present the cost. 3) Delete every resource and check the bill.",
+      "result": "A completed demo, feedback and an empty account."
+     }
+    ],
+    "validation": "The trainer stops an instance during the demo and grades the architecture, the estimate and the teardown."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a working piece in the sandbox and a note of the settings; the final project assembles them into one highly available application.",
+  "rows": [
+   {
+    "name": "Secured account",
+    "shows": "MFA, groups, least-privilege role, budget",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Cost comparison",
+    "shows": "On-premises versus cloud pricing options",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Web application stack",
+    "shows": "VPC, EC2, S3, Lambda, RDS, Route 53, CloudFront",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Self-healing tier",
+    "shows": "Auto Scaling, load balancer, CloudWatch alarm",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Highly available web application",
+    "shows": "Deployed, monitored and costed",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

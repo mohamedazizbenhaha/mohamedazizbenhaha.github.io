@@ -70,7 +70,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants administrent Azure avec chaque outil, gèrent les identités et gouvernent accès et coûts.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Trois façons d’administrer",
+      "goal": "Faire le même travail dans le portail, la CLI et PowerShell.",
+      "material": "L’abonnement de l’équipe ; Azure CLI et PowerShell.",
+      "steps": "1) Créer un groupe de ressources et un compte de stockage dans le portail. 2) Recommencer avec Azure CLI et avec PowerShell. 3) Examiner l’historique de déploiement ARM et exporter un modèle.",
+      "result": "Une ressource créée de trois façons et un modèle exporté."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Utilisateurs, groupes et invités",
+      "goal": "Gérer les identités dans Microsoft Entra ID.",
+      "material": "Le tenant Entra de test avec un essai P2.",
+      "steps": "1) Créer des utilisateurs et des groupes dynamiques et attribuer des licences. 2) Inviter un utilisateur externe et limiter ce que voient les invités. 3) Activer la réinitialisation de mot de passe en libre-service et la tester.",
+      "result": "Un tenant organisé avec SSPR fonctionnel."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Gouvernance et coûts",
+      "goal": "Imposer des règles et garder les dépenses visibles.",
+      "material": "L’abonnement et une hiérarchie de groupes d’administration.",
+      "steps": "1) Construire des groupes d’administration et assigner la politique Allowed locations. 2) Donner à une équipe le rôle Contributor sur son seul groupe de ressources et ajouter un verrou de suppression. 3) Étiqueter les ressources, créer une alerte de budget et consulter Azure Advisor.",
+      "result": "Le TP validé de la phase : politique appliquée, droits Contributor ciblés et alerte de budget."
+     }
+    ],
+    "validation": "Le formateur tente de créer une ressource dans une Région interdite (refusé), vérifie la portée des droits de l’équipe et l’alerte de budget."
+   }
   },
   {
    "name": "Réseau",
@@ -101,7 +134,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent des réseaux virtuels reliés et filtrés avec accès privé et répartition de charge.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "VNet, peering et filtrage",
+      "goal": "Relier des réseaux et contrôler le trafic.",
+      "material": "Deux VNet à créer ; des VM de test.",
+      "steps": "1) Créer deux VNet avec sous-réseaux et les appairer. 2) Filtrer avec des NSG et des groupes de sécurité d’application et vérifier les règles effectives. 3) Forcer le trafic par une route définie par l’utilisateur.",
+      "result": "Deux VNet appairés avec trafic filtré."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Accès privé, DNS et répartition",
+      "goal": "Atteindre machines et services sans les exposer.",
+      "material": "Les VNet appairés ; un compte de stockage issu d’un fichier Bicep fourni.",
+      "steps": "1) Déployer Azure Bastion et retirer l’IP publique de la VM. 2) Ajouter un endpoint privé pour le compte de stockage avec DNS privé. 3) Placer deux VM web derrière un Load Balancer et comparer avec Application Gateway.",
+      "result": "Le TP validé de la phase : une VM accessible uniquement par Bastion qui lit le stockage par un endpoint privé."
+     }
+    ],
+    "validation": "Le formateur se connecte à la VM uniquement par Bastion et vérifie que le stockage est atteint par l’endpoint privé."
+   }
   },
   {
    "name": "Stockage et calcul",
@@ -132,7 +189,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants sécurisent le stockage et déploient VM, groupes identiques, applications web et conteneurs, en partie depuis Bicep.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Un stockage bien fait",
+      "goal": "Choisir la redondance et sécuriser l’accès aux données.",
+      "material": "Un compte de stockage ; AzCopy.",
+      "steps": "1) Comparer les options de redondance et en choisir une pour un scénario. 2) Donner un accès limité dans le temps avec une SAS et une stratégie d’accès stockée ; restreindre le pare-feu. 3) Activer suppression réversible, versionnage et règle de cycle de vie ; copier des données avec AzCopy.",
+      "result": "Un compte de stockage sécurisé avec règles de cycle de vie."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "VM et groupes identiques depuis Bicep",
+      "goal": "Déployer le calcul en code sur plusieurs zones.",
+      "material": "VS Code avec l’extension Bicep.",
+      "steps": "1) Déployer une VM, la redimensionner et ajouter un disque de données chiffré. 2) Écrire un fichier Bicep pour un groupe identique redondant entre zones avec mise à l’échelle automatique. 3) Exporter un modèle et le convertir en Bicep.",
+      "result": "Un groupe identique redondant entre zones déployé depuis Bicep."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Applications web et conteneurs",
+      "goal": "Exécuter des applications sans gérer de VM.",
+      "material": "Une application web et une image de conteneur d’exemple.",
+      "steps": "1) Déployer sur App Service, le mettre à l’échelle et ajouter un domaine personnalisé avec TLS. 2) Déployer sur un emplacement de préproduction et l’échanger avec la production. 3) Pousser l’image dans ACR et l’exécuter sur Container Instances et Container Apps.",
+      "result": "Le TP validé de la phase : le groupe identique Bicep et une application web échangée de la préproduction à la production."
+     }
+    ],
+    "validation": "Le formateur arrête les instances d’une zone, vérifie que le groupe identique continue de servir et contrôle l’historique d’échange des emplacements."
+   }
   },
   {
    "name": "Supervision et sauvegarde",
@@ -156,7 +246,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants supervisent et protègent les charges et sont prêts pour l’AZ-104.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Superviser et sauvegarder",
+      "goal": "Voir les problèmes et s’en remettre.",
+      "material": "Les VM de la phase 3 ; un espace Log Analytics ; un coffre Recovery Services.",
+      "steps": "1) Envoyer les journaux des VM vers Log Analytics et écrire une alerte KQL avec un groupe d’actions. 2) Diagnostiquer une connexion bloquée avec Network Watcher et Connection Monitor. 3) Sauvegarder une VM, supprimer un fichier et le restaurer depuis un point de récupération ; examiner Site Recovery.",
+      "result": "Le TP validé de la phase : un fichier restauré depuis la sauvegarde et une alerte KQL levée."
+     },
+     {
+      "id": "4.2",
+      "type": "Atelier",
+      "title": "Entraînement AZ-104",
+      "goal": "Se préparer à l’examen.",
+      "material": "Une série chronométrée de questions d’entraînement.",
+      "steps": "1) Répondre dans le temps de l’examen. 2) Revoir les erreurs par domaine. 3) Écrire une liste de révision.",
+      "result": "Une note par domaine et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur supprime un fichier sur la VM et vérifie sa récupération ; l’alerte KQL doit se déclencher."
+   }
   },
   {
    "name": "Projet final",
@@ -192,9 +306,82 @@
     "brief": "L’environnement Azure d’une entreprise : groupes Entra ID avec RBAC, stratégies qui imposent ses règles, réseaux virtuels en hub-and-spoke avec NSG, machines virtuelles derrière un répartiteur de charge, stockage, supervision avec alertes et sauvegarde testée.",
     "stack": "Azure : Microsoft Entra ID, RBAC, Azure Policy, VNet, NSG, Load Balancer, Bastion, machines virtuelles, comptes de stockage, Azure Monitor, Log Analytics, Azure Backup, Bicep",
     "deliverable": "Environnement fonctionnel, fichiers Bicep, schéma d’architecture, guide d’administration, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire et exploiter l’environnement Azure d’une entreprise d’après un cahier des charges.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Construire l’environnement",
+      "goal": "Identité, gouvernance, réseau et calcul d’après le cahier des charges.",
+      "material": "Le cahier des charges et l’abonnement de l’équipe.",
+      "steps": "1) Mettre en place groupes Entra ID, RBAC et politiques. 2) Construire des VNet en étoile avec NSG. 3) Déployer VM réparties et stockage avec Bicep si possible.",
+      "result": "Un environnement d’entreprise."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Superviser, protéger, documenter",
+      "goal": "Le rendre exploitable.",
+      "material": "L’environnement du 5.1.",
+      "steps": "1) Ajouter supervision, alertes et sauvegarde. 2) Dessiner l’architecture et rédiger le guide d’administration.",
+      "result": "Un environnement supervisé, protégé et documenté."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et laisser le compte propre.",
+      "material": "Le déploiement et les documents de l’équipe.",
+      "steps": "1) Présenter l’environnement et réaliser une restauration en direct. 2) Répondre aux questions du formateur et du groupe. 3) Supprimer toutes les ressources et vérifier que rien ne tourne encore.",
+      "result": "Une démo réalisée, des retours et un compte vide."
+     }
+    ],
+    "validation": "Le formateur demande une restauration pendant la démo et évalue l’environnement, les fichiers Bicep et le guide."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une partie configurée d’un environnement Azure et ses commandes Bicep ou CLI ; le projet final construit un environnement d’entreprise complet.",
+  "rows": [
+   {
+    "name": "Abonnement gouverné",
+    "shows": "Entra ID, RBAC, politique, verrous, budget",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Réseau privé",
+    "shows": "VNet appairés, NSG, Bastion, endpoint privé",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Stockage sécurisé",
+    "shows": "Redondance, SAS, suppression réversible, cycle de vie",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Calcul en code",
+    "shows": "Groupe identique Bicep, emplacements App Service, conteneurs",
+    "phase": "3",
+    "build": "3.2-3.3"
+   },
+   {
+    "name": "Supervision et sauvegarde",
+    "shows": "Alertes KQL, Network Watcher, restauration de VM",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Environnement Azure d’entreprise",
+    "shows": "Construit d’après un cahier des charges, supervisé et restauré",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

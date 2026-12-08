@@ -54,7 +54,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants expliquent le zero trust en pratique et évaluent la maturité d’une organisation.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Frontières de confiance du cas",
+      "goal": "Trouver où l’organisation du cas fait trop confiance.",
+      "material": "Le cas d’organisation et les principes de la NIST SP 800-207.",
+      "steps": "1) Dessiner les principaux flux d’accès de l’organisation. 2) Marquer chaque endroit où l’accès est accordé sur la seule base de l’emplacement réseau. 3) Réécrire deux flux avec un point de décision de politique et des contrôles d’identité.",
+      "result": "Un schéma d’accès annoté."
+     },
+     {
+      "id": "1.2",
+      "type": "Atelier",
+      "title": "Évaluation de maturité",
+      "goal": "Évaluer l’organisation avec le CISA ZTMM v2.0.",
+      "material": "Le modèle d’évaluation.",
+      "steps": "1) Noter chacun des cinq piliers sur les quatre stades de maturité. 2) Noter les capacités transverses. 3) S’accorder sur les notes en équipe, éléments à l’appui.",
+      "result": "L’exercice validé de la phase : l’organisation du cas évaluée sur les cinq piliers CISA."
+     }
+    ],
+    "validation": "Le formateur compare les notes des équipes et demande les éléments justifiant chacune."
+   }
   },
   {
    "name": "Données dans le cloud et sécurité de l’IA",
@@ -78,7 +102,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants conçoivent la protection des données dans le cloud et déterminent comment l’IA aide et menace la sécurité.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Atelier",
+      "title": "Plan de protection des données",
+      "goal": "Protéger le jeu de données le plus sensible.",
+      "material": "L’inventaire des données du cas ; démonstration de KMS et Macie par le formateur.",
+      "steps": "1) Classer les jeux de données et choisir le plus sensible. 2) Choisir le chiffrement, qui détient les clés et où s’applique la DLP. 3) Confronter la conception aux règles de résidence.",
+      "result": "L’exercice validé de la phase : un plan de protection des données pour le jeu le plus sensible de l’organisation du cas."
+     },
+     {
+      "id": "2.2",
+      "type": "Atelier",
+      "title": "L’IA des deux côtés",
+      "goal": "Utiliser l’IA en défense et sécuriser l’IA de l’organisation.",
+      "material": "Un assistant d’IA utilisé par l’organisation du cas ; une liste de menaces visant les systèmes d’IA.",
+      "steps": "1) Lister où l’IA peut accélérer la détection et la réponse pour l’organisation. 2) Modéliser les menaces contre son assistant : injection de consigne, fuite de données, empoisonnement. 3) Choisir des contrôles pour les trois menaces principales.",
+      "result": "Un modèle de menaces IA avec contrôles."
+     }
+    ],
+    "validation": "Le formateur met à l’épreuve le plan de protection des données sur la détention des clés et la résidence."
+   }
   },
   {
    "name": "Projet final",
@@ -107,9 +155,61 @@
     "brief": "Une feuille de route zero trust pour une organisation donnée : maturité actuelle sur les piliers de la CISA, état cible, initiatives priorisées pour l’identité, les données et les systèmes d’IA, et jalons.",
     "stack": "NIST SP 800-207, modèle de maturité Zero Trust de la CISA, modèles d’évaluation",
     "deliverable": "Évaluation de maturité, feuille de route, présentation"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire une feuille de route zero trust et la défendre devant un comité de direction.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Projet",
+      "title": "Évaluer et planifier",
+      "goal": "Construire la feuille de route.",
+      "material": "Les exercices de l’atelier et l’organisation donnée.",
+      "steps": "1) Noter la maturité actuelle et l’état cible. 2) Prioriser les initiatives pour l’identité, les données et les systèmes d’IA. 3) Fixer les jalons.",
+      "result": "Une évaluation de maturité et une feuille de route."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Présenter et revoir",
+      "goal": "Présenter la feuille de route comme à un comité de direction.",
+      "material": "La feuille de route.",
+      "steps": "1) Présenter la feuille de route. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur évalue l’évaluation de maturité, la feuille de route et la présentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque exercice produit un livrable écrit sur le même cas d’organisation ; la feuille de route finale les réunit.",
+  "rows": [
+   {
+    "name": "Évaluation de maturité",
+    "shows": "Schéma d’accès et notes des piliers CISA",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Plan de protection des données",
+    "shows": "Chiffrement, clés, DLP, résidence",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Modèle de menaces IA",
+    "shows": "IA en défense et contrôles pour les systèmes d’IA",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Feuille de route zero trust",
+    "shows": "État cible, initiatives, jalons, présentation",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

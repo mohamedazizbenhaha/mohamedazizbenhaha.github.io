@@ -70,7 +70,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants mettent en place la plateforme ML et transforment des données brutes en variables vérifiées et réutilisables.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "La plateforme ML",
+      "goal": "Préparer l’infrastructure utilisée par tous les TP suivants.",
+      "material": "Le compte sandbox de l’équipe.",
+      "steps": "1) Ouvrir le domaine SageMaker AI et créer un rôle d’exécution à moindre privilège. 2) Créer l’arborescence S3 pour données brutes, préparées et modèles. 3) Vérifier les quotas GPU et régler l’alerte budgétaire.",
+      "result": "Un domaine, un rôle et une arborescence de bucket prêts."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Ingérer et préparer",
+      "goal": "Nettoyer et remodeler les données brutes.",
+      "material": "Un jeu CSV brut dans S3 ; Glue DataBrew ; Data Wrangler dans Canvas.",
+      "steps": "1) Profiler les données et corriger les problèmes de qualité dans DataBrew. 2) Construire un flux Data Wrangler et exporter en Parquet. 3) Voir comment des données en flux arriveraient par Kinesis.",
+      "result": "Des données Parquet propres et un flux réutilisable."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Variables et biais",
+      "goal": "Stocker les variables et vérifier les biais avant l’entraînement.",
+      "material": "Les données préparées ; Feature Store ; Clarify.",
+      "steps": "1) Construire les variables, traiter le déséquilibre des classes et retirer les données personnelles. 2) Créer un feature group et y ingérer les variables. 3) Lancer un rapport de biais pré-entraînement Clarify.",
+      "result": "Le TP validé de la phase : un feature group dans Feature Store construit à partir de données brutes, avec un rapport de biais pré-entraînement Clarify."
+     }
+    ],
+    "validation": "Le formateur interroge le feature group et lit le rapport de biais Clarify avec l’équipe."
+   }
   },
   {
    "name": "Développement des modèles",
@@ -94,7 +127,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants entraînent, règlent, évaluent et expliquent des modèles de façon managée.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Jobs d’entraînement",
+      "goal": "Entraîner avec des algorithmes intégrés et son propre code, à moindre coût.",
+      "material": "Le feature group ; l’entraînement SageMaker ; MLflow managé.",
+      "steps": "1) Entraîner une référence avec un algorithme intégré (XGBoost). 2) Entraîner le même modèle en script mode avec son propre code sur instances spot managées. 3) Tracer les deux exécutions dans MLflow et lire la sortie de SageMaker Debugger.",
+      "result": "Deux jobs d’entraînement tracés."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Régler, évaluer, expliquer",
+      "goal": "Trouver un meilleur modèle et montrer pourquoi il prédit.",
+      "material": "Le job en script mode ; le réglage automatique ; Clarify.",
+      "steps": "1) Lancer un job de réglage automatique sur les hyperparamètres clés. 2) Évaluer le meilleur modèle sur les données réservées. 3) Produire un rapport d’explicabilité Clarify.",
+      "result": "Le TP validé de la phase : un job de réglage dont le meilleur modèle bat la référence sur la métrique d’évaluation, avec un rapport d’explicabilité Clarify."
+     }
+    ],
+    "validation": "Le formateur compare le meilleur job de réglage à la référence dans MLflow et lit le rapport d’explicabilité."
+   }
   },
   {
    "name": "Déploiement et MLOps",
@@ -125,7 +182,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants déploient les modèles de la bonne façon, automatisent leur cycle de vie et les surveillent en production.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Options d’inférence",
+      "goal": "Choisir l’endpoint adapté au trafic.",
+      "material": "Le modèle réglé.",
+      "steps": "1) Déployer un endpoint temps réel avec autoscaling et le tester. 2) Déployer un endpoint serverless et lancer un batch transform ; comparer latence et coût. 3) Supprimer tous les endpoints.",
+      "result": "Une comparaison des options d’inférence, nettoyée."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Pipelines et registre",
+      "goal": "Automatiser de l’entraînement au déploiement.",
+      "material": "SageMaker Pipelines ; Model Registry ; EventBridge.",
+      "steps": "1) Construire un pipeline : traiter, entraîner, évaluer, enregistrer. 2) Déployer automatiquement à l’approbation d’un modèle, via EventBridge. 3) Exécuter le pipeline de bout en bout.",
+      "result": "Un pipeline qui déploie les modèles approuvés."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Surveillance et dérive",
+      "goal": "Détecter les problèmes en production.",
+      "material": "L’endpoint déployé ; Model Monitor ; CloudWatch.",
+      "steps": "1) Capturer les données de l’endpoint et créer une référence de qualité des données. 2) Planifier Model Monitor et envoyer des données dérivées. 3) Déclencher une alarme CloudWatch et vérifier le coût dans Cost Explorer.",
+      "result": "Le TP validé de la phase : un pipeline qui enregistre un modèle, le déploie après approbation et alerte quand les données d’entrée dérivent."
+     }
+    ],
+    "validation": "Le formateur approuve un modèle dans le registre, le regarde se déployer, envoie des données dérivées et vérifie que l’alerte se déclenche."
+   }
   },
   {
    "name": "Sécurité, IA générative et préparation à l’examen",
@@ -156,7 +246,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants exécutent les charges ML de façon isolée, mettent l’IA générative en production et sont prêts pour le MLA-C01.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "ML isolé et chiffré",
+      "goal": "Exécuter entraînement et inférence sans chemin vers internet.",
+      "material": "Un VPC avec sous-réseaux privés et endpoints ; des clés KMS.",
+      "steps": "1) Configurer l’isolation réseau et les endpoints VPC pour S3 et SageMaker. 2) Chiffrer données et artefacts de modèle avec une clé KMS. 3) Lancer un job d’entraînement et un endpoint dans le VPC et prouver l’absence d’accès internet.",
+      "result": "Le TP validé de la phase : un job d’entraînement et un endpoint fonctionnant sans accès internet dans un VPC, avec données et artefacts chiffrés."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "L’IA générative en production",
+      "goal": "Personnaliser et ancrer un modèle de fondation.",
+      "material": "Amazon Bedrock ; un petit jeu d’entraînement ; un ensemble de documents.",
+      "steps": "1) Lancer un petit job de fine-tuning et appeler le modèle personnalisé à la demande. 2) Construire une Knowledge Base sur les documents. 3) Relier les deux dans un Agent avec une action.",
+      "result": "Un modèle personnalisé et un agent ancré."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Entraînement MLA-C01",
+      "goal": "Vérifier sa préparation à l’examen.",
+      "material": "Un examen blanc chronométré.",
+      "steps": "1) Passer l’examen blanc en conditions réelles. 2) Revoir chaque mauvaise réponse avec le formateur. 3) Lister les domaines faibles à réviser.",
+      "result": "Un score d’examen blanc et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur vérifie que les jobs tournent sans accès internet avec des artefacts chiffrés, et examine le score de l’examen blanc."
+   }
   },
   {
    "name": "Projet final",
@@ -192,9 +315,76 @@
     "brief": "Un pipeline SageMaker de la préparation des données au Model Registry, un déploiement automatisé sur un endpoint, des alertes de dérive en production, et une fonctionnalité appuyée sur Amazon Bedrock.",
     "stack": "AWS : SageMaker AI (Studio, Pipelines, Model Registry, Model Monitor, Clarify, Feature Store), Glue, S3, CloudWatch, Amazon Bedrock",
     "deliverable": "Code du pipeline, schéma d’architecture, tableau de bord de supervision, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire et exploiter un système ML de production et l’expliquer à un responsable data.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Construire le pipeline",
+      "goal": "Mener le cas d’usage des données au registre.",
+      "material": "Le cahier des charges et son jeu de données.",
+      "steps": "1) Lire le cahier des charges. 2) Construire le pipeline de la préparation des données au Model Registry.",
+      "result": "Un pipeline qui enregistre un modèle."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Déployer et surveiller",
+      "goal": "Mettre le modèle en production et le surveiller.",
+      "material": "Le pipeline du 5.1.",
+      "steps": "1) Automatiser le déploiement à l’approbation. 2) Ajouter les alertes de dérive et une fonctionnalité appuyée sur Bedrock. 3) Dessiner l’architecture.",
+      "result": "Un système déployé et surveillé, avec son schéma."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le système comme à un commanditaire et nettoyer.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Lancer le pipeline en direct et déclencher une alerte de dérive. 2) Supprimer les endpoints, bases vectorielles et autres ressources facturées. 3) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée, un compte vide et des retours."
+     }
+    ],
+    "validation": "Le formateur lance le pipeline en direct, déclenche une alerte de dérive et vérifie que le compte est vide ensuite."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Un même modèle traverse tous les TP, chaque phase lui ajoutant une capacité de production ; le projet final reconstruit tout le système pour un nouveau cas d’usage.",
+  "rows": [
+   {
+    "name": "Feature group",
+    "shows": "Données préparées, variables et rapport de biais",
+    "phase": "1",
+    "build": "1.1-1.3"
+   },
+   {
+    "name": "Modèle réglé",
+    "shows": "Entraînement tracé, réglage, explicabilité",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Pipeline MLOps",
+    "shows": "Registre, déploiement sur approbation, alertes de dérive",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "ML sécurisé et IA générative",
+    "shows": "Jobs isolés, modèle affiné, agent ancré",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Système ML de production",
+    "shows": "Construit, déployé, surveillé et démontré",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

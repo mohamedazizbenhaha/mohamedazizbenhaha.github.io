@@ -70,7 +70,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants installent et enregistrent RHEL 10 et gèrent les fichiers en ligne de commande.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Installer et enregistrer RHEL 10",
+      "goal": "Obtenir un serveur enregistré et fonctionnel et y trouver de l’aide.",
+      "material": "L’ISO RHEL 10, l’abonnement Red Hat Developer du participant, le portable de TP.",
+      "steps": "1) Installer RHEL 10 avec un partitionnement personnalisé. 2) L’enregistrer avec subscription-manager et activer la console web. 3) Répondre à cinq questions avec man, info et /usr/share/doc uniquement. 4) Modifier un fichier de configuration avec vim et sauvegarder l’original par redirection.",
+      "result": "Un serveur enregistré accessible par Cockpit et une fiche d’aide."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Une arborescence d’après une spécification",
+      "goal": "Créer, copier, déplacer et lier des fichiers avec précision.",
+      "material": "Une spécification écrite d’une arborescence de 20 éléments.",
+      "steps": "1) Construire l’arborescence avec mkdir, touch, cp et mv, en utilisant le globbing. 2) Créer les liens physiques et symboliques demandés. 3) Vérifier le résultat avec ls -l et find. 4) Documenter chaque commande dans un script qui reconstruit l’arborescence.",
+      "result": "Le TP validé de la phase : l’arborescence construite et documentée entièrement en ligne de commande."
+     }
+    ],
+    "validation": "Le formateur vérifie l’enregistrement, l’arborescence et les liens sur la machine du participant."
+   }
   },
   {
    "name": "Utilisateurs, groupes et droits",
@@ -94,7 +118,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants gèrent comptes locaux, droits sudo et permissions de fichiers pour une équipe.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Comptes et politique sudo",
+      "goal": "Créer utilisateurs et groupes et déléguer l’administration en sécurité.",
+      "material": "La machine RHEL 10 ; une liste de personnel avec ses rôles.",
+      "steps": "1) Créer les utilisateurs et groupes de la liste. 2) Régler le vieillissement des mots de passe : 90 jours maximum, avertissement à 7 jours. 3) Verrouiller le compte d’un utilisateur parti. 4) Autoriser le groupe helpdesk à redémarrer un seul service, via un fichier dans /etc/sudoers.d.",
+      "result": "Des comptes conformes à la liste et une règle sudo testée."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Le répertoire d’équipe",
+      "goal": "Utiliser permissions standard et spéciales pour partager des fichiers en sécurité.",
+      "material": "Les comptes du TP précédent.",
+      "steps": "1) Créer un répertoire d’équipe appartenant au groupe avec SGID. 2) Ajouter le sticky bit pour que les membres ne puissent pas supprimer les fichiers des autres. 3) Fixer un umask pour les membres du groupe. 4) Trouver tous les fichiers SUID du système et en expliquer un.",
+      "result": "Le TP validé de la phase : les membres collaborent, les autres ne lisent pas, un utilisateur exécute des commandes choisies via sudo."
+     }
+    ],
+    "validation": "Le formateur se connecte avec chaque compte et vérifie ce qu’il peut et ne peut pas lire, modifier et exécuter."
+   }
   },
   {
    "name": "Processus et services",
@@ -118,7 +166,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants trouvent et contrôlent les processus et gèrent services et cibles de démarrage avec systemd.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "La chasse au processus emballé",
+      "goal": "Lire la charge et agir sur le bon processus.",
+      "material": "Un script du formateur qui lance des processus gourmands en CPU et bloqués.",
+      "steps": "1) Lire la charge moyenne et trouver les coupables avec top et ps. 2) Passer des tâches du premier plan à l’arrière-plan. 3) Baisser la priorité d’un processus avec renice. 4) Arrêter les processus avec le bon signal, de TERM à KILL.",
+      "result": "Une courte note d’incident : ce qui tournait, ce qui a été fait, pourquoi."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Services et cibles de démarrage",
+      "goal": "Contrôler ce qui démarre au boot.",
+      "material": "La machine RHEL 10 avec httpd et chronyd.",
+      "steps": "1) Installer httpd, le démarrer et l’activer ; vérifier son état et son fichier d’unité. 2) Masquer un service et expliquer la différence avec disable. 3) Passer la cible par défaut en multi-user et revenir. 4) Redémarrer et vérifier chaque changement.",
+      "result": "Le TP validé de la phase : un service activé au démarrage et une cible par défaut qui survivent au redémarrage."
+     }
+    ],
+    "validation": "Le formateur lance une charge cachée sur la machine et vérifie que le participant la trouve et l’arrête, puis redémarre pour contrôler services et cible."
+   }
   },
   {
    "name": "Accès distant et journalisation",
@@ -149,7 +221,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants administrent des serveurs à distance avec SSH, échangent des archives et retrouvent des événements dans les journaux.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "SSH par clé uniquement",
+      "goal": "Durcir l’accès distant entre les deux machines de TP.",
+      "material": "Les deux machines RHEL 10.",
+      "steps": "1) Générer une paire de clés et la copier sur la seconde machine. 2) Désactiver la connexion par mot de passe et celle de root dans sshd et le recharger. 3) Garder une seconde session ouverte pendant les tests pour ne jamais se bloquer. 4) Copier une archive compressée avec scp et synchroniser un répertoire avec rsync.",
+      "result": "Un accès par clé uniquement et un répertoire synchronisé."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Journaux et heure",
+      "goal": "Conserver les journaux entre redémarrages et garder l’horloge juste.",
+      "material": "La machine RHEL 10.",
+      "steps": "1) Rendre le journal persistant et redémarrer. 2) Trouver les connexions échouées du dernier démarrage avec les filtres de journalctl. 3) Envoyer un message de test avec logger et le retrouver dans les fichiers rsyslog. 4) Configurer chrony vers un serveur de temps et vérifier la synchronisation.",
+      "result": "Le TP validé de la phase : un événement retrouvé dans le journal persistant et l’horloge synchronisée."
+     }
+    ],
+    "validation": "Le formateur tente une connexion par mot de passe (elle doit échouer), vérifie l’archive sur la seconde machine et demande un événement du journal persistant."
+   }
   },
   {
    "name": "Réseau, logiciels et systèmes de fichiers",
@@ -180,7 +276,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants configurent un réseau statique, installent des logiciels depuis des dépôts et Flatpak, et gèrent les systèmes de fichiers montés.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "TP",
+      "title": "Réseau statique avec nmcli",
+      "goal": "Donner au serveur une identité permanente sur le réseau.",
+      "material": "La machine RHEL 10 ; un plan d’adressage IPv4 et IPv6.",
+      "steps": "1) Créer un profil de connexion avec adresses IPv4 et IPv6 statiques, passerelle et DNS. 2) Fixer le nom d’hôte et ajouter une résolution locale. 3) Tester avec ping, ip et une résolution de nom. 4) Redémarrer et vérifier.",
+      "result": "Une configuration réseau qui survit au redémarrage."
+     },
+     {
+      "id": "5.2",
+      "type": "TP",
+      "title": "Logiciels et disques",
+      "goal": "Installer depuis la bonne source et surveiller l’espace disque.",
+      "material": "Un dépôt local préparé par le formateur ; un second disque virtuel.",
+      "steps": "1) Configurer le dépôt local et y installer un paquet avec dnf. 2) Interroger les fichiers et l’historique d’un paquet avec rpm et dnf. 3) Ajouter un dépôt Flatpak et installer une application. 4) Monter un système de fichiers, trouver les plus gros répertoires avec du et localiser un fichier.",
+      "result": "Le TP validé de la phase : un paquet installé depuis le dépôt configuré et un système de fichiers monté et vérifié."
+     }
+    ],
+    "validation": "Le formateur redémarre la machine et vérifie adresses, nom d’hôte, paquet installé et système de fichiers monté."
+   }
   },
   {
    "name": "Projet final",
@@ -216,9 +336,82 @@
     "brief": "Un serveur RHEL 10 configuré à partir d’un cahier des charges écrit : politique d’utilisateurs et de groupes, droits sur les fichiers, services activés au démarrage, accès SSH durci, réseau statique, journaux persistants et sauvegardes archivées, le tout toujours correct après un redémarrage.",
     "stack": "RHEL 10, Bash, systemd, OpenSSH, NetworkManager, dnf, journald, rsyslog, chrony, tar, rsync",
     "deliverable": "Serveur configuré, guide d’administration, grille de contrôle notée"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent construire un serveur RHEL 10 à partir d’un cahier des charges et qu’il reste conforme après redémarrage.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "Projet",
+      "title": "Construire le serveur",
+      "goal": "Appliquer le cahier des charges : comptes, permissions, services, SSH et réseau.",
+      "material": "Le cahier des charges écrit et une machine RHEL 10 neuve.",
+      "steps": "1) Lire le cahier des charges et lister les tâches. 2) Configurer utilisateurs, groupes et permissions. 3) Activer les services et durcir SSH. 4) Configurer le réseau statique.",
+      "result": "Un serveur configuré selon le cahier des charges."
+     },
+     {
+      "id": "6.2",
+      "type": "Projet",
+      "title": "Journaux, sauvegardes et guide",
+      "goal": "Rendre le serveur maintenable.",
+      "material": "Le serveur du 6.1 et la seconde machine.",
+      "steps": "1) Rendre la journalisation persistante. 2) Archiver configuration et données et les copier sur la seconde machine. 3) Rédiger un court guide d’administration.",
+      "result": "Des sauvegardes sur la seconde machine et un guide d’administration."
+     },
+     {
+      "id": "6.3",
+      "type": "Atelier",
+      "title": "Revue par liste de contrôle",
+      "goal": "Contrôler le serveur comme le ferait un correcteur d’examen.",
+      "material": "La liste de contrôle d’évaluation.",
+      "steps": "1) Redémarrer le serveur. 2) Parcourir la liste avec le formateur. 3) Corriger et expliquer tout point en échec.",
+      "result": "Une liste de contrôle notée et des retours."
+     }
+    ],
+    "validation": "Le formateur redémarre le serveur et l’évalue avec la liste de contrôle."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une partie configurée du serveur et une note des commandes utilisées ; le projet final les reconstruit à partir d’un cahier des charges.",
+  "rows": [
+   {
+    "name": "Serveur RHEL 10 enregistré",
+    "shows": "Installation, abonnement, console web",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Politique d’accès d’équipe",
+    "shows": "Comptes, vieillissement, règle sudo, SGID et sticky bit",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Services et démarrage",
+    "shows": "Services activés et cible par défaut après redémarrage",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Accès distant et journaux",
+    "shows": "SSH par clé, rsync, journal persistant, chrony",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Réseau et logiciels",
+    "shows": "IPv4/IPv6 statiques, dépôt, Flatpak, montages",
+    "phase": "5",
+    "build": "5.1-5.2"
+   },
+   {
+    "name": "Serveur prêt pour la production",
+    "shows": "Un serveur complet construit d’après un cahier des charges et noté",
+    "phase": "6",
+    "build": "6.1-6.3"
+   }
+  ]
+ },
  "notes": []
 }

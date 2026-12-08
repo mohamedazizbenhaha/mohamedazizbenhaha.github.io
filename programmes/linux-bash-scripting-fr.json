@@ -75,7 +75,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants se déplacent dans un système Linux, contrôlent l’accès aux fichiers et répondent à des questions sur un journal avec un pipeline.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Trouver son chemin",
+      "goal": "Naviguer dans le système de fichiers et trouver de l’aide sans quitter le terminal.",
+      "material": "Les machines virtuelles Ubuntu et Rocky Linux ; une fiche de chasse au trésor préparée par le formateur.",
+      "steps": "1) Localiser dix éléments de la fiche (un fichier de configuration, un journal, un binaire, un périphérique) avec les chemins, find et locate. 2) Répondre à trois questions uniquement avec man et --help. 3) Créer des liens physiques et symboliques, supprimer l’original et expliquer ce que montre chaque lien. 4) Comparer les mêmes tâches sous Ubuntu et Rocky Linux.",
+      "result": "Une fiche complétée avec la commande utilisée pour chaque réponse."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Un répertoire de projet partagé",
+      "goal": "Donner à une équipe le bon accès à ses fichiers, et à personne d’autre.",
+      "material": "Une machine virtuelle avec les droits sudo.",
+      "steps": "1) Créer trois utilisateurs et un groupe de projet. 2) Construire le répertoire avec propriétaires, permissions et bit setgid pour que les nouveaux fichiers appartiennent au groupe. 3) Fixer un umask et tester l’accès avec chaque utilisateur et avec un extérieur. 4) Donner à un utilisateur une seule commande via sudo et vérifier que /etc/shadow est illisible pour les autres.",
+      "result": "Un répertoire où les membres collaborent et les extérieurs sont refusés, prouvé par un journal de tests."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Interroger un fichier journal",
+      "goal": "Enchaîner de petits outils pour répondre vite à de vraies questions.",
+      "material": "Un journal d’accès de serveur web d’environ 100 000 lignes fourni par le formateur.",
+      "steps": "1) Compter les requêtes par code de statut avec cut, sort et uniq. 2) Lister les dix adresses IP les plus actives. 3) Extraire les requêtes en échec d’une heure avec grep et awk et les enregistrer par redirection. 4) Réécrire un format de date avec sed.",
+      "result": "Le TP validé de la phase : des pipelines en une ligne qui résument le journal, enregistrés dans un fichier texte."
+     }
+    ],
+    "validation": "Le formateur vérifie le répertoire partagé avec un second compte et exécute le pipeline du participant sur un nouveau fichier journal."
+   }
   },
   {
    "name": "Bases de l’administration système",
@@ -99,7 +132,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants exécutent, diagnostiquent et planifient des services, installent des logiciels et accèdent à une autre machine en sécurité.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Un service, de l’installation au diagnostic",
+      "goal": "Contrôler processus et services et lire leurs journaux.",
+      "material": "La machine Rocky Linux ; nginx ; un fichier de configuration cassé fourni par le formateur.",
+      "steps": "1) Trouver et arrêter un processus emballé avec top, ps et kill. 2) Installer nginx avec dnf, l’activer et le démarrer avec systemctl. 3) Appliquer la configuration cassée, lire l’erreur avec journalctl et la corriger. 4) Planifier une tâche cron qui écrit l’occupation disque toutes les dix minutes.",
+      "result": "Un service actif et activé au démarrage et une tâche cron avec sa sortie."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Contrôles réseau et clés SSH",
+      "goal": "Vérifier la connectivité étape par étape et se connecter sans mot de passe.",
+      "material": "Les deux machines virtuelles sur un réseau commun.",
+      "steps": "1) Lire adresses et routes avec ip, ports ouverts avec ss. 2) Tester la résolution de noms avec dig et une entrée /etc/hosts, puis récupérer une page avec curl. 3) Générer une paire de clés SSH, la copier sur l’autre machine et écrire une entrée ~/.ssh/config. 4) Installer le même outil avec apt sous Ubuntu et dnf sous Rocky Linux.",
+      "result": "Le TP validé de la phase : un service installé, activé et diagnostiqué à partir de ses journaux, une tâche cron, et un accès SSH sans mot de passe à une seconde machine virtuelle."
+     }
+    ],
+    "validation": "Le formateur arrête le service, vérifie que le participant trouve la cause dans le journal, et se connecte à la seconde machine avec la clé du participant."
+   }
   },
   {
    "name": "Scripting Bash",
@@ -137,7 +194,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants écrivent des scripts Bash qui prennent des options, vérifient leurs entrées, journalisent leur travail et peuvent tourner sans surveillance.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Premiers scripts",
+      "goal": "Transformer des commandes en scripts avec variables, tests et codes de retour.",
+      "material": "Un éditeur de texte sur la machine virtuelle ; une liste de cinq petites tâches.",
+      "steps": "1) Écrire un script qui vérifie si un fichier existe et affiche sa taille. 2) Utiliser case pour agir selon l’extension d’un fichier. 3) Renvoyer des codes de retour significatifs et les tester avec $?. 4) Casser les guillemets sur un nom de fichier avec espaces, puis corriger.",
+      "result": "Cinq scripts fonctionnels et une note sur les règles de guillemets apprises."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Un outil en ligne de commande",
+      "goal": "Construire un script avec fonctions, boucles et options.",
+      "material": "Le fichier journal de la phase 1.",
+      "steps": "1) Écrire une fonction par rapport (IP les plus actives, erreurs, trafic par heure). 2) Analyser les options -f, -n et -h avec getopts et afficher l’aide en cas d’erreur. 3) Parcourir plusieurs fichiers journaux et totaliser les résultats avec l’arithmétique. 4) Rédiger un résumé avec un here-document.",
+      "result": "Un script de rapport réutilisable avec options et aide."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Le rendre robuste",
+      "goal": "Rendre un script sûr à lancer depuis cron sans personne pour le surveiller.",
+      "material": "Le script du TP précédent ; ShellCheck.",
+      "steps": "1) Ajouter set -euo pipefail et un trap qui nettoie les fichiers temporaires. 2) Journaliser chaque étape horodatée dans un fichier et dans le journal avec logger. 3) Déboguer un bug placé exprès avec bash -x. 4) Corriger tous les avertissements de ShellCheck.",
+      "result": "Le TP validé de la phase : un script avec options, contrôles d’entrée et journalisation qui passe ShellCheck."
+     }
+    ],
+    "validation": "Le formateur exécute chaque script avec des arguments corrects, erronés et manquants et vérifie que ShellCheck ne signale aucun avertissement."
+   }
   },
   {
    "name": "Projet final",
@@ -173,9 +263,76 @@
     "brief": "Un ensemble de scripts Bash qui sauvegardent des répertoires avec rotation, créent des comptes à partir d’un fichier CSV et produisent un rapport d’état quotidien, planifiés avec cron, relançables sans risque et documentés pour l’administrateur suivant.",
     "stack": "Bash, coreutils, grep, sed, awk, tar, cron, journal systemd, ShellCheck, Git",
     "deliverable": "Dépôt de scripts avec README, planification cron, journal de tests, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent automatiser un serveur à partir d’un cahier des charges, de façon sûre et lisible pour l’administrateur suivant.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Écrire la boîte à outils",
+      "goal": "Construire les trois scripts du cahier des charges.",
+      "material": "Le cahier des charges, un CSV d’utilisateurs d’exemple, les scripts des phases comme base.",
+      "steps": "1) Planifier les scripts et leurs options. 2) Écrire la sauvegarde avec rotation. 3) Écrire la création d’utilisateurs depuis le CSV, relançable sans risque. 4) Écrire le rapport de santé quotidien.",
+      "result": "Trois scripts versionnés dans Git."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Planifier, tester, documenter",
+      "goal": "Rendre la boîte à outils prête pour quelqu’un d’autre.",
+      "material": "Les scripts du 4.1.",
+      "steps": "1) Les planifier avec cron. 2) Tester les cas d’échec : disque plein, ligne CSV invalide, répertoire manquant. 3) Passer ShellCheck. 4) Écrire le README.",
+      "result": "Une boîte à outils testée, planifiée et documentée."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Montrer la boîte à outils sur une machine que personne n’a préparée.",
+      "material": "Une machine virtuelle neuve.",
+      "steps": "1) Cloner et installer la boîte à outils en direct. 2) Lancer chaque script et montrer son journal. 3) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée et des retours écrits."
+     }
+    ],
+    "validation": "Le formateur exécute la boîte à outils sur une machine virtuelle neuve et l’évalue au regard du cahier des charges."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un script ou une configuration dans le dépôt Git du participant ; le projet final les assemble en boîte à outils.",
+  "rows": [
+   {
+    "name": "Répertoire de projet partagé",
+    "shows": "Utilisateurs, groupes, setgid et umask bien réglés",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Pipelines de journal",
+    "shows": "Des réponses tirées de 100 000 lignes en une commande",
+    "phase": "1",
+    "build": "1.3"
+   },
+   {
+    "name": "Service et SSH",
+    "shows": "Service diagnostiqué, tâche cron, accès par clé",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Outil de rapport de journal",
+    "shows": "Options, fonctions, journalisation, ShellCheck propre",
+    "phase": "3",
+    "build": "3.2-3.3"
+   },
+   {
+    "name": "Boîte à outils d’automatisation",
+    "shows": "Sauvegarde, création de comptes et rapport de santé planifiés",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

@@ -60,7 +60,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants explain how a blockchain works and how public and permissioned networks differ.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Trace a transaction",
+      "goal": "See a real ledger entry from end to end.",
+      "material": "A public block explorer; a transaction identifier given by the trainer.",
+      "steps": "1) Find the transaction, its block and its confirmations. 2) Identify sender, receiver, fee and the block's link to the previous one. 3) Explain in plain words why the entry cannot be changed quietly.",
+      "result": "An annotated trace of one transaction."
+     },
+     {
+      "id": "1.2",
+      "type": "Workshop",
+      "title": "Public versus permissioned",
+      "goal": "Compare the two families of networks.",
+      "material": "The trainer's demonstration of the Hyperledger Fabric test network.",
+      "steps": "1) Watch who can join, read and validate on each network. 2) Compare consensus, speed, privacy and governance in a table. 3) Present the comparison to another group.",
+      "result": "The validated exercise of the phase: the traced transaction and the comparison explained by each group."
+     }
+    ],
+    "validation": "Each group explains its traced transaction and the public/permissioned comparison to the trainer."
+   }
   },
   {
    "name": "Business Value & Use Cases",
@@ -84,7 +108,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants judge where a shared ledger adds value and where a database is the better choice.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Workshop",
+      "title": "Frictions in a real process",
+      "goal": "Find the problems a shared ledger could remove.",
+      "material": "A business process from the participants' sector, mapped on paper.",
+      "steps": "1) Map the parties, documents and handovers. 2) Mark information, interaction and innovation frictions. 3) Note which ones trust between parties would solve.",
+      "result": "A friction map of one process."
+     },
+     {
+      "id": "2.2",
+      "type": "Workshop",
+      "title": "Blockchain or database",
+      "goal": "Apply a decision checklist honestly.",
+      "material": "Three proposed projects; the decision checklist; the TradeLens and we.trade cases.",
+      "steps": "1) Apply the checklist to each project. 2) Compare with why the discontinued consortia stopped. 3) Decide and justify: blockchain, shared database or nothing.",
+      "result": "The validated exercise of the phase: three projects assessed with the checklist."
+     }
+    ],
+    "validation": "The trainer reviews each group's checklist answers for the three projects."
+   }
   },
   {
    "name": "Final Project",
@@ -113,9 +161,61 @@
     "brief": "A business process assessed against the workshop's checklist, with a reasoned decision for or against blockchain and, where it fits, the design of the network: participants, permissions and smart contracts.",
     "stack": "Decision checklist, network design canvas, public block explorer",
     "deliverable": "Assessment and recommendation, network design, presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can assess a business process and recommend for or against blockchain to a steering committee.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Project",
+      "title": "Assess and design",
+      "goal": "Decide and, if it fits, design the network.",
+      "material": "The checklist and a network design canvas.",
+      "steps": "1) Pick a business process. 2) Decide blockchain or not with the checklist. 3) Design participants, permissions and smart contracts where it fits.",
+      "result": "An assessment and, where relevant, a network design."
+     },
+     {
+      "id": "3.2",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The participant's deliverables.",
+      "steps": "1) Present the recommendation as to a steering committee. 2) Answer questions from the trainer and the group.",
+      "result": "A completed presentation and feedback."
+     }
+    ],
+    "validation": "The trainer grades the assessment, the network design and the presentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each exercise leaves a document participants can reuse when a blockchain project is proposed at work.",
+  "rows": [
+   {
+    "name": "Transaction trace",
+    "shows": "How a ledger entry is recorded and secured",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Network comparison",
+    "shows": "Public and permissioned networks side by side",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Decision checklist results",
+    "shows": "Three projects judged blockchain or not",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Use-case assessment",
+    "shows": "Recommendation and network design",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

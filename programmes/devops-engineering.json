@@ -85,7 +85,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants measure delivery with DORA metrics and collaborate on code through Git and reviewed pull requests.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Value stream map",
+      "goal": "Find where time is lost between idea and production.",
+      "material": "A case study of a team's release process; sticky notes or a whiteboard tool.",
+      "steps": "1) Map each step from request to production with wait and work times. 2) Estimate the four DORA metrics for the team. 3) Pick the three changes with the biggest payoff and decide which to automate.",
+      "result": "A value stream map and an improvement backlog."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Git from the inside",
+      "goal": "Work confidently with history, branches and conflicts.",
+      "material": "Git on the laptop; the course application repository.",
+      "steps": "1) Make commits and inspect objects and refs with git log and git cat-file. 2) Create branches, merge fast-forward and three-way, then rebase and cherry-pick. 3) Create and resolve a merge conflict.",
+      "result": "A clean history and a resolved conflict."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Team workflow on GitHub",
+      "goal": "Collaborate through pull requests with rules.",
+      "material": "A team repository on GitHub.",
+      "steps": "1) Set up SSH authentication, fork and upstream remotes. 2) Protect main: required review and status checks. 3) Open, review and merge a pull request, then tag a release with semantic versioning.",
+      "result": "The validated lab of the phase: protected branches, a reviewed pull request and a tagged release."
+     }
+    ],
+    "validation": "The trainer checks the team repository: protected main branch, a reviewed and merged pull request, a tagged release."
+   }
   },
   {
    "name": "Continuous Integration & Delivery",
@@ -172,7 +205,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants deliver the course application through two complete pipelines with tests, quality gates, versioned artifacts and safe releases.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Jenkins up and triggered",
+      "goal": "Install Jenkins and start builds from Git.",
+      "material": "Jenkins and an agent in containers on the laptop; the course repository.",
+      "steps": "1) Install Jenkins, plugins and security settings; connect an agent. 2) Store credentials and trigger builds by webhook, polling and schedule. 3) Write a declarative Jenkinsfile with stages, parameters and post actions.",
+      "result": "A Jenkins pipeline triggered by a push."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Tests and quality gate",
+      "goal": "Stop bad code before it ships.",
+      "material": "The pipeline from 2.1; SonarQube and a test database container.",
+      "steps": "1) Add unit and integration test stages with JUnit reports and parallel stages. 2) Run SonarQube analysis with coverage and a quality gate that stops the pipeline. 3) Move common steps into a shared library.",
+      "result": "A pipeline that fails fast on tests or quality."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Artifacts, deployment and rollback",
+      "goal": "Deploy only versioned builds and keep releases reversible.",
+      "material": "Nexus; the local Kubernetes cluster; the Helm chart of the application.",
+      "steps": "1) Configure Nexus hosted, proxy and Docker repositories with cleanup policies. 2) Publish versioned images from the pipeline and deploy with Helm, with promotion between environments. 3) Run a blue/green or canary release and roll back a bad version.",
+      "result": "Versioned artifacts in Nexus and a tested rollback."
+     },
+     {
+      "id": "2.4",
+      "type": "Lab",
+      "title": "The same pipeline on GitHub Actions",
+      "goal": "Rebuild the delivery chain securely with Actions.",
+      "material": "The team GitHub repository; the AWS sandbox account.",
+      "steps": "1) Write a workflow with a matrix build, caching and artifacts. 2) Use environments with required reviewers and OIDC federation to AWS instead of keys. 3) Extract a reusable workflow and a composite action.",
+      "result": "The validated lab of the phase: the application built, tested, analysed, published and deployed by both pipelines."
+     }
+    ],
+    "validation": "The trainer pushes a change that breaks a test and one that fails the quality gate, then a good change, and checks what each pipeline does."
+   }
   },
   {
    "name": "Infrastructure as Code",
@@ -245,7 +320,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants provision the AWS environment with Terraform and configure the tool servers with Ansible, both from code.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "First Terraform on AWS",
+      "goal": "Describe infrastructure and apply it safely.",
+      "material": "Terraform, the AWS sandbox account, an S3 bucket for state.",
+      "steps": "1) Write a provider and a VPC with subnets; run fmt, validate, plan and apply. 2) Add variables with validation and outputs. 3) Move state to the S3 backend with locking and inspect it with terraform state.",
+      "result": "A VPC managed by Terraform with remote state."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Modules and the course environment",
+      "goal": "Build reusable modules and provision the full environment.",
+      "material": "The code from 3.1; Registry modules.",
+      "steps": "1) Write a versioned network module and use a Registry module for EKS. 2) Separate development and production with workspaces or directories; use import and moved blocks once. 3) Provision VPC, EKS, RDS and the EC2 tool hosts, then destroy and recreate them.",
+      "result": "The validated Terraform project: the course environment from code."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Ansible against AWS hosts",
+      "goal": "Configure servers declaratively.",
+      "material": "The EC2 tool hosts; Ansible with the AWS dynamic inventory.",
+      "steps": "1) Build a dynamic inventory from EC2 tags and run ad hoc commands. 2) Write playbooks with handlers, conditions and loops. 3) Template configuration files with Jinja2 and protect secrets with Vault.",
+      "result": "Idempotent playbooks for the tool hosts."
+     },
+     {
+      "id": "3.4",
+      "type": "Lab",
+      "title": "Roles for the toolchain",
+      "goal": "Package the configuration of Jenkins, SonarQube and Nexus.",
+      "material": "The playbooks from 3.3.",
+      "steps": "1) Refactor into roles with defaults and dependencies. 2) Configure the Jenkins controller and agents, SonarQube and Nexus. 3) Rerun to prove idempotency.",
+      "result": "The validated Ansible project: the tool servers configured by roles."
+     }
+    ],
+    "validation": "The trainer runs terraform plan (no changes expected) and the Ansible site playbook twice (no changes on the second run)."
+   }
   },
   {
    "name": "Observability",
@@ -269,7 +386,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants see the application's health in metrics, logs and dashboards and get alerted when it degrades.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Instrument and alert",
+      "goal": "Expose useful metrics and alert on them.",
+      "material": "The application on the cluster; Prometheus and Alertmanager.",
+      "steps": "1) Instrument the application with OpenTelemetry or a Prometheus client: request rate, errors, latency. 2) Query with PromQL and write recording and alerting rules. 3) Route alerts by severity in Alertmanager.",
+      "result": "Metrics and alert rules for the application."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Dashboards, logs and SLOs",
+      "goal": "See the service at a glance and agree what good means.",
+      "material": "Grafana and Loki.",
+      "steps": "1) Build a dashboard with the golden signals. 2) Collect logs in Loki and link them from the dashboard. 3) Define an SLO and a Grafana alert with a contact point and notification policy.",
+      "result": "The validated lab of the phase: a dashboard and an alert that fires and reaches its contact point."
+     }
+    ],
+    "validation": "The trainer causes errors in the application and checks the alert reaches its contact point."
+   }
   },
   {
    "name": "Final Project",
@@ -312,9 +453,97 @@
     "brief": "A change pushed to Git is tested, analysed, versioned and deployed automatically to AWS infrastructure that the team provisioned in code. Its health is visible on dashboards with alerts, and a bad release can be rolled back.",
     "stack": "Git, GitHub, Jenkins or GitHub Actions, SonarQube, Nexus, Terraform, Ansible, Docker, Kubernetes (EKS), Helm, Prometheus, Grafana, Loki",
     "deliverable": "Repository with pipeline and infrastructure code, architecture diagram, runbook, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can assemble a complete delivery chain from commit to production and operate it.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Design and set up",
+      "goal": "Plan the chain and start from the phase projects.",
+      "material": "The brief and a provided application; the team repository and AWS account.",
+      "steps": "1) Draw the target architecture. 2) Split the work into a backlog. 3) Set up the repository and environment from the phase projects.",
+      "result": "An architecture diagram, a backlog and a ready environment."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Build the chain",
+      "goal": "From commit to EKS, automated.",
+      "material": "The environment from 5.1.",
+      "steps": "1) Set the Git workflow and CI with tests, quality gate and artifacts. 2) Provision with Terraform and configure with Ansible. 3) Deploy to EKS with a rollout strategy.",
+      "result": "A working pipeline to production."
+     },
+     {
+      "id": "5.3",
+      "type": "Project",
+      "title": "Monitor and document",
+      "goal": "Make the system observable and operable.",
+      "material": "The chain from 5.2.",
+      "steps": "1) Add metrics, logs, dashboards and alerts. 2) Write the README, architecture diagram and runbook.",
+      "result": "Dashboards, alerts and documentation."
+     },
+     {
+      "id": "5.4",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the chain to an engineering manager.",
+      "material": "The team's pipeline and environment.",
+      "steps": "1) Push a change live and follow it to production. 2) Roll back a bad release. 3) Answer questions.",
+      "result": "A completed demo and feedback; AWS resources destroyed afterwards."
+     }
+    ],
+    "validation": "The trainer grades the repository, the live demo and the runbook against the brief."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a link to one delivery chain carried through the programme; the final project assembles it for a new application.",
+  "rows": [
+   {
+    "name": "Team repository",
+    "shows": "Protected branches, reviewed pull requests, releases",
+    "phase": "1",
+    "build": "1.3"
+   },
+   {
+    "name": "Jenkins pipeline",
+    "shows": "Tests, SonarQube gate, Nexus artifacts, Helm deploy, rollback",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "GitHub Actions pipeline",
+    "shows": "Matrix, OIDC to AWS, reusable workflows",
+    "phase": "2",
+    "build": "2.4"
+   },
+   {
+    "name": "Terraform environment",
+    "shows": "VPC, EKS, RDS and EC2 from modules, remote state",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Ansible roles",
+    "shows": "Jenkins, SonarQube and Nexus configured idempotently",
+    "phase": "3",
+    "build": "3.3-3.4"
+   },
+   {
+    "name": "Observability stack",
+    "shows": "Instrumented app, dashboards, SLO, routed alerts",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "From commit to production",
+    "shows": "Full chain for a new application, live demo",
+    "phase": "5",
+    "build": "5.1-5.4"
+   }
+  ]
+ },
  "notes": []
 }

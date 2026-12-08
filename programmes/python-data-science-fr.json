@@ -68,7 +68,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants écrivent du Python orienté données, gardent leurs notebooks reproductibles et calculent avec NumPy.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Python pour la donnée et notebooks reproductibles",
+      "goal": "Utiliser les fonctionnalités du code de données, dans un notebook que d’autres peuvent relancer.",
+      "material": "JupyterLab et Colab ; un petit CSV.",
+      "steps": "1) Réécrire des boucles en compréhensions et générateurs et ajouter des annotations de type. 2) Écrire un décorateur de chronométrage et utiliser %timeit. 3) Exporter le notebook avec nbconvert et l’exécuter dans Colab.",
+      "result": "Un notebook propre qui se relance partout."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Simuler avec NumPy",
+      "goal": "Remplacer les boucles par du code vectorisé sur tableaux.",
+      "material": "NumPy dans JupyterLab.",
+      "steps": "1) Simuler une année de ventes quotidiennes pour 100 magasins avec des générateurs aléatoires. 2) Calculer des statistiques par vectorisation et broadcasting. 3) Résoudre un petit système linéaire et comparer la vitesse avec du Python pur.",
+      "result": "L’exercice validé de la phase : un notebook de simulation vectorisée qui se relance proprement."
+     }
+    ],
+    "validation": "Le formateur redémarre le noyau et exécute le notebook de haut en bas."
+   }
   },
   {
    "name": "Pandas, SQL et visualisation",
@@ -99,7 +123,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants nettoient et analysent des données en pandas et SQL et montrent les résultats avec le bon graphique.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Nettoyer et remodeler avec pandas",
+      "goal": "Transformer un jeu de données désordonné en table analysable.",
+      "material": "Un jeu de ventes réel avec valeurs manquantes et doublons.",
+      "steps": "1) Charger les données et examiner types et valeurs manquantes. 2) Nettoyer, filtrer et fusionner avec une table de produits. 3) Grouper, pivoter et enregistrer le résultat.",
+      "result": "Une table de ventes propre et une synthèse."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Interroger la base",
+      "goal": "Répondre aux questions en SQL et les ramener dans pandas.",
+      "material": "SQLite et la base PostgreSQL de l’organisateur.",
+      "steps": "1) Écrire des requêtes SELECT, JOIN et GROUP BY pour les questions métier. 2) Classer les produits par mois avec une fonction de fenêtre. 3) Exécuter les requêtes depuis Python vers des DataFrames et comparer avec les réponses pandas.",
+      "result": "Les mêmes réponses en SQL et en pandas."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Choisir le bon graphique",
+      "goal": "Montrer un résultat clairement.",
+      "material": "Matplotlib, Seaborn et Plotly ; les résultats du 2.1 et du 2.2.",
+      "steps": "1) Tracer un même résultat sous trois types de graphiques et choisir le plus clair. 2) Corriger libellés, échelles et couleurs pour la lisibilité. 3) Faire un graphique interactif Plotly.",
+      "result": "L’exercice validé de la phase : une question traitée en SQL et en pandas et montrée dans un graphique clair."
+     }
+    ],
+    "validation": "Le formateur compare les réponses SQL et pandas et demande pourquoi ce type de graphique a été choisi."
+   }
   },
   {
    "name": "Projet final",
@@ -128,9 +185,67 @@
     "brief": "Un jeu de données public réel chargé, nettoyé, interrogé avec SQL et pandas, et exploré par des graphiques, livré sous forme de notebook Jupyter qui expose les questions, la méthode et les résultats.",
     "stack": "Python 3, JupyterLab, pandas, NumPy, SQLite ou PostgreSQL, Matplotlib, Seaborn, Plotly",
     "deliverable": "Rapport sous forme de notebook Jupyter, présentation des résultats"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent analyser un jeu de données réel et présenter des résultats exploitables par un responsable.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Projet",
+      "title": "Explorer et analyser",
+      "goal": "Répondre aux questions du cahier des charges à partir des données.",
+      "material": "Un jeu de données public réel et le cahier des charges.",
+      "steps": "1) Charger et nettoyer le jeu de données. 2) Répondre aux questions avec SQL et pandas. 3) Construire les graphiques.",
+      "result": "Une analyse avec graphiques."
+     },
+     {
+      "id": "3.2",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables du participant.",
+      "steps": "1) Présenter le rapport en notebook et les résultats comme à un responsable. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur relance le notebook et évalue les résultats et la présentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque exercice laisse un notebook dans le portfolio du participant ; le projet final est un rapport complet sur un jeu de données réel.",
+  "rows": [
+   {
+    "name": "Notebook reproductible",
+    "shows": "Python orienté données, simulation NumPy",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "Table de ventes propre",
+    "shows": "Nettoyage, fusion et pivot pandas",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Analyse SQL",
+    "shows": "Jointures, fonctions de fenêtre, résultats dans pandas",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Jeu de graphiques",
+    "shows": "Graphiques statiques et interactifs clairs",
+    "phase": "2",
+    "build": "2.3"
+   },
+   {
+    "name": "Rapport d’analyse exploratoire",
+    "shows": "Un jeu réel analysé et présenté",
+    "phase": "3",
+    "build": "3.1-3.2"
+   }
+  ]
+ },
  "notes": []
 }

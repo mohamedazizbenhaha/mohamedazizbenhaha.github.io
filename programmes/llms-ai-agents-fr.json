@@ -68,7 +68,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants comprennent le fonctionnement des LLM et obtiennent des sorties fiables et structurées de modèles hébergés et locaux.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Dans un modèle de langage",
+      "goal": "Voir les tokens et la prédiction du token suivant à l’œuvre.",
+      "material": "Un outil de tokenisation ; un petit modèle ouvert dans Ollama.",
+      "steps": "1) Tokeniser des textes en plusieurs langues et comparer nombre de tokens et coût. 2) Changer température et échantillonnage et observer les sorties. 3) Comparer un modèle de base et un modèle ajusté aux instructions sur la même consigne.",
+      "result": "Une note sur tokens, échantillonnage et ajustement."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Extraction structurée fiable",
+      "goal": "Extraire des données en JSON validé avec deux types de modèles.",
+      "material": "Vingt factures ou e-mails ; l’API du LLM hébergé ; Ollama ; Pydantic.",
+      "steps": "1) Écrire une consigne avec instructions et exemples few-shot. 2) Demander une sortie structurée selon un schéma Pydantic à l’API hébergée. 3) Faire de même avec un modèle ouvert local et comparer exactitude, vitesse et coût.",
+      "result": "Le TP validé de la phase : l’extraction résolue avec les deux modèles, renvoyant du JSON validé."
+     }
+    ],
+    "validation": "Le formateur lance l’extraction sur de nouveaux documents avec les deux modèles et vérifie que chaque sortie respecte le schéma."
+   }
   },
   {
    "name": "RAG et agents",
@@ -92,7 +116,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants ancrent les réponses dans des documents et font agir les modèles par des outils.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Questions-réponses avec sources",
+      "goal": "Construire un assistant RAG et le mesurer.",
+      "material": "Un ensemble de documents fourni par le formateur ; un modèle d’embedding et une base vectorielle.",
+      "steps": "1) Découper, vectoriser et stocker les documents. 2) Répondre aux questions avec les passages retrouvés et citer les sources. 3) Ajouter recherche hybride et reranking et mesurer le gain sur un petit jeu de questions.",
+      "result": "Un assistant qui cite ses sources, avec des scores de recherche."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "De l’assistant à l’agent",
+      "goal": "Laisser le modèle appeler des outils et planifier des étapes.",
+      "material": "L’assistant RAG ; LangGraph.",
+      "steps": "1) Définir deux outils avec des schémas d’appel de fonction (par exemple une calculatrice et une recherche de ticket). 2) Construire un agent LangGraph qui planifie et les appelle. 3) Journaliser chaque étape et arrêter les boucles sans fin.",
+      "result": "Le TP validé de la phase : l’assistant à sources citées étendu en agent avec deux outils."
+     }
+    ],
+    "validation": "Le formateur pose des questions aux réponses connues, vérifie les citations et donne une tâche qui exige les deux outils."
+   }
   },
   {
    "name": "MCP, sécurité et évaluation",
@@ -123,7 +171,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants exposent des outils par MCP, se défendent contre les attaques et mesurent la qualité avant déploiement.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Un serveur MCP et ses défenses",
+      "goal": "Exposer un outil en sécurité.",
+      "material": "Le SDK Python MCP ; une bibliothèque de garde-fous ; un jeu de consignes d’attaque.",
+      "steps": "1) Envelopper un outil en serveur MCP et y connecter l’agent. 2) Attaquer l’agent par injection directe et indirecte depuis un document piégé. 3) Ajouter des garde-fous en entrée et en sortie et des permissions d’outils minimales, puis retester.",
+      "result": "Un serveur MCP et une injection bloquée."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Évaluer, tracer et servir",
+      "goal": "Connaître qualité et coût avant la mise en ligne.",
+      "material": "Ragas, Langfuse, FastAPI et Docker.",
+      "steps": "1) Construire un jeu d’évaluation et noter fidélité et pertinence, avec un contrôle LLM-as-judge. 2) Tracer les appels et le coût par requête. 3) Servir l’agent comme service FastAPI dans un conteneur et lancer l’évaluation en CI avant déploiement.",
+      "result": "Le TP validé de la phase : serveur MCP, injection bloquée et rapport d’évaluation exécuté avant déploiement."
+     }
+    ],
+    "validation": "Le formateur tente une injection de consigne (bloquée) et lance l’évaluation avant le déploiement du conteneur."
+   }
   },
   {
    "name": "Projet final",
@@ -159,9 +231,82 @@
     "brief": "Un agent qui répond à partir d’un ensemble de documents en citant ses sources, agit par des outils et un serveur MCP, est testé contre l’injection de prompt, est mesuré sur un jeu d’évaluation avec son coût par requête, et tourne comme API conteneurisée.",
     "stack": "Python, une API de LLM et un modèle ouvert (Ollama), embeddings et base vectorielle, LangGraph, MCP, une bibliothèque de garde-fous (par ex. NeMo Guardrails), Ragas, Langfuse, FastAPI, Docker",
     "deliverable": "Dépôt avec code et jeu d’évaluation, rapport d’évaluation, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire une application d’agent et rendre compte de sa qualité, de sa sécurité et de son coût à un product owner.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Concevoir et construire l’agent",
+      "goal": "Construire l’application du cahier des charges.",
+      "material": "Le cahier des charges et ses documents.",
+      "steps": "1) Concevoir l’agent. 2) Construire le RAG sur les documents. 3) Ajouter les outils et un serveur MCP.",
+      "result": "Un agent fonctionnel."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Évaluer et sécuriser",
+      "goal": "Prouver qu’il est bon, sûr et abordable.",
+      "material": "L’agent du 4.1.",
+      "steps": "1) Écrire le jeu et le rapport d’évaluation. 2) Ajouter les garde-fous. 3) Ajouter traçage, coût par requête et l’API conteneurisée.",
+      "result": "Un agent évalué, sécurisé et conteneurisé."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Faire la démo de l’agent en direct, tentative d’attaque comprise. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur attaque l’application pendant la démo et évalue le rapport d’évaluation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP ajoute une capacité à une même application menée tout au long du cours ; le projet final construit un nouvel agent avec toutes.",
+  "rows": [
+   {
+    "name": "Extraction structurée",
+    "shows": "JSON validé depuis des modèles hébergés et locaux",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Assistant RAG",
+    "shows": "Sources citées, recherche hybride, reranking",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Agent avec outils",
+    "shows": "Agent LangGraph avec deux outils",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Serveur MCP et garde-fous",
+    "shows": "Outil exposé en sécurité, injection bloquée",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Service évalué",
+    "shows": "Scores Ragas, traçage, coût, conteneur",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Application d’agent déployée",
+    "shows": "Construite, évaluée, sécurisée et démontrée",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

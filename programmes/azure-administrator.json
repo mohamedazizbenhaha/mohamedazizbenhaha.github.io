@@ -69,7 +69,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants administer Azure from every tool, manage identities and govern access and cost.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Three ways to administer",
+      "goal": "Do the same job in the portal, CLI and PowerShell.",
+      "material": "The team subscription; Azure CLI and PowerShell.",
+      "steps": "1) Create a resource group and a storage account in the portal. 2) Repeat with Azure CLI and with PowerShell. 3) Inspect the ARM deployment history and export a template.",
+      "result": "One resource created three ways and an exported template."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Users, groups and guests",
+      "goal": "Manage identities in Microsoft Entra ID.",
+      "material": "The Entra test tenant with a P2 trial.",
+      "steps": "1) Create users and dynamic groups and assign licences. 2) Invite an external guest and limit what guests see. 3) Enable self-service password reset and test it.",
+      "result": "An organised tenant with SSPR working."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Governance and cost",
+      "goal": "Enforce rules and keep spending visible.",
+      "material": "The subscription and a management group hierarchy.",
+      "steps": "1) Build management groups and assign the Allowed locations policy. 2) Give a team Contributor on its resource group only and add a delete lock. 3) Tag resources, create a budget alert and review Azure Advisor.",
+      "result": "The validated lab of the phase: policy enforced, scoped Contributor rights and a budget alert."
+     }
+    ],
+    "validation": "The trainer tries to create a resource in a forbidden Region (denied), checks the team's rights scope and the budget alert."
+   }
   },
   {
    "name": "Networking",
@@ -100,7 +133,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build connected, filtered virtual networks with private access and load balancing.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "VNets, peering and filtering",
+      "goal": "Connect networks and control traffic.",
+      "material": "Two VNets to create; test VMs.",
+      "steps": "1) Create two VNets with subnets and peer them. 2) Filter with NSGs and application security groups and check effective rules. 3) Force traffic through a user-defined route.",
+      "result": "Two peered VNets with filtered traffic."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Private access, DNS and load balancing",
+      "goal": "Reach machines and services without exposing them.",
+      "material": "The peered VNets; a storage account from a provided Bicep file.",
+      "steps": "1) Deploy Azure Bastion and remove the VM's public IP. 2) Add a private endpoint for the storage account with private DNS. 3) Put two web VMs behind a Load Balancer and compare with Application Gateway.",
+      "result": "The validated lab of the phase: a VM reached only through Bastion reading storage through a private endpoint."
+     }
+    ],
+    "validation": "The trainer connects to the VM through Bastion only and checks the storage is reached through the private endpoint."
+   }
   },
   {
    "name": "Storage & Compute",
@@ -131,7 +188,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants secure storage and deploy VMs, scale sets, web apps and containers, partly from Bicep.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Storage done right",
+      "goal": "Choose redundancy and secure access to data.",
+      "material": "A storage account; AzCopy.",
+      "steps": "1) Compare redundancy options and pick one for a scenario. 2) Grant time-limited access with a SAS and a stored access policy; restrict the firewall. 3) Enable soft delete, versioning and a lifecycle rule; copy data with AzCopy.",
+      "result": "A secured storage account with lifecycle rules."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "VMs and scale sets from Bicep",
+      "goal": "Deploy compute as code across zones.",
+      "material": "VS Code with the Bicep extension.",
+      "steps": "1) Deploy a VM, resize it and add an encrypted data disk. 2) Write a Bicep file for a zone-redundant scale set with autoscale. 3) Export a template and convert it to Bicep.",
+      "result": "A zone-redundant scale set deployed from Bicep."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Web apps and containers",
+      "goal": "Run applications without managing VMs.",
+      "material": "A sample web application and container image.",
+      "steps": "1) Deploy to App Service, scale it and add a custom domain with TLS. 2) Deploy to a staging slot and swap to production. 3) Push the image to ACR and run it on Container Instances and Container Apps.",
+      "result": "The validated lab of the phase: the Bicep scale set and a web app swapped from staging to production."
+     }
+    ],
+    "validation": "The trainer stops a zone's instances, checks the scale set keeps serving, and checks the slot swap history."
+   }
   },
   {
    "name": "Monitoring, Backup & Exam Preparation",
@@ -155,7 +245,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants monitor and protect workloads and are ready for AZ-104.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Monitor and back up",
+      "goal": "See problems and recover from them.",
+      "material": "The VMs from phase 3; a Log Analytics workspace; a Recovery Services vault.",
+      "steps": "1) Send VM logs to Log Analytics and write a KQL alert with an action group. 2) Diagnose a blocked connection with Network Watcher and Connection Monitor. 3) Back up a VM, delete a file and restore it from a recovery point; review Site Recovery.",
+      "result": "The validated lab of the phase: a file restored from backup and a KQL alert raised."
+     },
+     {
+      "id": "4.2",
+      "type": "Workshop",
+      "title": "AZ-104 practice",
+      "goal": "Prepare for the exam.",
+      "material": "A timed set of practice questions.",
+      "steps": "1) Answer in exam time. 2) Review misses by domain. 3) Write a revision list.",
+      "result": "A score by domain and a revision list."
+     }
+    ],
+    "validation": "The trainer deletes a file on the VM and checks it is recovered; the KQL alert must fire."
+   }
   },
   {
    "name": "Final Project",
@@ -191,9 +305,82 @@
     "brief": "The Azure environment of a company: Entra ID groups with RBAC, policies that enforce its rules, hub-and-spoke virtual networks with NSGs, load-balanced virtual machines, storage, monitoring with alerts and a tested backup.",
     "stack": "Azure: Microsoft Entra ID, RBAC, Azure Policy, VNets, NSGs, Load Balancer, Bastion, virtual machines, storage accounts, Azure Monitor, Log Analytics, Azure Backup, Bicep",
     "deliverable": "Working environment, Bicep files, architecture diagram, administration guide, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can build and run a company's Azure environment from a brief.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Build the environment",
+      "goal": "Identity, governance, network and compute from the brief.",
+      "material": "The brief and the team subscription.",
+      "steps": "1) Set up Entra ID groups, RBAC and policies. 2) Build hub-and-spoke VNets with NSGs. 3) Deploy load-balanced VMs and storage with Bicep where possible.",
+      "result": "A company environment."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Monitor, protect, document",
+      "goal": "Make it operable.",
+      "material": "The environment from 5.1.",
+      "steps": "1) Add monitoring, alerts and backup. 2) Draw the architecture and write the administration guide.",
+      "result": "A monitored, protected and documented environment."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and leave the account clean.",
+      "material": "The team deployment and documents.",
+      "steps": "1) Show the environment and perform a restore live. 2) Answer questions from the trainer and the group. 3) Delete every resource and check nothing is left running.",
+      "result": "A completed demo, feedback and an empty account."
+     }
+    ],
+    "validation": "The trainer asks for a restore during the demo and grades the environment, Bicep files and guide."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a configured part of an Azure environment and its Bicep or CLI commands; the final project builds a full company environment.",
+  "rows": [
+   {
+    "name": "Governed subscription",
+    "shows": "Entra ID, RBAC, policy, locks, budget",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Private network",
+    "shows": "Peered VNets, NSGs, Bastion, private endpoint",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Secured storage",
+    "shows": "Redundancy, SAS, soft delete, lifecycle",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Compute as code",
+    "shows": "Bicep scale set, App Service slots, containers",
+    "phase": "3",
+    "build": "3.2-3.3"
+   },
+   {
+    "name": "Monitoring and backup",
+    "shows": "KQL alerts, Network Watcher, VM restore",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Company Azure environment",
+    "shows": "Built from a brief, monitored and restored",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants conçoivent des charges qui survivent aux pannes et les réseaux qui les relient.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "Concevoir pour la panne",
+      "goal": "Choisir des modèles de résilience au regard des objectifs de reprise.",
+      "material": "Trois scénarios métier avec RTO, RPO et budget.",
+      "steps": "1) Pour chaque scénario, choisir mono-AZ, multi-AZ ou multi-Région et une stratégie de sauvegarde. 2) Dessiner l’architecture et lister ce qui tombe et ce qui continue. 3) Comparer coût et reprise entre groupes.",
+      "result": "Trois conceptions de résilience revues."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Relier des VPC en privé",
+      "goal": "Construire un réseau en étoile avec accès privé aux services.",
+      "material": "Le compte sandbox ; deux VPC avec des instances de test.",
+      "steps": "1) Planifier des blocs CIDR sans chevauchement. 2) Relier les VPC par une Transit Gateway et comparer avec le peering. 3) Ajouter un endpoint passerelle S3 avec une politique et vérifier que le trafic reste privé ; discuter VPN et Direct Connect pour l’hybride.",
+      "result": "Le TP validé de la phase : deux VPC reliés par une Transit Gateway avec accès privé à S3."
+     }
+    ],
+    "validation": "Le formateur envoie des pings entre les deux VPC par la Transit Gateway et vérifie que S3 est atteint par l’endpoint et non par internet."
+   }
   },
   {
    "name": "Calcul, stockage et données",
@@ -94,7 +118,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants choisissent les options de calcul, de stockage et de base de données pour la performance et le coût.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Choix de calcul et de stockage",
+      "goal": "Adapter instances, mise à l’échelle et stockage à une charge.",
+      "material": "Un profil de charge ; le compte sandbox.",
+      "steps": "1) Choisir familles d’instances et mix d’achat et estimer l’économie. 2) Configurer une mise à l’échelle par suivi de cible et planifiée, avec Spot pour un niveau batch. 3) Fixer des règles de cycle de vie S3 et monter un système EFS sur deux instances.",
+      "result": "Une configuration de calcul et de stockage évolutive et maîtrisée en coût."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Réplicas en lecture et cache",
+      "goal": "Accélérer une application adossée à une base.",
+      "material": "Une petite application avec un script de charge.",
+      "steps": "1) Créer un cluster Aurora et mesurer les temps de réponse sous charge. 2) Ajouter un réplica en lecture et diriger les lectures vers l’endpoint lecteur. 3) Ajouter ElastiCache devant et mesurer à nouveau ; esquisser une conception de clés DynamoDB pour les mêmes données.",
+      "result": "Le TP validé de la phase : Aurora avec réplica et cache, mesuré avant et après."
+     }
+    ],
+    "validation": "Le formateur examine les mesures de latence avant/après et la configuration du réplica."
+   }
   },
   {
    "name": "Découplage et sécurité",
@@ -118,7 +166,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants découplent les composants et sécurisent une architecture sur plusieurs comptes.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Un flux de commandes qui ne s’arrête pas",
+      "goal": "Continuer d’accepter le travail quand un composant est en panne.",
+      "material": "Des fonctions Lambda pour un flux de commandes fournies par le formateur.",
+      "steps": "1) Placer une file SQS avec file de lettres mortes entre la prise de commande et le traitement. 2) Diffuser les événements avec SNS et EventBridge. 3) Orchestrer paiement et expédition avec Step Functions et arrêter le traitement pour tester.",
+      "result": "Un flux de commandes qui survit à une panne du traitement."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Architecture de sécurité",
+      "goal": "Protéger les données et la bordure, et gouverner les comptes.",
+      "material": "Le flux de commandes ; un sandbox AWS Organizations.",
+      "steps": "1) Chiffrer files et buckets avec une clé KMS gérée par le client et une politique de clé stricte. 2) Placer WAF devant l’API avec des règles gérées. 3) Appliquer une politique de contrôle de service qui restreint les Régions.",
+      "result": "Le TP validé de la phase : le flux de commandes résilient avec files chiffrées et comptes gouvernés."
+     }
+    ],
+    "validation": "Le formateur arrête le service de traitement, passe des commandes, le redémarre et vérifie que chaque commande est traitée ; le chiffrement des files est contrôlé."
+   }
   },
   {
    "name": "Serverless et préparation à l’examen",
@@ -142,7 +214,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent des microservices serverless et conteneurisés et résolvent des scénarios d’examen.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Une API, deux backends",
+      "goal": "Router vers Lambda et vers des conteneurs derrière une seule API.",
+      "material": "API Gateway, Lambda, ECS sur Fargate.",
+      "steps": "1) Construire une fonction Lambda derrière un chemin d’API HTTP. 2) Exécuter un service conteneurisé sur Fargate dans des sous-réseaux privés. 3) Y connecter un second chemin par un VPC link et tester les deux.",
+      "result": "Le TP validé de la phase : une API HTTP qui route vers Lambda et Fargate."
+     },
+     {
+      "id": "4.2",
+      "type": "Atelier",
+      "title": "Entraînement aux scénarios",
+      "goal": "Répondre aux scénarios SAA-C03 comme un architecte.",
+      "material": "Une série chronométrée de questions de scénario.",
+      "steps": "1) Répondre dans le temps de l’examen. 2) Pour chaque erreur, nommer l’exigence négligée. 3) Revoir les services non construits en TP.",
+      "result": "Une note par domaine et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur appelle les deux chemins de l’API et examine la note d’entraînement."
+   }
   },
   {
    "name": "Projet final",
@@ -178,9 +274,82 @@
     "brief": "Une architecture multiniveau sur plusieurs zones de disponibilité pour un cas métier écrit, construite dans le compte de test et défendue lors d’une revue d’architecture qui pèse les compromis de coût, de résilience et de sécurité.",
     "stack": "AWS : VPC, EC2 ou Fargate, Elastic Load Balancing, Auto Scaling, Aurora ou DynamoDB, S3, SQS, KMS, WAF, CloudWatch, AWS Pricing Calculator",
     "deliverable": "Schéma d’architecture, registre des décisions, estimation de coût, cœur fonctionnel, revue d’architecture"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent concevoir une architecture pour un cas métier et défendre ses compromis.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Concevoir et construire le cœur",
+      "goal": "Transformer un cas métier en architecture.",
+      "material": "Le cas métier écrit et le compte sandbox.",
+      "steps": "1) Concevoir une architecture multi-niveaux et multi-AZ. 2) Construire son cœur.",
+      "result": "Un schéma et un cœur fonctionnel."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Coût, résilience et sécurité",
+      "goal": "Peser explicitement les compromis.",
+      "material": "La conception du 5.1.",
+      "steps": "1) Estimer le coût. 2) Dérouler des scénarios de panne. 3) Lister les contrôles de sécurité et rédiger le registre de décisions.",
+      "result": "Une estimation de coût et un registre de décisions."
+     },
+     {
+      "id": "5.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et laisser le compte propre.",
+      "material": "Le déploiement et les documents de l’équipe.",
+      "steps": "1) Défendre les compromis lors de la revue d’architecture. 2) Répondre aux questions du formateur et du groupe. 3) Supprimer toutes les ressources et vérifier que rien ne tourne encore.",
+      "result": "Une démo réalisée, des retours et un compte vide."
+     }
+    ],
+    "validation": "Le formateur mène la revue d’architecture et évalue la conception, le registre de décisions et le cœur fonctionnel."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une conception réutilisable ou un modèle fonctionnel ; le projet final les combine pour un cas métier.",
+  "rows": [
+   {
+    "name": "Conceptions de résilience",
+    "shows": "Modèles choisis selon RTO, RPO et budget",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Réseau en étoile",
+    "shows": "Transit Gateway, endpoint S3 privé",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Optimisation du niveau données",
+    "shows": "Réplica Aurora et cache, mesurés",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Flux de commandes découplé et sécurisé",
+    "shows": "SQS, SNS, Step Functions, KMS, WAF, SCP",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "API de microservices hybride",
+    "shows": "Lambda et Fargate derrière une API HTTP",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Architecture pour un cas métier",
+    "shows": "Conçue, construite, chiffrée et revue",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

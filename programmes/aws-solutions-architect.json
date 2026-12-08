@@ -62,7 +62,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants design workloads that survive failures and the networks that connect them.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Workshop",
+      "title": "Design for failure",
+      "goal": "Choose resilience patterns against recovery objectives.",
+      "material": "Three business scenarios with stated RTO, RPO and budget.",
+      "steps": "1) For each scenario, choose single-AZ, multi-AZ or multi-Region and a backup strategy. 2) Draw the architecture and list what fails and what keeps running. 3) Compare cost and recovery between groups.",
+      "result": "Three reviewed resilience designs."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Connect VPCs privately",
+      "goal": "Build a hub network with private service access.",
+      "material": "The sandbox account; two VPCs with test instances.",
+      "steps": "1) Plan non-overlapping CIDR blocks. 2) Join the VPCs through a Transit Gateway and compare with peering. 3) Add an S3 gateway endpoint with a policy and check traffic stays private; discuss VPN and Direct Connect for hybrid access.",
+      "result": "The validated lab of the phase: two VPCs joined by a Transit Gateway with private S3 access."
+     }
+    ],
+    "validation": "The trainer pings across the two VPCs through the Transit Gateway and checks S3 is reached through the endpoint, not the internet."
+   }
   },
   {
    "name": "Compute, Storage & Data",
@@ -93,7 +117,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants choose compute, storage and database options for performance and cost.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Compute and storage choices",
+      "goal": "Match instances, scaling and storage to a workload.",
+      "material": "A workload profile; the sandbox account.",
+      "steps": "1) Pick instance families and a purchase mix and estimate the saving. 2) Configure target-tracking and scheduled scaling, using Spot for a batch tier. 3) Set S3 lifecycle rules and mount an EFS file system on two instances.",
+      "result": "A scaled, cost-aware compute and storage setup."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Read replicas and caching",
+      "goal": "Make a database-backed application faster.",
+      "material": "A small application with a load script.",
+      "steps": "1) Create an Aurora cluster and measure response times under load. 2) Add a read replica and route reads to the reader endpoint. 3) Add ElastiCache in front and measure again; sketch a DynamoDB key design for the same data.",
+      "result": "The validated lab of the phase: Aurora with a replica and a cache, measured before and after."
+     }
+    ],
+    "validation": "The trainer reviews the before/after latency measurements and the replica configuration."
+   }
   },
   {
    "name": "Decoupling & Security",
@@ -117,7 +165,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants decouple components and secure an architecture across accounts.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "An order flow that does not stop",
+      "goal": "Keep accepting work when a component is down.",
+      "material": "Lambda functions for an order flow provided by the trainer.",
+      "steps": "1) Put an SQS queue with a dead-letter queue between order intake and processing. 2) Fan out events with SNS and EventBridge. 3) Orchestrate payment and shipping with Step Functions and stop the processor to test.",
+      "result": "An order flow that survives a processing outage."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Security architecture",
+      "goal": "Protect data and the edge, and govern accounts.",
+      "material": "The order flow; an AWS Organizations sandbox.",
+      "steps": "1) Encrypt queues and buckets with a customer managed KMS key and a tight key policy. 2) Put WAF in front of the API with managed rules. 3) Apply a service control policy that restricts Regions.",
+      "result": "The validated lab of the phase: the resilient order flow with encrypted queues and governed accounts."
+     }
+    ],
+    "validation": "The trainer stops the processing service, places orders, restarts it and checks every order is processed; queue encryption is checked."
+   }
   },
   {
    "name": "Serverless & Exam Preparation",
@@ -141,7 +213,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build serverless and container microservices and solve exam scenarios.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "One API, two backends",
+      "goal": "Route to Lambda and to containers behind one API.",
+      "material": "API Gateway, Lambda, ECS on Fargate.",
+      "steps": "1) Build a Lambda function behind an HTTP API path. 2) Run a container service on Fargate in private subnets. 3) Connect a second path to it through a VPC link and test both.",
+      "result": "The validated lab of the phase: an HTTP API routing to Lambda and Fargate."
+     },
+     {
+      "id": "4.2",
+      "type": "Workshop",
+      "title": "Scenario practice",
+      "goal": "Answer SAA-C03 scenarios like an architect.",
+      "material": "A timed set of scenario questions.",
+      "steps": "1) Answer in exam time. 2) For each miss, name the requirement you overlooked. 3) Review the services not built in labs.",
+      "result": "A score by domain and a revision list."
+     }
+    ],
+    "validation": "The trainer calls both API paths and reviews the practice score."
+   }
   },
   {
    "name": "Final Project",
@@ -177,9 +273,82 @@
     "brief": "A multi-tier, multi-AZ architecture for a written business case, built in the sandbox account and defended in an architecture review that weighs cost, resilience and security trade-offs.",
     "stack": "AWS: VPC, EC2 or Fargate, Elastic Load Balancing, Auto Scaling, Aurora or DynamoDB, S3, SQS, KMS, WAF, CloudWatch, AWS Pricing Calculator",
     "deliverable": "Architecture diagram, decision record, cost estimate, working core, architecture review"
+   },
+   "labs": {
+    "goal": "Teams prove they can design an architecture for a business case and defend its trade-offs.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Design and build the core",
+      "goal": "Turn a business case into an architecture.",
+      "material": "The written business case and the sandbox account.",
+      "steps": "1) Design a multi-tier, multi-AZ architecture. 2) Build its core.",
+      "result": "A diagram and a working core."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Cost, resilience and security",
+      "goal": "Weigh the trade-offs explicitly.",
+      "material": "The design from 5.1.",
+      "steps": "1) Estimate the cost. 2) Walk through failure scenarios. 3) List the security controls and write the decision record.",
+      "result": "A cost estimate and a decision record."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and leave the account clean.",
+      "material": "The team deployment and documents.",
+      "steps": "1) Defend the trade-offs in the architecture review. 2) Answer questions from the trainer and the group. 3) Delete every resource and check nothing is left running.",
+      "result": "A completed demo, feedback and an empty account."
+     }
+    ],
+    "validation": "The trainer leads the architecture review and grades the design, the decision record and the working core."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a reusable design or a working pattern; the final project combines them for a business case.",
+  "rows": [
+   {
+    "name": "Resilience designs",
+    "shows": "Patterns chosen against RTO, RPO and budget",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Hub network",
+    "shows": "Transit Gateway, private S3 endpoint",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Data tier tuning",
+    "shows": "Aurora replica and cache, measured",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Decoupled, secured order flow",
+    "shows": "SQS, SNS, Step Functions, KMS, WAF, SCP",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Hybrid microservice API",
+    "shows": "Lambda and Fargate behind one HTTP API",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Business case architecture",
+    "shows": "Designed, built, costed and reviewed",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

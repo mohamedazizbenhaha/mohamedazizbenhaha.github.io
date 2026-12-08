@@ -103,7 +103,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants construisent des images légères et sûres et exécutent l’application du cours avec Docker Compose.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Dans un conteneur",
+      "goal": "Constater qu’un conteneur est un processus isolé et pratiquer les commandes courantes.",
+      "material": "Une VM Linux avec Docker Engine ; les images nginx et API du cours.",
+      "steps": "1) Lancer nginx et retrouver son processus sur l’hôte ; comparer les PID à l’intérieur et à l’extérieur. 2) Examiner ses namespaces dans /proc et fixer une limite mémoire, puis la dépasser et lire l’événement out-of-memory. 3) Utiliser exec, logs, la publication de ports, les variables d’environnement et une politique de redémarrage. 4) Tout arrêter et supprimer, puis lister ce qui reste sur le disque.",
+      "result": "Une fiche de commandes et une note courte sur ce qui isole un conteneur et ce qui ne l’isole pas."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "D’une image lourde à une image légère et sûre",
+      "goal": "Écrire un Dockerfile, puis le réduire et le durcir pas à pas.",
+      "material": "Le code source de l’API du cours avec un Dockerfile naïf fourni par le formateur ; Trivy.",
+      "steps": "1) Construire l’image naïve et noter sa taille et son temps de build. 2) Réordonner les couches pour le cache et ajouter un .dockerignore. 3) La convertir en build multi-étapes sur une base slim avec ENTRYPOINT et CMD. 4) L’exécuter avec un utilisateur non root sur un système de fichiers en lecture seule, la scanner avec Trivy et corriger les vulnérabilités élevées et critiques.",
+      "result": "Un tableau avant/après : taille, temps de build et vulnérabilités."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Données et réseaux",
+      "goal": "Conserver les données entre redémarrages et relier les conteneurs par leur nom.",
+      "material": "L’image PostgreSQL et l’image API du TP 1.2.",
+      "steps": "1) Lancer PostgreSQL avec un volume nommé, écrire des données, supprimer le conteneur, le recréer et vérifier les données. 2) Sauvegarder le volume dans une archive et le restaurer dans un nouveau volume. 3) Créer un réseau bridge utilisateur et relier l’API à la base par son nom. 4) Utiliser un bind mount pour modifier le code en direct et le comparer au volume.",
+      "result": "Une procédure de sauvegarde et de restauration testée et l’API qui lit la base."
+     },
+     {
+      "id": "1.4",
+      "type": "TP",
+      "title": "L’application du cours avec Compose",
+      "goal": "Exécuter le frontend, l’API et la base comme une seule application.",
+      "material": "Les trois images et un squelette Compose ; un registre privé.",
+      "steps": "1) Écrire les services, réseaux et volumes. 2) Ajouter des health checks pour que l’API ne démarre que lorsque la base est prête. 3) Placer les paramètres dans un fichier env ; ajouter une surcharge de développement avec rechargement à chaud et un profil de production. 4) Pousser les images dans le registre privé et démarrer la stack depuis celui-ci sur une deuxième machine.",
+      "result": "Le TP validé de la phase : toute l’application lancée par un seul docker compose up."
+     }
+    ],
+    "validation": "Le formateur démarre la stack depuis le dépôt du participant sur une machine vierge et scanne les images avec Trivy."
+   }
   },
   {
    "name": "Kubernetes",
@@ -197,7 +239,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants déploient, exposent, configurent, mettent à l’échelle, empaquettent et dépannent l’application du cours sur Kubernetes.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Premier cluster, premier déploiement",
+      "goal": "Exécuter des charges de travail sur un cluster local et maîtriser leurs mises à jour.",
+      "material": "Un cluster kind sur la VM de TP, kubectl, les images du cours.",
+      "steps": "1) Créer un cluster kind avec un plan de contrôle et deux workers ; explorer les nœuds et les pods système. 2) Déployer l’API en Deployment à trois réplicas, supprimer un pod et le voir revenir. 3) Déployer une nouvelle version de l’image, suivre le rollout, puis revenir en arrière. 4) Exécuter une migration de base en Job et un nettoyage nocturne en CronJob.",
+      "result": "Les manifestes de l’API et un rollout suivi d’un rollback visibles dans l’historique."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Services, configuration et stockage",
+      "goal": "Exécuter toute l’application sur le cluster avec ses paramètres, secrets et données.",
+      "material": "Le cluster du TP 2.1 avec le plugin réseau Calico et cloud-provider-kind.",
+      "steps": "1) Exposer l’API avec un Service ClusterIP et le frontend avec un LoadBalancer ; résoudre les noms avec CoreDNS depuis un pod de débogage. 2) Placer les paramètres dans une ConfigMap et le mot de passe de la base dans un Secret, modifier un paramètre et redémarrer les pods. 3) Exécuter PostgreSQL en StatefulSet avec un PersistentVolumeClaim, supprimer le pod et vérifier les données. 4) Ajouter une NetworkPolicy pour que seule l’API atteigne la base et le prouver depuis un pod de test.",
+      "result": "L’application sur le cluster, des données qui survivent aux redémarrages, une base accessible uniquement par l’API."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "HTTPS, autoscaling et Helm",
+      "goal": "Rendre l’application accessible en HTTPS, la faire monter en charge et l’empaqueter.",
+      "material": "Le cluster du TP 2.2 ; Envoy Gateway, cert-manager, metrics-server et Helm ; un générateur de charge.",
+      "steps": "1) Installer Envoy Gateway et router le frontend et l’API avec une Gateway et des HTTPRoutes. 2) Installer cert-manager, émettre un certificat depuis une CA locale et servir l’application en HTTPS. 3) Fixer requests et limits, ajouter un Horizontal Pod Autoscaler et générer de la charge jusqu’à la montée en échelle. 4) Empaqueter le tout en chart Helm avec ses values ; installer, mettre à jour et revenir en arrière.",
+      "result": "Le TP validé de la phase : l’application installée depuis un chart Helm, accessible en HTTPS et mise à l’échelle par l’autoscaler."
+     },
+     {
+      "id": "2.4",
+      "type": "TP",
+      "title": "Casser, observer, sécuriser",
+      "goal": "Trouver les pannes rapidement, surveiller l’application et verrouiller le namespace.",
+      "material": "Le chart du TP 2.3 ; cinq pannes préparées par le formateur ; kube-prometheus-stack ; une démonstration EKS et AKS du formateur.",
+      "steps": "1) Trouver chaque panne injectée (mauvais tag d’image, sonde en échec, Secret manquant, quota épuisé, NetworkPolicy bloquante) avec describe, logs et events. 2) Installer Prometheus et Grafana avec Helm et construire un tableau de bord pour l’API. 3) Créer un ServiceAccount avec un Role à privilèges minimaux pour la CI et imposer le Pod Security Standard restricted au namespace ; corriger les pods refusés. 4) Suivre le déploiement du chart sur EKS et AKS et remplir un tableau comparatif.",
+      "result": "Un journal de dépannage, un tableau de bord Grafana, un namespace durci et un comparatif EKS/AKS."
+     }
+    ],
+    "validation": "Le formateur installe le chart du participant sur un cluster neuf et vérifie l’accès HTTPS, l’autoscaling et le niveau Pod Security restricted."
+   }
   },
   {
    "name": "GitOps",
@@ -228,7 +312,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants livrent l’application depuis Git avec Argo CD vers un environnement de développement et un de production.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Argo CD livre le chart",
+      "goal": "Confier le déploiement à Git.",
+      "material": "Le cluster et le chart Helm de la phase 2 ; un dépôt Git ; Argo CD.",
+      "steps": "1) Installer Argo CD et se connecter par l’interface web et la CLI. 2) Pousser le chart dans le dépôt et créer une Application qui le cible. 3) Modifier le nombre de réplicas dans Git et observer la synchronisation ; le modifier à la main avec kubectl et voir le self-heal le rétablir. 4) Revenir en arrière en annulant le commit (revert).",
+      "result": "Une application gérée uniquement depuis Git."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "App of apps",
+      "goal": "Reconstruire tout le cluster depuis un seul point d’entrée.",
+      "material": "Le dépôt du TP 3.1, les charts de supervision et de cert-manager.",
+      "steps": "1) Regrouper l’application, la supervision et cert-manager sous une Application racine. 2) Générer une Application par environnement avec un ApplicationSet. 3) Ordonner les ressources avec des sync waves pour que la base passe avant l’API. 4) Retirer une application de Git et vérifier sa suppression (prune).",
+      "result": "Un dépôt qui recrée les charges de travail du cluster depuis une seule Application."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Du développement à la production",
+      "goal": "Promouvoir un changement en sécurité d’un environnement au suivant.",
+      "material": "Le dépôt du TP 3.2 ; Kustomize.",
+      "steps": "1) Écrire des overlays Kustomize pour le développement et la production : réplicas, ressources, noms d’hôte. 2) Activer la synchronisation automatique en développement et manuelle en production. 3) Fusionner un changement par pull request, le voir arriver en développement, puis le promouvoir en production. 4) Simuler une mauvaise version en production et la rattraper par un revert.",
+      "result": "Le TP validé de la phase : un changement fusionné dans Git qui arrive automatiquement en développement et en production après promotion."
+     }
+    ],
+    "validation": "Le formateur fusionne un changement dans le dépôt du participant et vérifie qu’il arrive en développement, puis en production après promotion."
+   }
   },
   {
    "name": "Projet final",
@@ -264,9 +381,88 @@
     "brief": "Un frontend, une API et une base de données conteneurisés, exécutés avec Compose en développement, packagés en chart Helm, routés en HTTPS via la Gateway API, mis à l’échelle automatiquement et supervisés, et livrés au cluster par Argo CD depuis Git.",
     "stack": "Docker, Docker Compose, Trivy, Kubernetes (kind), Helm, Gateway API (Envoy Gateway), cert-manager, Prometheus, Grafana, Argo CD, Kustomize, Git",
     "deliverable": "Dépôt Git avec Dockerfiles, fichier Compose, chart Helm et manifestes Argo CD, schéma d’architecture, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent conteneuriser, déployer et livrer une application qu’elles n’ont jamais vue, et justifier leurs choix.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Conteneuriser et empaqueter",
+      "goal": "Transformer une application multi-services inconnue en images, fichier Compose et chart.",
+      "material": "Une deuxième application multi-services avec son cahier des charges, fournie par le formateur ; un dépôt d’équipe ; les TP des phases comme modèles.",
+      "steps": "1) Lire le cahier des charges et répartir le travail. 2) Écrire les Dockerfiles et passer un scan Trivy. 3) Écrire le fichier Compose de développement. 4) Écrire le chart Helm.",
+      "result": "Images, fichier Compose et chart Helm dans le dépôt d’équipe."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Router, mettre à l’échelle, livrer",
+      "goal": "Exécuter l’application sur le cluster comme en production.",
+      "material": "Le dépôt d’équipe après 4.1 ; les outils des phases 2 et 3.",
+      "steps": "1) La router en HTTPS via la Gateway API. 2) Fixer requests, limits et un autoscaler. 3) Ajouter un tableau de bord Grafana. 4) La livrer avec Argo CD en développement et en production ; écrire le README et le schéma d’architecture.",
+      "result": "L’application livrée depuis Git et documentée."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le résultat à un public d’ingénieurs et défendre les choix.",
+      "material": "Le cluster et le dépôt de l’équipe.",
+      "steps": "1) Démo en direct de dix minutes : un changement fusionné dans Git arrive sur le cluster, puis un retour arrière. 2) Questions du formateur et des autres équipes. 3) Chaque équipe liste ce qu’elle changerait avant la mise en production.",
+      "result": "Une démo réalisée et des retours écrits."
+     }
+    ],
+    "validation": "Le formateur évalue le dépôt, la démo et les réponses au regard du cahier des charges."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une pièce fonctionnelle dans le dépôt du participant. Ensemble, elles forment toute la chaîne de livraison d’une application, réutilisée dans le projet final.",
+  "rows": [
+   {
+    "name": "Image durcie",
+    "shows": "Image multi-étapes, non root, scan Trivy propre",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Stack Compose",
+    "shows": "Frontend, API et base avec health checks et fichiers env",
+    "phase": "1",
+    "build": "1.4"
+   },
+   {
+    "name": "Manifestes Kubernetes",
+    "shows": "Charges de travail, services, configuration, stockage, network policy",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Chart Helm",
+    "shows": "HTTPS via la Gateway API, autoscaling, mise à jour et retour arrière",
+    "phase": "2",
+    "build": "2.3"
+   },
+   {
+    "name": "Supervision et sécurité",
+    "shows": "Tableau de bord Grafana, RBAC minimal, pods restricted",
+    "phase": "2",
+    "build": "2.4"
+   },
+   {
+    "name": "Dépôt GitOps",
+    "shows": "Argo CD app of apps, développement et production",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Projet final",
+    "shows": "Une application inconnue conteneurisée et livrée depuis Git",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

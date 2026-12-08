@@ -68,7 +68,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les étudiants décrivent tout problème d’IA comme un agent dans un environnement et simulent des agents simples.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "L’IA dans le monde réel",
+      "goal": "Distinguer la vraie IA du marketing et repérer les enjeux éthiques.",
+      "material": "Un ensemble de courtes études de cas de systèmes déployés.",
+      "steps": "1) Classer chaque cas par technique : recherche, logique, probabilités, apprentissage. 2) Identifier qui en bénéficie et qui pourrait en souffrir. 3) Discuter un cas en groupe et le restituer.",
+      "result": "Une liste de cas classés avec notes éthiques."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Environnements et PEAS",
+      "goal": "Décrire précisément les agents avant de les construire.",
+      "material": "L’environnement grille Python du cours.",
+      "steps": "1) Rédiger la description PEAS de trois agents. 2) Classer chaque environnement : observable, déterministe, épisodique, statique, discret. 3) Lancer l’agent aléatoire fourni et mesurer sa performance.",
+      "result": "Trois descriptions PEAS et un score de référence."
+     },
+     {
+      "id": "1.3",
+      "type": "Projet",
+      "title": "Mini-projet : un agent simple",
+      "goal": "Concevoir et comparer des architectures d’agents.",
+      "material": "L’environnement grille et sa référence.",
+      "steps": "1) Implémenter un agent réflexe simple. 2) Implémenter un agent à modèle qui mémorise ce qu’il a vu. 3) Comparer les deux à l’agent aléatoire sur de nombreuses exécutions.",
+      "result": "Le TP validé de la phase : un agent simple conçu et simulé dans un environnement grille."
+     }
+    ],
+    "validation": "L’enseignant lance l’agent dans une nouvelle grille et demande aux étudiants de classer son environnement."
+   }
   },
   {
    "name": "Recherche et résolution de problèmes",
@@ -120,7 +153,58 @@
     }
    ],
    "math": "Théorie des graphes (espaces d’états, chemins) · Complexité (temps et espace des algorithmes de recherche) · Optimisation (fonctions objectif, optima locaux, schémas de recuit)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les étudiants formulent les problèmes comme une recherche et choisissent la méthode adaptée.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Recherche non informée sur une carte",
+      "goal": "Implémenter les recherches classiques et les mesurer.",
+      "material": "Un graphe routier et le taquin en Python.",
+      "steps": "1) Formuler les deux problèmes : états, actions, test de but, coût. 2) Implémenter BFS, DFS, coût uniforme et approfondissement itératif. 3) Compter les nœuds développés et comparer les coûts des chemins.",
+      "result": "Quatre algorithmes de recherche aux coûts mesurés."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "A* et heuristiques",
+      "goal": "Voir comment une bonne heuristique réduit la recherche.",
+      "material": "Les mêmes problèmes.",
+      "steps": "1) Implémenter la recherche gloutonne et A*. 2) Concevoir deux heuristiques pour le taquin et vérifier leur admissibilité. 3) Comparer les nœuds développés pour chaque heuristique.",
+      "result": "A* avec deux heuristiques comparées."
+     },
+     {
+      "id": "2.3",
+      "type": "TP",
+      "title": "Recherche locale et évolution",
+      "goal": "Optimiser quand le chemin n’importe pas.",
+      "material": "Le problème des N reines et une instance du voyageur de commerce.",
+      "steps": "1) Résoudre les N reines par escalade et recuit simulé. 2) Résoudre le voyageur de commerce par algorithme génétique. 3) Essayer l’essaim particulaire sur une fonction continue et tracer la convergence.",
+      "result": "Des courbes de convergence pour quatre optimiseurs."
+     },
+     {
+      "id": "2.4",
+      "type": "TP",
+      "title": "Satisfaction de contraintes",
+      "goal": "Résoudre des énigmes par contraintes plutôt que par force brute.",
+      "material": "Des instances de coloration de carte et de Sudoku.",
+      "steps": "1) Formuler les deux comme des CSP. 2) Résoudre par backtracking, puis ajouter la cohérence d’arc et l’ordre des variables. 3) Mesurer l’accélération.",
+      "result": "Un solveur CSP aux accélérations mesurées."
+     },
+     {
+      "id": "2.5",
+      "type": "Projet",
+      "title": "Mini-projet : recherche",
+      "goal": "Appliquer la recherche à un vrai problème de planification ou d’optimisation.",
+      "material": "Un problème choisi dans la liste de l’enseignant (emploi du temps, tournées, rangement).",
+      "steps": "1) Formuler le problème. 2) Le résoudre avec au moins deux méthodes de la phase. 3) Comparer la qualité des solutions et le temps de calcul.",
+      "result": "Le TP validé de la phase : un problème de planification ou d’optimisation résolu et comparé avec au moins deux méthodes de recherche."
+     }
+    ],
+    "validation": "L’enseignant examine le tableau comparatif et demande aux étudiants de justifier la meilleure méthode pour le problème."
+   }
   },
   {
    "name": "Jeux et recherche adversariale",
@@ -144,7 +228,31 @@
     }
    ],
    "math": "Théorie des jeux (jeux à somme nulle, valeur minimax) · Probabilités (estimations de Monte-Carlo, UCB1 dans MCTS)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les étudiants construisent des agents qui jouent contre un adversaire.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Minimax et alpha-bêta",
+      "goal": "Explorer efficacement un arbre de jeu.",
+      "material": "Le morpion et le Puissance 4 en Python.",
+      "steps": "1) Implémenter minimax pour le morpion. 2) Ajouter l’élagage alpha-bêta et compter les nœuds épargnés. 3) Écrire une fonction d’évaluation pour le Puissance 4 avec profondeur limitée.",
+      "result": "Une recherche de jeu élaguée avec décompte des nœuds."
+     },
+     {
+      "id": "3.2",
+      "type": "Projet",
+      "title": "Mini-projet : agent de jeu",
+      "goal": "Construire et évaluer un agent compétitif.",
+      "material": "Un jeu choisi dans la liste de l’enseignant ; des joueurs de référence aléatoire et glouton.",
+      "steps": "1) Construire l’agent avec alpha-bêta ou Monte Carlo tree search. 2) Jouer de nombreuses parties contre les références. 3) Rapporter les taux de victoire et le temps de réflexion.",
+      "result": "Le TP validé de la phase : un agent de jeu évalué face à des joueurs de référence."
+     }
+    ],
+    "validation": "L’enseignant organise un petit tournoi entre les agents des étudiants et les références."
+   }
   },
   {
    "name": "Représentation des connaissances et logique",
@@ -189,7 +297,49 @@
     }
    ],
    "math": "Logique formelle (syntaxe, sémantique, conséquence logique, correction et complétude) · Satisfiabilité · Unification",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les étudiants représentent les connaissances en logique et en déduisent automatiquement de nouveaux faits.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "La logique propositionnelle en pratique",
+      "goal": "Encoder un monde en logique et vérifier l’implication.",
+      "material": "Le monde du Wumpus ; aima-python.",
+      "steps": "1) Encoder les règles du monde du Wumpus en logique propositionnelle. 2) Vérifier l’implication par tables de vérité. 3) Lancer DPLL et le chaînage avant et comparer.",
+      "result": "Un monde encodé avec vérifications d’implication."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "La résolution à la main et en code",
+      "goal": "Comprendre le moteur de preuve.",
+      "material": "Un ensemble d’exercices et le code de résolution.",
+      "steps": "1) Convertir des phrases en forme clausale. 2) Prouver deux requêtes par résolution sur papier. 3) Lancer les mêmes preuves en code et comparer les étapes.",
+      "result": "Deux preuves à la main et par machine."
+     },
+     {
+      "id": "4.3",
+      "type": "TP",
+      "title": "Connaissances du premier ordre",
+      "goal": "Modéliser un domaine avec objets et relations.",
+      "material": "Un domaine familial ou de prérequis de cours.",
+      "steps": "1) Écrire le domaine en logique du premier ordre. 2) Implémenter l’unification. 3) Répondre aux requêtes par chaînage avant et arrière.",
+      "result": "Une base de connaissances du premier ordre qui répond aux requêtes."
+     },
+     {
+      "id": "4.4",
+      "type": "Projet",
+      "title": "Mini-projet : agent fondé sur les connaissances",
+      "goal": "Construire un raisonneur pour un domaine choisi.",
+      "material": "Un domaine choisi par l’étudiant et validé par l’enseignant.",
+      "steps": "1) Construire la base de connaissances. 2) Construire le raisonneur et son interface de requêtes. 3) Le tester sur un ensemble de questions aux réponses connues.",
+      "result": "Le TP validé de la phase : une petite base de connaissances et un raisonneur qui répond aux requêtes dans un domaine choisi."
+     }
+    ],
+    "validation": "L’enseignant pose de nouvelles requêtes à la base de connaissances et vérifie les réponses et les preuves."
+   }
   },
   {
    "name": "Raisonnement probabiliste",
@@ -234,7 +384,49 @@
     }
    ],
    "math": "Probabilités (axiomes, probabilité conditionnelle, règle de Bayes, indépendance) · Échantillonnage et méthodes de Monte-Carlo par chaînes de Markov",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les étudiants modélisent l’incertitude par des réseaux bayésiens et répondent aux requêtes de façon exacte et par échantillonnage.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "TP",
+      "title": "Bayes en pratique",
+      "goal": "Raisonner correctement avec les probabilités.",
+      "material": "Exercices de test médical et de spam ; Python.",
+      "steps": "1) Calculer des probabilités a posteriori avec la règle de Bayes pour un test diagnostique. 2) Construire un filtre anti-spam naïf bayésien à partir de comptages. 3) Vérifier les hypothèses d’indépendance sur les données.",
+      "result": "Des a posteriori corrects et un filtre bayésien naïf fonctionnel."
+     },
+     {
+      "id": "5.2",
+      "type": "TP",
+      "title": "Construire et interroger un réseau",
+      "goal": "Modéliser les dépendances et répondre exactement.",
+      "material": "pgmpy ; un réseau d’alarme classique.",
+      "steps": "1) Construire la structure du réseau et ses tables. 2) Lire les indépendances conditionnelles sur le graphe. 3) Répondre aux requêtes par énumération et élimination de variables et comparer le coût.",
+      "result": "Un réseau bayésien avec réponses exactes."
+     },
+     {
+      "id": "5.3",
+      "type": "TP",
+      "title": "Méthodes d’échantillonnage",
+      "goal": "Approcher quand l’inférence exacte coûte trop.",
+      "material": "Le même réseau.",
+      "steps": "1) Implémenter l’échantillonnage par rejet et la pondération par vraisemblance. 2) Lancer l’échantillonnage de Gibbs (MCMC). 3) Tracer la convergence de chaque estimation vers la réponse exacte.",
+      "result": "Des courbes de convergence pour trois échantillonneurs."
+     },
+     {
+      "id": "5.4",
+      "type": "Projet",
+      "title": "Mini-projet : réseau bayésien",
+      "goal": "Modéliser un vrai problème de décision.",
+      "material": "Un jeu de données pour un problème de décision choisi dans la liste de l’enseignant.",
+      "steps": "1) Concevoir le réseau à partir de la logique du domaine. 2) Apprendre ses tables à partir des données. 3) L’interroger pour la décision et vérifier les prédictions sur des données réservées.",
+      "result": "Le TP validé de la phase : un réseau bayésien pour un vrai problème de décision, interrogé et confronté aux données."
+     }
+    ],
+    "validation": "L’enseignant confronte le réseau aux données et compare réponses exactes et échantillonnées."
+   }
   },
   {
    "name": "Raisonnement dans le temps",
@@ -265,7 +457,40 @@
     }
    ],
    "math": "Chaînes de Markov · Programmation dynamique (avant-arrière, Viterbi)",
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les étudiants infèrent des états cachés dans des processus qui évoluent dans le temps.",
+    "items": [
+     {
+      "id": "6.1",
+      "type": "TP",
+      "title": "Chaînes de Markov et HMM",
+      "goal": "Modéliser un processus et ses états cachés.",
+      "material": "Un problème jouet de météo ou de position de robot ; hmmlearn.",
+      "steps": "1) Simuler une chaîne de Markov et trouver sa distribution stationnaire. 2) Définir un HMM avec tables de transition et d’émission. 3) Générer des séquences à partir de lui.",
+      "result": "Un HMM spécifié et des séquences générées."
+     },
+     {
+      "id": "6.2",
+      "type": "TP",
+      "title": "Filtrage, lissage et Viterbi",
+      "goal": "Inférer les états cachés.",
+      "material": "Le HMM du 6.1.",
+      "steps": "1) Implémenter le filtrage avant. 2) Implémenter le lissage avant-arrière. 3) Implémenter Viterbi et comparer avec les vrais états.",
+      "result": "Trois algorithmes d’inférence vérifiés face à la vérité."
+     },
+     {
+      "id": "6.3",
+      "type": "Projet",
+      "title": "Mini-projet : HMM",
+      "goal": "Appliquer un HMM à de vraies séquences.",
+      "material": "Des phrases étiquetées en parties du discours ou un jeu de suivi.",
+      "steps": "1) Entraîner le HMM à partir des données. 2) Décoder de nouvelles séquences avec Viterbi. 3) Rapporter l’exactitude et les erreurs typiques.",
+      "result": "Le TP validé de la phase : étiquetage de séquences ou suivi avec un modèle de Markov caché."
+     }
+    ],
+    "validation": "L’enseignant lance le modèle sur une nouvelle séquence et vérifie les états décodés."
+   }
   },
   {
    "name": "Projet final",
@@ -308,9 +533,97 @@
     "brief": "Un système d’IA qui combine au moins deux méthodes du cours (recherche, jeux, logique, raisonnement probabiliste ou temporel) pour résoudre un problème choisi par l’équipe, évalué par rapport à une référence et expliqué dans un rapport écrit.",
     "stack": "Python 3, Jupyter, NumPy, aima-python, NetworkX, pgmpy, hmmlearn",
     "deliverable": "Proposition, dépôt de code, rapport écrit, présentation"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent combiner des méthodes du cours en un système d’IA et l’évaluer honnêtement.",
+    "items": [
+     {
+      "id": "7.1",
+      "type": "Projet",
+      "title": "Proposition et conception",
+      "goal": "S’accorder sur un projet réalisable.",
+      "material": "Les mini-projets de l’équipe.",
+      "steps": "1) Rédiger l’énoncé du problème. 2) Choisir au moins deux méthodes du cours et concevoir le système. 3) Planifier l’évaluation face à une référence et obtenir l’accord de l’enseignant.",
+      "result": "Une proposition validée."
+     },
+     {
+      "id": "7.2",
+      "type": "Projet",
+      "title": "Développement et expériences",
+      "goal": "Construire le système et mener les expériences.",
+      "material": "La conception validée.",
+      "steps": "1) Implémenter le système en réutilisant le code des mini-projets. 2) Mener les expériences prévues. 3) Comparer à la référence.",
+      "result": "Un système fonctionnel avec résultats."
+     },
+     {
+      "id": "7.3",
+      "type": "Projet",
+      "title": "Rapport",
+      "goal": "Expliquer les résultats par écrit.",
+      "material": "Les résultats du 7.2.",
+      "steps": "1) Rédiger méthodes et résultats. 2) Discuter les limites et ce que montre la référence.",
+      "result": "Un rapport écrit."
+     },
+     {
+      "id": "7.4",
+      "type": "Atelier",
+      "title": "Présentation",
+      "goal": "Présenter le système et le défendre.",
+      "material": "Le système et le rapport.",
+      "steps": "1) Présenter à la classe avec une démo en direct. 2) Répondre aux questions de l’enseignant et de la classe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "L’enseignant évalue la proposition, le dépôt, le rapport et la présentation."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque mini-projet est un petit programme fonctionnel conservé dans le dépôt de l’étudiant ; le projet final en combine au moins deux en un seul système.",
+  "rows": [
+   {
+    "name": "Agent en grille",
+    "shows": "Agents réflexe et à modèle comparés",
+    "phase": "1",
+    "build": "1.3"
+   },
+   {
+    "name": "Solveur par recherche",
+    "shows": "Un vrai problème résolu par deux méthodes de recherche",
+    "phase": "2",
+    "build": "2.5"
+   },
+   {
+    "name": "Agent de jeu",
+    "shows": "Agent alpha-bêta ou MCTS avec taux de victoire",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Agent fondé sur les connaissances",
+    "shows": "Base de connaissances et raisonneur pour un domaine",
+    "phase": "4",
+    "build": "4.4"
+   },
+   {
+    "name": "Réseau bayésien",
+    "shows": "Modèle de décision appris et confronté aux données",
+    "phase": "5",
+    "build": "5.4"
+   },
+   {
+    "name": "Étiqueteur ou suiveur HMM",
+    "shows": "Décodage de séquences à l’exactitude mesurée",
+    "phase": "6",
+    "build": "6.3"
+   },
+   {
+    "name": "Système d’IA final",
+    "shows": "Deux méthodes du cours combinées, évaluées, présentées",
+    "phase": "7",
+    "build": "7.1-7.4"
+   }
+  ]
+ },
  "notes": []
 }

@@ -62,7 +62,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants plan work with boards and manage code with branch policies and reviewed pull requests.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Plan the work",
+      "goal": "Turn the course application's needs into a tracked backlog.",
+      "material": "The team Azure DevOps and GitHub organisations.",
+      "steps": "1) Create epics, features and stories in Azure Boards and plan a sprint. 2) Mirror a slice in GitHub Projects and compare. 3) Add a dashboard with cycle time and a wiki page with a Mermaid diagram.",
+      "result": "A planned sprint, a flow dashboard and a wiki page."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Branch policies and pull requests",
+      "goal": "Protect main and review every change.",
+      "material": "The course repository imported into Azure Repos.",
+      "steps": "1) Choose a branching strategy and set branch policies: reviewers, linked work items, build validation. 2) Create a branch from a backlog item, open and complete a pull request. 3) Purge a committed large file with Git LFS and history rewriting.",
+      "result": "The validated lab of the phase: a backlog item linked to a branch, a reviewed pull request and a protected main."
+     }
+    ],
+    "validation": "The trainer follows a backlog item to its branch and merged pull request and tries a direct push to main (refused)."
+   }
   },
   {
    "name": "Continuous Integration",
@@ -93,7 +117,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build, test and package the application with templated pipelines and versioned artifacts.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "A YAML pipeline with quality gates",
+      "goal": "Build and test on every change.",
+      "material": "Azure Pipelines with Microsoft-hosted agents.",
+      "steps": "1) Write a multi-stage YAML pipeline with triggers and jobs. 2) Run unit tests, publish results and code coverage. 3) Fail the build below a coverage threshold.",
+      "result": "A pipeline that validates pull requests."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Templates and container builds",
+      "goal": "Reuse pipeline code and ship images.",
+      "material": "The pipeline from 2.1; Azure Container Registry.",
+      "steps": "1) Extract steps and jobs into templates. 2) Build and push a multi-stage image to ACR with a semantic version tag. 3) Use the template from a second repository.",
+      "result": "Versioned images in ACR built from templates."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "Packages and GitHub Actions",
+      "goal": "Publish libraries and run the build from GitHub.",
+      "material": "Azure Artifacts; a GitHub repository; an Entra app with federated credentials.",
+      "steps": "1) Create a feed with an upstream source and views, and publish a SemVer package. 2) Write a GitHub Actions workflow that deploys to Azure with OpenID Connect. 3) Set retention and review pipeline health reports.",
+      "result": "The validated lab of the phase: a templated pipeline publishing an image to ACR and a package to a feed."
+     }
+    ],
+    "validation": "The trainer opens a pull request (validated by the pipeline), merges it and checks the new image tag in ACR and package version in the feed."
+   }
   },
   {
    "name": "Infrastructure & Deployment",
@@ -124,7 +181,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants create infrastructure from pipelines, deploy to AKS and release safely.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Infrastructure from the pipeline",
+      "goal": "Create the environment as code.",
+      "material": "Bicep and Terraform; a service connection.",
+      "steps": "1) Write Bicep for the resource group, ACR, Key Vault and AKS. 2) Do the same network layer in Terraform with remote state. 3) Run both from a pipeline stage with what-if and plan before apply; assign a Machine Configuration policy to a VM.",
+      "result": "The environment created by the pipeline."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Deploy to AKS",
+      "goal": "Ship the container to the cluster from the pipeline.",
+      "material": "The AKS cluster and ACR from 3.1.",
+      "steps": "1) Attach ACR to AKS. 2) Deploy manifests or a Helm chart from a pipeline environment. 3) Scale the deployment and the node pool.",
+      "result": "The application running on AKS."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "Safe releases",
+      "goal": "Release gradually and turn features on without deploying.",
+      "material": "The AKS deployment; Azure App Configuration.",
+      "steps": "1) Add an environment with approvals and checks. 2) Run a canary release and promote it after approval. 3) Hide a feature behind a flag and switch it on at runtime; compare with blue-green and slots.",
+      "result": "The validated lab of the phase: a canary on AKS promoted after approval, on infrastructure created by the pipeline."
+     }
+    ],
+    "validation": "The trainer approves the canary stage and checks traffic shifts, then rejects one to check nothing is promoted."
+   }
   },
   {
    "name": "Security, Monitoring & Exam Preparation",
@@ -155,7 +245,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants secure pipelines, close the feedback loop with monitoring and prepare for AZ-400.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "No stored credentials",
+      "goal": "Remove secrets from pipelines and scan the code.",
+      "material": "Key Vault; GitHub Advanced Security for Azure DevOps; Defender for Cloud.",
+      "steps": "1) Switch service connections to workload identity federation. 2) Read application secrets from Key Vault at deploy time. 3) Enable secret scanning with push protection, dependency and code scanning, and review findings in Defender for Cloud.",
+      "result": "A pipeline with no stored credentials and active scanning."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "Monitoring and feedback",
+      "goal": "See how releases behave in production.",
+      "material": "Application Insights and Container insights.",
+      "steps": "1) Instrument the application with Application Insights. 2) Write KQL queries for failure rate and latency and build a dashboard. 3) Create an alert on the failure rate linked to a work item.",
+      "result": "The validated lab of the phase: keyless deployment, a blocked secret push and a failure-rate alert."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "AZ-400 practice",
+      "goal": "Prepare for the exam.",
+      "material": "A timed set of practice questions.",
+      "steps": "1) Answer in exam time. 2) Review misses by domain. 3) Write a revision list.",
+      "result": "A score by domain and a revision list."
+     }
+    ],
+    "validation": "The trainer checks no secret is stored in the pipeline, pushes a fake secret (blocked) and causes errors to trigger the alert."
+   }
   },
   {
    "name": "Final Project",
@@ -191,9 +314,82 @@
     "brief": "A backlog item planned in Azure Boards, coded under branch policies, built by a YAML pipeline to ACR, deployed to AKS on infrastructure created with Bicep or Terraform, released as a canary after approval, with secrets in Key Vault and health watched in Application Insights.",
     "stack": "Azure Boards, Azure Repos or GitHub, Azure Pipelines, Azure Container Registry, Bicep or Terraform, AKS, Key Vault, Application Insights",
     "deliverable": "Repositories with pipeline and infrastructure code, architecture diagram, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can take an application from backlog to a canary release on Azure.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Plan, code and build",
+      "goal": "Set up the delivery chain.",
+      "material": "The brief and a provided application.",
+      "steps": "1) Set up the Boards backlog and Repos with branch policies. 2) Write the YAML pipeline to ACR. 3) Write the Bicep or Terraform infrastructure.",
+      "result": "A working build chain and infrastructure code."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Release and monitor",
+      "goal": "Deploy safely and watch the result.",
+      "material": "The chain from 5.1.",
+      "steps": "1) Deploy to AKS with approvals and a canary. 2) Read secrets from Key Vault. 3) Add Application Insights and write the README and diagram.",
+      "result": "A canary release with monitoring and documentation."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and defend the choices.",
+      "material": "The team's deliverables.",
+      "steps": "1) Go live from a backlog item to a canary release. 2) Answer questions from the trainer and the group. 3) Delete the Azure resources.",
+      "result": "A completed demo and feedback."
+     }
+    ],
+    "validation": "The trainer follows a backlog item to production during the demo and grades the repositories and diagram."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab adds a stage to one delivery chain for the course application; the final project rebuilds it for a new application.",
+  "rows": [
+   {
+    "name": "Planned backlog and protected repo",
+    "shows": "Boards, wiki, branch policies, pull requests",
+    "phase": "1",
+    "build": "1.1-1.2"
+   },
+   {
+    "name": "CI with artifacts",
+    "shows": "YAML templates, coverage gate, ACR, Artifacts feed",
+    "phase": "2",
+    "build": "2.1-2.3"
+   },
+   {
+    "name": "Infrastructure and AKS delivery",
+    "shows": "Bicep, Terraform, AKS from pipelines",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Safe release",
+    "shows": "Approvals, canary, feature flags",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Secure, monitored pipeline",
+    "shows": "Workload identity, push protection, App Insights alert",
+    "phase": "4",
+    "build": "4.1-4.2"
+   },
+   {
+    "name": "Backlog to canary release",
+    "shows": "Full chain for a new application",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

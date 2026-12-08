@@ -69,7 +69,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants control identity in depth and govern several accounts centrally.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Policy evaluation in practice",
+      "goal": "Predict and prove what a principal can do.",
+      "material": "The member account; a set of identity and resource policies with puzzles.",
+      "steps": "1) Predict the result of each request, then test it with the policy simulator. 2) Add a permission boundary to a role and see what it removes. 3) Run IAM Access Analyzer and fix the external access it finds.",
+      "result": "A solved puzzle sheet and no unintended external access."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Guardrails and single sign-on",
+      "goal": "Govern accounts from the top and remove long-lived users.",
+      "material": "The Organizations sandbox with management and member accounts.",
+      "steps": "1) Attach a service control policy that denies disabling CloudTrail and a resource control policy on S3. 2) Enable IAM Identity Center with groups and a permission set for developers. 3) Create a Cognito user pool for an application's end users and compare with workforce identity.",
+      "result": "The validated lab of the phase: the SCP blocks CloudTrail changes and developers sign in through Identity Center."
+     }
+    ],
+    "validation": "The trainer tries to stop CloudTrail in the member account (denied) and signs in as a developer through IAM Identity Center."
+   }
   },
   {
    "name": "Infrastructure & Data Protection",
@@ -93,7 +117,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants protect the network edge and the data of a workload.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Layers of network protection",
+      "goal": "Filter traffic from the edge to the instance.",
+      "material": "A web application behind an Application Load Balancer.",
+      "steps": "1) Tighten security groups and network ACLs and test what each layer blocks. 2) Add WAF with managed rule groups and a rate-based rule. 3) Route egress through AWS Network Firewall with a domain allow list.",
+      "result": "A web application with layered filtering."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Encrypt and manage secrets",
+      "goal": "Protect data at rest and in transit.",
+      "material": "The application's RDS database and S3 bucket.",
+      "steps": "1) Create a customer managed KMS key with a least-privilege key policy and use it for RDS and S3. 2) Store the database password in Secrets Manager with automatic rotation. 3) Serve the site with an ACM certificate and scan the bucket with Macie.",
+      "result": "The validated lab of the phase: WAF blocking injection, database encrypted by a customer key, password rotated."
+     }
+    ],
+    "validation": "The trainer sends an injection attempt (blocked by WAF), checks the key used by the database and the secret's rotation history."
+   }
   },
   {
    "name": "Detection, Response & Exam Overview",
@@ -124,7 +172,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants see what happens in their accounts, fix the posture and respond to incidents, partly automatically.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Turn the lights on",
+      "goal": "Enable detection and fix the posture.",
+      "material": "The member account with weak settings.",
+      "steps": "1) Enable an organisation CloudTrail, Config with conformance rules, GuardDuty, Inspector and Security Hub CSPM. 2) Prioritise and fix the top findings. 3) Patch instances with Systems Manager Patch Manager.",
+      "result": "A posture score improved and a findings log."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Automated incident response",
+      "goal": "Contain a compromised instance in seconds.",
+      "material": "A playbook template; EventBridge and Lambda.",
+      "steps": "1) Write the playbook for a compromised instance. 2) Build an EventBridge rule on GuardDuty findings that calls a Lambda function to isolate the instance and snapshot its volume. 3) Collect evidence from CloudTrail and the snapshot.",
+      "result": "The validated lab of the phase: a GuardDuty finding that isolates the instance automatically."
+     },
+     {
+      "id": "3.3",
+      "type": "Workshop",
+      "title": "SCS-C03 gap analysis",
+      "goal": "Measure readiness for the specialty exam.",
+      "material": "A timed set of scenario questions across the exam domains.",
+      "steps": "1) Answer in exam time. 2) Map each miss to a domain. 3) Write a personal study plan.",
+      "result": "A score by domain and a study plan."
+     }
+    ],
+    "validation": "The trainer generates a sample GuardDuty finding and checks the instance is isolated automatically."
+   }
   },
   {
    "name": "Final Project",
@@ -160,9 +241,76 @@
     "brief": "An AWS account with deliberately insecure settings brought to a secure baseline: least-privilege IAM, encryption, logging, GuardDuty and Security Hub CSPM, and at least one automated remediation, documented in a findings report.",
     "stack": "AWS: IAM, Organizations, KMS, CloudTrail, Config, GuardDuty, Security Hub CSPM, EventBridge, Lambda, Systems Manager",
     "deliverable": "Secured account, findings report with fixes and remaining risks, presentation"
+   },
+   "labs": {
+    "goal": "Teams prove they can bring an insecure account to a secure baseline and report on it.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Assess and fix",
+      "goal": "Find and close the weaknesses.",
+      "material": "An AWS account with deliberately insecure settings.",
+      "steps": "1) Find the weaknesses. 2) Apply least-privilege IAM. 3) Enable encryption and logging.",
+      "result": "A hardened account."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Detect and automate",
+      "goal": "Keep it secure without manual work.",
+      "material": "The account from 4.1.",
+      "steps": "1) Enable GuardDuty and Security Hub CSPM. 2) Automate one remediation. 3) Write the findings report.",
+      "result": "Detection, one automation and a report."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Present the work and leave the account clean.",
+      "material": "The team deployment and documents.",
+      "steps": "1) Present the findings, fixes and remaining risks as to a security officer. 2) Answer questions from the trainer and the group. 3) Delete every resource and check nothing is left running.",
+      "result": "A completed demo, feedback and an empty account."
+     }
+    ],
+    "validation": "The trainer re-runs the posture checks and grades the findings report."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a control in the sandbox and a written note; the final project applies them to an account that needs saving.",
+  "rows": [
+   {
+    "name": "IAM analysis",
+    "shows": "Policy evaluation, boundaries, Access Analyzer",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Multi-account guardrails",
+    "shows": "SCP, RCP, IAM Identity Center, Cognito",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Protected workload",
+    "shows": "WAF, Network Firewall, KMS, Secrets Manager, Macie",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Detection and auto-response",
+    "shows": "Security Hub CSPM, GuardDuty to Lambda isolation",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Secured account",
+    "shows": "Insecure account to baseline, findings report",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

@@ -61,7 +61,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants écrivent de petits programmes avec variables, entrées-sorties, conditions et boucles.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Premiers programmes",
+      "goal": "Installer les outils et écrire des programmes qui calculent et dialoguent.",
+      "material": "Python 3, VS Code et Git, installés pendant la séance.",
+      "steps": "1) Installer Python et VS Code et lancer un premier script. 2) Écrire un convertisseur d’unités avec variables, types et opérateurs. 3) Lire une saisie, la convertir et formater la sortie.",
+      "result": "Trois petits scripts fonctionnels."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Jeu de devinette",
+      "goal": "Contrôler le déroulement d’un programme.",
+      "material": "L’installation VS Code du 1.1.",
+      "steps": "1) Tirer un nombre au hasard et boucler jusqu’à la bonne réponse. 2) Vérifier que chaque proposition est un nombre dans l’intervalle. 3) Compter les essais et proposer de rejouer.",
+      "result": "L’exercice validé de la phase : un jeu de devinette avec contrôle d’intervalle et compteur d’essais."
+     }
+    ],
+    "validation": "Le formateur joue au jeu de devinette avec des propositions valides, hors limites et non numériques."
+   }
   },
   {
    "name": "Structures de données et fonctions",
@@ -85,7 +109,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants organisent données et code en fonctions et modules et les testent.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Travailler avec des collections",
+      "goal": "Choisir la bonne structure de données pour chaque besoin.",
+      "material": "Un fichier texte d’un court livre.",
+      "steps": "1) Compter les mots avec un dictionnaire et trouver les mots uniques avec un ensemble. 2) Trier et filtrer avec des compréhensions. 3) Stocker des coordonnées en tuples et expliquer quand utiliser chaque structure.",
+      "result": "Un script qui produit des statistiques de mots."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Un module testé",
+      "goal": "Transformer un script en module réutilisable et testé.",
+      "material": "Le script du 2.1 ; venv, pip et pytest.",
+      "steps": "1) Créer un environnement virtuel et installer pytest. 2) Déplacer la logique dans des fonctions d’un module et l’importer. 3) Écrire des tests pour les cas normaux et limites et les lancer.",
+      "result": "L’exercice validé de la phase : un module de statistiques de texte avec des tests pytest qui passent."
+     }
+    ],
+    "validation": "Le formateur lance pytest sur le module et ajoute un test de son cru."
+   }
   },
   {
    "name": "Fichiers, erreurs et objets",
@@ -109,7 +157,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants enregistrent les données dans des fichiers, gèrent les erreurs et modélisent les programmes avec des classes.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Fichiers et erreurs",
+      "goal": "Lire, écrire et échouer proprement.",
+      "material": "Un export CSV de contacts.",
+      "steps": "1) Lire le CSV et le réécrire en JSON. 2) Intercepter les erreurs de fichier manquant et de données invalides avec des messages clairs. 3) Lever une exception personnalisée pour un contact invalide.",
+      "result": "Un convertisseur qui ne plante jamais sur une entrée invalide."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Carnet de contacts en classes",
+      "goal": "Modéliser un programme avec des objets.",
+      "material": "Le convertisseur du 3.1.",
+      "steps": "1) Écrire une dataclass Contact et une classe ContactBook. 2) Ajouter des méthodes de recherche, d’ajout et de suppression et sauvegarder en JSON. 3) Étendre une classe de base pour les contacts professionnels.",
+      "result": "L’exercice validé de la phase : un carnet de contacts JSON en classes qui gère les fichiers manquants ou corrompus."
+     }
+    ],
+    "validation": "Le formateur supprime puis corrompt le fichier JSON et vérifie que le programme s’en remet avec un message clair."
+   }
   },
   {
    "name": "Projet final",
@@ -145,9 +217,70 @@
     "brief": "Une application en ligne de commande, par exemple un gestionnaire de tâches ou de dépenses, organisée en modules et en classes, qui enregistre ses données dans des fichiers, gère les erreurs et est couverte par des tests pytest.",
     "stack": "Python 3, bibliothèque standard (json, csv, argparse, dataclasses), pytest, Git, VS Code",
     "deliverable": "Dépôt Git avec code, tests et README, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les participants prouvent qu’ils savent construire, tester et expliquer une petite application en ligne de commande.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Concevoir et construire",
+      "goal": "Écrire l’application d’après un cahier des charges.",
+      "material": "Deux cahiers des charges au choix (gestionnaire de tâches ou suivi de dépenses).",
+      "steps": "1) Choisir le cahier des charges et concevoir modules et classes. 2) Mettre en œuvre le stockage en fichiers. 3) Ajouter les arguments en ligne de commande avec argparse.",
+      "result": "Une application fonctionnelle."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Tester et documenter",
+      "goal": "La rendre fiable et utilisable par d’autres.",
+      "material": "L’application du 4.1.",
+      "steps": "1) Écrire des tests pytest pour les fonctions principales. 2) Gérer les erreurs à chaque saisie. 3) Écrire le README.",
+      "result": "Tests, gestion des erreurs et README."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le travail et défendre les choix.",
+      "material": "Les livrables du participant.",
+      "steps": "1) Faire la démo de l’application et présenter le code. 2) Répondre aux questions du formateur et du groupe.",
+      "result": "Une présentation réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur lance les tests, essaie des commandes invalides et évalue la présentation du code."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque exercice laisse un petit programme dans le dépôt Git du participant ; le projet final réunit les compétences dans une application.",
+  "rows": [
+   {
+    "name": "Jeu de devinette",
+    "shows": "Contrôles de saisie, boucles, conditions",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Module de texte testé",
+    "shows": "Structures de données, fonctions, pytest",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Carnet de contacts",
+    "shows": "Classes, stockage JSON, gestion des erreurs",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Application en ligne de commande",
+    "shows": "Modules, argparse, tests, README",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

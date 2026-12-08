@@ -68,7 +68,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants écrivent les unités systemd de leurs services et construisent un réseau redondant en double pile.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Unités et surcharges",
+      "goal": "Exécuter un service personnalisé sous systemd et modifier proprement un service fourni.",
+      "material": "Un petit script d’application web fourni par le formateur ; httpd.",
+      "steps": "1) Écrire une unité de service avec utilisateur dédié, politique de redémarrage et dépendances. 2) Surcharger un paramètre de httpd avec systemctl edit au lieu de modifier le fichier du paquet. 3) Créer une cible personnalisée regroupant les deux et lire leurs journaux avec journalctl.",
+      "result": "Un service personnalisé et une surcharge qui survivent aux mises à jour."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Double pile avec IPv6",
+      "goal": "Donner aux serveurs l’IPv6 à côté de l’IPv4.",
+      "material": "Trois machines RHEL 10 sur un réseau isolé ; l’une sert de routeur et annonce un préfixe.",
+      "steps": "1) Configurer l’IPv6 statique sur le routeur et SLAAC sur les clients avec nmcli. 2) Vérifier adresses, voisins et routes. 3) Tester les services sur les deux protocoles.",
+      "result": "Des serveurs joignables en IPv4 et IPv6."
+     },
+     {
+      "id": "1.3",
+      "type": "TP",
+      "title": "Bond, bridge et VLAN",
+      "goal": "Survivre à une panne de lien et séparer les trafics.",
+      "material": "Une machine avec deux cartes réseau virtuelles supplémentaires.",
+      "steps": "1) Créer un bond active-backup sur les deux cartes. 2) Ajouter une interface VLAN sur le bond et un bridge pour des machines virtuelles. 3) Déconnecter une carte et observer la bascule.",
+      "result": "Le TP validé de la phase : une connexion agrégée, double pile, sur un VLAN étiqueté, qui survit à la perte d’un lien."
+     }
+    ],
+    "validation": "Le formateur débranche un lien virtuel et vérifie que le serveur reste joignable en IPv4 et IPv6 sur son VLAN."
+   }
   },
   {
    "name": "Pare-feu et DNS",
@@ -92,7 +125,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants filtrent et redirigent le trafic avec firewalld et gèrent la résolution de noms de l’entreprise.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Pare-feu passerelle",
+      "goal": "Faire d’un serveur la passerelle du réseau interne.",
+      "material": "La machine routeur avec zones interne et externe.",
+      "steps": "1) Activer le masquerading pour le réseau interne. 2) Rediriger un port externe vers un serveur web interne. 3) Écrire des règles riches qui n’autorisent SSH que depuis le sous-réseau d’administration et journalisent les refus. 4) Lire le résultat avec nft list ruleset.",
+      "result": "Une passerelle avec NAT, redirection de port et SSH restreint."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Le DNS de l’entreprise",
+      "goal": "Servir et mettre en cache les noms internes.",
+      "material": "Deux machines : une pour BIND, une pour unbound.",
+      "steps": "1) Créer la zone interne et la zone inverse dans BIND avec des enregistrements A, AAAA, MX et CNAME. 2) Configurer unbound en résolveur cache qui renvoie la zone interne vers BIND. 3) Restreindre les requêtes aux réseaux autorisés et dépanner avec dig.",
+      "result": "Le TP validé de la phase : une zone interne résolue via le cache et refusée aux autres réseaux."
+     }
+    ],
+    "validation": "Le formateur interroge la zone depuis un réseau autorisé et un réseau refusé et lit les règles nftables générées."
+   }
   },
   {
    "name": "Services applicatifs et stockage",
@@ -130,7 +187,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants déploient les services web, messagerie, base de données et stockage partagé pour les utilisateurs.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Sites TLS derrière un reverse proxy",
+      "goal": "Publier deux sites en sécurité.",
+      "material": "httpd, Nginx et une autorité de certification locale préparée par le formateur.",
+      "steps": "1) Créer deux hôtes virtuels par nom dans httpd, l’un avec authentification basique. 2) Émettre des certificats depuis la CA locale et activer TLS. 3) Placer Nginx devant en reverse proxy et étiqueter le port du backend pour SELinux.",
+      "result": "Deux sites HTTPS servis via le proxy."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Messagerie et base de données",
+      "goal": "Envoyer les mails du serveur et exploiter une base avec sauvegardes.",
+      "material": "Un relais fourni par le formateur ; MariaDB.",
+      "steps": "1) Configurer Postfix en null client passant par le relais et envoyer un test. 2) Installer MariaDB, la sécuriser, créer la base du site et un utilisateur à privilèges minimaux. 3) Sauvegarder avec mariadb-dump, supprimer une table et restaurer.",
+      "result": "Des mails remis via le relais et une base restaurée depuis la sauvegarde."
+     },
+     {
+      "id": "3.3",
+      "type": "TP",
+      "title": "Stockage partagé",
+      "goal": "Offrir du stockage bloc et fichier sur le réseau.",
+      "material": "Deux machines ; un disque libre sur le serveur de stockage.",
+      "steps": "1) Créer une cible iSCSI avec targetcli et une ACL pour l’initiateur. 2) Se connecter depuis le second serveur, formater et monter le disque de façon persistante. 3) Exporter un répertoire en NFS et en partager un autre en SMB avec Samba, puis monter les deux depuis un client.",
+      "result": "Le TP validé de la phase : un site TLS adossé à MariaDB, des données restaurées et un disque iSCSI monté sur un second serveur."
+     }
+    ],
+    "validation": "Le formateur ouvre le site TLS, vérifie les données restaurées, envoie un mail de test et liste le disque iSCSI sur le second serveur."
+   }
   },
   {
    "name": "Projet final",
@@ -166,9 +256,82 @@
     "brief": "Les services d’une petite entreprise sur RHEL 10 : une zone DNS interne, des sites web sur des hôtes virtuels TLS derrière un reverse proxy avec une base MariaDB, l’envoi de courrier via un relais Postfix, du stockage sur iSCSI et des règles de pare-feu qui n’exposent que le nécessaire.",
     "stack": "RHEL 10, systemd, NetworkManager, firewalld, unbound, BIND, Apache httpd, Nginx, Postfix, MariaDB, targetcli, NFS, Samba",
     "deliverable": "Infrastructure fonctionnelle, schéma réseau, runbook, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire l’infrastructure d’une petite entreprise d’après un cahier des charges et l’expliquer à son responsable informatique.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Planifier et construire le cœur",
+      "goal": "Déployer DNS, web et base de données d’après le cahier des charges.",
+      "material": "Le cahier des charges ; trois machines RHEL 10 neuves par équipe.",
+      "steps": "1) Dessiner le plan réseau. 2) Déployer la zone DNS. 3) Déployer les hôtes virtuels TLS derrière le reverse proxy avec la base MariaDB.",
+      "result": "Les services principaux en fonctionnement."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Messagerie, stockage et documentation",
+      "goal": "Compléter et documenter l’infrastructure.",
+      "material": "L’environnement du 4.1.",
+      "steps": "1) Ajouter le relais Postfix et le stockage iSCSI. 2) Restreindre le pare-feu au nécessaire. 3) Rédiger le schéma réseau et le runbook.",
+      "result": "Une infrastructure complète et documentée."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter l’infrastructure comme au responsable informatique.",
+      "material": "Une machine cliente sur le réseau de l’entreprise.",
+      "steps": "1) Démontrer la résolution de noms, les sites, la messagerie et le stockage depuis le client. 2) Répondre aux questions sur les choix de conception.",
+      "result": "Une démo réalisée et des retours."
+     }
+    ],
+    "validation": "Le formateur teste chaque service depuis une machine cliente et évalue le schéma et le runbook."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse un service en fonctionnement et ses notes de configuration ; le projet final les assemble en un réseau d’entreprise.",
+  "rows": [
+   {
+    "name": "Services systemd personnalisés",
+    "shows": "Unités, surcharges, cible personnalisée",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Réseau redondant double pile",
+    "shows": "IPv6, bond, VLAN, bridge avec bascule",
+    "phase": "1",
+    "build": "1.2-1.3"
+   },
+   {
+    "name": "Passerelle et DNS",
+    "shows": "NAT, redirection, règles riches, BIND et unbound",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Services utilisateurs",
+    "shows": "Sites TLS, relais Postfix, MariaDB avec restauration",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Stockage réseau",
+    "shows": "Partages iSCSI, NFS et SMB",
+    "phase": "3",
+    "build": "3.3"
+   },
+   {
+    "name": "Infrastructure de petite entreprise",
+    "shows": "Tous les services construits d’après un cahier des charges, documentés",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }

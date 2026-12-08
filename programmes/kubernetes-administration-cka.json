@@ -62,7 +62,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants install a highly available cluster with kubeadm, upgrade it and protect its state.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "An HA cluster with kubeadm",
+      "goal": "Build a cluster as the exam and production expect.",
+      "material": "The team's Ubuntu VMs: three control-plane nodes, two workers and a load balancer.",
+      "steps": "1) Prepare the nodes: kernel modules, sysctl, containerd with the systemd cgroup driver. 2) Configure the load balancer for the API server and run kubeadm init with a control-plane endpoint. 3) Join the other control-plane nodes and workers, install a CNI plugin and check every node is Ready.",
+      "result": "A five-node cluster with three control-plane nodes."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Upgrade and recover",
+      "goal": "Change versions with no downtime and restore lost state.",
+      "material": "The cluster from 1.1 with a sample application running.",
+      "steps": "1) Upgrade the control plane one node at a time with kubeadm upgrade, then drain, upgrade and uncordon each worker. 2) Take an etcd snapshot with etcdctl and verify it. 3) Delete resources, restore the snapshot and check the cluster comes back.",
+      "result": "The validated lab of the phase: a cluster upgraded without downtime and restored from etcd."
+     }
+    ],
+    "validation": "The trainer checks node versions and control-plane health, deletes a namespace and asks for an etcd restore."
+   }
   },
   {
    "name": "Security & Scheduling",
@@ -86,7 +110,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants enforce least privilege and control where and how pods run.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "Least-privilege access",
+      "goal": "Give users and workloads only what they need.",
+      "material": "The cluster; a team namespace to create.",
+      "steps": "1) Create a user certificate signed by the cluster CA and a kubeconfig for it. 2) Write a Role and RoleBinding for the team and a ClusterRole for read-only node access. 3) Give a ServiceAccount the rights its CI job needs and run pods with a restrictive security context.",
+      "result": "A team namespace with verified least-privilege RBAC."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Scheduling under pressure",
+      "goal": "Decide where pods run and which win.",
+      "material": "Two workers, one labelled as dedicated.",
+      "steps": "1) Taint the dedicated node and add tolerations and node affinity to the workload. 2) Set requests, limits and a ResourceQuota. 3) Create priority classes and fill the cluster to watch preemption; recap rollouts, ConfigMaps, Secrets and autoscaling.",
+      "result": "The validated lab of the phase: least-privilege RBAC and a workload pinned to dedicated nodes that keeps priority."
+     }
+    ],
+    "validation": "The trainer runs kubectl auth can-i as the team user and checks where the pinned workload landed and that it survives pressure."
+   }
   },
   {
    "name": "Networking, Storage & Extensions",
@@ -117,7 +165,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants configure cluster networking and storage and extend the cluster with packages and operators.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Cluster networking",
+      "goal": "Route and isolate traffic inside and into the cluster.",
+      "material": "The cluster with MetalLB and Envoy Gateway; an Ingress manifest written for ingress-nginx.",
+      "steps": "1) Debug Service and CoreDNS resolution from a test pod. 2) Write NetworkPolicies: default deny, then allow frontend to API to database. 3) Expose the application with a Gateway and HTTPRoute, and convert the old Ingress to the Gateway API.",
+      "result": "An application routed through the Gateway API and isolated by policies."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "Storage and extensions",
+      "goal": "Provision volumes on demand and add capabilities.",
+      "material": "local-path-provisioner; Helm; a sample operator.",
+      "steps": "1) Create a static PersistentVolume, then a StorageClass with dynamic provisioning; test access modes and reclaim policies. 2) Install a chart with Helm and patch a deployment with a Kustomize overlay. 3) Install a CRD and its operator, create a custom resource and watch what it manages.",
+      "result": "The validated lab of the phase: Gateway routing, NetworkPolicies and a dynamically provisioned volume."
+     }
+    ],
+    "validation": "The trainer reaches the application through the Gateway, tests a blocked flow and checks the bound volume."
+   }
   },
   {
    "name": "Troubleshooting & Exam Preparation",
@@ -141,7 +213,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants repair broken clusters methodically and work at exam speed.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Fault drill",
+      "goal": "Find and fix what breaks in real clusters.",
+      "material": "The cluster with faults injected by the trainer: stopped kubelet, bad static pod manifest, broken CNI, wrong Service selector, full disk.",
+      "steps": "1) Check nodes and components with kubectl, systemctl and journalctl. 2) Read events, logs and metrics-server data to find each cause. 3) Fix the faults and write a short note on each.",
+      "result": "The validated lab of the phase: the cluster returned to a healthy state, with a fault report."
+     },
+     {
+      "id": "4.2",
+      "type": "Workshop",
+      "title": "Mock CKA exam",
+      "goal": "Practise under exam conditions.",
+      "material": "A timed, performance-based task set on several clusters.",
+      "steps": "1) Set up aliases, autocompletion and imperative commands with --dry-run=client -o yaml. 2) Complete the tasks in the time limit, switching contexts correctly. 3) Debrief the failed tasks.",
+      "result": "A score and a revision list."
+     }
+    ],
+    "validation": "The trainer checks the cluster is healthy after the fault drill and grades the mock exam."
+   }
   },
   {
    "name": "Final Project",
@@ -177,9 +273,76 @@
     "brief": "A highly available cluster built with kubeadm, secured with RBAC and NetworkPolicies, backed up and restored from etcd, upgraded one minor version, and returned to health after faults injected by the trainer.",
     "stack": "Kubernetes, kubeadm, containerd, etcd, a CNI plugin, CoreDNS, Envoy Gateway, MetalLB, local-path-provisioner, Helm, Kustomize, kubectl",
     "deliverable": "Working cluster, runbook (install, backup, upgrade, recovery), fault report"
+   },
+   "labs": {
+    "goal": "Teams prove they can build, operate and repair a production-style cluster.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "Build and secure",
+      "goal": "Build the cluster from the brief.",
+      "material": "The brief and the team lab server.",
+      "steps": "1) Build a highly available cluster with kubeadm. 2) Secure it with RBAC. 3) Isolate workloads with NetworkPolicies.",
+      "result": "A secured HA cluster."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Operate and document",
+      "goal": "Prove the cluster can be maintained.",
+      "material": "The cluster from 5.1.",
+      "steps": "1) Back up and restore etcd. 2) Upgrade the cluster one minor version. 3) Write the runbook: install, backup, upgrade, recovery.",
+      "result": "A tested runbook."
+     },
+     {
+      "id": "5.3",
+      "type": "Workshop",
+      "title": "Fault repair and review",
+      "goal": "Repair faults you did not create.",
+      "material": "The cluster after the trainer injects faults.",
+      "steps": "1) Diagnose and fix each fault. 2) Write the fault report. 3) Present the runbook and answer questions.",
+      "result": "A healthy cluster, a fault report and feedback."
+     }
+    ],
+    "validation": "The trainer injects faults and grades the cluster, the runbook and the fault report."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a working cluster capability and the commands behind it; the final project rebuilds them as one production-style cluster.",
+  "rows": [
+   {
+    "name": "HA cluster",
+    "shows": "kubeadm, three control-plane nodes, load balancer",
+    "phase": "1",
+    "build": "1.1"
+   },
+   {
+    "name": "Upgrade and etcd restore",
+    "shows": "Zero-downtime upgrade, tested snapshot",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Access and scheduling policy",
+    "shows": "RBAC, security contexts, taints, priorities",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Networking and storage",
+    "shows": "Gateway API, NetworkPolicies, dynamic volumes, operator",
+    "phase": "3",
+    "build": "3.1-3.2"
+   },
+   {
+    "name": "Production-style cluster",
+    "shows": "Built, operated, documented and repaired",
+    "phase": "5",
+    "build": "5.1-5.3"
+   }
+  ]
+ },
  "notes": []
 }

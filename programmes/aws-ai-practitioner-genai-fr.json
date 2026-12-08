@@ -63,7 +63,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants maîtrisent le vocabulaire de l’IA et du ML et enchaînent des services d’IA AWS prêts à l’emploi sans entraîner de modèle.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Atelier",
+      "title": "De quel type de ML s’agit-il ?",
+      "goal": "Associer des problèmes métier aux types de ML et aux métriques.",
+      "material": "Un ensemble de courts cas métier.",
+      "steps": "1) Classer chaque cas en apprentissage supervisé, non supervisé, par renforcement, ou sans ML. 2) Choisir une métrique de modèle et une métrique métier pour chacun. 3) Situer chaque cas dans le cycle de vie du ML.",
+      "result": "Une fiche de cas classés."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Du document à la voix",
+      "goal": "Enchaîner des services d’IA en un petit flux.",
+      "material": "Un document numérisé dans S3 ; Textract, Comprehend, Polly et Translate dans la console.",
+      "steps": "1) Extraire le texte et un tableau du document avec Textract. 2) Détecter entités et sentiment avec Comprehend et traduire un résumé. 3) Faire lire le résultat par Polly, puis essayer Rekognition sur une image.",
+      "result": "Le TP validé de la phase : un document traité par Textract, ses entités et son sentiment détectés par Comprehend, et le résultat lu à voix haute par Polly."
+     }
+    ],
+    "validation": "Le formateur donne un nouveau document et vérifie le texte extrait, les entités détectées et le fichier audio."
+   }
   },
   {
    "name": "IA générative et Amazon Bedrock",
@@ -94,7 +118,31 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants rédigent de bonnes consignes pour les modèles de fondation et ancrent leurs réponses dans les documents de l’entreprise avec Bedrock.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Consignes et paramètres",
+      "goal": "Comparer des modèles et voir comment consignes et paramètres changent la sortie.",
+      "material": "Les playgrounds Bedrock.",
+      "steps": "1) Lancer la même tâche sur deux modèles et comparer qualité et coût. 2) Améliorer une consigne faible avec rôle, exemples et format de sortie. 3) Changer température et top-p et observer l’effet, hallucination comprise.",
+      "result": "Une fiche de consignes avec résultats avant et après."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Une Knowledge Base avec sources",
+      "goal": "Construire une génération augmentée par la recherche sur des documents d’entreprise.",
+      "material": "Un ensemble de documents d’entreprise dans S3 ; Bedrock Knowledge Bases sur S3 Vectors.",
+      "steps": "1) Créer la Knowledge Base et synchroniser les documents. 2) Poser des questions et vérifier les sources citées. 3) Comparer avec le modèle seul et noter la différence ; supprimer la base vectorielle.",
+      "result": "Le TP validé de la phase : une Knowledge Base Bedrock qui répond aux questions sur un ensemble de documents d’entreprise en citant ses sources."
+     }
+    ],
+    "validation": "Le formateur pose des questions aux réponses connues et vérifie que chaque réponse cite le bon document."
+   }
   },
   {
    "name": "Outils, IA responsable et préparation à l’examen",
@@ -139,7 +187,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "À la fin de cette phase, les participants utilisent des outils de ML sans code, appliquent des contrôles d’IA responsable et sécurisent les charges d’IA, puis sont prêts pour l’AIF-C01.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Modèles sans code",
+      "goal": "Construire et déployer des modèles sans écrire de code.",
+      "material": "SageMaker Canvas avec un jeu de données tabulaire ; SageMaker JumpStart.",
+      "steps": "1) Construire un modèle de prédiction dans Canvas et lire ses métriques. 2) Déployer un modèle pré-entraîné JumpStart et le tester. 3) Supprimer l’endpoint et se déconnecter de Canvas.",
+      "result": "Un modèle Canvas et un endpoint JumpStart testé, nettoyés."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Garde-fous et gouvernance",
+      "goal": "Protéger l’assistant et montrer qui a fait quoi.",
+      "material": "La Knowledge Base de la phase 2 ; Bedrock Guardrails ; CloudTrail.",
+      "steps": "1) Créer un Guardrail avec un sujet interdit et le masquage des données personnelles. 2) L’attacher à l’assistant et tester des requêtes autorisées et bloquées. 3) Retrouver les appels au modèle dans CloudTrail et lister les contrôles de gouvernance applicables.",
+      "result": "Le TP validé de la phase : un Guardrail Bedrock qui bloque un sujet interdit et masque les données personnelles dans les réponses de l’assistant."
+     },
+     {
+      "id": "3.3",
+      "type": "Atelier",
+      "title": "Entraînement AIF-C01",
+      "goal": "Vérifier sa préparation à l’examen.",
+      "material": "Un examen blanc chronométré.",
+      "steps": "1) Passer l’examen blanc en conditions réelles. 2) Revoir chaque mauvaise réponse avec le formateur. 3) Lister les domaines faibles à réviser.",
+      "result": "Un score d’examen blanc et une liste de révision."
+     }
+    ],
+    "validation": "Le formateur essaie un sujet interdit et une requête contenant des données personnelles, et vérifie le score de l’examen blanc."
+   }
   },
   {
    "name": "Projet final",
@@ -175,9 +256,76 @@
     "brief": "Un assistant qui répond aux questions sur les documents d’une entreprise via une Knowledge Base Bedrock, lit les documents numérisés avec un service d’IA comme Textract, est protégé par des Guardrails et est accompagné d’une estimation de coût.",
     "stack": "AWS : Amazon Bedrock (Knowledge Bases, Guardrails), S3, Textract, AWS Pricing Calculator",
     "deliverable": "Assistant fonctionnel, questions de test et résultats, estimation de coût, démonstration en direct"
+   },
+   "labs": {
+    "goal": "Les équipes prouvent qu’elles savent construire un assistant d’IA générative protégé et justifier son coût devant un commanditaire.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Projet",
+      "title": "Construire l’assistant",
+      "goal": "Construire l’assistant du cahier des charges.",
+      "material": "Le cahier des charges et les documents de l’entreprise.",
+      "steps": "1) Lire le cahier des charges. 2) Construire la Knowledge Base sur les documents. 3) Brancher Textract pour les documents numérisés.",
+      "result": "Un assistant fonctionnel."
+     },
+     {
+      "id": "4.2",
+      "type": "Projet",
+      "title": "Protéger et chiffrer",
+      "goal": "Le rendre sûr et connaître son coût.",
+      "material": "L’assistant du 4.1 ; l’AWS Pricing Calculator.",
+      "steps": "1) Ajouter les Guardrails. 2) Passer les questions de test et noter les résultats. 3) Rédiger l’estimation de coût et dessiner l’architecture.",
+      "result": "Résultats de test, estimation de coût et schéma d’architecture."
+     },
+     {
+      "id": "4.3",
+      "type": "Atelier",
+      "title": "Démo et revue",
+      "goal": "Présenter le système comme à un commanditaire et nettoyer.",
+      "material": "Les livrables de l’équipe.",
+      "steps": "1) Faire la démo de l’assistant en direct, requête bloquée comprise. 2) Supprimer les endpoints, bases vectorielles et autres ressources facturées. 3) Répondre aux questions du formateur et du groupe.",
+      "result": "Une démo réalisée, un compte vide et des retours."
+     }
+    ],
+    "validation": "Le formateur pose des questions de test, tente une requête bloquée pendant la démo et vérifie que le compte est vide ensuite."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Chaque TP laisse une brique fonctionnelle de l’assistant dans le compte sandbox de l’équipe et des notes ; le projet final assemble un nouvel assistant à partir d’un cahier des charges.",
+  "rows": [
+   {
+    "name": "Flux de services d’IA",
+    "shows": "Textract, Comprehend et Polly enchaînés",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Fiche de consignes",
+    "shows": "Comparaisons de modèles et de paramètres",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Knowledge Base",
+    "shows": "RAG sur documents d’entreprise avec sources",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Assistant protégé",
+    "shows": "Sujet interdit et masquage des données personnelles",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Assistant d’IA générative",
+    "shows": "Construit, protégé, chiffré et démontré",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }
