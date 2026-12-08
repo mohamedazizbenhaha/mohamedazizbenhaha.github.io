@@ -102,7 +102,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants build small, secure images and run the course application with Docker Compose.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Inside a container",
+      "goal": "See that a container is an isolated process, and use the everyday run commands.",
+      "material": "A Linux VM with Docker Engine; the nginx and course API images.",
+      "steps": "1) Run nginx and find its process on the host; compare the PIDs inside and outside. 2) Look at its namespaces under /proc and set a memory limit, then exceed it and read the out-of-memory event. 3) Use exec, logs, port publishing, environment variables and a restart policy. 4) Stop and remove everything, then list what is left on disk.",
+      "result": "A command sheet and a short note on what isolates a container and what does not."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "From a heavy image to a small, safe one",
+      "goal": "Write a Dockerfile, then shrink and harden it step by step.",
+      "material": "The course API source code with a naive Dockerfile provided by the trainer; Trivy.",
+      "steps": "1) Build the naive image and record its size and build time. 2) Reorder the layers for the cache and add a .dockerignore. 3) Convert it to a multi-stage build on a slim base with ENTRYPOINT and CMD. 4) Run it as a non-root user on a read-only filesystem, scan it with Trivy and fix the high and critical findings.",
+      "result": "A before/after table of size, build time and findings."
+     },
+     {
+      "id": "1.3",
+      "type": "Lab",
+      "title": "Data and networks",
+      "goal": "Keep data across container restarts and connect containers by name.",
+      "material": "The PostgreSQL image and the course API image from 1.2.",
+      "steps": "1) Run PostgreSQL with a named volume, write data, delete the container, recreate it and check the data. 2) Back up the volume to an archive and restore it into a new volume. 3) Create a user-defined bridge network and connect the API to the database by name. 4) Use a bind mount for live code editing and compare it with the volume.",
+      "result": "A tested backup and restore procedure and the API reading from the database."
+     },
+     {
+      "id": "1.4",
+      "type": "Lab",
+      "title": "The course application with Compose",
+      "goal": "Run the frontend, the API and the database as one application.",
+      "material": "The three images and a Compose skeleton; a private registry.",
+      "steps": "1) Write the services, networks and volumes. 2) Add health checks so the API starts only when the database is ready. 3) Move settings to an env file; add a development override with live reload and a production profile. 4) Push the images to the private registry and start the stack from it on a second machine.",
+      "result": "The validated lab of the phase: the whole application running from one docker compose up."
+     }
+    ],
+    "validation": "The trainer starts the stack from the participant's repository on a clean machine and scans the images with Trivy."
+   }
   },
   {
    "name": "Kubernetes",
@@ -196,7 +238,49 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants deploy, expose, configure, scale, package and troubleshoot the course application on Kubernetes.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "First cluster, first rollout",
+      "goal": "Run workloads on a local cluster and control their updates.",
+      "material": "A kind cluster on the lab VM, kubectl, the course images.",
+      "steps": "1) Create a kind cluster with one control plane and two workers; explore the nodes and system pods. 2) Deploy the API as a Deployment with three replicas, delete a pod and watch it come back. 3) Roll out a new image version, follow the rollout, then roll back. 4) Run a database migration as a Job and a nightly cleanup as a CronJob.",
+      "result": "Manifests for the API and a rollout and rollback visible in the history."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "Services, configuration and storage",
+      "goal": "Run the whole application on the cluster with its settings, secrets and data.",
+      "material": "The cluster from 2.1 with the Calico network plugin and cloud-provider-kind.",
+      "steps": "1) Expose the API with a ClusterIP Service and the frontend with a LoadBalancer; resolve names with CoreDNS from a debug pod. 2) Move settings to a ConfigMap and the database password to a Secret, change a setting and restart the pods. 3) Run PostgreSQL as a StatefulSet with a PersistentVolumeClaim, delete the pod and check the data. 4) Add a NetworkPolicy so only the API reaches the database and prove it from a test pod.",
+      "result": "The application on the cluster, data that survives pod restarts, a database reachable only by the API."
+     },
+     {
+      "id": "2.3",
+      "type": "Lab",
+      "title": "HTTPS, autoscaling and Helm",
+      "goal": "Make the application reachable over HTTPS, scale it with load and package it.",
+      "material": "The cluster from 2.2; Envoy Gateway, cert-manager, metrics-server and Helm; a load generator.",
+      "steps": "1) Install Envoy Gateway and route the frontend and the API with a Gateway and HTTPRoutes. 2) Install cert-manager, issue a certificate from a local CA and serve the application over HTTPS. 3) Set requests and limits, add a Horizontal Pod Autoscaler and generate load until it scales out. 4) Package everything as a Helm chart with values; install, upgrade and roll back.",
+      "result": "The validated lab of the phase: the application installed from a Helm chart, reachable over HTTPS and scaled by the autoscaler."
+     },
+     {
+      "id": "2.4",
+      "type": "Lab",
+      "title": "Break, observe, secure",
+      "goal": "Find faults quickly, watch the application and lock the namespace down.",
+      "material": "The chart from 2.3; five faults prepared by the trainer; kube-prometheus-stack; access to a trainer EKS and AKS demonstration.",
+      "steps": "1) Find each injected fault (wrong image tag, failing probe, missing Secret, exhausted quota, blocking NetworkPolicy) with describe, logs and events. 2) Install Prometheus and Grafana with Helm and build a dashboard for the API. 3) Create a ServiceAccount with a least-privilege Role for the CI and enforce the restricted Pod Security Standard on the namespace; fix the pods it rejects. 4) Watch the chart deployed on EKS and AKS and fill a comparison table.",
+      "result": "A troubleshooting log, a Grafana dashboard, a hardened namespace and an EKS/AKS comparison."
+     }
+    ],
+    "validation": "The trainer installs the participant's chart on a fresh cluster and checks HTTPS access, autoscaling and the restricted Pod Security level."
+   }
   },
   {
    "name": "GitOps",
@@ -227,7 +311,40 @@
     }
    ],
    "math": null,
-   "project": null
+   "project": null,
+   "labs": {
+    "goal": "By the end of this phase, participants deliver the application from Git with Argo CD to a development and a production environment.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Argo CD delivers the chart",
+      "goal": "Hand the deployment over to Git.",
+      "material": "The cluster and Helm chart from phase 2; a Git repository; Argo CD.",
+      "steps": "1) Install Argo CD and log in with the web interface and the CLI. 2) Push the chart to the repository and create an Application that points to it. 3) Change the replica count in Git and watch the sync; change it by hand with kubectl and watch self-heal put it back. 4) Roll back by reverting the commit.",
+      "result": "An application managed only from Git."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "App of apps",
+      "goal": "Rebuild the whole cluster from one entry point.",
+      "material": "The repository from 3.1, the monitoring and cert-manager charts.",
+      "steps": "1) Group the application, monitoring and cert-manager under a root Application. 2) Generate one Application per environment with an ApplicationSet. 3) Order the resources with sync waves so the database comes before the API. 4) Remove an application from Git and check that it is pruned.",
+      "result": "A repository that recreates the cluster's workloads from a single Application."
+     },
+     {
+      "id": "3.3",
+      "type": "Lab",
+      "title": "From development to production",
+      "goal": "Promote a change safely from one environment to the next.",
+      "material": "The repository from 3.2; Kustomize.",
+      "steps": "1) Write Kustomize overlays for development and production: replicas, resources, hostnames. 2) Enable automatic sync on development and manual sync on production. 3) Merge a change through a pull request, see it reach development, then promote it to production. 4) Simulate a bad release in production and recover by reverting.",
+      "result": "The validated lab of the phase: a change merged in Git that reaches development automatically and production after promotion."
+     }
+    ],
+    "validation": "The trainer merges a change in the participant's repository and checks it reaches development, then production after promotion."
+   }
   },
   {
    "name": "Final Project",
@@ -263,9 +380,88 @@
     "brief": "A frontend, an API and a database containerised, run with Compose for development, packaged as a Helm chart, routed over HTTPS through the Gateway API, autoscaled and monitored, and delivered to the cluster by Argo CD from Git.",
     "stack": "Docker, Docker Compose, Trivy, Kubernetes (kind), Helm, Gateway API (Envoy Gateway), cert-manager, Prometheus, Grafana, Argo CD, Kustomize, Git",
     "deliverable": "Git repository with Dockerfiles, Compose file, Helm chart and Argo CD manifests, architecture diagram, live demo"
+   },
+   "labs": {
+    "goal": "Teams prove they can containerise, deploy and deliver an application they have never seen, and explain their choices.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Project",
+      "title": "Containerise and package",
+      "goal": "Turn an unknown multi-service application into images, a Compose file and a chart.",
+      "material": "A second multi-service application with its brief, provided by the trainer; a team repository; the phase labs as templates.",
+      "steps": "1) Read the brief and share the work. 2) Write the Dockerfiles and pass a Trivy scan. 3) Write the Compose file for development. 4) Write the Helm chart.",
+      "result": "Images, Compose file and Helm chart in the team repository."
+     },
+     {
+      "id": "4.2",
+      "type": "Project",
+      "title": "Route, scale, deliver",
+      "goal": "Run the application on the cluster as it would run in production.",
+      "material": "The team repository after 4.1; the cluster tools of phases 2 and 3.",
+      "steps": "1) Route it over HTTPS through the Gateway API. 2) Set requests, limits and an autoscaler. 3) Add a Grafana dashboard. 4) Deliver it with Argo CD to development and production; write the README and the architecture diagram.",
+      "result": "The application delivered from Git and documented."
+     },
+     {
+      "id": "4.3",
+      "type": "Workshop",
+      "title": "Demo and review",
+      "goal": "Show the result to an engineering audience and defend the choices.",
+      "material": "The team's cluster and repository.",
+      "steps": "1) Ten-minute live demo: a change merged in Git reaches the cluster, then a rollback. 2) Questions from the trainer and the other teams. 3) Each team lists what it would change before going to production.",
+      "result": "A completed demo and written feedback."
+     }
+    ],
+    "validation": "The trainer assesses the repository, the demo and the answers against the project brief."
    }
   }
  ],
- "portfolio": null,
+ "portfolio": {
+  "intro": "Each lab leaves a working piece in the participant's repository. Together they form the full delivery chain of one application, reused in the final project.",
+  "rows": [
+   {
+    "name": "Hardened image",
+    "shows": "Multi-stage, non-root image with a clean Trivy scan",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Compose stack",
+    "shows": "Frontend, API and database with health checks and env files",
+    "phase": "1",
+    "build": "1.4"
+   },
+   {
+    "name": "Kubernetes manifests",
+    "shows": "Workloads, services, configuration, storage, network policy",
+    "phase": "2",
+    "build": "2.1-2.2"
+   },
+   {
+    "name": "Helm chart",
+    "shows": "HTTPS through the Gateway API, autoscaling, upgrade and rollback",
+    "phase": "2",
+    "build": "2.3"
+   },
+   {
+    "name": "Observability and security",
+    "shows": "Grafana dashboard, least-privilege RBAC, restricted pods",
+    "phase": "2",
+    "build": "2.4"
+   },
+   {
+    "name": "GitOps repository",
+    "shows": "Argo CD app of apps, development and production",
+    "phase": "3",
+    "build": "3.1-3.3"
+   },
+   {
+    "name": "Final project",
+    "shows": "An unknown application containerised and delivered from Git",
+    "phase": "4",
+    "build": "4.1-4.3"
+   }
+  ]
+ },
  "notes": []
 }
