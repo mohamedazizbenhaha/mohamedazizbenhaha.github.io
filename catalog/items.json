@@ -2136,6 +2136,55 @@
           ]
         ]
       }
+    },
+    "claude-for-business": {
+      "code": "CLAUDE-BIZ",
+      "outcomes": {
+        "en": [
+          [
+            "Ask clearly and protect company data",
+            "with tested prompts, privacy settings and systematic checks"
+          ],
+          [
+            "Draft office writing:",
+            "emails, letters, summaries and meeting minutes"
+          ],
+          [
+            "Start the day with a summary",
+            "and a to-do list from mail, calendar and Drive"
+          ],
+          [
+            "Follow pending work",
+            "with a tracking table and reminder drafts in Claude Code"
+          ],
+          [
+            "Report to management",
+            "with Excel figures, a Word report and PowerPoint slides"
+          ]
+        ],
+        "fr": [
+          [
+            "Demander clairement et protéger les données",
+            "avec des prompts testés, la confidentialité et des vérifications"
+          ],
+          [
+            "Rédiger les écrits de bureau :",
+            "e-mails, courriers, synthèses et comptes rendus"
+          ],
+          [
+            "Commencer la journée avec un résumé",
+            "et une liste de tâches tirés de la messagerie, de l’agenda et du Drive"
+          ],
+          [
+            "Suivre les dossiers en attente",
+            "avec un tableau de suivi et des relances dans Claude Code"
+          ],
+          [
+            "Rendre compte à la direction",
+            "avec chiffres Excel, rapport Word et diapositives PowerPoint"
+          ]
+        ]
+      }
     }
   }
 }

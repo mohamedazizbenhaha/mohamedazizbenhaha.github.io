@@ -1,0 +1,335 @@
+{
+ "slug": "claude-for-business",
+ "file": "Claude-for-Business-18h.docx",
+ "title": "Claude for Business",
+ "subtitle": "Mail, meetings, follow-up and reports: the daily office tasks with Claude",
+ "audience_line": "Company teams who use Claude for their daily work",
+ "certifications": [],
+ "buffer": 3,
+ "labels": {
+  "portfolio_kicker": "What each participant leaves with",
+  "portfolio": "Your work system",
+  "portfolio_cols": [
+   "#",
+   "Component",
+   "What it does",
+   "Phase",
+   "Built in"
+  ]
+ },
+ "overview": "This programme follows a normal office day. Participants learn to ask well and protect company data, draft emails, letters and minutes, connect mail, calendar and files for a morning summary and to-do list, follow pending work, and produce reports and slides. Claude prepares; the person checks and decides. It ends with an assistant built for each participant’s own job.",
+ "facts": [
+  {
+   "label": "Audience",
+   "value": "Mixed office teams: administration, HR, finance, purchasing, sales, secretariat, managers"
+  },
+  {
+   "label": "Prerequisites",
+   "value": "Everyday use of email, Word and Excel. No programming or AI background"
+  },
+  {
+   "label": "Duration",
+   "value": "18 h: 15 h of chapters + 3 h buffer"
+  },
+  {
+   "label": "Format",
+   "value": "One third explanation and demonstration, two thirds practice on the tasks of each job"
+  },
+  {
+   "label": "Lab environment",
+   "value": "One laptop per participant; a paid Claude plan with Claude Code and Cowork, provided by the company; demo mail, calendar, Drive and files from the trainer. Own accounts only if the company allows it"
+  },
+  {
+   "label": "Assessment",
+   "value": "One validated lab per phase and a final project shown live; certificate of completion"
+  },
+  {
+   "label": "Outcome",
+   "value": "Participants draft mail and minutes, get a daily summary and to-do list, follow pending work and produce reports and slides, with checked facts and protected data"
+  }
+ ],
+ "phases": [
+  {
+   "name": "Working well with an AI",
+   "hours": 3.0,
+   "focus": "Limits, prompts, privacy, checking",
+   "intro": "What Claude does well, where it fails, and the habits that make its work safe to use at the office.",
+   "chapters": [
+    {
+     "id": "1.1",
+     "title": "What an AI can and cannot do",
+     "content": "How a language model writes. Strengths and limits: invented facts, cut-off date, limited context, agreeing too easily. The 4D habits: delegate, describe, discern, stay responsible. Chat, Cowork or Claude Code: which for which task.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "1.2",
+     "title": "Clear requests and company data",
+     "content": "Goal, context, example, format, limits; letting Claude ask questions first. What may and may not be shared: salaries, personal data, contracts. Privacy settings, company rules, applicable data protection law. Checking names, dates, figures and sources.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Know when to trust an answer and get a usable one in one or two tries.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Find the limits",
+      "goal": "Know when to check.",
+      "material": "Claude; eight office test questions from the trainer.",
+      "steps": "1) Predict the failures. 2) Test facts, dates, totals and sources. 3) Name each cause. 4) Retry with a document. 5) Sort ten of your own tasks.",
+      "result": "A trust map: delegate, check or keep."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "My requests, rewritten",
+      "goal": "Get better results at the first try.",
+      "material": "Three real requests from your job, without confidential data.",
+      "steps": "1) Set privacy options. 2) Rewrite the three requests. 3) Compare the answers. 4) Remove or replace sensitive data. 5) Save the best prompts.",
+      "result": "A first prompt library for your job."
+     }
+    ],
+    "validation": "Trust map and three improved prompts."
+   }
+  },
+  {
+   "name": "Writing and meetings",
+   "hours": 3.0,
+   "focus": "Emails, letters, agendas, minutes",
+   "intro": "The writing that fills the day. Claude drafts; the participant reads, corrects and sends.",
+   "chapters": [
+    {
+     "id": "2.1",
+     "title": "Emails, letters and long documents",
+     "content": "Replies in the right tone, official letters and internal notes from the company template. French, Arabic and English. Summarising long documents and PDFs, comparing two versions, proofreading.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "2.2",
+     "title": "Meetings from start to follow-up",
+     "content": "Agenda and preparation note. Turning notes or a transcript into minutes: decisions, actions, owners, deadlines. Follow-up email. Consent before recording.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Produce office writing that can be sent after one careful reading.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "The day’s mail",
+      "goal": "Answer faster without losing the right tone.",
+      "material": "Eight demo emails and a letter template.",
+      "steps": "1) Sort by urgency. 2) Draft three replies. 3) Write a letter on the template. 4) Summarise a ten-page PDF. 5) Check names, dates and promises.",
+      "result": "Three replies, one letter and a checked summary."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "From meeting to follow-up",
+      "goal": "Leave a meeting with clear actions.",
+      "material": "Raw notes of a demo meeting.",
+      "steps": "1) Build the agenda. 2) Turn the notes into minutes. 3) List actions, owners and dates. 4) Draft the follow-up email. 5) Check that nothing was invented.",
+      "result": "Minutes, an action list and a follow-up draft."
+     }
+    ],
+    "validation": "Replies, minutes and action list approved by the group."
+   }
+  },
+  {
+   "name": "My connected day",
+   "hours": 3.0,
+   "focus": "Mail, calendar, Drive, daily summary",
+   "intro": "Connect Claude to the tools of the day, then let it prepare each morning. Nothing is sent without approval.",
+   "chapters": [
+    {
+     "id": "3.1",
+     "title": "Connect mail, calendar and files",
+     "content": "Connectors for Gmail, Google Calendar and Drive, or Microsoft 365 (approval by the IT administrator). Finding a file, an email or an old decision. Permissions, drafts before sending, emails that try to give Claude orders.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "3.2",
+     "title": "Morning summary and to-do list",
+     "content": "A daily brief: unread mail, meetings, deadlines and priorities. Scheduled tasks: what runs by itself, what it costs in usage, how to stop it. Preparing the next meeting.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Start the day with a summary and a to-do list instead of an inbox.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "Find it in a minute",
+      "goal": "Search mail and files by asking.",
+      "material": "A demo mailbox, calendar and Drive.",
+      "steps": "1) Connect with approval kept on. 2) Find a file, a date and a decision. 3) Open each source to check. 4) Test a trap email. 5) Disconnect and reconnect.",
+      "result": "Three answers with their sources."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "My morning brief",
+      "goal": "Schedule a daily summary.",
+      "material": "The same demo accounts.",
+      "steps": "1) Describe the brief you want. 2) Run it by hand. 3) Correct format and priorities. 4) Schedule it. 5) Check that it sends nothing.",
+      "result": "A scheduled brief with a to-do list."
+     }
+    ],
+    "validation": "A working daily brief and one sourced search."
+   }
+  },
+  {
+   "name": "Track and report",
+   "hours": 3.0,
+   "focus": "Tracking table, Excel, report, slides",
+   "intro": "Follow what is pending and turn figures into a report. Claude Code works directly in a folder of files; no programming is needed.",
+   "chapters": [
+    {
+     "id": "4.1",
+     "title": "Follow-up table and reminders",
+     "content": "Who, what, deadline, status. Updating the table from emails and minutes with Claude Code in a dedicated folder. Reminder drafts. Cleaning lists, simple formulas explained, duplicates and errors.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "4.2",
+     "title": "Reports and presentations",
+     "content": "Totals, tables and charts from Excel. A Word report on the company template. A short PowerPoint from the report. Checking figures against the source file.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Produce the weekly update from the real files, with figures that hold.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "Who owes what",
+      "goal": "Keep a tracking table up to date.",
+      "material": "A demo folder: table, minutes and emails saved as files.",
+      "steps": "1) Give access to this folder only. 2) Approve the plan. 3) Update the table. 4) Check the changed lines. 5) Draft the reminders.",
+      "result": "An updated table and its reminder drafts."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "The weekly update",
+      "goal": "From raw table to report and slides.",
+      "material": "A demo Excel file and company templates.",
+      "steps": "1) Clean the data. 2) Build totals and one chart. 3) Write a two-page report. 4) Make five slides. 5) Check three figures by hand.",
+      "result": "A report and five slides with checked figures."
+     }
+    ],
+    "validation": "Updated table, report and slides."
+   }
+  },
+  {
+   "name": "Final Project",
+   "hours": 3.0,
+   "focus": "My work assistant on a typical day",
+   "intro": "Assemble the previous work into an assistant for your own job and show it on a typical day.",
+   "chapters": [
+    {
+     "id": "5.1",
+     "title": "Build my assistant",
+     "content": "A Project with instructions, reference documents and templates. A reusable skill for the most repeated task. Connections and one routine.",
+     "format": "Project",
+     "hours": 1.5
+    },
+    {
+     "id": "5.2",
+     "title": "Demonstration and 30-day plan",
+     "content": "Live demonstration, peer review, time saved compared with the usual way, rules kept, habits for the next 30 days.",
+     "format": "Project",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Show that you can use Claude alone, usefully and safely.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "My work assistant",
+      "goal": "Cover one real task end to end.",
+      "material": "Everything built in phases 1 to 4.",
+      "steps": "1) Choose the task and the success test. 2) Create the Project. 3) Add templates and one skill. 4) Run it on a typical day. 5) Check facts, data and permissions.",
+      "result": "A working assistant for your job."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Show and keep",
+      "goal": "Make the habit last.",
+      "material": "The assistant of lab 5.1.",
+      "steps": "1) Present in five minutes. 2) Compare the time spent. 3) Name one task you keep for yourself. 4) Write three habits for 30 days.",
+      "result": "A demonstration and a 30-day plan."
+     }
+    ],
+    "validation": "Assistant and 30-day plan presented; certificate with the validated labs."
+   },
+   "project": {
+    "title": "My work assistant",
+    "brief": "One real task of your job handled with Claude, from the first email to the report.",
+    "stack": "Claude app, connectors, Claude Code, Projects, one skill",
+    "deliverable": "The assistant, its templates, a time comparison and a five-minute demonstration"
+   }
+  }
+ ],
+ "portfolio": {
+  "intro": "Each phase adds one component. Together they form a system the participant keeps.",
+  "rows": [
+   {
+    "name": "Prompt library",
+    "shows": "Tested requests for recurring tasks",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Writing kit",
+    "shows": "Replies, letters and minutes",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Morning brief",
+    "shows": "Daily summary and to-do list, nothing sent",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Tracking table",
+    "shows": "Pending work and reminders",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Weekly update",
+    "shows": "Report and slides from the figures",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Work assistant",
+    "shows": "Project, templates and one skill",
+    "phase": "5",
+    "build": "5.1"
+   }
+  ]
+ },
+ "notes": [
+  "This training is independent. It is not affiliated with, sponsored or endorsed by Anthropic. Claude and Claude Code are products of Anthropic PBC.",
+  "Claude changes often: names, plans and features are checked before each delivery.",
+  "Labs use demo accounts and copies of files, never confidential data."
+ ]
+}
