@@ -80,7 +80,7 @@
       "goal": "Deliver containers on every commit without stored keys.",
       "material": "A containerised application; GitHub Actions; ECR and ECS.",
       "steps": "1) Create an IAM role trusted by GitHub OIDC for the repository. 2) Write a workflow that builds, pushes to ECR and updates the Fargate service. 3) Push a change and watch it go live.",
-      "result": "A commit that reaches Fargate through the pipeline."
+      "result": "The validated projects of the phase: the web stack answering behind its load balancer, and a commit that reaches Fargate through the pipeline."
      }
     ],
     "validation": "The trainer opens the load balancer URL and pushes a commit that must reach Fargate; the repository must contain no AWS keys."

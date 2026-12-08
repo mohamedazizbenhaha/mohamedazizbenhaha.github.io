@@ -151,7 +151,7 @@
       "goal": "Check connectivity step by step and log in without a password.",
       "material": "Both virtual machines on a shared network.",
       "steps": "1) Read addresses and routes with ip, open ports with ss. 2) Test name resolution with dig and an /etc/hosts entry, then fetch a page with curl. 3) Generate an SSH key pair, copy it to the other machine and write an ~/.ssh/config entry. 4) Install the same tool with apt on Ubuntu and dnf on Rocky Linux.",
-      "result": "Passwordless SSH to the second machine and a connectivity checklist."
+      "result": "The validated lab of the phase: a service installed, enabled and diagnosed from its logs, a cron job, and passwordless SSH access to a second virtual machine."
      }
     ],
     "validation": "The trainer stops the service, checks that the participant finds the cause in the journal, and logs in to the second machine with the participant's key."

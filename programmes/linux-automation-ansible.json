@@ -261,7 +261,7 @@
       "goal": "Apply time, SELinux, network and storage settings with Red Hat's roles.",
       "material": "The rhel-system-roles package; spare disks on the nodes.",
       "steps": "1) Configure time with the timesync role and SELinux with the selinux role. 2) Create a logical volume and filesystem with the storage role. 3) Add users, firewall rules, a cron job and an archive with modules.",
-      "result": "A baseline playbook applied to every node."
+      "result": "The validated lab of the phase: a playbook that applies a complete baseline (time, SELinux, firewall, users, storage) to every managed node."
      },
      {
       "id": "4.2",

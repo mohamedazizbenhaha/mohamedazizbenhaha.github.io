@@ -152,7 +152,7 @@
       "goal": "Vérifier la connectivité étape par étape et se connecter sans mot de passe.",
       "material": "Les deux machines virtuelles sur un réseau commun.",
       "steps": "1) Lire adresses et routes avec ip, ports ouverts avec ss. 2) Tester la résolution de noms avec dig et une entrée /etc/hosts, puis récupérer une page avec curl. 3) Générer une paire de clés SSH, la copier sur l’autre machine et écrire une entrée ~/.ssh/config. 4) Installer le même outil avec apt sous Ubuntu et dnf sous Rocky Linux.",
-      "result": "Un accès SSH sans mot de passe à la seconde machine et une liste de contrôles de connectivité."
+      "result": "Le TP validé de la phase : un service installé, activé et diagnostiqué à partir de ses journaux, une tâche cron, et un accès SSH sans mot de passe à une seconde machine virtuelle."
      }
     ],
     "validation": "Le formateur arrête le service, vérifie que le participant trouve la cause dans le journal, et se connecte à la seconde machine avec la clé du participant."

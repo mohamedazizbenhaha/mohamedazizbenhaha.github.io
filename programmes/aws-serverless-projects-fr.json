@@ -81,7 +81,7 @@
       "goal": "Livrer des conteneurs à chaque commit sans clé stockée.",
       "material": "Une application conteneurisée ; GitHub Actions ; ECR et ECS.",
       "steps": "1) Créer un rôle IAM approuvé par l’OIDC GitHub pour le dépôt. 2) Écrire un workflow qui construit, pousse vers ECR et met à jour le service Fargate. 3) Pousser un changement et le voir en ligne.",
-      "result": "Un commit qui arrive sur Fargate par le pipeline."
+      "result": "Les projets validés de la phase : l’application web qui répond derrière son répartiteur de charge, et un commit qui atteint Fargate via le pipeline."
      }
     ],
     "validation": "Le formateur ouvre l’URL du répartiteur et pousse un commit qui doit arriver sur Fargate ; le dépôt ne doit contenir aucune clé AWS."

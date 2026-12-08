@@ -262,7 +262,7 @@
       "goal": "Appliquer heure, SELinux, réseau et stockage avec les rôles de Red Hat.",
       "material": "Le paquet rhel-system-roles ; des disques libres sur les nœuds.",
       "steps": "1) Configurer l’heure avec le rôle timesync et SELinux avec le rôle selinux. 2) Créer un volume logique et un système de fichiers avec le rôle storage. 3) Ajouter utilisateurs, règles de pare-feu, une tâche cron et une archive avec des modules.",
-      "result": "Un playbook de base appliqué à chaque nœud."
+      "result": "Le TP validé de la phase : un playbook qui applique une configuration de référence complète (heure, SELinux, pare-feu, utilisateurs, stockage) à chaque nœud géré."
      },
      {
       "id": "4.2",

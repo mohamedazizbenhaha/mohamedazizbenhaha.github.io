@@ -264,7 +264,7 @@
       "goal": "Exécuter un conteneur qui démarre au boot sans root.",
       "material": "Podman ; une image publique de serveur web.",
       "steps": "1) Récupérer une image et l’exécuter en rootless avec un port publié et un volume. 2) Écrire une unité Quadlet et l’activer pour l’utilisateur, avec le lingering. 3) Redémarrer et vérifier que le conteneur tourne.",
-      "result": "Un service conteneurisé démarré au boot."
+      "result": "Le TP validé de la phase : un service web sur un port non standard, accessible à travers le pare-feu avec SELinux en mode enforcing, et un service conteneurisé qui démarre au démarrage."
      },
      {
       "id": "4.3",

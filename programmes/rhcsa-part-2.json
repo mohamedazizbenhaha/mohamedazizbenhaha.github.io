@@ -263,7 +263,7 @@
       "goal": "Run a container that starts at boot without root.",
       "material": "Podman; a public web server image.",
       "steps": "1) Pull an image and run it rootless with a published port and a volume. 2) Write a Quadlet unit and enable it for the user, with lingering. 3) Reboot and check the container is running.",
-      "result": "A containerised service started at boot."
+      "result": "The validated lab of the phase: a web service on a non-standard port, reachable through the firewall with SELinux enforcing, and a containerised service that starts at boot."
      },
      {
       "id": "4.3",
