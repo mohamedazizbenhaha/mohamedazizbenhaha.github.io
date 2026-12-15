@@ -3,7 +3,7 @@
 Built 2026-10-01 from `W:\myphd\administrative\cv - Mohamed Aziz BEN HAHA (1).pdf` (main CV, FR)
 and `CNFCPP Mohamed Aziz ben Haha.pdf` (official trainer form, edited 2025-10-07; dates only).
 The site shows what is here, in English and French (toggle). Deploy: push to main (Netlify linked to GitHub). Edit this file first, then the page. `[?]` = open point, not published until resolved.
-Public repo: no ID number, birth date or home address, ever.
+Public repo: the user decided on 2026-12-15 that the CNFCPP trainer form is published in full (ID number, birth date/place, address visible). Nowhere else: not in the pages, the vCard or the other CVs.
 
 ## Identity
 - **Mohamed Aziz Ben Haha**
@@ -102,7 +102,7 @@ Introduction to AI · Big Data workshop · Academic writing · Cloud infrastruct
 
 ## Site decisions (2026-10-01)
 - Experience tabs: Industry · Universities (MUST, Sup'Com, ENSTAB, TED University) · Professional training (ISAM Formation · for ANETI, Clevory, TTC, GoMyCode) · Supervision.
-- Downloads: `res/CV-Mohamed-Aziz-Ben-Haha.pdf` (main CV, FR) and `res/CV-Formateur-CNFCPP.pdf` (trainer form for companies; ID number, birth date/place and address blacked out).
+- Downloads: `res/CV-Mohamed-Aziz-Ben-Haha.pdf` (main CV, FR) and `res/CNFCPP Mohamed Aziz ben Haha.pdf` (official trainer form for companies, published in full on the user's decision of 2026-12-15: ID number, birth date/place and address visible).
 - More projects: superseded 2026-10-05 by the Projects layout above.
 - Logo strip: Centrale Lyon, Sup'Com, MUST, ENSTAB, ESPRIT, TED, Clevory, ANETI, GoMyCode, ISAM Formation, TTC, Ooredoo, PASS, IPACT, Klabs (Klabs kept on the user's word, not in the CVs).
 - Course progress: AI 40%, Big Data 95%, Academic Writing 100%, Cloud Infrastructure 100%, Virtualization 60%.
