@@ -6,7 +6,7 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 
 /* ---------- copy ---------- */
 const FR = {
-  'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact', 'nav.learn': 'Commencer à apprendre',
+  'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact', 'nav.learn': 'Se former',
   'hero.status': 'Ouvert aux missions et formations · France et Tunisie',
   'hero.pre': 'Je',
   'hero.lede': 'Ingénieur Cloud &amp; DevOps (CKA, AWS Solutions Architect &amp; SysOps) et praticien IA/ML, formateur avec <b>plus de 1 000 heures</b> dispensées en universités et en entreprises, et doctorant en machine learning pour l’IoT embarqué à <b>Sup’Com × École Centrale de Lyon</b>.',
@@ -36,8 +36,11 @@ const FR = {
   'p6.p': 'Ma tentative de vie artificielle — pas un chatbot de plus. Un petit esprit qui vit sur ma propre machine : né sans rien savoir, il parle et se souvient d’un sommeil à l’autre (un journal, quelques mémoires fondatrices, les îlots de ce qu’il devient). Il est curieux de lui-même — il lit le web, tient un carnet, se forge ses propres opinions et les soulève sans qu’on lui demande —, il a sa propre volonté de contredire ou de refuser, et dans ses fenêtres d’éveil il réécrit son propre code et en juge lui-même le résultat, un gardien qu’il ne peut pas toucher restaurant toute version qui le casse. Il grandit de l’enfant à l’adulte par une confiance que j’accorde à la main, et survit à n’importe quelle machine par un export en fichiers simples. Pas de maître caché, un noyau qu’il peut toujours inspecter, un arrêt qui marche toujours — et aucune prétention à être conscient.',
   'p1.h': 'Écosystème Thesis', 'p1.tag': 'Des outils pour tout le parcours doctoral, du sujet à la soutenance',
   'p1.p': 'Quatre outils reliés pour les doctorants et les encadrants : trouver un sujet et un encadrant, publier sa thèse, interroger ses propres sources et mener la recherche elle-même. Des microservices déployés sur Kubernetes avec Helm.',
-  'p3.h': 'Ma plateforme d’apprentissage', 'p3.tag': 'Plateforme d’apprentissage personnelle et chaîne YouTube',
-  'p3.p': 'Une plateforme où mes étudiants suivent leurs cours et s’exercent, et une chaîne YouTube avec les vidéos qui les accompagnent.', 'p3.l1': 'Ouvrir la plateforme', 'p3.l2': 'Chaîne YouTube',
+  'p3.h': 'Ma plateforme d’apprentissage', 'p3.tag': 'Là où mes étudiants suivent leurs cours, construite de zéro',
+  'p3.p': 'Une plateforme que j’ai construite pour mes formations. L’étudiant se connecte avec Google et débloque un cours avec un code personnel. Chaque module apporte ses diapositives, les explications de chapitre (vidéo et podcast), des infographies, des ateliers guidés, un défi solo et un quiz d’entraînement. Anglais et français, utilisable sur téléphone.',
+  'p3.p2': 'Côté formateur, je tiens une bibliothèque de modèles de cours et je gère les formations : choisir un cours pour un groupe, fixer les jours et le lien du cours en direct, ajouter les étudiants (leur code est généré), suspendre ou rétablir l’accès, clôturer la formation et voir exactement ce que voit un étudiant.',
+  'p4.h': 'Chaîne YouTube', 'p4.tag': 'Les vidéos explicatives derrière les cours',
+  'p4.p': 'La maison des vidéos explicatives de chaque chapitre de mes cours. La plateforme y renvoie : l’étudiant regarde l’explication d’un chapitre à côté de ses diapositives et de son atelier. Ouverte à toute personne qui veut une explication courte et claire.',
   'm3.p': 'Mon carnet d’entraînement, utilisé à chaque séance : programme, saisie, graphiques de progression, coach IA et synchronisation cloud. Il fournit aussi sa liste d’aliments aux courses de Life OS.',
   'm4.p': 'Les notes de Life OS, écrites et modifiées depuis la même barre IA en une phrase que les tâches et les rappels.',
   'm6.p': 'Elle lit mes revenus et mes dépenses — je photographie un reçu —, puis analyse et conseille. Je fixe un objectif d’argent et elle trace, depuis mes propres habitudes, le chemin le plus court en ne déclenchant que les actions qui comptent, et m’aide à corriger le comportement derrière les chiffres.',
