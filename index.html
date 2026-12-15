@@ -231,7 +231,7 @@
       </div>
     </article>
   </div>
-  <div class="hl hl-2h">
+  <div class="hl hl-3">
     <article class="proj tilt reveal" data-subs="thesis">
       <div class="proj-art a1" aria-hidden="true"><canvas id="thesisArt"></canvas></div>
       <div class="proj-body">
@@ -250,27 +250,15 @@
         <ul class="chips"><li>Embedded ML</li><li>IoT–Cloud</li><li>ESP32</li><li>3D-printed reactor</li></ul>
       </div>
     </article>
-  </div>
-  <div class="hl hl-2h">
-    <a class="proj tilt reveal" href="https://course-platform-production.mohamedaziz-benhaha.workers.dev" target="_blank" rel="noopener">
+    <article class="proj tilt reveal" data-subs="learn">
       <div class="proj-art a8" aria-hidden="true"><b></b></div>
       <div class="proj-body">
-        <h3><span data-i18n="p3.h">My learning platform</span> <svg class="ext"><use href="#i-ext"/></svg></h3>
-        <p class="proj-tag" data-i18n="p3.tag">Where my students take their courses, built from scratch</p>
-        <p data-i18n="p3.p">A platform I built for my own trainings. A student signs in with Google and unlocks a course with a personal code. Each module brings its slides, chapter explainers (video and podcast), infographics, guided labs, a solo challenge and a practice quiz. English and French, works on a phone.</p>
-        <p data-i18n="p3.p2">On the instructor side I keep a library of course templates and run trainings: pick a course for a group, set class days and the live-class link, add students (their code is generated), suspend or reactivate access, close the training, and preview exactly what a student sees.</p>
-        <ul class="chips"><li>Students</li><li>Instructor</li><li>Course codes</li><li>EN · FR</li></ul>
+        <h3><span data-i18n="p3.h">My learning platform</span></h3>
+        <p class="proj-tag" data-i18n="p3.tag">My own teaching platform and the video channel behind it</p>
+        <p data-i18n="p3.p">I built my own learning platform from scratch: students unlock a course with a personal code and follow it module by module, while I run every training from one instructor space. Every chapter has an explainer video, hosted on my YouTube channel.</p>
+        <ul class="chips"><li>Own platform</li><li>Instructor + student</li><li>Explainer videos</li><li>EN · FR</li></ul>
       </div>
-    </a>
-    <a class="proj tilt reveal" href="https://www.youtube.com/channel/UCXk0KZV-x6hz67ERQFPscuA" target="_blank" rel="noopener">
-      <div class="proj-art a7" aria-hidden="true"><b></b></div>
-      <div class="proj-body">
-        <h3><span data-i18n="p4.h">YouTube channel</span> <svg class="ext"><use href="#i-ext"/></svg></h3>
-        <p class="proj-tag" data-i18n="p4.tag">The explainer videos behind the courses</p>
-        <p data-i18n="p4.p">Home of the explainer videos that go with each chapter of my courses. The platform links to them, so a student watches a chapter's explainer next to its slides and lab. Open to anyone who wants a short, clear explanation.</p>
-        <ul class="chips"><li>Explainer videos</li><li>Course chapters</li></ul>
-      </div>
-    </a>
+    </article>
   </div>
   <h3 class="sub reveal" data-i18n="proj.more">Subprojects</h3>
   <button class="sub-open" id="subOpen" type="button" aria-haspopup="dialog"><span data-i18n="proj.see">See subprojects</span></button>
@@ -298,6 +286,13 @@
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3 data-i18n="m1.h">Water-quality gateway firmware</h3><p data-i18n="m1.p">ESP32 firmware reading pH, ORP, conductivity, dissolved oxygen and temperature probes over Modbus RTU and two ADCs, publishing JSON over MQTT. Field setup through a captive Wi-Fi web app.</p><ul class="chips"><li>ESP-IDF</li><li>FreeRTOS</li><li>Modbus RS-485</li><li>MQTT</li></ul></article>
       <article class="mini spot reveal"><svg class="ic"><use href="#i-drop"/></svg><h3 data-i18n="m2.h">Floating MFC reactor</h3><p data-i18n="m2.p">Parametric, code-generated CAD for a floating microbial-fuel-cell sensor unit: three prototypes, buoyancy checks, print plates for a Bambu printer, and an automated test suite.</p><ul class="chips"><li>Python CAD</li><li>3D printing</li><li>pytest</li></ul></article>
+    </div>
+  </div>
+  <div class="subgrp" data-subs="learn">
+    <p class="subgrp-h reveal" data-i18n="p3.h">My learning platform</p>
+    <div class="minis">
+      <a class="mini spot reveal" href="https://course-platform-production.mohamedaziz-benhaha.workers.dev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cap"/></svg><h3><span data-i18n="p3a.h">The platform</span> <svg class="ext"><use href="#i-ext"/></svg></h3><p data-i18n="p3a.p">For students: sign in with Google, unlock a course with a personal code, then follow it module by module: slides, chapter explainers (video and podcast), infographics, guided labs, a solo challenge and a practice quiz. English and French, works on a phone.</p><p data-i18n="p3a.p2">For me, the instructor: a library of course templates; trainings that deliver a course to a group with class days and a live-class link; students added by name and email, each with a generated code I can suspend or reactivate; closing a training; previewing exactly what a student sees.</p><ul class="chips"><li>Students</li><li>Instructor space</li><li>Course codes</li><li>Labs and quizzes</li></ul></a>
+      <a class="mini spot reveal" href="https://www.youtube.com/channel/UCXk0KZV-x6hz67ERQFPscuA" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><h3><span data-i18n="p3b.h">YouTube channel</span> <svg class="ext"><use href="#i-ext"/></svg></h3><p data-i18n="p3b.p">Where the explainer videos live: one short video per course chapter, linked from the platform so a student watches it beside the slides and the lab. Open to anyone who wants a clear explanation.</p><ul class="chips"><li>Explainer videos</li><li>Course chapters</li></ul></a>
     </div>
   </div>
 </section>
@@ -494,6 +489,6 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="programmes.js?v=21b94651"></script>
-<script src="main.js?v=ee568a2a"></script>
+<script src="main.js?v=d18b2437"></script>
 </body>
 </html>

@@ -216,8 +216,8 @@
       <div class="proj-art a4" id="lifeArt" aria-hidden="true"><div class="bar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span class="typed"></span><i class="caret"></i></span></div><div class="acts"></div></div>
       <div class="proj-body">
         <h3>Life OS</h3>
-        <p class="proj-tag" data-i18n="p4.tag">Les vidéos explicatives derrière les cours</p>
-        <p data-i18n="p4.p">La maison des vidéos explicatives de chaque chapitre de mes cours. La plateforme y renvoie : l’étudiant regarde l’explication d’un chapitre à côté de ses diapositives et de son atelier. Ouverte à toute personne qui veut une explication courte et claire.</p>
+        <p class="proj-tag" data-i18n="p4.tag">Du langage naturel en entrée, des actions validées en sortie</p>
+        <p data-i18n="p4.p">My personal operating system, on my phone every day. It started as a gym log and keeps growing into a suite of apps — money, wardrobe, training, learning, notes — each its own app, sharing one sync key and reading each other's data, never writing it. Type or speak one sentence and an AI turns it into validated actions, with one-tap undo.</p>
         <ul class="chips"><li>PWA</li><li>LLM actions</li><li>Speech input</li><li>Netlify Functions</li><li>Cloud sync</li></ul>
       </div>
     </article>
@@ -231,7 +231,7 @@
       </div>
     </article>
   </div>
-  <div class="hl hl-2h">
+  <div class="hl hl-3">
     <article class="proj tilt reveal" data-subs="thesis">
       <div class="proj-art a1" aria-hidden="true"><canvas id="thesisArt"></canvas></div>
       <div class="proj-body">
@@ -250,27 +250,15 @@
         <ul class="chips"><li>Embedded ML</li><li>IoT–Cloud</li><li>ESP32</li><li>3D-printed reactor</li></ul>
       </div>
     </article>
-  </div>
-  <div class="hl hl-2h">
-    <a class="proj tilt reveal" href="https://course-platform-production.mohamedaziz-benhaha.workers.dev" target="_blank" rel="noopener">
+    <article class="proj tilt reveal" data-subs="learn">
       <div class="proj-art a8" aria-hidden="true"><b></b></div>
       <div class="proj-body">
-        <h3><span data-i18n="p3.h">Ma plateforme d’apprentissage</span> <svg class="ext"><use href="#i-ext"/></svg></h3>
-        <p class="proj-tag" data-i18n="p3.tag">Là où mes étudiants suivent leurs cours, construite de zéro</p>
-        <p data-i18n="p3.p">Une plateforme que j’ai construite pour mes formations. L’étudiant se connecte avec Google et débloque un cours avec un code personnel. Chaque module apporte ses diapositives, les explications de chapitre (vidéo et podcast), des infographies, des ateliers guidés, un défi solo et un quiz d’entraînement. Anglais et français, utilisable sur téléphone.</p>
-        <p data-i18n="p3.p2">Côté formateur, je tiens une bibliothèque de modèles de cours et je gère les formations : choisir un cours pour un groupe, fixer les jours et le lien du cours en direct, ajouter les étudiants (leur code est généré), suspendre ou rétablir l’accès, clôturer la formation et voir exactement ce que voit un étudiant.</p>
-        <ul class="chips"><li>Students</li><li>Instructor</li><li>Course codes</li><li>EN · FR</li></ul>
+        <h3><span data-i18n="p3.h">Ma plateforme d’apprentissage</span></h3>
+        <p class="proj-tag" data-i18n="p3.tag">Ma propre plateforme d’enseignement et la chaîne vidéo qui l’accompagne</p>
+        <p data-i18n="p3.p">J’ai construit ma plateforme d’apprentissage de zéro : l’étudiant débloque un cours avec un code personnel et le suit module par module, pendant que je gère chaque formation depuis un seul espace formateur. Chaque chapitre a sa vidéo explicative, hébergée sur ma chaîne YouTube.</p>
+        <ul class="chips"><li>Own platform</li><li>Instructor + student</li><li>Explainer videos</li><li>EN · FR</li></ul>
       </div>
-    </a>
-    <a class="proj tilt reveal" href="https://www.youtube.com/channel/UCXk0KZV-x6hz67ERQFPscuA" target="_blank" rel="noopener">
-      <div class="proj-art a7" aria-hidden="true"><b></b></div>
-      <div class="proj-body">
-        <h3><span data-i18n="p4.h">Chaîne YouTube</span> <svg class="ext"><use href="#i-ext"/></svg></h3>
-        <p class="proj-tag" data-i18n="p4.tag">Les vidéos explicatives derrière les cours</p>
-        <p data-i18n="p4.p">La maison des vidéos explicatives de chaque chapitre de mes cours. La plateforme y renvoie : l’étudiant regarde l’explication d’un chapitre à côté de ses diapositives et de son atelier. Ouverte à toute personne qui veut une explication courte et claire.</p>
-        <ul class="chips"><li>Explainer videos</li><li>Course chapters</li></ul>
-      </div>
-    </a>
+    </article>
   </div>
   <h3 class="sub reveal" data-i18n="proj.more">Sous-projets</h3>
   <button class="sub-open" id="subOpen" type="button" aria-haspopup="dialog"><span data-i18n="proj.see">Voir les sous-projets</span></button>
@@ -298,6 +286,13 @@
     <div class="minis">
       <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3 data-i18n="m1.h">Firmware de passerelle qualité de l’eau</h3><p data-i18n="m1.p">Firmware ESP32 qui lit des sondes pH, ORP, conductivité, oxygène dissous et température via Modbus RTU et deux ADC, et publie en JSON sur MQTT. Configuration sur le terrain via une application web Wi-Fi captive.</p><ul class="chips"><li>ESP-IDF</li><li>FreeRTOS</li><li>Modbus RS-485</li><li>MQTT</li></ul></article>
       <article class="mini spot reveal"><svg class="ic"><use href="#i-drop"/></svg><h3 data-i18n="m2.h">Réacteur MFC flottant</h3><p data-i18n="m2.p">CAO paramétrique générée par code pour une unité capteur flottante à pile à combustible microbienne : trois prototypes, vérifications de flottabilité, plateaux d’impression pour imprimante Bambu et suite de tests automatisée.</p><ul class="chips"><li>Python CAD</li><li>3D printing</li><li>pytest</li></ul></article>
+    </div>
+  </div>
+  <div class="subgrp" data-subs="learn">
+    <p class="subgrp-h reveal" data-i18n="p3.h">Ma plateforme d’apprentissage</p>
+    <div class="minis">
+      <a class="mini spot reveal" href="https://course-platform-production.mohamedaziz-benhaha.workers.dev" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cap"/></svg><h3><span data-i18n="p3a.h">La plateforme</span> <svg class="ext"><use href="#i-ext"/></svg></h3><p data-i18n="p3a.p">Pour l’étudiant : connexion avec Google, déblocage d’un cours avec un code personnel, puis suivi module par module : diapositives, explications de chapitre (vidéo et podcast), infographies, ateliers guidés, un défi solo et un quiz d’entraînement. Anglais et français, utilisable sur téléphone.</p><p data-i18n="p3a.p2">Pour moi, le formateur : une bibliothèque de modèles de cours ; des formations qui livrent un cours à un groupe avec jours de cours et lien du cours en direct ; des étudiants ajoutés par nom et e-mail, chacun avec un code généré que je peux suspendre ou rétablir ; la clôture d’une formation ; l’aperçu exact de ce que voit un étudiant.</p><ul class="chips"><li>Students</li><li>Instructor space</li><li>Course codes</li><li>Labs and quizzes</li></ul></a>
+      <a class="mini spot reveal" href="https://www.youtube.com/channel/UCXk0KZV-x6hz67ERQFPscuA" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ext"/></svg><h3><span data-i18n="p3b.h">Chaîne YouTube</span> <svg class="ext"><use href="#i-ext"/></svg></h3><p data-i18n="p3b.p">La maison des vidéos explicatives : une courte vidéo par chapitre de cours, reliée depuis la plateforme pour que l’étudiant la regarde à côté des diapositives et de l’atelier. Ouverte à toute personne qui veut une explication claire.</p><ul class="chips"><li>Explainer videos</li><li>Course chapters</li></ul></a>
     </div>
   </div>
 </section>
@@ -494,6 +489,6 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="/programmes.js?v=21b94651"></script>
-<script src="/main.js?v=ee568a2a"></script>
+<script src="/main.js?v=d18b2437"></script>
 </body>
 </html>
