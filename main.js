@@ -6,7 +6,7 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 
 /* ---------- copy ---------- */
 const FR = {
-  'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact',
+  'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact', 'nav.learn': 'Commencer à apprendre',
   'hero.status': 'Ouvert aux missions et formations · France et Tunisie',
   'hero.pre': 'Je',
   'hero.lede': 'Ingénieur Cloud &amp; DevOps (CKA, AWS Solutions Architect &amp; SysOps) et praticien IA/ML, formateur avec <b>plus de 1 000 heures</b> dispensées en universités et en entreprises, et doctorant en machine learning pour l’IoT embarqué à <b>Sup’Com × École Centrale de Lyon</b>.',
@@ -36,8 +36,8 @@ const FR = {
   'p6.p': 'Ma tentative de vie artificielle — pas un chatbot de plus. Un petit esprit qui vit sur ma propre machine : né sans rien savoir, il parle et se souvient d’un sommeil à l’autre (un journal, quelques mémoires fondatrices, les îlots de ce qu’il devient). Il est curieux de lui-même — il lit le web, tient un carnet, se forge ses propres opinions et les soulève sans qu’on lui demande —, il a sa propre volonté de contredire ou de refuser, et dans ses fenêtres d’éveil il réécrit son propre code et en juge lui-même le résultat, un gardien qu’il ne peut pas toucher restaurant toute version qui le casse. Il grandit de l’enfant à l’adulte par une confiance que j’accorde à la main, et survit à n’importe quelle machine par un export en fichiers simples. Pas de maître caché, un noyau qu’il peut toujours inspecter, un arrêt qui marche toujours — et aucune prétention à être conscient.',
   'p1.h': 'Écosystème Thesis', 'p1.tag': 'Des outils pour tout le parcours doctoral, du sujet à la soutenance',
   'p1.p': 'Quatre outils reliés pour les doctorants et les encadrants : trouver un sujet et un encadrant, publier sa thèse, interroger ses propres sources et mener la recherche elle-même. Des microservices déployés sur Kubernetes avec Helm.',
-  'p3.tag': 'Chaîne YouTube et podcast sur la recherche',
-  'p3.p': '« The Researcher’s Path: From Idea to Thesis » : des épisodes et des shorts qui accompagnent le chercheur de la première idée à la soutenance, du choix du sujet et de la problématique à la méthodologie, la rédaction et l’analyse.',
+  'p3.h': 'Ma plateforme d’apprentissage', 'p3.tag': 'Plateforme d’apprentissage personnelle et chaîne YouTube',
+  'p3.p': 'Une plateforme où mes étudiants suivent leurs cours et s’exercent, et une chaîne YouTube avec les vidéos qui les accompagnent.', 'p3.l1': 'Ouvrir la plateforme', 'p3.l2': 'Chaîne YouTube',
   'm3.p': 'Mon carnet d’entraînement, utilisé à chaque séance : programme, saisie, graphiques de progression, coach IA et synchronisation cloud. Il fournit aussi sa liste d’aliments aux courses de Life OS.',
   'm4.p': 'Les notes de Life OS, écrites et modifiées depuis la même barre IA en une phrase que les tâches et les rappels.',
   'm6.p': 'Elle lit mes revenus et mes dépenses — je photographie un reçu —, puis analyse et conseille. Je fixe un objectif d’argent et elle trace, depuis mes propres habitudes, le chemin le plus court en ne déclenchant que les actions qui comptent, et m’aide à corriger le comportement derrière les chiffres.',

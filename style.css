@@ -423,6 +423,11 @@ a.pub:hover img{transform:scale(1.05)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;padding:.8em 1.3em;border-radius:999px;background:var(--txt);color:#000;font-weight:700;font-size:.9rem;z-index:70;transition:transform .5s var(--ease)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 
+/* learning platform card + nav link */
+.proj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.proj-links .ext{width:15px;height:15px;vertical-align:middle}
+.learn-m{display:none}
+
 /* phone-only elements, shown under 720px */
 .nav-end .btn-sm .sm{display:none}
 .segw{display:contents}
@@ -433,6 +438,7 @@ a.pub:hover img{transform:scale(1.05)}
   .links{position:fixed;inset:76px 16px auto;flex-direction:column;padding:12px;border-radius:22px;background:rgba(12,12,16,.96);border:1px solid #23232c;backdrop-filter:blur(14px);opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease)}
   .links.open{opacity:1;pointer-events:auto;transform:none}
   .links a{padding:.8em 1em;font-size:1rem}
+  .links .learn-m{display:block}
   .burger{display:grid}
 }
 @media(max-width:1020px){
@@ -481,6 +487,7 @@ a.pub:hover img{transform:scale(1.05)}
   /* phone view: everything below exists only under 720px; desktop is untouched */
   .nav-end{gap:8px}
   .nav-end .btn-sm{display:inline-flex;padding:.5em .95em;font-size:.8rem}
+  .nav-end .btn-sm.nav-learn{display:none}
   .nav-end .btn-sm .lg{display:none}.nav-end .btn-sm .sm{display:inline}
   .portrait{max-width:300px}
   .badge-float{padding:.3em .55em;border-radius:8px;left:-2%;bottom:14%}
