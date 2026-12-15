@@ -7,19 +7,43 @@ W, H, S = 1600, 900, 3
 GOLD = (200, 150, 30)
 FONT = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 66)
 
+import math
+GOLD = (190, 140, 25); SW = 6   # same gold and stroke as the other covers' icons (flask, magnifier, drop)
+
+def stroke(d, pts, s, closed=False):
+    """polyline with round joins and caps, coordinates in 1600x900 space"""
+    if closed: pts = pts + [pts[0]]
+    P = [(x*s, y*s) for x, y in pts]
+    for p, q in zip(P, P[1:]): d.line((p, q), fill=GOLD, width=SW*s)
+    for x, y in P: d.ellipse((x-SW*s/2, y-SW*s/2, x+SW*s/2, y+SW*s/2), fill=GOLD)
+
+def rrect(x0, y0, x1, y1, r, n=10):
+    out = []
+    for cx, cy, a0 in ((x1-r, y0+r, -90), (x1-r, y1-r, 0), (x0+r, y1-r, 90), (x0+r, y0+r, 180)):
+        out += [(cx + r*math.cos(math.radians(a0+90*i/n)), cy + r*math.sin(math.radians(a0+90*i/n))) for i in range(n+1)]
+    return out
+
+def bez(p0, p1, p2, p3, n=16):
+    return [tuple((1-t)**3*a + 3*(1-t)**2*t*b + 3*(1-t)*t*t*c + t**3*e for a, b, c, e in zip(p0, p1, p2, p3)) for t in [i/n for i in range(n+1)]]
+
+CX, CY = 710, 152   # centre of the white disc's icon area; icons fit a ~78 px box like the other covers
+
 def icon_check(d, s):   # clipboard with check
-    d.rounded_rectangle((683*s, 105*s, 737*s, 190*s), 6*s, outline=GOLD, width=5*s)
-    d.rectangle((697*s, 98*s, 723*s, 112*s), fill=GOLD)
-    d.line((694*s, 148*s, 705*s, 160*s), fill=GOLD, width=5*s); d.line((705*s, 160*s, 727*s, 132*s), fill=GOLD, width=5*s)
+    stroke(d, rrect(CX-30, CY-30, CX+30, CY+40, 8), s, True)
+    stroke(d, rrect(CX-14, CY-42, CX+14, CY-24, 5), s, True)
+    stroke(d, [(CX-15, CY+6), (CX-4, CY+18), (CX+16, CY-8)], s)
 
 def icon_eye(d, s):     # eye
-    d.arc((672*s, 118*s, 748*s, 182*s), 200, 340, fill=GOLD, width=5*s); d.arc((672*s, 118*s, 748*s, 182*s), 20, 160, fill=GOLD, width=5*s)
-    d.ellipse((697*s, 135*s, 723*s, 161*s), outline=GOLD, width=5*s)
+    top = bez((CX-40, CY), (CX-20, CY-34), (CX+20, CY-34), (CX+40, CY)); bot = bez((CX+40, CY), (CX+20, CY+34), (CX-20, CY+34), (CX-40, CY))
+    stroke(d, top + bot[1:], s, True)
+    stroke(d, [(CX+13*math.cos(a/16*2*math.pi), CY+13*math.sin(a/16*2*math.pi)) for a in range(16)], s, True)
 
 def icon_shield(d, s):  # shield with check
-    pts = [(710, 100), (745, 113), (741, 150), (710, 188), (679, 150), (675, 113)]
-    d.polygon([(x*s, y*s) for x, y in pts], outline=GOLD, width=5*s)
-    d.line((694*s, 144*s, 706*s, 157*s), fill=GOLD, width=5*s); d.line((706*s, 157*s, 727*s, 128*s), fill=GOLD, width=5*s)
+    r = bez((CX, CY-40), (CX+14, CY-30), (CX+30, CY-28), (CX+36, CY-26))
+    r += [(CX+36, CY-26)] + bez((CX+36, CY-26), (CX+36, CY+14), (CX+22, CY+30), (CX, CY+42))[1:]
+    l = [(2*CX-x, y) for x, y in reversed(r)]
+    stroke(d, r + l[1:], s, True)
+    stroke(d, [(CX-15, CY+2), (CX-4, CY+14), (CX+16, CY-12)], s)
 
 COVERS = [("audit-datasets", ["Auditing Labelled", "Water Datasets"], icon_check),
           ("inspect-model", ["Inspect a Model", "Before Deploying"], icon_eye),
