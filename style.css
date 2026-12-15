@@ -294,10 +294,7 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 .proj-body .chips{margin-top:auto}
 .proj-art{position:relative;height:200px;overflow:hidden;background:#0b0b10;flex:none}
 .hl-3 .proj-art,.hl-2h .proj-art{height:150px}
-.a8{display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 50%,rgba(212,160,36,.22),transparent 70%),repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.035) 22px 23px),#0b0b10}
-.a8 b{width:84px;height:60px;border-radius:12px;border:3px solid var(--gold);display:grid;place-items:center;animation:float 6s ease-in-out infinite}
-.a8 b::after{content:"";border-left:8px solid var(--gold);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px;display:none}
-.a8 b::before{content:"";width:44px;height:6px;border-radius:3px;background:var(--gold);box-shadow:0 -14px 0 var(--gold2),0 14px 0 var(--gold2)}
+.mini .ic.yt{color:#e70013}
 .a1{background:radial-gradient(70% 70% at 50% 45%,rgba(212,160,36,.13),transparent 70%),#0b0b10}
 .proj-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .a2{background:radial-gradient(60% 80% at 50% 60%,rgba(40,140,200,.18),transparent 70%),#0a0d12}

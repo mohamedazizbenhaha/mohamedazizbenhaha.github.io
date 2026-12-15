@@ -563,6 +563,51 @@ function artLoop(c, draw) {
   });
 })();
 
+
+/* My learning platform: a course code is typed and unlocks the course; modules fill their progress while an explainer video plays */
+(() => {
+  const T = 10, GOLD = '#d4a024', GOLD2 = '#f2c45a', CODE = 'CLD-4F7K-92QX';
+  const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r) };
+  artLoop($('#learnArt'), (x, W, H, t) => {
+    const s = Math.min(W / 440, H / 150), tt = t % T, fade = 1 - clamp((tt - (T - .6)) / .6);
+    x.save(); x.translate((W - 440 * s) / 2, (H - 150 * s) / 2); x.scale(s, s); x.globalAlpha = fade;
+    /* 1. the course code */
+    const typed = clamp((tt - .3) / 1.7), ok = easeOut(clamp((tt - 2.1) / .5));
+    rr(x, 14, 52, 126, 34, 9); x.fillStyle = '#0b0b10'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = ok > 0 ? GOLD : '#3a3427'; x.stroke();
+    x.font = '700 10px Manrope, sans-serif'; x.textAlign = 'left'; x.fillStyle = '#9d978a'; x.fillText(pick({ en: 'course code', fr: 'code du cours' }), 16, 44);
+    x.font = '700 11px "JetBrains Mono", monospace, sans-serif'; x.fillStyle = '#f3efe6';
+    x.fillText(CODE.slice(0, Math.round(typed * CODE.length)) + (tt < 2.1 && Math.floor(t * 3) % 2 ? '|' : ''), 22, 73);
+    if (ok > 0) { x.strokeStyle = GOLD2; x.lineWidth = 2.4; x.lineCap = 'round'; x.beginPath(); x.moveTo(113, 70); x.lineTo(118, 75); x.lineTo(128, 64); x.stroke() }
+    /* link to the course */
+    x.setLineDash([4, 5]); x.strokeStyle = '#3a3427'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(144, 69); x.lineTo(170, 69); x.stroke(); x.setLineDash([]);
+    if (ok > 0) { const p = clamp((tt - 2.4) / .8); x.fillStyle = GOLD2; x.shadowColor = GOLD; x.shadowBlur = 10; x.beginPath(); x.arc(lerp(144, 170, p), 69, 4, 0, 7); x.fill(); x.shadowBlur = 0 }
+    /* 2. modules: one row after the other, each fills its progress */
+    for (let i = 0; i < 4; i++) {
+      const st = 3 + i * 1.1, vis = easeOut(clamp((tt - st + .4) / .5)), pr = clamp((tt - st) / 1.1), y = 34 + i * 25;
+      if (vis <= 0) continue; x.globalAlpha = fade * vis;
+      rr(x, 176, y, 128, 19, 6); x.fillStyle = '#16161d'; x.fill();
+      x.fillStyle = pr >= 1 ? GOLD : '#2a2a33'; x.beginPath(); x.arc(188, y + 9.5, 5, 0, 7); x.fill();
+      if (pr >= 1) { x.strokeStyle = '#120d02'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(185.5, y + 9.5); x.lineTo(187.5, y + 11.5); x.lineTo(191, y + 7.5); x.stroke() }
+      x.font = '700 9px Manrope, sans-serif'; x.fillStyle = '#f3efe6'; x.fillText('Module ' + (i + 1), 198, y + 12.5);
+      x.fillStyle = '#2a2a33'; x.fillRect(248, y + 8, 48, 3); x.fillStyle = GOLD2; x.fillRect(248, y + 8, 48 * pr, 3);
+    }
+    x.globalAlpha = fade;
+    /* 3. the explainer video (YouTube) */
+    const pv = easeOut(clamp((tt - 4.2) / .7));
+    if (pv > 0) {
+      x.save(); x.translate(366, 74); x.scale(.7 + .3 * pv, .7 + .3 * pv); x.globalAlpha = fade * pv;
+      rr(x, -56, -38, 112, 76, 10); x.fillStyle = '#0b0b10'; x.fill(); x.strokeStyle = '#3a3427'; x.lineWidth = 1.5; x.stroke();
+      const pulse = 1 + Math.sin(t * 3) * .04;
+      x.fillStyle = '#e70013'; x.shadowColor = 'rgba(231,0,19,.6)'; x.shadowBlur = 14; rr(x, -19 * pulse, -19 * pulse, 38 * pulse, 27 * pulse, 8); x.fill(); x.shadowBlur = 0;
+      x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-5, -10); x.lineTo(8, -5.5); x.lineTo(-5, -1); x.closePath(); x.fill();
+      const vp = clamp((tt - 5) / 4);
+      x.fillStyle = '#2a2a33'; x.fillRect(-46, 24, 92, 3); x.fillStyle = '#e70013'; x.fillRect(-46, 24, 92 * vp, 3);
+      x.restore();
+    }
+    x.restore();
+  });
+})();
+
 /* ---------- rotating roles ---------- */
 let rotTimer;
 function restartRotator() {
