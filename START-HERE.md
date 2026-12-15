@@ -1,5 +1,9 @@
 # START HERE (handoff, updated 2026-10-06: catalogue live on main; redo Commerce Manager in a new portfolio on 2026-10-07)
 
+## Live 2026-12-08: Claude tab + Claude pour l'entreprise
+- PR #8 merged on the user's word. Training tabs: Infrastructure, Cloud & DevOps, Data & AI, Security, Claude (Academic removed; Technical & Academic Writing off the site and feeds, files kept). 44 courses.
+- New: Claude pour l'entreprise / Claude for Business (18 h). Its labs 3.1, 3.2 and 4.1 (connectors, scheduled task, Claude Code on a folder) are not yet tested on real accounts.
+
 ## Infra added 2026-10-23 (infra-only session; no content work done)
 - **Fact gate:** `scripts/check_facts.py` (wired into `python scripts/run_gates.py`, unit tests `scripts/test_check_facts.py`, 9 tests incl. mutation): every number in `index.html` text must exist in `content.md`. `scripts/facts_allow.txt` lists 3 numbers the page has but `content.md` lacks (1000 = "1,000+ hours" vs content.md "500+", 104 = AZ-104, 485 = RS-485): **content.md drift for the user to settle**, then delete the lines. For generated CVs/letters: `python scripts/check_facts.py out.html`.
 - **Reactive Resume** (outside this repo): `W:\My Systems\Tools

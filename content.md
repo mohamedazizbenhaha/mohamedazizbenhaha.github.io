@@ -64,7 +64,7 @@ inside the GreenWaterGuard project (microbial fuel cell sensors for real-time wa
 - Stock management app for a veterinary practice with automatic supplier contact on stock-out (deployed).
 
 ## Projects (site layout decided by the user, 2026-10-05)
-Row 1: **Life OS** (big) · **Create Life** (repo my_baby, public). Row 2: **Thesis ecosystem** · **GreenWaterGuard · PhD** · **The Thesis Club** (YouTube).
+Row 1: **Life OS** (big) · **Create Life** (repo my_baby, public). Row 2: **Thesis ecosystem** · **GreenWaterGuard · PhD** · **Learning platform + YouTube channel** (replaced The Thesis Club card, 2026-12-15).
 Subprojects, grouped by family. Names chosen by the user: LifeBalance (wallet), LifeVogue (wardrobe), LifeFlex (was GymTracker/LifeFit), LifeGrowth (learn), LifeJournal (was LifeNotes); ThesisLens (was SIADGI), ThesisPilot (the PhD research system in W:\myphd\claude).
 Dropped on the user's word: Air-Canvas; the AI behavioural budgeting app (a supervised PFE: it belongs to supervision only, never to Projects).
 - **Life OS** (W:\My Systems\Life OS): PWA, one typed or spoken sentence -> AI actions, validated, one-tap undo. Grew from the gym app into a personal OS of 5 modular apps sharing one sync key, read-only links between them: LifeBalance, LifeVogue, LifeFlex, LifeGrowth, LifeJournal. Core surface: tasks, reminders, notes, calendar, groceries.
@@ -80,7 +80,7 @@ Dropped on the user's word: Air-Canvas; the AI behavioural budgeting app (a supe
   - ThesisLens (ex SIADGI, private repo, no link): free Windows desktop app, point it at a folder, ask questions, answers cite your own files (page and passage), checked sentence by sentence; local models, cloud optional; text-to-SQL over DuckDB with Plotly charts. Measured: RAGAS Faithfulness >= 0.82 on a 50-question test set, end-to-end latency < 6 s (95th percentile), zero-cost architecture. Python · FastAPI · React · TypeScript · Ollama · LiteLLM · LanceDB · DuckDB · docling · MCP. A simplified version is adapted by a PFE student I supervise (not shown under Projects).
   - ThesisPilot (private repo phd-system, no link): the PhD research system on Claude Code: one space per paper (literature sync via Zotero MCP, concept notes, knowledge graph, citation audit, cold read, peer-review pass), lab notebook with write-once checksummed data, CST report.
 - **GreenWaterGuard · PhD**: see Experience/PhD. Subprojects: water-quality gateway firmware (ESP32, Modbus RTU, MQTT), floating MFC reactor (parametric CAD, 3D printing).
-- **The Thesis Club** (youtube.com/@The_Thesis_Club): podcast series "The Researcher's Path: From Idea to Thesis" and shorts on research methods.
+- **Learning platform + YouTube channel** (2026-12-15, replaces The Thesis Club card): platform https://course-platform-production.mohamedaziz-benhaha.workers.dev and channel https://www.youtube.com/channel/UCXk0KZV-x6hz67ERQFPscuA. Nav has a grey "Start learning" button to the platform.
 
 ## Certifications
 | Certificate | Issuer | Year |
@@ -124,5 +124,5 @@ Introduction to AI · Big Data workshop · Academic writing · Cloud infrastruct
 
 ## Publications (site section replaced "Free courses", user 2026-10-05; talks and posters left out on the user's word; cards like the old courses, covers = slide-style JPGs in res/pubs/ like the course covers (Unsplash photos, free licence: factory line 1716191300020, clarifier 1622322977767, lab beaker 1617155093730, 3D printers 1611117775350; built by a PIL script), no figures from the papers)
 - Published: M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue, "A Systematic Review of Industrial IoT Anomaly Detection and the Forensic Interpretability Gap", Electronics 15(11):2240, MDPI, 2026. DOI 10.3390/electronics15112240.
-- Under review (shown with the user's OK): same authors, "Auditing a Wastewater Anomaly Detection Benchmark Before Model Selection", Journal of Hydroinformatics (IWA), HYDRO-D-26-00114, resubmitted 2026-09-08. Update when a decision comes.
+- Under review, Earth Science Informatics (Springer), same four authors (user's OK 2026-12-15): (1) "Auditing labelled water datasets before training and comparing anomaly detectors: label recomputability, event sufficiency and measurement plausibility" (submitted 2026-10-22); (2) "Inspect a model before deploying it: explanation and stress tests on real labelled water data". Then conference: "Authentic but Wrong: Measurement Integrity for a Microbial-Fuel-Cell Water-Sensing Node", WISTP 2027 short paper. The old Hydroinformatics paper (HYDRO-D-26-00114) was withdrawn and is no longer listed.
 - In preparation (working titles, user's word): the survey (MFC biosensors + machine learning for water-quality monitoring) and the 3D-printed reactor paper (laboratory + floating unit).

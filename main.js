@@ -6,7 +6,7 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 
 /* ---------- copy ---------- */
 const FR = {
-  'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact',
+  'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact', 'nav.learn': 'Se former',
   'hero.status': 'Ouvert aux missions et formations · France et Tunisie',
   'hero.pre': 'Je',
   'hero.lede': 'Ingénieur Cloud &amp; DevOps (CKA, AWS Solutions Architect &amp; SysOps) et praticien IA/ML, formateur avec <b>plus de 1 000 heures</b> dispensées en universités et en entreprises, et doctorant en machine learning pour l’IoT embarqué à <b>Sup’Com × École Centrale de Lyon</b>.',
@@ -30,14 +30,16 @@ const FR = {
   'm1.h': 'Firmware de passerelle qualité de l’eau', 'm1.p': 'Firmware ESP32 qui lit des sondes pH, ORP, conductivité, oxygène dissous et température via Modbus RTU et deux ADC, et publie en JSON sur MQTT. Configuration sur le terrain via une application web Wi-Fi captive.',
   'm2.h': 'Réacteur MFC flottant', 'm2.p': 'CAO paramétrique générée par code pour une unité capteur flottante à pile à combustible microbienne : trois prototypes, vérifications de flottabilité, plateaux d’impression pour imprimante Bambu et suite de tests automatisée.',
   'proj.more': 'Sous-projets', 'proj.see': 'Voir les sous-projets',
+  'p3.h': 'Ma plateforme d’apprentissage', 'p3.tag': 'Ma propre plateforme d’enseignement et la chaîne vidéo qui l’accompagne',
+  'p3.p': 'J’ai construit ma plateforme d’apprentissage de zéro : l’étudiant débloque un cours avec un code personnel et le suit module par module, pendant que je gère chaque formation depuis un seul espace formateur. Chaque chapitre a sa vidéo explicative, hébergée sur ma chaîne YouTube.',
+  'p3a.h': 'La plateforme', 'p3a.p': 'Pour l’étudiant : connexion avec Google, déblocage d’un cours avec un code personnel, puis suivi module par module : diapositives, explications de chapitre (vidéo et podcast), infographies, ateliers guidés, un défi solo et un quiz d’entraînement. Anglais et français, utilisable sur téléphone.',
+  'p3a.p2': 'Pour moi, le formateur : une bibliothèque de modèles de cours ; des formations qui livrent un cours à un groupe avec jours de cours et lien du cours en direct ; des étudiants ajoutés par nom et e-mail, chacun avec un code généré que je peux suspendre ou rétablir ; la clôture d’une formation ; l’aperçu exact de ce que voit un étudiant.',
+  'p3b.h': 'Chaîne YouTube', 'p3b.p': 'La maison des vidéos explicatives : une courte vidéo par chapitre de cours, reliée depuis la plateforme pour que l’étudiant la regarde à côté des diapositives et de l’atelier. Ouverte à toute personne qui veut une explication claire.',
   'p4.tag': 'Du langage naturel en entrée, des actions validées en sortie',
-  'p4.p': 'Mon système d’exploitation personnel, chaque jour sur mon téléphone. Parti d’un carnet de musculation, il grandit en une suite d’applications — argent, garde-robe, entraînement, apprentissage, notes —, chacune à part, partageant une clé de synchronisation et lisant les données des autres sans jamais les modifier. Tapez ou dictez une phrase : une IA la transforme en actions validées, annulables en un geste.',
   'p6.tag': 'Une vie artificielle, élevée et non programmée',
   'p6.p': 'Ma tentative de vie artificielle — pas un chatbot de plus. Un petit esprit qui vit sur ma propre machine : né sans rien savoir, il parle et se souvient d’un sommeil à l’autre (un journal, quelques mémoires fondatrices, les îlots de ce qu’il devient). Il est curieux de lui-même — il lit le web, tient un carnet, se forge ses propres opinions et les soulève sans qu’on lui demande —, il a sa propre volonté de contredire ou de refuser, et dans ses fenêtres d’éveil il réécrit son propre code et en juge lui-même le résultat, un gardien qu’il ne peut pas toucher restaurant toute version qui le casse. Il grandit de l’enfant à l’adulte par une confiance que j’accorde à la main, et survit à n’importe quelle machine par un export en fichiers simples. Pas de maître caché, un noyau qu’il peut toujours inspecter, un arrêt qui marche toujours — et aucune prétention à être conscient.',
   'p1.h': 'Écosystème Thesis', 'p1.tag': 'Des outils pour tout le parcours doctoral, du sujet à la soutenance',
   'p1.p': 'Quatre outils reliés pour les doctorants et les encadrants : trouver un sujet et un encadrant, publier sa thèse, interroger ses propres sources et mener la recherche elle-même. Des microservices déployés sur Kubernetes avec Helm.',
-  'p3.tag': 'Chaîne YouTube et podcast sur la recherche',
-  'p3.p': '« The Researcher’s Path: From Idea to Thesis » : des épisodes et des shorts qui accompagnent le chercheur de la première idée à la soutenance, du choix du sujet et de la problématique à la méthodologie, la rédaction et l’analyse.',
   'm3.p': 'Mon carnet d’entraînement, utilisé à chaque séance : programme, saisie, graphiques de progression, coach IA et synchronisation cloud. Il fournit aussi sa liste d’aliments aux courses de Life OS.',
   'm4.p': 'Les notes de Life OS, écrites et modifiées depuis la même barre IA en une phrase que les tâches et les rappels.',
   'm6.p': 'Elle lit mes revenus et mes dépenses — je photographie un reçu —, puis analyse et conseille. Je fixe un objectif d’argent et elle trace, depuis mes propres habitudes, le chemin le plus court en ne déclenchant que les actions qui comptent, et m’aide à corriger le comportement derrière les chiffres.',
@@ -555,6 +557,51 @@ function artLoop(c, draw) {
       x.beginPath(); x.moveTo(-26, -11); x.lineTo(0, -20); x.lineTo(26, -11); x.lineTo(0, -2); x.closePath(); x.fill(); x.stroke();
       x.fillRect(-13, -8, 26, 8); x.strokeRect(-13, -8, 26, 8);
       x.strokeStyle = GOLD2; x.beginPath(); x.moveTo(0, -12); x.lineTo(21, -9); x.lineTo(21, 4); x.stroke();
+      x.restore();
+    }
+    x.restore();
+  });
+})();
+
+
+/* My learning platform: a course code is typed and unlocks the course; modules fill their progress while an explainer video plays */
+(() => {
+  const T = 10, GOLD = '#d4a024', GOLD2 = '#f2c45a', CODE = 'CLD-4F7K-92QX';
+  const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r) };
+  artLoop($('#learnArt'), (x, W, H, t) => {
+    const s = Math.min(W / 440, H / 150), tt = t % T, fade = 1 - clamp((tt - (T - .6)) / .6);
+    x.save(); x.translate((W - 440 * s) / 2, (H - 150 * s) / 2); x.scale(s, s); x.globalAlpha = fade;
+    /* 1. the course code */
+    const typed = clamp((tt - .3) / 1.7), ok = easeOut(clamp((tt - 2.1) / .5));
+    rr(x, 14, 52, 126, 34, 9); x.fillStyle = '#0b0b10'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = ok > 0 ? GOLD : '#3a3427'; x.stroke();
+    x.font = '700 10px Manrope, sans-serif'; x.textAlign = 'left'; x.fillStyle = '#9d978a'; x.fillText(pick({ en: 'course code', fr: 'code du cours' }), 16, 44);
+    x.font = '700 11px "JetBrains Mono", monospace, sans-serif'; x.fillStyle = '#f3efe6';
+    x.fillText(CODE.slice(0, Math.round(typed * CODE.length)) + (tt < 2.1 && Math.floor(t * 3) % 2 ? '|' : ''), 22, 73);
+    if (ok > 0) { x.strokeStyle = GOLD2; x.lineWidth = 2.4; x.lineCap = 'round'; x.beginPath(); x.moveTo(113, 70); x.lineTo(118, 75); x.lineTo(128, 64); x.stroke() }
+    /* link to the course */
+    x.setLineDash([4, 5]); x.strokeStyle = '#3a3427'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(144, 69); x.lineTo(170, 69); x.stroke(); x.setLineDash([]);
+    if (ok > 0) { const p = clamp((tt - 2.4) / .8); x.fillStyle = GOLD2; x.shadowColor = GOLD; x.shadowBlur = 10; x.beginPath(); x.arc(lerp(144, 170, p), 69, 4, 0, 7); x.fill(); x.shadowBlur = 0 }
+    /* 2. modules: one row after the other, each fills its progress */
+    for (let i = 0; i < 4; i++) {
+      const st = 3 + i * 1.1, vis = easeOut(clamp((tt - st + .4) / .5)), pr = clamp((tt - st) / 1.1), y = 34 + i * 25;
+      if (vis <= 0) continue; x.globalAlpha = fade * vis;
+      rr(x, 176, y, 128, 19, 6); x.fillStyle = '#16161d'; x.fill();
+      x.fillStyle = pr >= 1 ? GOLD : '#2a2a33'; x.beginPath(); x.arc(188, y + 9.5, 5, 0, 7); x.fill();
+      if (pr >= 1) { x.strokeStyle = '#120d02'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(185.5, y + 9.5); x.lineTo(187.5, y + 11.5); x.lineTo(191, y + 7.5); x.stroke() }
+      x.font = '700 9px Manrope, sans-serif'; x.fillStyle = '#f3efe6'; x.fillText('Module ' + (i + 1), 198, y + 12.5);
+      x.fillStyle = '#2a2a33'; x.fillRect(248, y + 8, 48, 3); x.fillStyle = GOLD2; x.fillRect(248, y + 8, 48 * pr, 3);
+    }
+    x.globalAlpha = fade;
+    /* 3. the explainer video (YouTube) */
+    const pv = easeOut(clamp((tt - 4.2) / .7));
+    if (pv > 0) {
+      x.save(); x.translate(366, 74); x.scale(.7 + .3 * pv, .7 + .3 * pv); x.globalAlpha = fade * pv;
+      rr(x, -56, -38, 112, 76, 10); x.fillStyle = '#0b0b10'; x.fill(); x.strokeStyle = '#3a3427'; x.lineWidth = 1.5; x.stroke();
+      const pulse = 1 + Math.sin(t * 3) * .04;
+      x.fillStyle = '#e70013'; x.shadowColor = 'rgba(231,0,19,.6)'; x.shadowBlur = 14; rr(x, -19 * pulse, -19 * pulse, 38 * pulse, 27 * pulse, 8); x.fill(); x.shadowBlur = 0;
+      x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-5, -10); x.lineTo(8, -5.5); x.lineTo(-5, -1); x.closePath(); x.fill();
+      const vp = clamp((tt - 5) / 4);
+      x.fillStyle = '#2a2a33'; x.fillRect(-46, 24, 92, 3); x.fillStyle = '#e70013'; x.fillRect(-46, 24, 92 * vp, 3);
       x.restore();
     }
     x.restore();
