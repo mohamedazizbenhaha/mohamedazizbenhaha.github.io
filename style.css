@@ -97,14 +97,12 @@ em{font-style:normal;color:var(--gold)}
 .status i img{display:block;width:100%;height:100%;border-radius:50%}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(231,0,19,0)}100%{box-shadow:0 0 0 0 rgba(231,0,19,0)}}
 .name{font:800 clamp(3rem,8.4vw,7rem)/.9 var(--display);letter-spacing:-.04em;font-variation-settings:"opsz" 96}
-.name .w{display:inline-block;opacity:0;transform:translateY(40%) rotate(3deg);filter:blur(8px);animation:rise 1s var(--ease) forwards}
-.name .w:nth-child(2){animation-delay:.12s}.name .nl+.nl .w{animation-delay:.24s}
+.name .w{display:inline-block}
 .name .nl{display:block;width:max-content;max-width:100%;white-space:nowrap}
 /* same sizes fitName() computes, so nothing moves when it runs (CLS) */
 .name .nl{font-size:min(13.82vw + 3.36px,clamp(60.2px,7.9vw,92.9px))}
 .name .nl+.nl{font-size:min(19vw + 4.62px,clamp(82.8px,10.86vw,127.1px))}
 .name .gold{background:none;color:var(--gold)}
-@keyframes rise{to{opacity:1;transform:none;filter:none}}
 .rotator{margin-top:22px;font:600 clamp(1.25rem,2.6vw,1.9rem)/1.2 var(--display);color:var(--txt);min-height:1.3em}
 .rot{color:var(--gold2)}
 html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's width: keep room for two lines */
@@ -537,7 +535,6 @@ a.pub:hover img{transform:scale(1.05)}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .name .w{opacity:1;transform:none;filter:none;animation:none}
   .badge-float,.a7 b{animation:none}
   html{scroll-behavior:auto}
 }
@@ -584,3 +581,13 @@ a.pub:hover img{transform:scale(1.05)}
   .sp-drawer .mini p{font-size:.86rem;margin-bottom:10px}
 }
 @media (min-width:721px) and (max-width:1000px){.sp-drawer .minis{grid-template-columns:repeat(2,1fr)}}
+
+/* one blink: the elephant covers the page while it opens (and on EN/FR), then the whole page is there. CSS only on load, so it cannot get stuck. */
+#blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:blinkout .3s .85s forwards}
+#blink svg{width:min(34vw,150px);height:auto;fill:var(--gold);stroke:none}
+#blink .eye{transform-box:fill-box;transform-origin:center;animation:eyeblink .3s .4s}
+@keyframes eyeblink{50%{transform:scaleY(.08)}}
+@keyframes blinkout{to{opacity:0;visibility:hidden}}
+#blink.swap{animation:blinkswap .9s forwards}
+@keyframes blinkswap{0%{opacity:0}25%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media print{#blink{display:none}}

@@ -262,7 +262,11 @@ function applyLang() {
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
   TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
-$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + seg(unseg(g)))) } catch {} });
+// one blink over the page, the change happens while it is covered
+function blink(change) {
+  const b = $('#blink'); b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); setTimeout(change, 260);
+}
+$('#lang').addEventListener('click', e => { e.preventDefault(); blink(() => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + seg(unseg(g)))) } catch {} }); });
 
 /* ---------- experience tabs (group buttons, entry list, panel) ---------- */
 /* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
