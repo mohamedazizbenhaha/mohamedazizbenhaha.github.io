@@ -35,6 +35,8 @@ const FR = {
   'p3a.h': 'La plateforme', 'p3a.p': 'Pour l’étudiant : connexion avec Google, déblocage d’un cours avec un code personnel, puis suivi module par module : diapositives, explications de chapitre (vidéo et podcast), infographies, ateliers guidés, un défi solo et un quiz d’entraînement. Anglais et français, utilisable sur téléphone.',
   'p3a.p2': 'Pour moi, le formateur : une bibliothèque de modèles de cours ; des formations qui livrent un cours à un groupe avec jours de cours et lien du cours en direct ; des étudiants ajoutés par nom et e-mail, chacun avec un code généré que je peux suspendre ou rétablir ; la clôture d’une formation ; l’aperçu exact de ce que voit un étudiant.',
   'p3b.h': 'Chaîne YouTube', 'p3b.p': 'La maison des vidéos explicatives : une courte vidéo par chapitre de cours, reliée depuis la plateforme pour que l’étudiant la regarde à côté des diapositives et de l’atelier. Ouverte à toute personne qui veut une explication claire.',
+  'p4.p': 'Mon système d’exploitation personnel, sur mon téléphone tous les jours. Né comme un carnet de musculation, il est devenu une suite d’applications (argent, garde-robe, entraînement, apprentissage, notes) : chacune est une application à part, toutes partagent une même clé de synchronisation et lisent les données des autres, sans jamais les modifier. Une phrase tapée ou dictée, et une IA la transforme en actions validées, annulables en un geste.',
+  'chip.llm': 'Actions LLM', 'chip.speech': 'Saisie vocale', 'chip.sync': 'Synchro cloud', 'chip.mem': 'Mémoire sémantique', 'chip.rewrite': 'Code auto-réécrit', 'chip.receipt': 'Scan de tickets', 'chip.outfit': 'Moteur de tenues', 'chip.syncs': 'Synchro', 'chip.feed': 'Fil + podcast', 'chip.tts': 'Pipeline TTS', 'chip.offline': 'Hors ligne d’abord', 'chip.reactor': 'Réacteur imprimé en 3D', 'chip.platform': 'Plateforme maison', 'chip.roles': 'Formateur + étudiant', 'chip.videos': 'Vidéos explicatives', 'chip.students': 'Étudiants', 'chip.space': 'Espace formateur', 'chip.codes': 'Codes de cours', 'chip.labs': 'TP et quiz', 'chip.chapters': 'Chapitres de cours', 'chip.cad': 'CAO Python', 'chip.print3d': 'Impression 3D', 'chip.pdf': 'Lecteur PDF', 'chip.graph': 'Graphe de connaissances',
   'p4.tag': 'Du langage naturel en entrée, des actions validées en sortie',
   'p6.tag': 'Une vie artificielle, élevée et non programmée',
   'p6.p': 'Ma tentative de vie artificielle — pas un chatbot de plus. Un petit esprit qui vit sur ma propre machine : né sans rien savoir, il parle et se souvient d’un sommeil à l’autre (un journal, quelques mémoires fondatrices, les îlots de ce qu’il devient). Il est curieux de lui-même — il lit le web, tient un carnet, se forge ses propres opinions et les soulève sans qu’on lui demande —, il a sa propre volonté de contredire ou de refuser, et dans ses fenêtres d’éveil il réécrit son propre code et en juge lui-même le résultat, un gardien qu’il ne peut pas toucher restaurant toute version qui le casse. Il grandit de l’enfant à l’adulte par une confiance que j’accorde à la main, et survit à n’importe quelle machine par un export en fichiers simples. Pas de maître caché, un noyau qu’il peut toujours inspecter, un arrêt qui marche toujours — et aucune prétention à être conscient.',
@@ -157,8 +159,9 @@ $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
 /* shareable links: #training/<tab> and #training/<tab>/<course> */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs() }
 const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
-const seg = g => g === 'data' ? (lang === 'fr' ? 'IA-data' : 'AI-data') : g === 'cloud' ? 'devops-cloud' : g;  // the tab as written in the link
-const unseg = s => /^(ai|ia)-data$/i.test(s) ? 'data' : s.toLowerCase() === 'devops-cloud' ? 'cloud' : s;
+const seg = g => ({ infra: 'infrastructure', cloud: 'devops-cloud', data: lang === 'fr' ? 'IA-data' : 'AI-data', sec: lang === 'fr' ? 'securite' : 'security' })[g] || g;  // the tab as written in the link
+const ALIAS = { infrastructure: 'infra', 'devops-cloud': 'cloud', 'ai-data': 'data', 'ia-data': 'data', security: 'sec', securite: 'sec' };  // older short links (infra, sec) still open
+const unseg = s => ALIAS[s.toLowerCase()] || s;
 const slug = c => c.file.en.replace(/-\d+h$/, '').toLowerCase();
 let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
@@ -259,7 +262,7 @@ function applyLang() {
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
   TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
-$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/\/(AI|IA)-data/i, '/' + seg('data'))) } catch {} });
+$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + seg(unseg(g)))) } catch {} });
 
 /* ---------- experience tabs (group buttons, entry list, panel) ---------- */
 /* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
@@ -712,7 +715,19 @@ function route() {
   if (c) { setHash('#training/' + seg(g));if (progDlg.open) progDlg.close(); openProg(c.n, null) }
 }
 addEventListener('hashchange', route);
-addEventListener('load', route);
+addEventListener('load', () => { route(); addEventListener('scroll', syncHash, { passive: true }) });
+
+/* the address names the section on screen, so a training link does not stay there once you have left it */
+let hashTimer;
+function syncHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => {
+    if ($('dialog[open]')) return;
+    const s = $$('main section[id]').filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop();
+    const h = !s ? '' : s.id === 'training' ? '#training/' + seg(pgroup) : '#' + s.id;
+    if (h !== location.hash) setHash(h);
+  }, 150);
+}
 
 /* ---------- copy email ---------- */
 const toast = $('#toast');
