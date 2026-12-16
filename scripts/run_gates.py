@@ -15,6 +15,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REF = re.compile(r"""(?:src|href)\s*=\s*["']\s*([^"'#?]+)|url\(\s*["']?([^"')#?]+)""")
@@ -27,7 +28,7 @@ def refs():
             ref = (m.group(1) or m.group(2)).strip()
             if re.match(r"^(https?:|mailto:|tel:|data:|//|javascript:)", ref) or not ref or "${" in ref:
                 continue
-            if not (ROOT / ref.lstrip("/")).exists():
+            if not (ROOT / urllib.parse.unquote(ref).lstrip("/")).exists():
                 missing.append(f"{f.name}: {ref}")
     for line in missing:
         print("  missing", line)

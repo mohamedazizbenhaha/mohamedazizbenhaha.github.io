@@ -675,12 +675,6 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced) {
   });
 }
 
-/* ---------- orbit chips ---------- */
-$$('.orbit').forEach(o => {
-  const s = [...o.children];
-  s.forEach((el, i) => { const a = (i / s.length) * Math.PI * 2 - Math.PI / 2; el.style.left = 50 + 50 * Math.cos(a) + '%'; el.style.top = 50 + 50 * Math.sin(a) + '%' });
-});
-
 /* ---------- Show more / Show less: programmes (first 3 of the filtered rows) and publications (first row) ---------- */
 const MORE = [[$('#progs'), $('#moreProgs')], [$('#pubs'), $('#morePubs')]];
 function setMoreLabel() { MORE.forEach(([g, b]) => { $('.more-label', b).textContent = UI[lang][g.classList.contains('open') ? 'less' : 'more'] }) }
