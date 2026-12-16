@@ -97,14 +97,12 @@ em{font-style:normal;color:var(--gold)}
 .status i img{display:block;width:100%;height:100%;border-radius:50%}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(231,0,19,0)}100%{box-shadow:0 0 0 0 rgba(231,0,19,0)}}
 .name{font:800 clamp(3rem,8.4vw,7rem)/.9 var(--display);letter-spacing:-.04em;font-variation-settings:"opsz" 96}
-.name .w{display:inline-block;opacity:0;transform:translateY(40%) rotate(3deg);filter:blur(8px);animation:rise 1s var(--ease) forwards}
-.name .w:nth-child(2){animation-delay:.12s}.name .nl+.nl .w{animation-delay:.24s}
+.name .w{display:inline-block}
 .name .nl{display:block;width:max-content;max-width:100%;white-space:nowrap}
 /* same sizes fitName() computes, so nothing moves when it runs (CLS) */
 .name .nl{font-size:min(13.82vw + 3.36px,clamp(60.2px,7.9vw,92.9px))}
 .name .nl+.nl{font-size:min(19vw + 4.62px,clamp(82.8px,10.86vw,127.1px))}
 .name .gold{background:none;color:var(--gold)}
-@keyframes rise{to{opacity:1;transform:none;filter:none}}
 .rotator{margin-top:22px;font:600 clamp(1.25rem,2.6vw,1.9rem)/1.2 var(--display);color:var(--txt);min-height:1.3em}
 .rot{color:var(--gold2)}
 html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's width: keep room for two lines */
@@ -537,7 +535,6 @@ a.pub:hover img{transform:scale(1.05)}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .name .w{opacity:1;transform:none;filter:none;animation:none}
   .badge-float,.a7 b{animation:none}
   html{scroll-behavior:auto}
 }
@@ -584,3 +581,41 @@ a.pub:hover img{transform:scale(1.05)}
   .sp-drawer .mini p{font-size:.86rem;margin-bottom:10px}
 }
 @media (min-width:721px) and (max-width:1000px){.sp-drawer .minis{grid-template-columns:repeat(2,1fr)}}
+
+/* one blink on EN/FR: the elephant covers the page while the language changes */
+#blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;visibility:hidden}
+#blink svg{width:min(34vw,150px);height:auto;fill:var(--gold);stroke:none}
+#blink .eye{transform-box:fill-box;transform-origin:center}
+#blink.swap{animation:blinkswap .9s forwards}
+#blink.swap .eye{animation:eyewink .3s .32s}
+@keyframes eyewink{50%{transform:scaleY(.08)}}
+@keyframes blinkswap{0%{opacity:0}25%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+
+/* name intro (new tab or hard refresh): elephant and name full screen, then both shrink, turn white and land in the top bar */
+#intro{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;cursor:pointer;font-size:min(5.2vw,48px)}
+html.intro-on #intro{display:flex;animation:introsafe 0s 8s forwards}  /* never stuck if the script fails */
+html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
+@keyframes introsafe{to{visibility:hidden}}
+@keyframes brandwait{0%,99.9%{visibility:hidden}}
+#intro::before{content:"";position:absolute;inset:0;background:var(--bg);transition:opacity .75s ease-in}
+#intro.landing{pointer-events:none}
+#intro.landing::before{opacity:0}
+#intro .intro-logo{position:relative;flex:none;width:3.4em;height:3.2em;fill:var(--gold);stroke:none;overflow:visible;transform-origin:0 50%;transition:fill .75s;animation:intro-step .77s 2.2s cubic-bezier(.6,0,.25,1) both}
+#intro .intro-name{position:relative;padding-left:.45em;white-space:nowrap;animation:intro-edge .77s 2.2s cubic-bezier(.6,0,.25,1) both}
+#intro .intro-text{display:inline-block;font:700 1em var(--display);letter-spacing:-.01em;color:var(--txt);transform-origin:0 50%;transition:color .75s,opacity .75s;animation:intro-out .77s 2.2s cubic-bezier(.6,0,.25,1) both}
+#intro .intro-text span{color:var(--gold);transition:color .75s}
+#intro.landing .intro-logo{fill:#fff;animation:none}
+#intro.landing .intro-name{animation:none}
+#intro.landing .intro-text,#intro.landing .intro-text span{color:#fff;animation:none}
+@keyframes intro-step{from{transform:translateX(var(--d,25vw))}}
+@keyframes intro-edge{from{clip-path:inset(-20% 0 -20% 50%)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes intro-out{from{transform:translateX(calc(-1 * var(--d,25vw) - .45em))}}
+.intro-eye{transform-box:fill-box;transform-origin:center;animation:intro-eye 1.12s both,intro-wink .25s 1.93s}
+@keyframes intro-eye{0%{opacity:0;transform:scale(0)}14%{opacity:1;transform:scale(2.3)}24%{transform:scale(1.8)}34%{transform:scale(1.8,.1)}44%{transform:scale(1.8)}56%{transform:scale(1.8,.1)}68%{transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-wink{50%{transform:scaleY(.08)}}
+.intro-draw{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round;stroke-dasharray:1 2;animation:intro-draw .77s 1.02s cubic-bezier(.45,0,.3,1) both}
+@keyframes intro-draw{0%{opacity:0;stroke-dashoffset:-1.001}1%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
+.intro-foot{animation:intro-down .21s 1.72s ease-out both}
+.intro-a{animation:intro-down .42s 1.86s cubic-bezier(.4,0,.2,1) both}
+@keyframes intro-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media print{#blink,#intro{display:none!important}}

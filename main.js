@@ -262,7 +262,31 @@ function applyLang() {
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
   TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
-$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + seg(unseg(g)))) } catch {} });
+// name intro (the <head> script decides when): once built, fly to the top bar's logo and name
+if (document.documentElement.classList.contains('intro-on')) {
+  const intro = $('#intro'), logo = $('.intro-logo', intro), name = $('.intro-text', intro);
+  const end = () => { document.documentElement.classList.remove('intro-on'); intro.remove(); };
+  const fly = () => {
+    if (!intro.isConnected) return;
+    const to = $('.brand img'), label = $('.brand span'), a = logo.getBoundingClientRect(), b = to.getBoundingClientRect(), n = name.getBoundingClientRect();
+    // on a phone the bar has no room for the name: it folds into the logo and fades
+    const shown = label.offsetWidth > 0, t = shown ? label.getBoundingClientRect() : b, k = shown ? t.width / n.width : .1;
+    intro.classList.add('landing');
+    const go = (el, from, box, s, o) => el.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${box.left - from.left}px,${box.top + box.height / 2 - (from.top + from.height / 2)}px) scale(${s})`, opacity: o }], { duration: 750, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' });
+    go(name, n, t, k, shown ? 1 : 0);
+    go(logo, a, b, b.width / a.width, 1).finished.then(end);
+  };
+  document.fonts.ready.then(() => intro.style.setProperty('--d', `${$('.intro-name', intro).offsetWidth / 2}px`));
+  intro.addEventListener('click', end);  // a tap skips it
+  const step = logo.getAnimations().find(x => x.animationName === 'intro-step');
+  (step ? step.finished : Promise.resolve()).then(() => setTimeout(fly, 230));
+}
+
+// one blink over the page, the change happens while it is covered
+function blink(change) {
+  const b = $('#blink'); b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); setTimeout(change, 260);
+}
+$('#lang').addEventListener('click', e => { e.preventDefault(); blink(() => { lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + seg(unseg(g)))) } catch {} }); });
 
 /* ---------- experience tabs (group buttons, entry list, panel) ---------- */
 /* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
