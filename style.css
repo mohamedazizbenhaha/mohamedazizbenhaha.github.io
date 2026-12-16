@@ -99,6 +99,9 @@ em{font-style:normal;color:var(--gold)}
 .name .w{display:inline-block;opacity:0;transform:translateY(40%) rotate(3deg);filter:blur(8px);animation:rise 1s var(--ease) forwards}
 .name .w:nth-child(2){animation-delay:.12s}.name .nl+.nl .w{animation-delay:.24s}
 .name .nl{display:block;width:max-content;max-width:100%;white-space:nowrap}
+/* same sizes fitName() computes, so nothing moves when it runs (CLS) */
+.name .nl{font-size:min(13.82vw + 3.36px,clamp(60.2px,7.9vw,92.9px))}
+.name .nl+.nl{font-size:min(19vw + 4.62px,clamp(82.8px,10.86vw,127.1px))}
 .name .gold{background:none;color:var(--gold)}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
 .rotator{margin-top:22px;font:600 clamp(1.25rem,2.6vw,1.9rem)/1.2 var(--display);color:var(--txt);min-height:1.3em}
