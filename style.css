@@ -589,5 +589,7 @@ a.pub:hover img{transform:scale(1.05)}
 @keyframes eyeblink{50%{transform:scaleY(.08)}}
 @keyframes blinkout{to{opacity:0;visibility:hidden}}
 #blink.swap{animation:blinkswap .9s forwards}
+#blink.swap .eye{animation:eyewink .3s .32s}  /* new name, so the wink restarts on every switch */
+@keyframes eyewink{50%{transform:scaleY(.08)}}
 @keyframes blinkswap{0%{opacity:0}25%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media print{#blink{display:none}}
