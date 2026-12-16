@@ -152,8 +152,13 @@ function renderProgs() {
   $('#moreProgs').parentElement.hidden = items.length <= 3;
 }
 $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
-  $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); pgroup = b.dataset.group; renderProgs();
+  setGroup(b.dataset.group); setHash('#training/' + pgroup);
 }));
+/* shareable links: #training/<tab> and #training/<tab>/<course> */
+function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs() }
+const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
+const slug = c => c.file.en.replace(/-\d+h$/, '').toLowerCase();
+let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
 const COURSE = {}; Object.values(PROGS).flat().forEach(c => COURSE[c.n] = c);
 const mailTo = (s, b, t) => `mailto:mohamedaziz.benhaha@gmail.com?subject=${encodeURIComponent(s + t)}&body=${encodeURIComponent(b(t))}`;
@@ -168,7 +173,9 @@ function openProg(n, back) {
     <h3 class="pm-sub">${u.struct}</h3>
     <ol class="pm-phases">${c.ph.map(([n, fo, h, o]) => `<li><b>${pick(n)}${o ? ` <em>(${u.opt})</em>` : ''}</b><span>${pick(fo)}</span><i>${h} h</i></li>`).join('')}${c.buf ? `<li class="buf"><b>${u.buf}</b><span>${u.bufF}</span><i>${c.buf} h</i></li>` : ''}</ol>
     ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
+  if (!progDlg.open) hashBefore = location.hash;
   showDlg('c' + n + (back != null ? ':' + back : ''));
+  setHash('#training/' + Object.keys(PROGS).find(g => PROGS[g].includes(c)) + '/' + slug(c));
 }
 /* Career tracks (About, 1,000+ hours box): course numbers from PROGS; h is rounded up, the gap is a track project & review block */
 const TRACKS = [
@@ -190,6 +197,7 @@ function openTrack(i) {
     <h3 class="pm-sub">${v.courses}</h3>
     <ol class="pm-phases pm-courses">${k.c.map(n => { const c = COURSE[n]; return `<li><button type="button" data-n="${n}"><b>${pick(c.title)}</b><span>${pick(c.sub)}</span><i>${c.h} h</i><svg><use href="#i-arrow"/></svg></button></li>` }).join('')}${rest ? `<li class="buf"><b>${v.rest}</b><span>${v.restF}</span><i>${rest} h</i></li>` : ''}</ol>
     ${pmActions(u, t)}`;
+  if (progDlg.open && progDlg.dataset.k[0] === 'c') setHash(hashBefore);
   showDlg('t' + i);
 }
 $('#tracks').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) openTrack(+b.dataset.t) });
@@ -690,6 +698,19 @@ $$('[data-contact]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault(); links.classList.remove('open'); burger.setAttribute('aria-expanded', false); dlg.showModal();
 }));
 if (location.hash === '#contact') dlg.showModal();
+
+/* ---------- open a shared training link ---------- */
+progDlg.addEventListener('close', () => { if (location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setHash(hashBefore) });
+function route() {
+  const [root, g, s] = location.hash.slice(1).split('/');
+  if (root !== 'training' || !Object.hasOwn(PROGS, g || '')) return;
+  setGroup(g);
+  $('#training').scrollIntoView({ behavior: 'instant' });
+  const c = PROGS[g].find(c => slug(c) === (s || '').toLowerCase());
+  if (c) { setHash('#training/' + g); if (progDlg.open) progDlg.close(); openProg(c.n, null) }
+}
+addEventListener('hashchange', route);
+addEventListener('load', route);
 
 /* ---------- copy email ---------- */
 const toast = $('#toast');
