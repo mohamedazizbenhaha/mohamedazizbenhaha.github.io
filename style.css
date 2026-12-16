@@ -582,14 +582,40 @@ a.pub:hover img{transform:scale(1.05)}
 }
 @media (min-width:721px) and (max-width:1000px){.sp-drawer .minis{grid-template-columns:repeat(2,1fr)}}
 
-/* one blink: the elephant covers the page while it opens (and on EN/FR), then the whole page is there. CSS only on load, so it cannot get stuck. */
-#blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:blinkout .3s .85s forwards}
+/* one blink on EN/FR: the elephant covers the page while the language changes */
+#blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;visibility:hidden}
 #blink svg{width:min(34vw,150px);height:auto;fill:var(--gold);stroke:none}
-#blink .eye{transform-box:fill-box;transform-origin:center;animation:eyeblink .3s .4s}
-@keyframes eyeblink{50%{transform:scaleY(.08)}}
-@keyframes blinkout{to{opacity:0;visibility:hidden}}
+#blink .eye{transform-box:fill-box;transform-origin:center}
 #blink.swap{animation:blinkswap .9s forwards}
-#blink.swap .eye{animation:eyewink .3s .32s}  /* new name, so the wink restarts on every switch */
+#blink.swap .eye{animation:eyewink .3s .32s}
 @keyframes eyewink{50%{transform:scaleY(.08)}}
 @keyframes blinkswap{0%{opacity:0}25%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media print{#blink{display:none}}
+
+/* name intro (new tab or hard refresh): elephant and name full screen, then both shrink, turn white and land in the top bar */
+#intro{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;cursor:pointer;font-size:min(5.2vw,48px)}
+html.intro-on #intro{display:flex;animation:introsafe 0s 8s forwards}  /* never stuck if the script fails */
+html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
+@keyframes introsafe{to{visibility:hidden}}
+@keyframes brandwait{0%,99.9%{visibility:hidden}}
+#intro::before{content:"";position:absolute;inset:0;background:var(--bg);transition:opacity .75s ease-in}
+#intro.landing{pointer-events:none}
+#intro.landing::before{opacity:0}
+#intro .intro-logo{position:relative;flex:none;width:3.4em;height:3.2em;fill:var(--gold);stroke:none;overflow:visible;transform-origin:0 50%;transition:fill .75s;animation:intro-step .77s 2.2s cubic-bezier(.6,0,.25,1) both}
+#intro .intro-name{position:relative;padding-left:.45em;white-space:nowrap;animation:intro-edge .77s 2.2s cubic-bezier(.6,0,.25,1) both}
+#intro .intro-text{display:inline-block;font:700 1em var(--display);letter-spacing:-.01em;color:var(--txt);transform-origin:0 50%;transition:color .75s,opacity .75s;animation:intro-out .77s 2.2s cubic-bezier(.6,0,.25,1) both}
+#intro .intro-text span{color:var(--gold);transition:color .75s}
+#intro.landing .intro-logo{fill:#fff;animation:none}
+#intro.landing .intro-name{animation:none}
+#intro.landing .intro-text,#intro.landing .intro-text span{color:#fff;animation:none}
+@keyframes intro-step{from{transform:translateX(var(--d,25vw))}}
+@keyframes intro-edge{from{clip-path:inset(-20% 0 -20% 50%)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes intro-out{from{transform:translateX(calc(-1 * var(--d,25vw) - .45em))}}
+.intro-eye{transform-box:fill-box;transform-origin:center;animation:intro-eye 1.12s both,intro-wink .25s 1.93s}
+@keyframes intro-eye{0%{opacity:0;transform:scale(0)}14%{opacity:1;transform:scale(2.3)}24%{transform:scale(1.8)}34%{transform:scale(1.8,.1)}44%{transform:scale(1.8)}56%{transform:scale(1.8,.1)}68%{transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-wink{50%{transform:scaleY(.08)}}
+.intro-draw{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round;stroke-dasharray:1 2;animation:intro-draw .77s 1.02s cubic-bezier(.45,0,.3,1) both}
+@keyframes intro-draw{0%{opacity:0;stroke-dashoffset:-1.001}1%{opacity:1}to{opacity:1;stroke-dashoffset:0}}
+.intro-foot{animation:intro-down .21s 1.72s ease-out both}
+.intro-a{animation:intro-down .42s 1.86s cubic-bezier(.4,0,.2,1) both}
+@keyframes intro-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media print{#blink,#intro{display:none!important}}
