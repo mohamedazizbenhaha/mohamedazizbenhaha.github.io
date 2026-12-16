@@ -157,8 +157,8 @@ $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
 /* shareable links: #training/<tab> and #training/<tab>/<course> */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs() }
 const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
-const seg = g => g === 'data' ? (lang === 'fr' ? 'IA-data' : 'AI-data') : g;  // the tab as written in the link
-const unseg = s => /^(ai|ia)-data$/i.test(s) ? 'data' : s;
+const seg = g => g === 'data' ? (lang === 'fr' ? 'IA-data' : 'AI-data') : g === 'cloud' ? 'devops-cloud' : g;  // the tab as written in the link
+const unseg = s => /^(ai|ia)-data$/i.test(s) ? 'data' : s.toLowerCase() === 'devops-cloud' ? 'cloud' : s;
 const slug = c => c.file.en.replace(/-\d+h$/, '').toLowerCase();
 let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
