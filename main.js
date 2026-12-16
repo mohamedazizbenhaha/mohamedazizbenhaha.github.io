@@ -152,11 +152,13 @@ function renderProgs() {
   $('#moreProgs').parentElement.hidden = items.length <= 3;
 }
 $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
-  setGroup(b.dataset.group); setHash('#training/' + pgroup);
+  setGroup(b.dataset.group); setHash('#training/' + seg(pgroup));
 }));
 /* shareable links: #training/<tab> and #training/<tab>/<course> */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs() }
 const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
+const seg = g => g === 'data' ? (lang === 'fr' ? 'IA-data' : 'AI-data') : g;  // the tab as written in the link
+const unseg = s => /^(ai|ia)-data$/i.test(s) ? 'data' : s;
 const slug = c => c.file.en.replace(/-\d+h$/, '').toLowerCase();
 let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
@@ -175,7 +177,7 @@ function openProg(n, back) {
     ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
   if (!progDlg.open) hashBefore = location.hash;
   showDlg('c' + n + (back != null ? ':' + back : ''));
-  setHash('#training/' + Object.keys(PROGS).find(g => PROGS[g].includes(c)) + '/' + slug(c));
+  setHash('#training/' + seg(Object.keys(PROGS).find(g => PROGS[g].includes(c))) + '/' + slug(c));
 }
 /* Career tracks (About, 1,000+ hours box): course numbers from PROGS; h is rounded up, the gap is a track project & review block */
 const TRACKS = [
@@ -257,7 +259,7 @@ function applyLang() {
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
   TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
-$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash) } catch {} });
+$('#lang').addEventListener('click', e => { e.preventDefault(); lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang(); try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + location.hash.replace(/\/(AI|IA)-data/i, '/' + seg('data'))) } catch {} });
 
 /* ---------- experience tabs (group buttons, entry list, panel) ---------- */
 /* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
@@ -702,12 +704,12 @@ if (location.hash === '#contact') dlg.showModal();
 /* ---------- open a shared training link ---------- */
 progDlg.addEventListener('close', () => { if (location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setHash(hashBefore) });
 function route() {
-  const [root, g, s] = location.hash.slice(1).split('/');
-  if (root !== 'training' || !Object.hasOwn(PROGS, g || '')) return;
+  const [root, part, s] = location.hash.slice(1).split('/'), g = unseg(part || '');
+  if (root !== 'training' || !Object.hasOwn(PROGS, g)) return;
   setGroup(g);
   $('#training').scrollIntoView({ behavior: 'instant' });
   const c = PROGS[g].find(c => slug(c) === (s || '').toLowerCase());
-  if (c) { setHash('#training/' + g); if (progDlg.open) progDlg.close(); openProg(c.n, null) }
+  if (c) { setHash('#training/' + seg(g));if (progDlg.open) progDlg.close(); openProg(c.n, null) }
 }
 addEventListener('hashchange', route);
 addEventListener('load', route);
