@@ -244,9 +244,10 @@ def french_page(html, fr):
     html = html.replace('lang="en" aria-label="Passer en français"', 'lang="en" aria-label="Switch to English"', 1)
     # this page lives one folder down: make local links absolute
     html = re.sub(r'(\b(?:src|href)=")(res/|style\.css|main\.js|programmes\.js|favicon\.ico|googleb)', r"\1/\2", html)
-    html = re.sub(r'(<a\b[^>]*?\bhref=")#', r"\1/fr/#", html)
     blob = json.dumps(en_copy, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = html.replace('<script src="/programmes.js">', f'<script>window.EN_COPY={blob}</script>\n<script src="/programmes.js">', 1)
+    html, n = re.subn(r'<script src="/programmes\.js', lambda m: f'<script>window.EN_COPY={blob}</script>\n{m.group(0)}', html, count=1)  # the src carries ?v=hash
+    if n != 1:
+        raise SystemExit("seo_build: programmes.js script tag not found, /fr/ would ship without the English copy")
     return html
 
 
