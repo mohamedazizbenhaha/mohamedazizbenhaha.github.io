@@ -593,6 +593,7 @@ a.pub:hover img{transform:scale(1.05)}
 
 /* name intro (new tab or hard refresh): elephant and name full screen, then both shrink, turn white and land in the top bar */
 #intro{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;cursor:pointer;font-size:min(5.2vw,48px)}
+html.fw body{visibility:hidden}  /* set in <head> until the fonts are in */
 html.intro-on #intro{display:flex;animation:introsafe 0s 8s forwards}  /* never stuck if the script fails */
 html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 @keyframes introsafe{to{visibility:hidden}}
