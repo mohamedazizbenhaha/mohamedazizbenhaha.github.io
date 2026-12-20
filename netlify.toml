@@ -8,3 +8,23 @@ for = "/*.vcf"
 [headers.values]
 Content-Type = "text/vcard; charset=utf-8"
 Content-Disposition = "inline; filename=\"mohamed-aziz-ben-haha.vcf\""
+
+[[redirects]]
+from = "/res/programmes/pdf/AI-for-Researchers-30h.pdf"
+to = "/res/programmes/pdf/Claude-for-Researchers-30h.pdf"
+status = 301
+
+[[redirects]]
+from = "/res/programmes/pdf/L-IA-pour-les-chercheurs-30h.pdf"
+to = "/res/programmes/pdf/Claude-pour-les-chercheurs-30h.pdf"
+status = 301
+
+[[redirects]]
+from = "/res/programmes/pdf/GenAI-for-Trainers-and-Teachers-30h.pdf"
+to = "/res/programmes/pdf/Claude-for-Trainers-and-Teachers-30h.pdf"
+status = 301
+
+[[redirects]]
+from = "/res/programmes/pdf/IA-generative-pour-formateurs-et-enseignants-30h.pdf"
+to = "/res/programmes/pdf/Claude-pour-formateurs-et-enseignants-30h.pdf"
+status = 301
