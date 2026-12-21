@@ -535,7 +535,7 @@ a.pub:hover img{transform:scale(1.05)}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .badge-float,.a7 b{animation:none}
+  .badge-float,.a7 b,.caret,.a4 .caret{animation:none}
   html{scroll-behavior:auto}
 }
 

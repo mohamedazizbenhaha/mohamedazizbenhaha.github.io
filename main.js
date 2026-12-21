@@ -2,6 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stills = [];  // reduced motion: repaints of the frozen art, run again on language change
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
 
 /* ---------- copy ---------- */
@@ -260,7 +261,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
+  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects(); fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f()); $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || '')); setMoreLabel();
 }
 // name intro (the <head> script decides when): once built, fly to the top bar's logo and name
 if (document.documentElement.classList.contains('intro-on')) {
@@ -414,22 +415,32 @@ const LIFE = {
 };
 (async () => {
   const box = $('#lifeArt'), typed = $('.typed', box), acts = $('.acts', box), wait = ms => new Promise(r => setTimeout(r, ms));
+  const chip = ([m, v]) => `<b><i>+ ${m}</i>${v}</b>`;
+  if (reduced) { stills.push(() => { const [t, a] = LIFE[lang][0]; typed.textContent = t; acts.innerHTML = a.map(chip).join('') }); return }
   for (let k = 0; ; k++) {
     const [t, a] = LIFE[lang][k % LIFE.en.length];
     acts.innerHTML = ''; typed.textContent = '';
     for (const ch of t) { typed.textContent += ch; await wait(45) }
     await wait(350);
-    for (const [m, v] of a) { acts.insertAdjacentHTML('beforeend', `<b><i>+ ${m}</i>${v}</b>`); await wait(300) }
+    for (const x of a) { acts.insertAdjacentHTML('beforeend', chip(x)); await wait(300) }
     await wait(2200);
   }
 })();
 
 /* ---------- project art on canvas: runs only while on screen ---------- */
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, easeOut = t => 1 - Math.pow(1 - t, 3);
-function artLoop(c, draw) {
+function artLoop(c, draw, still) {  // still: the second of the story shown with reduced motion
   const x = c.getContext('2d'); let W = 0, H = 0, on = false, t = 0, last = 0;
   const fit = () => { const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0) };
   const frame = now => { if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; x.clearRect(0, 0, W, H); draw(x, W, H, t, dt); requestAnimationFrame(frame) };
+  if (reduced) {
+    const paint = () => {
+      fit(); if (!W) return;
+      for (; t < still; t += .05) { x.clearRect(0, 0, W, H); draw(x, W, H, t, .05) }  // play up to the still once, so the story's state exists
+      x.clearRect(0, 0, W, H); draw(x, W, H, still, 0);
+    };
+    new ResizeObserver(paint).observe(c); stills.push(paint); document.fonts?.ready.then(paint); return;
+  }
   new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { fit(); last = performance.now(); requestAnimationFrame(frame) } }).observe(c);
   addEventListener('resize', fit);
 }
@@ -512,7 +523,7 @@ function artLoop(c, draw) {
     if (stranger > .5 && stranger < 1) { x.fillStyle = `rgba(200,110,100,${1 - clamp((stranger - .85) / .15)})`; x.fillText('unknown ✗', 14, 22) }
     else if (owner > .3 && p < 9) { x.fillStyle = `rgba(243,239,230,${1 - clamp((p - 8.4) / .6)})`; x.fillText('owner ✓', 14, 22) }
     x.textAlign = 'left'; logs.forEach((l, i) => { const age = t - l.t; x.fillStyle = `rgba(157,151,138,${clamp(age / .3) * (1 - clamp((age - 5) / 1))})`; x.fillText(l.s, 14, H - 14 - (logs.length - 1 - i) * 14) });
-  });
+  }, 8);
 })();
 
 /* GreenWaterGuard: water -> fuel cell -> ESP32 -> cloud; readings travel as packets, the on-device model answers. 12 s: clean, pollution, clears */
@@ -551,7 +562,7 @@ function artLoop(c, draw) {
     });
     x.font = '700 11px Manrope, sans-serif'; x.textAlign = 'right'; x.fillStyle = bad ? RED : OK; x.fillText(bad ? l[5] : l[4], W - 12, H - 12);
     x.textAlign = 'left'; x.font = mono(9); x.fillStyle = '#9d978a'; x.fillText(l[6], 12, H - 12);
-  });
+  }, 7);
 })();
 
 /* Thesis ecosystem: a dot travels the four tools; the stops add pages, ThesisVault adds the cover and the cap */
@@ -597,7 +608,7 @@ function artLoop(c, draw) {
       x.restore();
     }
     x.restore();
-  });
+  }, 8);
 })();
 
 
@@ -642,7 +653,7 @@ function artLoop(c, draw) {
       x.restore();
     }
     x.restore();
-  });
+  }, 9);
 })();
 
 /* ---------- rotating roles ---------- */
@@ -650,6 +661,7 @@ let rotTimer;
 function restartRotator() {
   clearTimeout(rotTimer);
   const el = $('#rot'), words = ROLES[lang];
+  if (reduced) { el.textContent = words[0]; return }
   let w = 0, c = words[0].length, del = false;
   (function tick() {
     const word = words[w];
@@ -845,9 +857,9 @@ $('#year').textContent = new Date().getFullYear();
       ctx.fillStyle = p.g ? 'rgba(242,196,90,.6)' : 'rgba(243,239,230,.3)';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.g ? p.r + 1 : p.r, 0, 7); ctx.fill();
     }
-    raf = requestAnimationFrame(frame);
+    if (!reduced) raf = requestAnimationFrame(frame);
   }
-  size(); addEventListener('resize', size); 
+  size(); addEventListener('resize', () => { size(); if (reduced) frame() });
   const hero = $('.hero');
   hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top });
   hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999 });

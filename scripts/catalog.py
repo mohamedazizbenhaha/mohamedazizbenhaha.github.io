@@ -248,6 +248,7 @@ def render(htmls, stems, tmp):
         src = tmp / f"{stem}.html"
         png = tmp / f"{stem}.png"
         src.write_text(h, encoding="utf-8")
+        png.unlink(missing_ok=True)  # the first pass's screenshot must not stand in for a failed second one
         subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         f"--user-data-dir={tmp / 'prof'}", "--window-size=1080,1090",
                         "--virtual-time-budget=6000", f"--screenshot={png}", src.as_uri()],
@@ -256,6 +257,8 @@ def render(htmls, stems, tmp):
             if png.exists() and png.stat().st_size:
                 break
             time.sleep(0.5)
+        if not png.exists() or not png.stat().st_size:
+            sys.exit(f"Edge screenshot failed: {stem}")
         time.sleep(0.5)
         full = Image.open(png).convert("RGB")
         if full.convert("L").getpixel((540, 1085)) > 200:  # FIT had to tighten this card

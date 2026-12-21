@@ -7,6 +7,7 @@ Checks to pass before a commit or deploy.
 2. refs     -- every local src/href in the HTML/CSS/JS points at a file that exists
 3. facts    -- every number in the page text exists in content.md (scripts/check_facts.py)
 4. seo      -- fr/index.html, JSON-LD and sitemap.xml match scripts/seo_build.py
+5. roundtrip -- programmes/*.json -> Word file -> data loses nothing (scripts/test_roundtrip.py)
 
 Exit 0 if every gate passes.
 """
@@ -46,7 +47,9 @@ def main():
     print("facts tests:", "ok" if t else "FAIL")
     q = subprocess.run([sys.executable, str(ROOT / "scripts/seo_build.py"), "--check"]).returncode == 0
     print("seo files up to date:", "ok" if q else "FAIL")
-    sys.exit(0 if ok and r and f and t and q else 1)
+    w = subprocess.run([sys.executable, str(ROOT / "scripts/test_roundtrip.py")]).returncode == 0
+    print("programme round trip:", "ok" if w else "FAIL")
+    sys.exit(0 if ok and r and f and t and q and w else 1)
 
 
 if __name__ == "__main__":

@@ -56,12 +56,47 @@ def hours(s):
     return int(h) if h == int(h) else h
 
 
+def norm(v):
+    """A value without the typography the build adds (no-break spaces and hyphens)."""
+    if isinstance(v, str): return ' '.join(v.replace('\u2011', '-').split())
+    if isinstance(v, list): return [norm(x) for x in v]
+    if isinstance(v, dict): return {k: norm(x) for k, x in v.items()}
+    return v
+
+
+def merge(old, new, fr):
+    """old, updated with what was parsed. A value that only differs by typography keeps its old spelling; a key the
+    parser never produces is kept; a parsed value that is now empty was deleted in Word."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        out = {k: merge(v, new[k], fr) if k in new else v for k, v in old.items()}
+        out.update({k: merge(None, v, fr) for k, v in new.items() if k not in old and v not in (None, '', [], {}, 0)})
+        return out
+    if isinstance(new, list):
+        was = old if isinstance(old, list) else []
+        return [merge(was[i] if i < len(was) else None, v, fr) for i, v in enumerate(new)]
+    if isinstance(new, dict):
+        return merge({}, new, fr)
+    if old is not None and norm(old) == norm(new) or old in (None, '', [], 0) and new in (None, '', [], 0):
+        return old
+    if isinstance(new, str):  # edited text: undo the typography added by build_programmes.typo
+        new = new.replace('\u2011', '-')
+        if fr:
+            new = re.sub('\u202f([:;?!])', ' \\1', new)
+            new = re.sub('(\\d)\u00a0h\\b', '\\1 h', new)
+    return new
+
+
 def read_doc(path, old):
     doc = Document(path)
-    g = {k: old[k] for k in ('slug', 'file', 'lang') if k in old}
+    fr = old.get('lang') == 'fr'
+    base = LABELS_FR if fr else LABELS
+    L = {**base, **old.get('labels', {})}  # the wording the file was built with
+    same = lambda a, b: norm(a).casefold() == norm(b).casefold()
     labels, warn = {}, []
-    g.update(facts=[], phases=[], notes=[])
+    g = dict(title='', subtitle='', audience_line='', certifications=[], overview='', buffer=0, facts=[],
+             phases=[], portfolio=None, notes=[])
     where, ph, box = 'cover', None, None
+    labs = None  # set while inside a phase's "Workshops and labs"
     h2 = 0
     glance_focus = []
 
@@ -74,7 +109,8 @@ def read_doc(path, old):
                 pass  # author block (logo, name, site): fixed wording, position checked in the look report
             elif where == 'glance':
                 labels['glance_cols'] = head
-                glance_focus = [r[2].text.strip() for r in rows[1:] if r[0].text.strip()]
+                glance_focus = [parts(r[2].paragraphs[0])[1] if parts(r[2].paragraphs[0])[0] else r[2].text.strip()
+                                for r in rows[1:] if r[0].text.strip()]
                 total = [r for r in rows[1:] if not r[0].text.strip()]
                 if len(total) > 1:  # buffer row, then total row
                     labels['buffer'] = total[0][1].text.strip(); labels['buffer_focus'] = total[0][2].text.strip()
@@ -82,7 +118,20 @@ def read_doc(path, old):
                 if total: labels['total'] = total[-1][1].text.strip()
             elif where == 'facts':
                 g['facts'] = [{'label': r[0].text.strip(), 'value': r[1].text.strip()} for r in rows]
-            elif where == 'phase':
+            elif where == 'phase' and labs is not None:
+                cells = lambda r: ['\n'.join(p.text for p in c.paragraphs).strip() for c in r]
+                first = cells(rows[0])
+                lab_id, _, lab_type = first[0].partition('·')
+                item = dict(id=lab_id.strip(), type=lab_type.strip(), title=first[1],
+                            goal='', material='', steps='', result='')
+                for r in rows[1:]:
+                    key, value = cells(r)[:2]
+                    field = next((f for k, f in zip(L['lab_keys'], ('goal', 'material', 'steps', 'result'))
+                                  if same(k, key)), None)
+                    if field: item[field] = value
+                    else: warn.append(f'unknown lab line "{key}" in lab {item["id"]}')
+                labs['items'].append(item)
+            elif where == 'phase' and not ph['chapters']:
                 labels['chapter_cols'] = head
                 for r in rows[1:]:
                     content, lab = cell_text(r[2])
@@ -104,11 +153,14 @@ def read_doc(path, old):
             continue
         lab, rest = parts(p)
         if st == 'Prog Kicker':
-            m = re.match(r'(.*?)\s+(\d+)\s*\t\s*(.*)$', p.text.strip())
+            labs = None
+            m = re.match(r'(.*?)\s+(\d+)(?:\s*·\s*([^\t]*?))?\s*\t\s*(.*)$', p.text.strip())
             if m:
                 labels['phase'] = m.group(1)
-                ph = {'name': '', 'hours': hours(m.group(3)), 'focus': '', 'intro': '',
-                      'chapters': [], 'math': None, 'project': None}
+                ph = {'name': '', 'hours': hours(m.group(4)), 'focus': '', 'intro': '', 'note': '',
+                      'chapters': [], 'labs': None, 'math': None, 'project': None, 'optional': False}
+                if m.group(3):
+                    labels['optional'] = m.group(3); ph['optional'] = True
                 g['phases'].append(ph); where = 'phase'
             elif where == 'cover':
                 labels['kicker'] = text
@@ -116,19 +168,25 @@ def read_doc(path, old):
                 labels['portfolio_kicker'] = text
                 g['portfolio'] = {'intro': '', 'rows': []}; where = 'portfolio'
         elif st == 'Prog Cover Kicker': labels['kicker'] = text
-        elif st == 'Prog Cover Title': g['title'] = text.replace('\u00a0', ' ').replace('\u2011', '-')
+        elif st == 'Prog Cover Title': g['title'] = text
         elif st == 'Prog Cover Sub': g['subtitle'] = text
         elif st == 'Prog Cover Stat':  # big hours figure; kept in data only if it differs from the phases' sum
             unit = ''.join(r.text for r in p.runs if r.style is not None and r.style.name == 'Prog Cover Unit').strip()
-            if unit: labels['hours'] = unit
+            if unit: labels['hours'] = unit.split('   ')[0]  # "Hours   + 6 h optional"
             g['_hours'] = hours(text.replace(unit, ''))
         elif st == 'Prog Cover Line':
-            if 'audience_line' not in g:
-                labels['for'] = lab; g['audience_line'] = rest
+            if same(lab, L['certs']):
+                g['certifications'] = [c.strip() for c in rest.split('·') if c.strip()]
+            elif same(lab, L['for']):
+                g['audience_line'] = rest
             else:
-                labels['certs'] = lab; g['certifications'] = [c.strip() for c in rest.split('·') if c.strip()]
+                warn.append(f'cover line with an unknown label "{lab}" (expected "{L["for"]}" or "{L["certs"]}")')
         elif st == 'Heading 2':
-            if where in ('cover', 'overview', 'glance', 'facts'):
+            if where == 'phase' and not same(text, L['notes']) and (same(text, L['labs']) or ph['chapters'] and labs is None
+                    and len(g['phases']) <= len(old['phases']) and old['phases'][len(g['phases']) - 1].get('labs')):
+                labels['labs'] = text
+                labs = ph['labs'] = {'goal': '', 'items': [], 'validation': ''}
+            elif where in ('cover', 'overview', 'glance', 'facts'):
                 key = ['overview', 'glance', 'facts'][min(h2, 2)]; h2 += 1
                 labels[key] = text; where = key
             else:
@@ -137,6 +195,9 @@ def read_doc(path, old):
             if where == 'phase': ph['name'] = text
             elif where == 'portfolio': labels['portfolio'] = text
         elif st == 'Prog Body' and where == 'overview': g['overview'] = (g.get('overview', '') + ' ' + text).strip()
+        elif st == 'Prog Intro' and labs is not None: labs['goal'] = (labs['goal'] + ' ' + text).strip()
+        elif st == 'Prog Note' and labs is not None:
+            labels['validation'] = lab; labs['validation'] = rest
         elif st == 'Prog Intro' and where == 'phase': ph['intro'] = (ph['intro'] + ' ' + text).strip()
         elif st == 'Prog Intro' and where == 'portfolio': g['portfolio']['intro'] = text
         elif st == 'Prog Note' and where == 'phase':
@@ -154,10 +215,10 @@ def read_doc(path, old):
             if box == 'math': ph['math'] = (ph['math'] + ' ' + text) if ph['math'] else text
             elif isinstance(box, dict):
                 if not lab: box['brief'] = (box['brief'] + ' ' + text).strip()
-                else:  # labelled lines in order: stack, deliverable
-                    key = 'stack' if box.pop('_n', 0) == 0 else 'deliverable'
-                    labels[key] = lab; box[key] = rest
-                    if key == 'stack': box['_n'] = 1
+                else:
+                    key = next((k for k in ('stack', 'deliverable') if same(lab, L[k])), None)
+                    if key: box[key] = rest
+                    else: warn.append(f'project line with an unknown label "{lab}"')
         elif st == 'Prog Bullet' and where == 'notes': g['notes'].append(text)
         elif st == 'Prog Body' and not where == 'overview':
             warn.append(f'loose text (style {st}, after {where}): {text[:60]}')
@@ -168,22 +229,23 @@ def read_doc(path, old):
             box = None
 
     shown_hours = g.pop('_hours', None)
-    if shown_hours is not None and shown_hours != sum(ph_['hours'] or 0 for ph_ in g['phases']) + (g.get('buffer') or 0):
-        g['hours'] = shown_hours
+    if shown_hours is not None:
+        computed = sum(q['hours'] or 0 for q in g['phases'] if not q['optional']) + (g['buffer'] or 0)
+        if shown_hours != computed or 'hours' in old: g['hours'] = shown_hours
     for ph_, f in zip(g['phases'], glance_focus):
         ph_['focus'] = f
-    for ph_ in g['phases']:
-        if ph_['project']: ph_['project'].pop('_n', None)
     if len(glance_focus) != len(g['phases']):
         warn.append(f'At a glance has {len(glance_focus)} rows but there are {len(g["phases"])} phases')
     # keep only labels that differ from the template's
-    base = LABELS_FR if old.get('lang') == 'fr' else LABELS
-    lab = {k: v for k, v in labels.items() if v and base.get(k) != v
-           and not (isinstance(v, str) and base.get(k, '').lower() == v.lower())}
-    if lab: g['labels'] = {**old.get('labels', {}), **lab}
-    elif 'labels' in old: g['labels'] = old['labels']
-    order = list(old.keys()) + [k for k in g if k not in old]
-    return {k: g[k] for k in order if k in g}, warn
+    lab = dict(old.get('labels', {}))
+    for k, v in labels.items():
+        if not v or same(str(v), str(L.get(k, ''))): continue
+        if same(str(v), str(base.get(k, ''))): lab.pop(k, None)
+        else: lab[k] = v
+    if lab or 'labels' in old: g['labels'] = lab
+    new = merge(old, g, fr)
+    if 'labels' in g: new['labels'] = lab  # an override set back to the template's wording is dropped
+    return new, warn
 
 
 # ---------- 2. look ----------
@@ -305,8 +367,8 @@ def look_report(edited, fresh):
 
 def word_resave(path):
     """Open and save a file in Microsoft Word (Windows), as Word does on any save."""
-    ps = (f"$w = New-Object -ComObject Word.Application; $w.Visible = $false; "
-          f"$d = $w.Documents.Open('{path}'); $d.Saved = $false; $d.Save(); $d.Close(); $w.Quit()")
+    ps = ("$ErrorActionPreference = 'Stop'; $w = New-Object -ComObject Word.Application; try { $w.Visible = $false; "
+          f"$d = $w.Documents.Open('{path}'); $d.Saved = $false; $d.Save(); $d.Close() }} finally {{ $w.Quit() }}")
     subprocess.run(['powershell', '-NoProfile', '-Command', ps], check=True)
 
 
@@ -315,7 +377,7 @@ def sync(json_path):
     docx_path = OUT / old['file']
     built = load_built()
     if built.get(old['file']) == sha(docx_path):
-        print(f'{old["file"]}: no edits since last build'); return
+        print(f'{old["file"]}: no edits since last build'); return True
     print(f'=== {old["file"]}')
     new, warn = read_doc(docx_path, old)
     a = json.dumps(old, ensure_ascii=False, indent=1).splitlines()
@@ -323,7 +385,9 @@ def sync(json_path):
     diff = list(difflib.unified_diff(a, b, 'before', 'after', lineterm='', n=1))
     print('\n-- text --'); print('\n'.join(diff) if diff else '(no text changes)')
     for w in warn: print('WARNING', w)
-    if diff:
+    if warn:
+        print(f'{json_path.name} NOT written: fix the warnings in the Word file, then run again')
+    elif diff:
         json_path.write_text(json.dumps(new, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -333,9 +397,10 @@ def sync(json_path):
         look = look_report(Document(docx_path), Document(base))
     print('\n-- look --'); print('\n'.join(look) if look else '(no formatting changes)')
     print('\nWhen the look changes are in STYLES: build_programmes.py --force')
+    return not warn
 
 
 if __name__ == '__main__':
     names = sys.argv[1:]
-    for f in ([SRC / f'{n}.json' for n in names] if names else sorted(f for f in SRC.glob('*.json') if not f.name.startswith(('.', '_')))):
-        sync(f)
+    files = [SRC / f'{n}.json' for n in names] if names else sorted(f for f in SRC.glob('*.json') if not f.name.startswith(('.', '_')))
+    sys.exit(0 if all([sync(f) for f in files]) else 1)
