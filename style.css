@@ -584,7 +584,6 @@ a.pub:hover img{transform:scale(1.05)}
   .sp-drawer .mini h3{font-size:1.02rem;margin-bottom:6px}
   .sp-drawer .mini p{font-size:.86rem;margin-bottom:10px}
 }
-@media (min-width:721px) and (max-width:1000px){.sp-drawer .minis{grid-template-columns:repeat(2,1fr)}}
 
 /* one blink on EN/FR: the elephant covers the page while the language changes */
 #blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;visibility:hidden}
