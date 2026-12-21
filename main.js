@@ -298,7 +298,7 @@ function restartRotator() {
   clearTimeout(rotTimer);
   const el = $('#rot'), words = ROLES[lang];
   if (reduced) { el.textContent = words[0]; return }
-  let w = 0, c = words[0].length, del = false;
+  let w = 0, c = words[0].length - 1, del = false;  // first tick completes the word, then holds it
   (function tick() {
     const word = words[w];
     c += del ? -1 : 1; el.textContent = word.slice(0, c);
