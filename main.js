@@ -283,7 +283,7 @@ $$('.seg').forEach(filterBar => {
   const upd = () => { w.classList.toggle('more', filterBar.scrollLeft + filterBar.clientWidth < filterBar.scrollWidth - 4); w.classList.toggle('back', filterBar.scrollLeft > 4) };
   filterBar.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   hint.addEventListener('click', () => filterBar.scrollBy({ left: filterBar.clientWidth * .7, behavior: 'smooth' }));
-  $$('button', seg).forEach(b => b.addEventListener('click', () => {
+  $$('button', filterBar).forEach(b => b.addEventListener('click', () => {
     if (filterBar.scrollWidth > filterBar.clientWidth) filterBar.scrollTo({ left: b.offsetLeft - (filterBar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }));
 });
