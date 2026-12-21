@@ -255,6 +255,7 @@ function addDrawer(card) {
   const group = $(`#projects>.subgrp[data-subs="${card.dataset.subs}"]`), h = $('h3', card);
   const n = $$('.mini', group).length;
   const panel = document.createElement('div'); panel.className = 'sp-drawer';
+  panel.dataset.subs = card.dataset.subs;  // the tablet layout places each drawer under its row
   panel.innerHTML = '<div><div class="sp-drawer-in"></div></div>';
   const inner = $('.sp-drawer-in', panel);
   [$('.subgrp-h', group), $('.minis', group)].forEach(el => { const c = el.cloneNode(true); c.classList.remove('reveal'); $$('.reveal', c).forEach(x => x.classList.remove('reveal')); inner.append(c) });
