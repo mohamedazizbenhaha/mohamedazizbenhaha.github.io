@@ -5,7 +5,7 @@ SEO build: structured data, crawlable course list, French page and sitemap.
     python scripts/site/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
     python scripts/site/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
 
-Reads index.html (English master), the FR dictionary in data.js and PROGS in programmes.js.
+Reads index.html (English master), the FR dictionary and EXP in data.js and PROGS in programmes.js.
 Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml.
 Facts: only what is already on the page / in content.md. No prices, no private data.
 """
@@ -156,16 +156,16 @@ def course_list(fr, progs, lang):
     from html import escape as e
     names = {"en": {"infra": "Infrastructure", "cloud": "Cloud & DevOps", "data": "Data & AI", "sec": "Security", "claude": "Claude"},
              "fr": {g: fr["tr." + g] for g in GROUPS}}[lang]
-    L = {"en": ("Audience", "Prerequisites", "Certification", "Buffer", "optional"),
+    words = {"en": ("Audience", "Prerequisites", "Certification", "Buffer", "optional"),
          "fr": ("Public", "Prérequis", "Certification", "Réserve", "optionnel")}[lang]
     out = ["<noscript>"]
     for g in GROUPS:
         out.append(f"<h3>{names[g]}</h3><ul>")
         for c in progs[g]:
-            cert = f" {L[2]}: {e(' / '.join(c['cert'][lang]))}." if c.get("cert") else ""
-            ph = "".join(f"<li>{e(n[lang])}{' (' + L[4] + ')' if o else ''} ({h} h): {e(fo[lang])}</li>" for n, fo, h, o in c["ph"])
+            cert = f" {words[2]}: {e(' / '.join(c['cert'][lang]))}." if c.get("cert") else ""
+            ph = "".join(f"<li>{e(n[lang])}{' (' + words[4] + ')' if o else ''} ({h} h): {e(fo[lang])}</li>" for n, fo, h, o in c["ph"])
             out.append(f"<li><a href=\"{cpath(c, lang)}\"><b>{e(c['title'][lang])}</b></a> ({c['h']} h): {e(c['sub'][lang])}. "
-                       f"{L[0]}: {e(c['aud'][lang])}. {L[1]}: {e(c['pre'][lang])}.{cert}<ol>{ph}</ol></li>")
+                       f"{words[0]}: {e(c['aud'][lang])}. {words[1]}: {e(c['pre'][lang])}.{cert}<ol>{ph}</ol></li>")
         out.append("</ul>")
     out.append("</noscript>")
     return "\n  ".join(out)
@@ -206,8 +206,8 @@ class Spans(HTMLParser):
             self.starts.append(self.starts[-1] + len(line) + 1)
 
     def off(self):
-        l, c = self.getpos()
-        return self.starts[l - 1] + c
+        line, column = self.getpos()
+        return self.starts[line - 1] + column
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
@@ -267,18 +267,20 @@ def sitemap(progs):
 
 
 def bust(html):
-    """?v=<hash of the file> on style.css, data.js, programmes.js: a browser (Opera) never keeps a stale copy after an edit."""
+    """?v=<hash of the file> on every local stylesheet and script: a browser (Opera) never keeps a stale copy after an edit."""
     import hashlib
     def v(m):
         f = ROOT / m.group(2)
-        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"'
+        digest = hashlib.sha1(f.read_bytes(), usedforsecurity=False).hexdigest()[:8]  # cache key, not security
+        return f'{m.group(1)}{m.group(2)}?v={digest}"'
     return re.sub(r'((?:href|src)=")([\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
 
 
 def build():
     fr, progs, exp = load()
     html = bust((ROOT / "index.html").read_text(encoding="utf-8"))
-    assert html.count('<div class="cert ') == len(CERTS), "certificate cards on the page changed: update CERTS in seo_build.py"
+    if html.count('<div class="cert ') != len(CERTS):
+        sys.exit("certificate cards on the page changed: update CERTS in seo_build.py")
     def page(h, lang):
         h = inject(h, "ld", ld_block(graph(progs, lang, exp)))
         return inject(inject(h, "courses", course_list(fr, progs, lang)), "exp", exp_list(fr, exp, lang))

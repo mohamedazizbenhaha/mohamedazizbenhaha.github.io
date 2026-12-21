@@ -8,7 +8,7 @@ Checks to pass before a commit or deploy.
 3. facts    -- every number in the page text exists in content.md (scripts/checks/check_facts.py)
 4. seo      -- fr/index.html, JSON-LD and sitemap.xml match scripts/site/seo_build.py
 5. roundtrip -- programmes/*.json -> Word file -> data loses nothing (scripts/checks/test_roundtrip.py)
-6. tracks  -- every TRACKS course in main.js exists in programmes.js and their hours fit the track
+6. tracks  -- every TRACKS course in data.js exists in programmes.js and their hours fit the track
 
 Exit 0 if every gate passes.
 """
@@ -63,7 +63,7 @@ def tracks(js=None, progs=None):
 def main():
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                             allow_abbrev=False).parse_args()
-    ok =subprocess.run([sys.executable, str(ROOT / "scripts/check_secrets.py")]).returncode == 0
+    ok = subprocess.run([sys.executable, str(ROOT / "scripts/check_secrets.py")]).returncode == 0
     print("secrets:", "ok" if ok else "FAIL")
     r = refs()
     print("refs:", "ok" if r else "FAIL")

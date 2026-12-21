@@ -6,7 +6,7 @@ Write cv/cv-en.html from cv/cv-fr.html (same layout, English text).
 Every French string must be found: after editing the French CV, update the pair here
 (the script stops and names the strings it could not find).
 """
-import argparse, pathlib, re
+import argparse, pathlib, re, sys
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
 ap.parse_args()
@@ -105,7 +105,8 @@ T = [
     ('<div>Français <span class="yr">· Avancé - DALF C1</span></div>', '<div>French <span class="yr">· Advanced - DALF C1</span></div>'),
 ]
 missing = [a[:70] for a, _ in T if a not in s]
-assert not missing, missing
+if missing:
+    sys.exit(f"French strings not found in cv-fr.html: {missing}")
 for a, b in T:
     s = s.replace(a, b)
 (root / "cv-en.html").write_text(s, encoding="utf-8")

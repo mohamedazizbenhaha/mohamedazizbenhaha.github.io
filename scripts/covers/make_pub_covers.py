@@ -1,6 +1,6 @@
 """Publication covers in the site template: scripts/covers/overlay.png (white torn panel, gold and black
 circles, icon disc) over a real photo on the right, title at left, gold line icon in the disc.
-Usage: python scripts/covers/make_pub_covers.py   (photos expected in scripts/covers/photos/<name>.jpg)"""
+Usage: python scripts/covers/make_pub_covers.py   (from the repo root; photos expected in scripts/covers/photos/<name>.jpg)"""
 import argparse
 import sys
 from PIL import Image, ImageDraw, ImageFont
