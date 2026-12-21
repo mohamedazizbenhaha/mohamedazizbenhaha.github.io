@@ -1,15 +1,16 @@
 """
 SEO build: structured data, crawlable course list, French page and sitemap.
 
-    python scripts/seo_build.py          # regenerate
-    python scripts/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
-    python scripts/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
+    python scripts/site/seo_build.py          # regenerate
+    python scripts/site/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
+    python scripts/site/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
 
-Reads index.html (English master), the FR dictionary in main.js and PROGS in programmes.js.
+Reads index.html (English master), the FR dictionary and EXP in data.js and PROGS in programmes.js.
 Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml.
 Facts: only what is already on the page / in content.md. No prices, no private data.
 """
 
+import argparse
 import datetime
 import json
 import pathlib
@@ -19,8 +20,8 @@ import sys
 import tempfile
 from html.parser import HTMLParser
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE_FILE = ROOT / "scripts" / "site_url.txt"  # the live address; change it with --domain
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SITE_FILE = ROOT / "scripts" / "site" / "site_url.txt"  # the live address; change it with --domain
 SITE = SITE_FILE.read_text(encoding="utf-8").strip().rstrip("/")
 PERSON = SITE + "/#person"
 SAME_AS = [
@@ -68,9 +69,9 @@ def node_json(js_file, expr, start, end=None):
 
 
 def load():
-    fr = node_json("main.js", "FR", "const FR = {", "\n};")  # literal ends at the first line that is just };
+    fr = node_json("data.js", "FR", "const FR = {", "\n};")  # literal ends at the first line that is just };
     progs = node_json("programmes.js", "PROGS", "const PROGS = {")
-    exp = node_json("main.js", "EXP", "const EXP = {", "\n};")
+    exp = node_json("data.js", "EXP", "const EXP = {", "\n};")
     return fr, progs, exp
 
 
@@ -155,16 +156,16 @@ def course_list(fr, progs, lang):
     from html import escape as e
     names = {"en": {"infra": "Infrastructure", "cloud": "Cloud & DevOps", "data": "Data & AI", "sec": "Security", "claude": "Claude"},
              "fr": {g: fr["tr." + g] for g in GROUPS}}[lang]
-    L = {"en": ("Audience", "Prerequisites", "Certification", "Buffer", "optional"),
+    words = {"en": ("Audience", "Prerequisites", "Certification", "Buffer", "optional"),
          "fr": ("Public", "Prérequis", "Certification", "Réserve", "optionnel")}[lang]
     out = ["<noscript>"]
     for g in GROUPS:
         out.append(f"<h3>{names[g]}</h3><ul>")
         for c in progs[g]:
-            cert = f" {L[2]}: {e(' / '.join(c['cert'][lang]))}." if c.get("cert") else ""
-            ph = "".join(f"<li>{e(n[lang])}{' (' + L[4] + ')' if o else ''} ({h} h): {e(fo[lang])}</li>" for n, fo, h, o in c["ph"])
+            cert = f" {words[2]}: {e(' / '.join(c['cert'][lang]))}." if c.get("cert") else ""
+            ph = "".join(f"<li>{e(n[lang])}{' (' + words[4] + ')' if o else ''} ({h} h): {e(fo[lang])}</li>" for n, fo, h, o in c["ph"])
             out.append(f"<li><a href=\"{cpath(c, lang)}\"><b>{e(c['title'][lang])}</b></a> ({c['h']} h): {e(c['sub'][lang])}. "
-                       f"{L[0]}: {e(c['aud'][lang])}. {L[1]}: {e(c['pre'][lang])}.{cert}<ol>{ph}</ol></li>")
+                       f"{words[0]}: {e(c['aud'][lang])}. {words[1]}: {e(c['pre'][lang])}.{cert}<ol>{ph}</ol></li>")
         out.append("</ul>")
     out.append("</noscript>")
     return "\n  ".join(out)
@@ -205,8 +206,8 @@ class Spans(HTMLParser):
             self.starts.append(self.starts[-1] + len(line) + 1)
 
     def off(self):
-        l, c = self.getpos()
-        return self.starts[l - 1] + c
+        line, column = self.getpos()
+        return self.starts[line - 1] + column
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
@@ -243,7 +244,7 @@ def french_page(html, fr):
     html = html.replace('id="lang" href="/fr/" hreflang="fr" lang="fr"', 'id="lang" href="/" hreflang="en" lang="en"', 1)  # on /fr/ the switch leads back to English
     html = html.replace('lang="en" aria-label="Passer en français"', 'lang="en" aria-label="Switch to English"', 1)
     # this page lives one folder down: make local links absolute
-    html = re.sub(r'(\b(?:src|href)=")(res/|style\.css|main\.js|programmes\.js|favicon\.ico|googleb)', r"\1/\2", html)
+    html = re.sub(r'(\b(?:src|href)=")(res/|[\w-]+\.(?:css|js)\b|favicon\.ico|googleb)', r"\1/\2", html)
     blob = json.dumps(en_copy, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html, n = re.subn(r'<script src="/programmes\.js', lambda m: f'<script>window.EN_COPY={blob}</script>\n{m.group(0)}', html, count=1)  # the src carries ?v=hash
     if n != 1:
@@ -266,18 +267,20 @@ def sitemap(progs):
 
 
 def bust(html):
-    """?v=<hash of the file> on style.css, main.js, programmes.js: a browser (Opera) never keeps a stale copy after an edit."""
+    """?v=<hash of the file> on every local stylesheet and script: a browser (Opera) never keeps a stale copy after an edit."""
     import hashlib
     def v(m):
         f = ROOT / m.group(2)
-        return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"'
-    return re.sub(r'((?:href|src)=")(style\.css|main\.js|programmes\.js)(?:\?v=\w+)?"', v, html)
+        digest = hashlib.sha1(f.read_bytes(), usedforsecurity=False).hexdigest()[:8]  # cache key, not security
+        return f'{m.group(1)}{m.group(2)}?v={digest}"'
+    return re.sub(r'((?:href|src)=")([\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
 
 
 def build():
     fr, progs, exp = load()
     html = bust((ROOT / "index.html").read_text(encoding="utf-8"))
-    assert html.count('<div class="cert ') == len(CERTS), "certificate cards on the page changed: update CERTS in seo_build.py"
+    if html.count('<div class="cert ') != len(CERTS):
+        sys.exit("certificate cards on the page changed: update CERTS in seo_build.py")
     def page(h, lang):
         h = inject(h, "ld", ld_block(graph(progs, lang, exp)))
         return inject(inject(h, "courses", course_list(fr, progs, lang)), "exp", exp_list(fr, exp, lang))
@@ -305,13 +308,18 @@ def move_domain(new):
 
 
 def main():
-    if "--domain" in sys.argv:
-        move_domain(sys.argv[sys.argv.index("--domain") + 1])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    mode = ap.add_mutually_exclusive_group()  # --domain writes files, --check promises not to
+    mode.add_argument("--check", action="store_true", help="only report out-of-date files; write nothing")
+    mode.add_argument("--domain", metavar="URL", help="move the site to a new address, then regenerate")
+    args = ap.parse_args()
+    if args.domain:
+        move_domain(args.domain)
     files = build()
     stale = [f for f, t in files.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
-    if "--check" in sys.argv:
+    if args.check:
         for f in stale:
-            print("  out of date:", f.relative_to(ROOT), "(run python scripts/seo_build.py)")
+            print("  out of date:", f.relative_to(ROOT), "(run python scripts/site/seo_build.py)")
         sys.exit(1 if stale else 0)
     for f in stale:
         f.parent.mkdir(parents=True, exist_ok=True)

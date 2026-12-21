@@ -74,6 +74,7 @@ em{font-style:normal;color:var(--gold)}
 .nav{position:fixed;inset:14px 16px auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1360px;margin:auto;padding:10px 12px 10px 18px;border-radius:999px;border:1px solid transparent;transition:background .4s,border-color .4s,transform .45s var(--ease)}
 .nav.solid{background:rgba(12,12,16,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:#22222b}
 .nav.hide{transform:translateY(-130%)}
+.nav.hide:has(:focus-visible){transform:none}
 .brand{white-space:nowrap;flex:none;display:flex;align-items:center;gap:10px;font:700 1.02rem var(--display);letter-spacing:-.01em}
 .links{display:flex;gap:4px;flex:none}
 .links a{white-space:nowrap}
@@ -218,6 +219,7 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 .motto p{font:800 4rem/1.08 var(--display);letter-spacing:-.035em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .motto p::before{content:"\201C";display:block;font-size:1.4em;line-height:.6;color:var(--gold);opacity:.6;text-align:left}
 .motto .ml{display:block;width:max-content;max-width:none;white-space:nowrap;margin:auto}
+@media(max-width:720px){.motto p{letter-spacing:-.02em;word-spacing:.04em}}
 .motto footer{margin-top:22px;display:flex;align-items:center;justify-content:flex-end}
 .motto .sig{height:clamp(38px,3.8vw,54px);width:auto}
 .motto footer::before{content:"";flex:none;width:32px;height:1px;background:var(--txt);margin-right:16px}
@@ -276,6 +278,7 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 .tab-panel h3{font:700 clamp(1.4rem,2.6vw,1.9rem)/1.2 var(--display);letter-spacing:-.02em}
 .tab-panel h3 span,.xp h2 span{color:var(--gold)}
 .xp .pts{margin-top:20px}
+.xp .pm-kicker{padding-right:48px}
 .tab-panel .meta{color:var(--dim);font-size:.9rem;margin:6px 0 20px;font-variant-numeric:tabular-nums}
 :is(.tab-panel,.xp) ul.pts{list-style:none;display:grid;gap:8px;margin-bottom:18px}
 :is(.tab-panel,.xp) ul.pts li{position:relative;padding-left:26px;color:#cfc9bd;max-width:92ch}
@@ -436,8 +439,8 @@ a.pub:hover img{transform:scale(1.05)}
 
 /* responsive */
 @media(max-width:1320px){
-  .links{position:fixed;inset:76px 16px auto;flex-direction:column;padding:12px;border-radius:22px;background:rgba(12,12,16,.96);border:1px solid #23232c;backdrop-filter:blur(14px);opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease)}
-  .links.open{opacity:1;pointer-events:auto;transform:none}
+  .links{position:fixed;inset:76px 16px auto;flex-direction:column;padding:12px;border-radius:22px;background:rgba(12,12,16,.96);border:1px solid #23232c;backdrop-filter:blur(14px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease),visibility .45s;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+  .links.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
   .links a{padding:.8em 1em;font-size:1rem}
   .links .learn-m{display:block}
   .burger{display:grid}
@@ -535,7 +538,7 @@ a.pub:hover img{transform:scale(1.05)}
 @keyframes nudge{50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .badge-float,.a7 b{animation:none}
+  .badge-float,.a7 b,.caret,.a4 .caret{animation:none}
   html{scroll-behavior:auto}
 }
 
@@ -568,7 +571,8 @@ a.pub:hover img{transform:scale(1.05)}
   .proj.sp-on{box-shadow:0 7px 0 -2px var(--card),0 7px 0 -1px #2a2619,0 14px 0 -5px var(--card),0 14px 0 -4px #2a2619;margin-bottom:16px}
   .proj.sp-open{box-shadow:none;border-color:#4a3e26}
   .sp-drawer{display:grid;grid-template-rows:0fr;margin:0;transition:grid-template-rows .6s var(--ease),margin .6s var(--ease)}
-  .sp-drawer>div{overflow:hidden;min-height:0}
+  .sp-drawer>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .6s}
+  .sp-drawer.open>div{visibility:visible}
   .sp-drawer.open{grid-template-rows:1fr;margin:-4px 0 28px}
   .sp-drawer-in{position:relative;margin-top:14px;padding:26px 22px 22px;border-radius:24px;border:1px solid #4a3e26;background:linear-gradient(180deg,rgba(212,160,36,.07),transparent 40%),var(--bg2)}
   .sp-drawer-in::before{content:"";position:absolute;top:-8px;left:var(--nx,50%);width:14px;height:14px;rotate:45deg;translate:-50% 0;background:var(--bg2);border:solid #4a3e26;border-width:1px 0 0 1px;transition:left .5s var(--ease)}

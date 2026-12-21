@@ -1,14 +1,17 @@
 """
 Write cv/cv-en.html from cv/cv-fr.html (same layout, English text).
 
-    python scripts/cv_en.py && python scripts/build_cv.py
+    python scripts/cv/cv_en.py && python scripts/cv/build_cv.py
 
 Every French string must be found: after editing the French CV, update the pair here
 (the script stops and names the strings it could not find).
 """
-import pathlib, re
+import argparse, pathlib, re, sys
 
-root = pathlib.Path(__file__).resolve().parent.parent / "cv"
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+ap.parse_args()
+
+root = pathlib.Path(__file__).resolve().parents[2] / "cv"
 s = (root / "cv-fr.html").read_text(encoding="utf-8")
 T = [
     ('<html lang="fr">', '<html lang="en">'),
@@ -102,7 +105,8 @@ T = [
     ('<div>Français <span class="yr">· Avancé - DALF C1</span></div>', '<div>French <span class="yr">· Advanced - DALF C1</span></div>'),
 ]
 missing = [a[:70] for a, _ in T if a not in s]
-assert not missing, missing
+if missing:
+    sys.exit(f"French strings not found in cv-fr.html: {missing}")
 for a, b in T:
     s = s.replace(a, b)
 (root / "cv-en.html").write_text(s, encoding="utf-8")
