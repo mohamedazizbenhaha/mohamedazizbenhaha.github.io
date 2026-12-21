@@ -584,7 +584,31 @@ a.pub:hover img{transform:scale(1.05)}
   .sp-drawer .mini h3{font-size:1.02rem;margin-bottom:6px}
   .sp-drawer .mini p{font-size:.86rem;margin-bottom:10px}
 }
-@media (min-width:721px) and (max-width:1000px){.sp-drawer .minis{grid-template-columns:repeat(2,1fr)}}
+
+/* Projects, tablet: Life OS on its own line, then two rows of two; each drawer under its card's row */
+@media (min-width:721px) and (max-width:1020px){
+  #projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
+  #projects>*{grid-column:1/-1}
+  #projects>.hl{display:contents}
+  #projects .proj{order:1}
+  #projects .hl-2>.proj:first-child{grid-column:1/-1}
+  #projects .sp-drawer[data-subs="life"]{order:2}
+  #projects .hl-2>.proj:nth-child(2){order:3}
+  #projects .hl-3>.proj{order:4}
+  #projects .sp-drawer[data-subs="thesis"]{order:5}
+  #projects .hl-3>.proj:nth-child(n+2){order:6}
+  #projects .sp-drawer[data-subs="gwg"],#projects .sp-drawer[data-subs="learn"]{order:7}
+  #projects .hl-2>.proj:nth-child(2) h3{font-size:clamp(1.3rem,2vw,1.6rem)}
+  #projects .hl-2>.proj:nth-child(2) .proj-art{height:150px}
+  #projects>.sp-drawer{margin-top:-18px}
+  #projects>.sp-drawer.open{margin-top:-4px}
+  #projects>.title{order:0}
+}
+
+/* Phone held upright: no portrait or orbit labels; the contact buttons lead straight to the "taught at" strip */
+@media (max-width:720px) and (orientation:portrait){
+  .portrait{display:none}
+}
 
 /* one blink on EN/FR: the elephant covers the page while the language changes */
 #blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;visibility:hidden}

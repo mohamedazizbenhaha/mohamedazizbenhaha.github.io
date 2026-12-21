@@ -255,10 +255,11 @@ function addDrawer(card) {
   const group = $(`#projects>.subgrp[data-subs="${card.dataset.subs}"]`), h = $('h3', card);
   const n = $$('.mini', group).length;
   const panel = document.createElement('div'); panel.className = 'sp-drawer';
+  panel.dataset.subs = card.dataset.subs;  // the tablet layout places each drawer under its row
   panel.innerHTML = '<div><div class="sp-drawer-in"></div></div>';
   const inner = $('.sp-drawer-in', panel);
   [$('.subgrp-h', group), $('.minis', group)].forEach(el => { const c = el.cloneNode(true); c.classList.remove('reveal'); $$('.reveal', c).forEach(x => x.classList.remove('reveal')); inner.append(c) });
-  inner.style.setProperty('--cols', Math.min(n, 4));
+  inner.style.setProperty('--cols', n <= 4 ? n : n <= 6 || n === 9 ? 3 : 4);  // rows: up to 4 in one line, 3+2, 3+3, 4+3, 4+4, 3+3+3
   card.closest('.hl').after(panel);
   const badge = document.createElement('span'); badge.className = 'sp-badge'; badge.dataset.n = n; h.append(badge);
   card.classList.add('sp-on');
