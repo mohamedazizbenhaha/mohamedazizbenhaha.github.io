@@ -605,6 +605,11 @@ a.pub:hover img{transform:scale(1.05)}
   #projects>.title{order:0}
 }
 
+/* Phone held upright: no portrait or orbit labels; the contact buttons lead straight to the "taught at" strip */
+@media (max-width:720px) and (orientation:portrait){
+  .portrait{display:none}
+}
+
 /* one blink on EN/FR: the elephant covers the page while the language changes */
 #blink{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);pointer-events:none;opacity:0;visibility:hidden}
 #blink svg{width:min(34vw,150px);height:auto;fill:var(--gold);stroke:none}
