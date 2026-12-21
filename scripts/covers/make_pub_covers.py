@@ -1,6 +1,6 @@
-"""Publication covers in the site template: scripts/cover_template/overlay.png (white torn panel, gold and black
+"""Publication covers in the site template: scripts/covers/overlay.png (white torn panel, gold and black
 circles, icon disc) over a real photo on the right, title at left, gold line icon in the disc.
-Usage: python scripts/make_pub_covers.py   (photos expected in scripts/cover_template/photos/<name>.jpg)"""
+Usage: python scripts/covers/make_pub_covers.py   (photos expected in scripts/covers/photos/<name>.jpg)"""
 import argparse
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -53,10 +53,10 @@ COVERS = [("audit-datasets", ["Auditing Labelled", "Water Datasets"], icon_check
           ("authentic-wrong", ["Authentic", "but Wrong"], icon_shield)]
 
 def build(name, lines, icon):
-    ph = Image.open(f"scripts/cover_template/photos/{name}.jpg").convert("RGB")
+    ph = Image.open(f"scripts/covers/photos/{name}.jpg").convert("RGB")
     r = max(W / ph.width, H / ph.height); ph = ph.resize((round(ph.width*r), round(ph.height*r)), Image.LANCZOS)
     ph = ph.crop(((ph.width-W)//2, (ph.height-H)//2, (ph.width-W)//2+W, (ph.height-H)//2+H))
-    base = ph.convert("RGBA"); base.alpha_composite(Image.open("scripts/cover_template/overlay.png"))
+    base = ph.convert("RGBA"); base.alpha_composite(Image.open("scripts/covers/overlay.png"))
     big = base.resize((W*S, H*S), Image.LANCZOS); d = ImageDraw.Draw(big); icon(d, S)
     out = big.resize((W, H), Image.LANCZOS).convert("RGB"); d = ImageDraw.Draw(out)
     y = (H - len(lines)*80)//2 + 10 + 20

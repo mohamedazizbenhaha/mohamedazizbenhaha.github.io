@@ -1,7 +1,7 @@
 """Read edits made in Word back into the template and the data.
 
-    python scripts/sync_programmes.py                  # every edited programme
-    python scripts/sync_programmes.py ai-ml-aws-130h
+    python scripts/programmes/sync_programmes.py                  # every edited programme
+    python scripts/programmes/sync_programmes.py ai-ml-aws-130h
 
 For each res/programmes/*.docx changed since its last build:
   1. text  -> written back to programmes/<slug>.json (diff printed)

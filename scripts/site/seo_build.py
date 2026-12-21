@@ -1,9 +1,9 @@
 """
 SEO build: structured data, crawlable course list, French page and sitemap.
 
-    python scripts/seo_build.py          # regenerate
-    python scripts/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
-    python scripts/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
+    python scripts/site/seo_build.py          # regenerate
+    python scripts/site/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
+    python scripts/site/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
 
 Reads index.html (English master), the FR dictionary in data.js and PROGS in programmes.js.
 Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml.
@@ -20,8 +20,8 @@ import sys
 import tempfile
 from html.parser import HTMLParser
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE_FILE = ROOT / "scripts" / "site_url.txt"  # the live address; change it with --domain
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SITE_FILE = ROOT / "scripts" / "site" / "site_url.txt"  # the live address; change it with --domain
 SITE = SITE_FILE.read_text(encoding="utf-8").strip().rstrip("/")
 PERSON = SITE + "/#person"
 SAME_AS = [
@@ -316,7 +316,7 @@ def main():
     stale = [f for f, t in files.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
     if args.check:
         for f in stale:
-            print("  out of date:", f.relative_to(ROOT), "(run python scripts/seo_build.py)")
+            print("  out of date:", f.relative_to(ROOT), "(run python scripts/site/seo_build.py)")
         sys.exit(1 if stale else 0)
     for f in stale:
         f.parent.mkdir(parents=True, exist_ok=True)

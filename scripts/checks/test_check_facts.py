@@ -1,4 +1,4 @@
-"""Unit tests for check_facts.py: python scripts/test_check_facts.py"""
+"""Unit tests for check_facts.py: python scripts/checks/test_check_facts.py"""
 
 import pathlib
 import subprocess

@@ -1,5 +1,5 @@
 /* Content lives in content.md; this file holds the French copy, the experience data and the other fixed wording.
-   scripts/seo_build.py reads FR and EXP from here and scripts/run_gates.py reads TRACKS: keep their shapes.
+   scripts/site/seo_build.py reads FR and EXP from here and scripts/run_gates.py reads TRACKS: keep their shapes.
    Loaded before art.js and main.js. */
 
 /* ---------- copy ---------- */

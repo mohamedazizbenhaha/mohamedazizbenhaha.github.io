@@ -3,15 +3,15 @@
 One template for every programme's Word file (white pages, gold accents, black cover with the site's Nabeul tiles).
 
 - Data: one `<slug>.json` per programme here. Start a new one from `_example.json` (files starting with `_` or `.` are not built).
-- Look: `STYLES`, `CHAR_STYLES`, cover constants (`COVER_ROWS`, `TILE_COLS`, `AUTHOR_Y`) in `scripts/build_programmes.py`.
-- Output: `res/programmes/<file>`; link it from `doc:` in `PROGS` (`main.js`) to get the Download button.
+- Look: `STYLES`, `CHAR_STYLES`, cover constants (`COVER_ROWS`, `TILE_COLS`, `AUTHOR_Y`) in `scripts/programmes/build_programmes.py`.
+- Output: `res/programmes/<file>`; the site lists it through `programme_site.py`, with the PDF preview only.
 
 ```
-python scripts/build_programmes.py [slug] [--force]   # build (refuses to overwrite a file edited in Word)
-python scripts/sync_programmes.py [slug]              # after editing a .docx in Word: text -> JSON, look -> report
-python scripts/export_pdfs.py [slug]                  # Word -> res/programmes/pdf/ (screen-optimised previews)
-python scripts/programme_index.py                      # programmes/INDEX.md: table of all courses with preview links
-python scripts/programme_site.py                       # programmes.js: PROGS for the website Training tabs (run after any JSON change)
+python scripts/programmes/build_programmes.py [slug] [--force]   # build (refuses to overwrite a file edited in Word)
+python scripts/programmes/sync_programmes.py [slug]              # after editing a .docx in Word: text -> JSON, look -> report
+python scripts/programmes/export_pdfs.py [slug]                  # Word -> res/programmes/pdf/ (screen-optimised previews)
+python scripts/programmes/programme_index.py                      # programmes/INDEX.md: table of all courses with preview links
+python scripts/programmes/programme_site.py                       # programmes.js: PROGS for the website Training tabs (run after any JSON change)
 ```
 
 Editing in Word: change text freely; change a look everywhere by modifying its style ("Prog …", Heading 1/2, "Prog Table");

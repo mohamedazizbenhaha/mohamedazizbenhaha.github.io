@@ -1,7 +1,7 @@
 # Training programmes: index
 
 Preview = PDF on the live site (branch `main`); Word = the source .docx in this repo.
-Regenerate with `python scripts/programme_index.py` after `build_programmes.py` and `export_pdfs.py`.
+Regenerate with `python scripts/programmes/programme_index.py` after `build_programmes.py` and `export_pdfs.py`.
 
 | # | Course | Hours | English | French |
 |---|---|---|---|---|

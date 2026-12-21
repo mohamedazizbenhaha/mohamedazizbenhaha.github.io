@@ -1,23 +1,23 @@
 """Write programmes/INDEX.md: one row per catalogue course with preview links (PDF) and Word files, EN and FR.
 
-    python scripts/programme_index.py
+    python scripts/programmes/programme_index.py
 
 Course numbers and titles come from the title table in W:/trainings-catalog/HANDOFF.md.
 """
 import argparse, json, re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'programmes'
 HANDOFF = Path('W:/trainings-catalog/HANDOFF.md')
-PDF_URL = (ROOT / 'scripts' / 'site_url.txt').read_text(encoding='utf-8').strip() + '/res/programmes/pdf/'
+PDF_URL = (ROOT / 'scripts' / 'site' / 'site_url.txt').read_text(encoding='utf-8').strip() + '/res/programmes/pdf/'
 
 
 def main():
     rows = re.findall(r'^\| (\d+) \| (.+?) \| (.+?) \| `(.+?)` \|$', HANDOFF.read_text(encoding='utf-8'), re.M)
     out = ['# Training programmes: index', '',
            'Preview = PDF on the live site (branch `main`); Word = the source .docx in this repo.',
-           'Regenerate with `python scripts/programme_index.py` after `build_programmes.py` and `export_pdfs.py`.', '',
+           'Regenerate with `python scripts/programmes/programme_index.py` after `build_programmes.py` and `export_pdfs.py`.', '',
            '| # | Course | Hours | English | French |', '|---|---|---|---|---|']
     for n, en, fr, slug in rows:
         cells = []

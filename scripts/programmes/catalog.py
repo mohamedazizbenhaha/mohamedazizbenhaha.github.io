@@ -1,9 +1,9 @@
 """
 WhatsApp / Meta catalogue: 3 images per programme and language, plus the Meta data feeds.
 
-    python scripts/catalog.py              # all programmes in catalog/items.json
-    python scripts/catalog.py slug1 slug2  # re-render only these images (feeds are always rebuilt for all)
-    python scripts/catalog.py --feeds      # rebuild the feeds only, no images
+    python scripts/programmes/catalog.py              # all programmes in catalog/items.json
+    python scripts/programmes/catalog.py slug1 slug2  # re-render only these images (feeds are always rebuilt for all)
+    python scripts/programmes/catalog.py --feeds      # rebuild the feeds only, no images
 
 Reads catalog/items.json (which programmes, outcomes, price rate) and programmes/<slug>[-fr].json.
 Writes catalog/img/<slug>-<lang>-<n>.jpg, catalog/feed-fr.csv (primary, French)
@@ -25,7 +25,7 @@ import time
 
 from PIL import Image
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 CAT = ROOT / "catalog"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 NAME = "Mohamed Aziz BEN HAHA"
@@ -35,7 +35,7 @@ GROUP_FR = {"infra": "Infrastructure", "cloud": "Cloud et DevOps", "data": "Data
 
 
 def groups():
-    """slug -> website tab key, from the same course table and GROUPS as scripts/programme_site.py."""
+    """slug -> website tab key, from the same course table and GROUPS as scripts/programmes/programme_site.py."""
     sys.path.insert(0, str(ROOT / "scripts"))
     import programme_site as ps
     rows = re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \| `(.+?)` \|$", ps.HANDOFF.read_text(encoding="utf-8"), re.M)

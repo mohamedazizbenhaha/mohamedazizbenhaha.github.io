@@ -5,9 +5,9 @@ Checks to pass before a commit or deploy.
 
 1. secrets  -- no plaintext credential in a tracked file (scripts/check_secrets.py)
 2. refs     -- every local src/href in the HTML/CSS/JS points at a file that exists
-3. facts    -- every number in the page text exists in content.md (scripts/check_facts.py)
-4. seo      -- fr/index.html, JSON-LD and sitemap.xml match scripts/seo_build.py
-5. roundtrip -- programmes/*.json -> Word file -> data loses nothing (scripts/test_roundtrip.py)
+3. facts    -- every number in the page text exists in content.md (scripts/checks/check_facts.py)
+4. seo      -- fr/index.html, JSON-LD and sitemap.xml match scripts/site/seo_build.py
+5. roundtrip -- programmes/*.json -> Word file -> data loses nothing (scripts/checks/test_roundtrip.py)
 6. tracks  -- every TRACKS course in main.js exists in programmes.js and their hours fit the track
 
 Exit 0 if every gate passes.
@@ -67,13 +67,13 @@ def main():
     print("secrets:", "ok" if ok else "FAIL")
     r = refs()
     print("refs:", "ok" if r else "FAIL")
-    f = subprocess.run([sys.executable, str(ROOT / "scripts/check_facts.py")]).returncode == 0
+    f = subprocess.run([sys.executable, str(ROOT / "scripts/checks/check_facts.py")]).returncode == 0
     print("facts:", "ok" if f else "FAIL")
-    t = subprocess.run([sys.executable, str(ROOT / "scripts/test_check_facts.py")], capture_output=True).returncode == 0
+    t = subprocess.run([sys.executable, str(ROOT / "scripts/checks/test_check_facts.py")], capture_output=True).returncode == 0
     print("facts tests:", "ok" if t else "FAIL")
-    q = subprocess.run([sys.executable, str(ROOT / "scripts/seo_build.py"), "--check"]).returncode == 0
+    q = subprocess.run([sys.executable, str(ROOT / "scripts/site/seo_build.py"), "--check"]).returncode == 0
     print("seo files up to date:", "ok" if q else "FAIL")
-    w = subprocess.run([sys.executable, str(ROOT / "scripts/test_roundtrip.py")]).returncode == 0
+    w = subprocess.run([sys.executable, str(ROOT / "scripts/checks/test_roundtrip.py")]).returncode == 0
     print("programme round trip:", "ok" if w else "FAIL")
     k = tracks()
     print("tracks:", "ok" if k else "FAIL")

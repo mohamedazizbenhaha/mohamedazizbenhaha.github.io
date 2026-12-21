@@ -1,6 +1,6 @@
 """Round trip: programmes/*.json -> build_doc -> read_doc gives the same data, with no warnings.
 
-    python scripts/test_roundtrip.py
+    python scripts/checks/test_roundtrip.py
 
 Works on temporary files only; needs python-docx, Pillow and PyMuPDF, not Microsoft Word.
 """
@@ -8,7 +8,7 @@ import json, sys, tempfile, unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'programmes'))
 import build_programmes as bp
 from sync_programmes import read_doc
 

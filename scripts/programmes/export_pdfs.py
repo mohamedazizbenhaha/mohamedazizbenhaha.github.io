@@ -1,7 +1,7 @@
 """Export every built programme .docx to res/programmes/pdf/ through Microsoft Word (Windows).
 
-    python scripts/export_pdfs.py            # all programmes
-    python scripts/export_pdfs.py <slug>...  # some
+    python scripts/programmes/export_pdfs.py            # all programmes
+    python scripts/programmes/export_pdfs.py <slug>...  # some
 
 PDFs are optimised for print (0): screen mode downsampled the logo and the cover tiles until they looked pixelated.
 They are what the website offers for preview.
@@ -9,7 +9,7 @@ They are what the website offers for preview.
 import argparse, json, subprocess, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SRC, OUT = ROOT / 'programmes', ROOT / 'res' / 'programmes'
 PDF = OUT / 'pdf'
 

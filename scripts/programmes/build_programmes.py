@@ -1,12 +1,12 @@
 """Build the training-programme Word files from programmes/*.json.
 
-    python scripts/build_programmes.py                  # every programme
-    python scripts/build_programmes.py ai-ml-aws-130h   # one
-    python scripts/build_programmes.py --force          # overwrite even if edited in Word
+    python scripts/programmes/build_programmes.py                  # every programme
+    python scripts/programmes/build_programmes.py ai-ml-aws-130h   # one
+    python scripts/programmes/build_programmes.py --force          # overwrite even if edited in Word
 
 Output: res/programmes/<file>. One template for all programmes. Every block
 uses a named Word style (STYLES below), so a style changed in Word can be
-carried back here; scripts/sync_programmes.py reads edits back.
+carried back here; scripts/programmes/sync_programmes.py reads edits back.
 A file edited in Word since its last build is never overwritten (see .built.json)
 unless --force. Needs python-docx, Pillow and PyMuPDF.
 """
@@ -22,7 +22,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor, Twips
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SRC, OUT = ROOT / 'programmes', ROOT / 'res' / 'programmes'
 BUILT = SRC / '.built.json'
 LOGO = ROOT / 'res' / 'logo.svg'  # vector, rendered large so it stays sharp in Word and PDF
@@ -629,7 +629,7 @@ def build(path, force=False, out=None):
     built = load_built()
     if out is None and target.exists() and not force and built.get(g['file']) != sha(target):
         raise SystemExit(f'{target.name} was edited in Word since the last build. '
-                         f'Run scripts/sync_programmes.py first (or --force to discard the edits).')
+                         f'Run scripts/programmes/sync_programmes.py first (or --force to discard the edits).')
     target.parent.mkdir(parents=True, exist_ok=True)
     build_doc(g).save(target)
     if out is None:

@@ -1,9 +1,9 @@
 """
 Build the CV PDFs from cv/cv-<lang>.html and check that ATS parsers can read them.
 
-    python scripts/build_cv.py            build + check every cv/cv-*.html
-    python scripts/build_cv.py fr         only cv/cv-fr.html
-    python scripts/build_cv.py --check    check the existing PDFs, no rebuild
+    python scripts/cv/build_cv.py            build + check every cv/cv-*.html
+    python scripts/cv/build_cv.py fr         only cv/cv-fr.html
+    python scripts/cv/build_cv.py --check    check the existing PDFs, no rebuild
 
 Output: cv/out/<stem>.pdf and cv/out/<stem>-p<n>.png (previews).
 Checks, per PDF, with five independent text extractors (pypdf, pdfminer, PyMuPDF,
@@ -13,7 +13,7 @@ xpdf and poppler pdftotext):
             (the order of whole sections is printed when it differs, not failed)
   pages     no two pages return the same text
   fonts     no Type3 font (Chrome embeds variable fonts as Type3; parsers misread them)
-  facts     every number exists in content.md (scripts/check_facts.py)
+  facts     every number exists in content.md (scripts/checks/check_facts.py)
 Needs Microsoft Edge (headless). Fonts are bundled in cv/fonts (static files, see cv/fonts.css).
 Exit 0 when every check passes, 1 otherwise.
 """
@@ -30,7 +30,7 @@ import fitz
 import pypdf
 from pdfminer.high_level import extract_text as pdfminer_text
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 CV = ROOT / "cv"
 OUT = CV / "out"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -123,7 +123,7 @@ def check(src: pathlib.Path, pdf: pathlib.Path) -> bool:
     type3 = {f[3] or f"#{f[0]}" for page in fitz.open(pdf) for f in page.get_fonts() if f[2] == "Type3"}
     print("  fonts    ", "ok" if not type3 else f"FAIL Type3 fonts (variable font?): {sorted(type3)}")
     ok &= not type3
-    facts = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_facts.py"), str(src)],
+    facts = subprocess.run([sys.executable, str(ROOT / "scripts" / "checks" / "check_facts.py"), str(src)],
                            capture_output=True, text=True)
     print("  facts    ", "ok" if facts.returncode == 0 else "FAIL\n" + facts.stdout + facts.stderr)
     return ok and facts.returncode == 0

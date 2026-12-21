@@ -4,12 +4,12 @@ Fail if a number in generated text does not exist in content.md.
 content.md is the single source of facts. A CV, cover letter or page built from
 it may reword, but must not invent a figure ("500+ hours" cannot become "900+").
 
-    python scripts/check_facts.py                    index.html visible text vs content.md
-    python scripts/check_facts.py out.txt cv.html    check these files instead
-    python scripts/check_facts.py --source other.md out.txt
+    python scripts/checks/check_facts.py                    index.html visible text vs content.md
+    python scripts/checks/check_facts.py out.txt cv.html    check these files instead
+    python scripts/checks/check_facts.py --source other.md out.txt
 
 Numbers are compared as normalised tokens: "1,000" and "1 000" both read 1000,
-"3.5" stays 3.5. `scripts/facts_allow.txt` lists numbers known to be absent from
+"3.5" stays 3.5. `scripts/checks/facts_allow.txt` lists numbers known to be absent from
 content.md (one per line, `number  # reason`); each is content.md drift to fix,
 not a licence to invent.
 
@@ -22,7 +22,7 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 NUM = re.compile(r"\d+(?:[ ,.]\d{3})*(?:[.,]\d+)?")
 
 
@@ -69,7 +69,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")
     ap.add_argument("--source", default=str(ROOT / "content.md"))
-    ap.add_argument("--allow", default=str(ROOT / "scripts/facts_allow.txt"))
+    ap.add_argument("--allow", default=str(ROOT / "scripts/checks/facts_allow.txt"))
     a = ap.parse_args()
     files = [pathlib.Path(f) for f in a.files] or [ROOT / "index.html"]
     src = pathlib.Path(a.source).read_text(encoding="utf-8")
