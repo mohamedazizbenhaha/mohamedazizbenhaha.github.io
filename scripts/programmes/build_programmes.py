@@ -6,11 +6,11 @@
 
 Output: res/programmes/<file>. One template for all programmes. Every block
 uses a named Word style (STYLES below), so a style changed in Word can be
-carried back here; scripts/programmes/sync_programmes.py reads edits back.
+carried back here; sync_programmes.py reads edits back.
 A file edited in Word since its last build is never overwritten (see .built.json)
 unless --force. Needs python-docx, Pillow and PyMuPDF.
 """
-import argparse, hashlib, io, json, re, sys
+import argparse, hashlib, io, itertools, json, re, sys
 from pathlib import Path
 
 from PIL import Image
@@ -22,8 +22,8 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor, Twips
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC, OUT = ROOT / 'programmes', ROOT / 'res' / 'programmes'
+from progdata import OUT, ROOT, SRC, Phase, Programme, programme_files
+
 BUILT = SRC / '.built.json'
 LOGO = ROOT / 'res' / 'logo.svg'  # vector, rendered large so it stays sharp in Word and PDF
 NAME, SITE = 'Mohamed Aziz BEN HAHA', 'mohamedazizbenhaha.netlify.app'
@@ -203,19 +203,19 @@ def make_styles(doc):
 
 # ---------- writing helpers (no direct formatting: styles do the look) ----------
 
-def P(doc, style, *parts):
+def para(doc, style, *parts):
     """Paragraph from parts: plain strings, or (char_style, text) tuples."""
     p = doc.add_paragraph(style=style)
     add(p, *parts)
     return p
 
 
-FR = False  # French typography, set per programme language
+FRENCH = False  # French typography, set per programme language
 
 
 def typo(text):
     """French: narrow no-break space before : ; ? ! and a no-break space between a number and h."""
-    if not FR or not isinstance(text, str): return text
+    if not FRENCH or not isinstance(text, str): return text
     text = re.sub(r' ([:;?!])', '\u202f\\1', text)
     return re.sub(r'(\d) h\b', '\\1\u00a0h', text)
 
@@ -303,18 +303,28 @@ def logo_png(color=INK):
     return io.BytesIO(pix.tobytes('png'))
 
 
-# The site's Nabeul tiles (main.js, ART), 100x100 line art
-_FR = '<rect x="3" y="3" width="94" height="94" rx="2"/><rect x="8" y="8" width="84" height="84" rx="1"/>'
-_CO = '<path d="M23 3A20 20 0 0 1 3 23M77 3A20 20 0 0 0 97 23M3 77A20 20 0 0 1 23 97M97 77A20 20 0 0 1 77 97"/>'
-def _sq(r, rot): return f'<rect x="{50-r}" y="{50-r}" width="{2*r}" height="{2*r}" transform="rotate({rot} 50 50)"/>'
-def _pet(n, cy, rx, ry, off=0): return ''.join(f'<ellipse cx="50" cy="{cy}" rx="{rx}" ry="{ry}" transform="rotate({off + k*360/n} 50 50)"/>' for k in range(n))
-def _dia(x, y, r): return f'<path d="M{x} {y-r}L{x+r} {y}L{x} {y+r}L{x-r} {y}z"/><circle cx="{x}" cy="{y}" r="3"/>'
+# The site's Nabeul tiles (art.js, ART in drawMotifs), 100x100 line art
+_FRAME = '<rect x="3" y="3" width="94" height="94" rx="2"/><rect x="8" y="8" width="84" height="84" rx="1"/>'
+_CORNERS = '<path d="M23 3A20 20 0 0 1 3 23M77 3A20 20 0 0 0 97 23M3 77A20 20 0 0 1 23 97M97 77A20 20 0 0 1 77 97"/>'
+
+def _square(r, rot):
+    return f'<rect x="{50-r}" y="{50-r}" width="{2*r}" height="{2*r}" transform="rotate({rot} 50 50)"/>'
+
+
+def _petals(n, cy, rx, ry, off=0):
+    return ''.join(f'<ellipse cx="50" cy="{cy}" rx="{rx}" ry="{ry}" transform="rotate({off + k*360/n} 50 50)"/>' for k in range(n))
+
+
+def _diamond(x, y, r):
+    return f'<path d="M{x} {y-r}L{x+r} {y}L{x} {y+r}L{x-r} {y}z"/><circle cx="{x}" cy="{y}" r="3"/>'
+
+
 TILES = [
-    _FR + _CO + _sq(27, 0) + _sq(27, 45) + '<circle cx="50" cy="50" r="15"/>' + _sq(8, 0) + _sq(8, 45),
-    _FR + _CO + _pet(4, 28, 9, 19) + _pet(4, 32, 5, 12, 45) + '<circle cx="50" cy="50" r="6"/>',
-    _FR + ''.join(_dia(x, y, 20) for x, y in [(25, 25), (75, 25), (25, 75), (75, 75), (50, 50)]),
-    _FR + _CO + '<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="22"/>' + _sq(14, 0) + _sq(14, 45) + '<circle cx="50" cy="50" r="5"/>',
-    _FR + _CO + '<path d="M50 14C70 32 70 68 50 86 30 68 30 32 50 14z"/><path d="M14 50C32 30 68 30 86 50 68 70 32 70 14 50z"/>' + _pet(4, 39, 4, 7, 45) + '<circle cx="50" cy="50" r="7"/><circle cx="50" cy="50" r="2"/>',
+    _FRAME + _CORNERS + _square(27, 0) + _square(27, 45) + '<circle cx="50" cy="50" r="15"/>' + _square(8, 0) + _square(8, 45),
+    _FRAME + _CORNERS + _petals(4, 28, 9, 19) + _petals(4, 32, 5, 12, 45) + '<circle cx="50" cy="50" r="6"/>',
+    _FRAME + ''.join(_diamond(x, y, 20) for x, y in [(25, 25), (75, 25), (25, 75), (75, 75), (50, 50)]),
+    _FRAME + _CORNERS + '<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="22"/>' + _square(14, 0) + _square(14, 45) + '<circle cx="50" cy="50" r="5"/>',
+    _FRAME + _CORNERS + '<path d="M50 14C70 32 70 68 50 86 30 68 30 32 50 14z"/><path d="M14 50C32 30 68 30 86 50 68 70 32 70 14 50z"/>' + _petals(4, 39, 4, 7, 45) + '<circle cx="50" cy="50" r="7"/><circle cx="50" cy="50" r="2"/>',
 ]
 COVER_ROWS = [0.25, 0.20, 0.15]  # tile rows from the top, fading out
 
@@ -373,7 +383,7 @@ def field(p, code):
 
 # ---------- page furniture ----------
 
-def setup(doc, title, L=LABELS):
+def setup(doc, title, labels=LABELS):
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     sec.left_margin = sec.right_margin = Cm(2)
@@ -392,12 +402,12 @@ def setup(doc, title, L=LABELS):
                  {'top': (LINE, 4, 6)} if top else {'bottom': (GOLD, 6, 4)})
 
     hp = sec.header.paragraphs[0]
-    add(hp, ('Prog Label', L['kicker']), '\t' + title)
+    add(hp, ('Prog Label', labels['kicker']), '\t' + title)
 
     p = sec.footer.paragraphs[0]
     add_svg(p.add_run().add_picture(logo_png(), height=Cm(0.3))._inline, p.part, logo_svg())
-    add(p, '  ', ('Prog Strong', NAME), '  ·  ' + SITE + '\t' + L['page'] + ' ')
-    field(p, 'PAGE'); p.add_run(f" {L['of']} "); field(p, 'NUMPAGES')
+    add(p, '  ', ('Prog Strong', NAME), '  ·  ' + SITE + '\t' + labels['page'] + ' ')
+    field(p, 'PAGE'); p.add_run(f" {labels['of']} "); field(p, 'NUMPAGES')
 
     # cover: the black page, locked behind everything (first-page header); no cover footer
     hp = sec.first_page_header.paragraphs[0]
@@ -426,10 +436,10 @@ def author_block(doc):
 
 # ---------- checks ----------
 
-def check(g):
+def check(prog: Programme):
     """Hours rules shared by every programme: chapter sums, 3 h sessions, buffer size, stated duration."""
     errors, ends, run = [], set(), 0
-    for ph in g['phases']:
+    for ph in prog['phases']:
         s = sum(c['hours'] for c in ph['chapters'])
         if ph['hours'] is not None and abs(s - ph['hours']) > 1e-9:
             errors.append(f"phase '{ph['name']}': chapters add up to {s:g} h, phase says {ph['hours']:g} h")
@@ -447,19 +457,19 @@ def check(g):
     split = [f'{x} h' for x in range(3, int(run), 3) if x not in ends]
     if split:
         errors.append('a 3 h session ends mid-chapter at ' + ', '.join(split) + ' (pair the 1.5 h chapters)')
-    buffer = g.get('buffer') or 0
+    buffer = prog.get('buffer') or 0
     want = 3 if run <= 24 else 6 if run <= 45 else 9
-    if buffer != want and not g.get('buffer_fixed'):  # buffer_fixed: total set by the client
+    if buffer != want and not prog.get('buffer_fixed'):  # buffer_fixed: total set by the client
         errors.append(f'buffer is {buffer:g} h; the rule gives {want} h for {run:g} h of chapters')
     total = run + buffer
-    if g.get('hours') not in (None, total):
-        errors.append(f"cover hours {g['hours']} differ from the table total {total:g}")
-    for f in g.get('facts', []):
+    if prog.get('hours') not in (None, total):
+        errors.append(f"cover hours {prog['hours']} differ from the table total {total:g}")
+    for f in prog.get('facts', []):
         m = re.match(r'(\d+(?:[.,]\d+)?)\s*h\b', f['value'])
         if f['label'] in ('Duration', 'Durée') and (not m or float(m[1].replace(',', '.')) != total):
             errors.append(f"'{f['label']}' fact does not start with the total ({total:g} h)")
     if errors:
-        raise SystemExit(f"{g['slug']}:\n  " + '\n  '.join(errors))
+        raise SystemExit(f"{prog['slug']}:\n  " + '\n  '.join(errors))
 
 
 # ---------- the document ----------
@@ -482,133 +492,163 @@ def keep_full_images(doc):
     nxt.addprevious(el) if nxt is not None else st.append(el)
 
 
-def build_doc(g):
-    global DEC, FR
-    fr = FR = g.get('lang') == 'fr'
-    DEC = ',' if fr else '.'
-    L = {**(LABELS_FR if fr else LABELS), **g.get('labels', {})}
-    buffer = g.get('buffer') or 0
-    doc = Document()
-    keep_full_images(doc)
-    make_styles(doc)
-    setup(doc, g['title'], L)
-    cp = doc.core_properties
-    cp.title, cp.author, cp.subject = g['title'], NAME, L['kicker']
-
-    # cover (page 1, on the black background)
-    k = P(doc, 'Prog Cover Kicker', L['kicker'])
+def add_cover(doc, prog: Programme, labels):
+    """Page 1, on the black background."""
+    kicker = para(doc, 'Prog Cover Kicker', labels['kicker'])
     img, w, h, svg = tiles_png()
-    behind_text(k, img, w, h, 'Cover tiles', locked=False, svg=svg)
+    behind_text(kicker, img, w, h, 'Cover tiles', locked=False, svg=svg)
     # no line break inside "(RHEL 10)", before "&" or at a hyphen ("sans-fil")
-    title = re.sub(r'\([^)]*\)', lambda m: m[0].replace(' ', '\u00a0'), g['title']).replace(' &', '\u00a0&').replace('-', '\u2011')
-    P(doc, 'Prog Cover Title', title)
-    if g.get('subtitle'): P(doc, 'Prog Cover Sub', g['subtitle'])
-    core = [ph for ph in g['phases'] if not ph.get('optional')]
-    extra = sum(ph['hours'] or 0 for ph in g['phases'] if ph.get('optional'))
-    total = g.get('hours') or sum(ph['hours'] or 0 for ph in core) + buffer
-    P(doc, 'Prog Cover Stat', f'{total:g}', ('Prog Cover Unit', '  ' + L['hours']
-      + ('   ' + L['plus_optional'].format(h=hrs(extra)) if extra else '')))
-    if g.get('audience_line'):
-        P(doc, 'Prog Cover Line', ('Prog Cover Label', L['for']), '   ' + g['audience_line'])
-    if g.get('certifications'):
+    title = re.sub(r'\([^)]*\)', lambda m: m[0].replace(' ', '\u00a0'), prog['title']).replace(' &', '\u00a0&').replace('-', '\u2011')
+    para(doc, 'Prog Cover Title', title)
+    if prog.get('subtitle'): para(doc, 'Prog Cover Sub', prog['subtitle'])
+    core, extra, buffer = totals(prog)
+    total = prog.get('hours') or core + buffer
+    unit = '  ' + labels['hours'] + ('   ' + labels['plus_optional'].format(h=hrs(extra)) if extra else '')
+    para(doc, 'Prog Cover Stat', f'{total:g}', ('Prog Cover Unit', unit))
+    if prog.get('audience_line'):
+        para(doc, 'Prog Cover Line', ('Prog Cover Label', labels['for']), '   ' + prog['audience_line'])
+    if prog.get('certifications'):
         # no-break spaces and hyphens inside each name: lines break only between certifications
-        certs = (c.replace(' ', '\u00a0').replace('-', '\u2011') for c in g['certifications'])
-        P(doc, 'Prog Cover Line', ('Prog Cover Label', L['certs']), '   ' + '  ·  '.join(certs))
+        certs = (c.replace(' ', '\u00a0').replace('-', '\u2011') for c in prog['certifications'])
+        para(doc, 'Prog Cover Line', ('Prog Cover Label', labels['certs']), '   ' + '  ·  '.join(certs))
     author_block(doc)
     page_break(doc)
 
-    P(doc, 'Heading 2', L['overview']).paragraph_format.space_before = Pt(0)
-    P(doc, 'Prog Body', g['overview'])
 
-    P(doc, 'Heading 2', L['glance'])
+def totals(prog: Programme):
+    """(hours of the core phases, hours of the optional ones, buffer)."""
+    core = sum(ph['hours'] or 0 for ph in prog['phases'] if not ph.get('optional'))
+    extra = sum(ph['hours'] or 0 for ph in prog['phases'] if ph.get('optional'))
+    return core, extra, prog.get('buffer') or 0
+
+
+def add_glance(doc, prog: Programme, labels):
+    """One row per phase, the buffer, then the total."""
+    para(doc, 'Heading 2', labels['glance'])
+    core, extra, buffer = totals(prog)
     rows = [[('Prog Table Number', [f'{i:02d}']), ('Prog Table Strong', [ph['name']]),
-             ('Prog Table Muted', [('Prog Label', L['optional']), '  ' + ph['focus']] if ph.get('optional') else [ph['focus']]),
+             ('Prog Table Muted', [('Prog Label', labels['optional']), '  ' + ph['focus']] if ph.get('optional') else [ph['focus']]),
              ('Prog Table Hours', ['+' + hrs(ph['hours'])] if ph.get('optional') else [hrs(ph['hours'])])]
-            for i, ph in enumerate(g['phases'], 1)]
+            for i, ph in enumerate(prog['phases'], 1)]
     if buffer:
-        rows.append([('Prog Table Text', []), ('Prog Table Strong', [L['buffer']]),
-                     ('Prog Table Muted', [L['buffer_focus']]), ('Prog Table Hours', [hrs(buffer)])])
-    total = sum(ph['hours'] or 0 for ph in core) + buffer
-    rows.append([('Prog Table Text', []), ('Prog Table Strong', [L['total']]),
-                 ('Prog Table Muted', [L['optional_total'].format(h=hrs(extra), n=', '.join(
-                     f'{i:02d}' for i, ph in enumerate(g['phases'], 1) if ph.get('optional')))] if extra else []),
-                 ('Prog Table Total', [hrs(total)])])
-    t = table(doc, [1.2, 5.2, 8.8, 1.8], L['glance_cols'], rows, together=True)
+        rows.append([('Prog Table Text', []), ('Prog Table Strong', [labels['buffer']]),
+                     ('Prog Table Muted', [labels['buffer_focus']]), ('Prog Table Hours', [hrs(buffer)])])
+    optional = ', '.join(f'{i:02d}' for i, ph in enumerate(prog['phases'], 1) if ph.get('optional'))
+    note = [labels['optional_total'].format(h=hrs(extra), n=optional)] if extra else []
+    rows.append([('Prog Table Text', []), ('Prog Table Strong', [labels['total']]),
+                 ('Prog Table Muted', note), ('Prog Table Total', [hrs(core + buffer)])])
+    t = table(doc, [1.2, 5.2, 8.8, 1.8], labels['glance_cols'], rows, together=True)
     for c in t.rows[-1].cells:  # total row: ink rule above
         tcPr = c._tc.get_or_add_tcPr()
         tcPr.append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:top w:val="single" w:sz="10" w:space="0" w:color="{INK}"/></w:tcBorders>'))
     spacer(doc)
 
-    if g.get('facts'):
-        h = P(doc, 'Heading 2', L['facts'])
-        if g.get('facts_new_page'): h.paragraph_format.page_break_before = True  # keeps the table whole
+
+def add_facts(doc, prog: Programme, labels):
+    heading = para(doc, 'Heading 2', labels['facts'])
+    if prog.get('facts_new_page'): heading.paragraph_format.page_break_before = True  # keeps the table whole
+    table(doc, [4.2, WIDTH - 4.2], None,
+          [[('Prog Table Key', [f['label']]), ('Prog Table Text', [f['value']])] for f in prog['facts']])
+
+
+def add_chapters(doc, ph: Phase, labels):
+    rows = []
+    for c in ph['chapters']:
+        content = c['content']
+        parts = [('Prog Label', labels['maths']), '  ' + content[5:].strip()] if content.startswith('MATH:') else [content]
+        rows.append([('Prog Table Id', [c['id']]), ('Prog Table Strong', [c['title']]),
+                     ('Prog Table Text', parts), ('Prog Table Muted', [c['format']]),
+                     ('Prog Table Hours', [hrs(c['hours'])])])
+    table(doc, [1.0, 3.9, 8.6, 2.0, 1.5], labels['chapter_cols'], rows)
+
+
+def add_labs(doc, labs, labels):
+    """Optional detail of each lab: goal, material, steps, result."""
+    spacer(doc)
+    para(doc, 'Heading 2', labels['labs'])
+    if labs.get('goal'): para(doc, 'Prog Intro', labs['goal'])
+    for lab in labs['items']:
+        keys = zip(labels['lab_keys'], ('goal', 'material', 'steps', 'result'))
         table(doc, [4.2, WIDTH - 4.2], None,
-              [[('Prog Table Key', [f['label']]), ('Prog Table Text', [f['value']])] for f in g['facts']])
+              [[('Prog Table Key', [f"{lab['id']}  ·  {lab['type']}"]), ('Prog Table Strong', [lab['title']])]]
+              + [[('Prog Table Key', [k]), ('Prog Table Text', [lab[f]])] for k, f in keys if lab.get(f)],
+              together=True)
+        gap = spacer(doc)
+    gap.paragraph_format.keep_with_next = True  # the last lab stays with the validation line
+    if labs.get('validation'): para(doc, 'Prog Note', ('Prog Label', labels['validation']), '  ' + labs['validation'])
 
-    # phases: each starts on a new page through the Prog Kicker style, so no spacer is left
-    # before it (an empty paragraph there could spill onto a blank page)
-    n = 0
-    for i, ph in enumerate(g['phases'], 1):
+
+def add_boxes(doc, ph: Phase, labels, projects, single):
+    """The pale boxes after a phase: maths covered, then the project (numbered unless it is the only one)."""
+    project = ph.get('project')
+    if ph.get('math') or project: spacer(doc)
+    if ph.get('math'):
+        para(doc, 'Prog Box Tag', labels['maths_box'])
+        last = para(doc, 'Prog Box Text', ph['math'])
+        last.paragraph_format.keep_with_next = False
+        if project: spacer(doc)
+    if project:
+        number = next(projects)
+        para(doc, 'Prog Box Tag', labels['final_project'] if single else f"{labels['project']} {number}")
+        para(doc, 'Prog Box Title', project['title'])
+        last = para(doc, 'Prog Box Text', project['brief'])
+        for key in ('stack', 'deliverable'):
+            if project.get(key): last = para(doc, 'Prog Box Text', ('Prog Label', labels[key]), '  ' + project[key])
+        last.paragraph_format.keep_with_next = False
+
+
+def add_phases(doc, prog: Programme, labels):
+    """Each phase starts on a new page through the Prog Kicker style, so no spacer is left before it
+    (an empty paragraph there could spill onto a blank page)."""
+    projects = itertools.count(1)
+    single = sum(1 for q in prog['phases'] if q.get('project')) == 1
+    for i, ph in enumerate(prog['phases'], 1):
         if ph.get('optional'):
-            P(doc, 'Prog Kicker', f"{L['phase']} {i:02d}  ·  {L['optional']}\t+{hrs(ph['hours'])}")
+            para(doc, 'Prog Kicker', f"{labels['phase']} {i:02d}  ·  {labels['optional']}\t+{hrs(ph['hours'])}")
         else:
-            P(doc, 'Prog Kicker', f"{L['phase']} {i:02d}\t{hrs(ph['hours'])}")
-        P(doc, 'Heading 1', ph['name'])
-        if ph.get('intro'): P(doc, 'Prog Intro', ph['intro'])
-        if ph.get('note'): P(doc, 'Prog Note', ('Prog Label', L['prereq']), '  ' + ph['note'])
-        rows = []
-        for c in ph['chapters']:
-            content = c['content']
-            parts = [('Prog Label', L['maths']), '  ' + content[5:].strip()] if content.startswith('MATH:') else [content]
-            rows.append([('Prog Table Id', [c['id']]), ('Prog Table Strong', [c['title']]),
-                         ('Prog Table Text', parts), ('Prog Table Muted', [c['format']]),
-                         ('Prog Table Hours', [hrs(c['hours'])])])
-        table(doc, [1.0, 3.9, 8.6, 2.0, 1.5], L['chapter_cols'], rows)
-        labs = ph.get('labs')
-        if labs:  # optional detail of each lab: goal, material, steps, result
-            spacer(doc)
-            P(doc, 'Heading 2', L['labs'])
-            if labs.get('goal'): P(doc, 'Prog Intro', labs['goal'])
-            for lab in labs['items']:
-                keys = zip(L['lab_keys'], ('goal', 'material', 'steps', 'result'))
-                table(doc, [4.2, WIDTH - 4.2], None,
-                      [[('Prog Table Key', [f"{lab['id']}  ·  {lab['type']}"]), ('Prog Table Strong', [lab['title']])]]
-                      + [[('Prog Table Key', [k]), ('Prog Table Text', [lab[f]])] for k, f in keys if lab.get(f)],
-                      together=True)
-                gap = spacer(doc)
-            gap.paragraph_format.keep_with_next = True  # the last lab stays with the validation line
-            if labs.get('validation'): P(doc, 'Prog Note', ('Prog Label', L['validation']), '  ' + labs['validation'])
-        pr = ph.get('project')
-        if ph.get('math') or pr: spacer(doc)
-        if ph.get('math'):
-            P(doc, 'Prog Box Tag', L['maths_box'])
-            last = P(doc, 'Prog Box Text', ph['math'])
-            last.paragraph_format.keep_with_next = False
-            if pr: spacer(doc)
-        if pr:
-            n += 1
-            single = sum(1 for q in g['phases'] if q.get('project')) == 1
-            P(doc, 'Prog Box Tag', L['final_project'] if single else f"{L['project']} {n}")
-            P(doc, 'Prog Box Title', pr['title'])
-            last = P(doc, 'Prog Box Text', pr['brief'])
-            if pr.get('stack'): last = P(doc, 'Prog Box Text', ('Prog Label', L['stack']), '  ' + pr['stack'])
-            if pr.get('deliverable'): last = P(doc, 'Prog Box Text', ('Prog Label', L['deliverable']), '  ' + pr['deliverable'])
-            last.paragraph_format.keep_with_next = False
+            para(doc, 'Prog Kicker', f"{labels['phase']} {i:02d}\t{hrs(ph['hours'])}")
+        para(doc, 'Heading 1', ph['name'])
+        if ph.get('intro'): para(doc, 'Prog Intro', ph['intro'])
+        if ph.get('note'): para(doc, 'Prog Note', ('Prog Label', labels['prereq']), '  ' + ph['note'])
+        add_chapters(doc, ph, labels)
+        if ph.get('labs'): add_labs(doc, ph['labs'], labels)
+        add_boxes(doc, ph, labels, projects, single)
 
-    pf = g.get('portfolio')
-    if pf:
-        P(doc, 'Prog Kicker', L['portfolio_kicker'])
-        P(doc, 'Heading 1', L['portfolio'])
-        P(doc, 'Prog Intro', pf['intro'])
-        rows = [[('Prog Table Number', [f'{i:02d}']), ('Prog Table Strong', [r['name']]),
-                 ('Prog Table Text', [r['shows']]), ('Prog Table Muted', [r['phase']]),
-                 ('Prog Table Muted', [r['build']])] for i, r in enumerate(pf['rows'], 1)]
-        table(doc, [1.2, 3.8, 8.0, 2.0, 2.0], L['portfolio_cols'], rows)
-        spacer(doc)
-    if g.get('notes'):
-        P(doc, 'Heading 2', L['notes'])
-        for note in g['notes']:
-            P(doc, 'Prog Bullet', note)
+
+def add_portfolio(doc, portfolio, labels):
+    para(doc, 'Prog Kicker', labels['portfolio_kicker'])
+    para(doc, 'Heading 1', labels['portfolio'])
+    para(doc, 'Prog Intro', portfolio['intro'])
+    rows = [[('Prog Table Number', [f'{i:02d}']), ('Prog Table Strong', [r['name']]),
+             ('Prog Table Text', [r['shows']]), ('Prog Table Muted', [r['phase']]),
+             ('Prog Table Muted', [r['build']])] for i, r in enumerate(portfolio['rows'], 1)]
+    table(doc, [1.2, 3.8, 8.0, 2.0, 2.0], labels['portfolio_cols'], rows)
+    spacer(doc)
+
+
+def build_doc(prog: Programme):
+    global DEC, FRENCH
+    fr = FRENCH = prog.get('lang') == 'fr'
+    DEC = ',' if fr else '.'
+    labels = {**(LABELS_FR if fr else LABELS), **prog.get('labels', {})}
+    doc = Document()
+    keep_full_images(doc)
+    make_styles(doc)
+    setup(doc, prog['title'], labels)
+    cp = doc.core_properties
+    cp.title, cp.author, cp.subject = prog['title'], NAME, labels['kicker']
+
+    add_cover(doc, prog, labels)
+    para(doc, 'Heading 2', labels['overview']).paragraph_format.space_before = Pt(0)
+    para(doc, 'Prog Body', prog['overview'])
+    add_glance(doc, prog, labels)
+    if prog.get('facts'): add_facts(doc, prog, labels)
+    add_phases(doc, prog, labels)
+    if prog.get('portfolio'): add_portfolio(doc, prog['portfolio'], labels)
+    if prog.get('notes'):
+        para(doc, 'Heading 2', labels['notes'])
+        for note in prog['notes']:
+            para(doc, 'Prog Bullet', note)
     if doc.element.body[-2].tag == qn('w:tbl'):  # Word needs a paragraph after a closing table
         spacer(doc)
     return doc
@@ -623,17 +663,17 @@ def load_built():
 
 
 def build(path, force=False, out=None):
-    g = json.loads(path.read_text(encoding='utf-8'))
-    check(g)
-    target = out or OUT / g['file']
+    prog: Programme = json.loads(path.read_text(encoding='utf-8'))
+    check(prog)
+    target = out or OUT / prog['file']
     built = load_built()
-    if out is None and target.exists() and not force and built.get(g['file']) != sha(target):
+    if out is None and target.exists() and not force and built.get(prog['file']) != sha(target):
         raise SystemExit(f'{target.name} was edited in Word since the last build. '
                          f'Run scripts/programmes/sync_programmes.py first (or --force to discard the edits).')
     target.parent.mkdir(parents=True, exist_ok=True)
-    build_doc(g).save(target)
+    build_doc(prog).save(target)
     if out is None:
-        built[g['file']] = sha(target)
+        built[prog['file']] = sha(target)
         BUILT.write_text(json.dumps(built, indent=1) + '\n')
     return target
 
@@ -644,6 +684,5 @@ if __name__ == '__main__':
     ap.add_argument('--force', action='store_true', help='discard edits made in Word since the last build')
     args = ap.parse_intermixed_args()
     force, names = args.force, args.names
-    files = [SRC / f'{n}.json' for n in names] if names else sorted(f for f in SRC.glob('*.json') if not f.name.startswith(('.', '_')))
-    for f in files:
+    for f in programme_files(names):
         print('built', build(f, force).relative_to(ROOT))

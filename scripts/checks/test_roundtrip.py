@@ -10,8 +10,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'programmes'))
 import build_programmes as bp
+from progdata import programme_files
 from sync_programmes import read_doc
-
 
 
 def tiny_tiles():  # the pictures are not read back, and rendering the real tiles is most of the run time
@@ -20,7 +20,7 @@ def tiny_tiles():  # the pictures are not read back, and rendering the real tile
 
 class RoundTrip(unittest.TestCase):
     def test_every_programme(self):
-        files = sorted(f for f in bp.SRC.glob('*.json') if not f.name.startswith(('.', '_')))
+        files = programme_files()
         self.assertTrue(files)
         real, bp.tiles_png = bp.tiles_png, tiny_tiles
         self.addCleanup(setattr, bp, 'tiles_png', real)

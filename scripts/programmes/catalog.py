@@ -25,25 +25,27 @@ import time
 
 from PIL import Image
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+from programme_site import group_of
+from progdata import ROOT, Programme, course_table
+
 CAT = ROOT / "catalog"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 NAME = "Mohamed Aziz BEN HAHA"
-# custom_label_0 = the website's Training tab of each course (French labels from main.js FR), for Meta sets
+# custom_label_0 = the website's Training tab of each course (French labels from data.js FR), for Meta sets
 GROUP_FR = {"infra": "Infrastructure", "cloud": "Cloud et DevOps", "data": "Data et IA", "sec": "Sécurité",
             "claude": "Claude"}
 
 
 def groups():
-    """slug -> website tab key, from the same course table and GROUPS as scripts/programmes/programme_site.py."""
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import programme_site as ps
-    rows = re.findall(r"^\| (\d+) \| (.+?) \| (.+?) \| `(.+?)` \|$", ps.HANDOFF.read_text(encoding="utf-8"), re.M)
-    return {slug: next(k for k, last in ps.GROUPS if int(n) <= last) for n, _, _, slug in rows}
-OVERFLOW = []
-SMALL = []
+    """slug -> website tab key, from the same course table and tabs as programme_site.py."""
+    return {slug: group_of(n) for n, _, _, slug in course_table()}
 
-T = {
+
+
+OVERFLOW = []  # card stems whose text runs into the bottom margin
+SMALL = []  # courses with the compact brand
+
+TEXT = {
     "en": {
         "tag": "In-company training", "badge": "Eligible for CNFCPP (TFP) refund",
         "role": "PhD · Cloud &amp; DevOps engineer · CKA, AWS",
@@ -196,50 +198,74 @@ def title_lines(title):
     return " ".join(w[:best]), " ".join(w[best:])
 
 
-def pages(p, lang, outcomes, cnfcpp, small=False):
-    t = T[lang]
+def brand_block(t):
     logo = (ROOT / "res/logo.svg").read_text(encoding="utf-8").replace(
         "<svg ", '<svg class=logo ', 1)
-    brand = (f"<div class=brand>{logo}<div class=sep></div><div><div class=n>{NAME}</div>"
-             f"<div class=r>{t['role']}</div></div></div>")
-    badge = f"<div class=badge>{t['badge']}</div>" if cnfcpp else ""
-    top = f"<div class=top><div class=tag>{t['tag']}</div>{badge}</div>"
+    return (f"<div class=brand>{logo}<div class=sep></div><div><div class=n>{NAME}</div>"
+            f"<div class=r>{t['role']}</div></div></div>")
+
+
+def cover_body(p: Programme, t, total):
+    """Card 1: title, subtitle, three key figures, certifications."""
     core = [ph for ph in p["phases"] if not ph.get("optional")]
-    mods = sum(ph["hours"] for ph in core)
-    buf = p.get("buffer") or 0
-    total = mods + buf
     n_mod = sum(1 for ph in core if not is_project(ph))
     has_proj = any(is_project(ph) for ph in core)
     l1, l2 = title_lines(p["title"])
-    size = max(58, min(120,int(120 * 11 / max(len(l1), len(l2), 1))))
-    facts = "".join(f"<div class=f><b>{a}</b>{b}</div>" for a, b in [
-        (f"{hrs(total, p)} h", t["total"]),
-        (str(n_mod), t["mods"] if has_proj else t["mods_only"]),
-        (t["site"], t["remote"])])
+    size = max(58, min(120, int(120 * 11 / max(len(l1), len(l2), 1))))
+    figures = [(f"{hrs(total, p)} h", t["total"]),
+               (str(n_mod), t["mods"] if has_proj else t["mods_only"]),
+               (t["site"], t["remote"])]
+    facts = "".join(f"<div class=f><b>{a}</b>{b}</div>" for a, b in figures)
     cs = certs_short(p, t)
     cert = f"<div class=c>{t['prep']} {esc(cs)}</div>" if cs else ""
-    one = (f"{top}<h1 style='font-size:{size}px'>{keep(l1)}<br><span>{keep(l2)}</span></h1>"
-           f"<div class=sub>{esc(p['subtitle'])}.</div><div class=facts>{facts}</div>{cert}{brand}")
+    return (f"<h1 style='font-size:{size}px'>{keep(l1)}<br><span>{keep(l2)}</span></h1>"
+            f"<div class=sub>{esc(p['subtitle'])}.</div><div class=facts>{facts}</div>{cert}")
+
+
+def phase_row(num, name, focus, hours, p, cls="m"):
+    return f"<div class={cls}><i>{num}</i><div><b>{name}</b><p>{focus}</p></div><em>{hrs(hours, p)} h</em></div>"
+
+
+def programme_body(p: Programme, t, mods, buf, total):
+    """Card 2: one row per phase (P = project), the buffer, the total."""
     rows, k = "", 0
-    for ph in core:
+    for ph in p["phases"]:
+        if ph.get("optional"):
+            continue
         if is_project(ph):
             num = "P"
         else:
             k += 1
             num = f"{k:02d}"
-        rows += (f"<div class=m><i>{num}</i><div><b>{esc(ph['name'])}</b><p>{esc(ph['focus'])}</p></div>"
-                 f"<em>{hrs(ph['hours'], p)} h</em></div>")
+        rows += phase_row(num, esc(ph['name']), esc(ph['focus']), ph['hours'], p)
     if buf:
-        rows += (f"<div class='m buf'><i>+</i><div><b>{t['buffer']}</b><p>{t['buffer_focus']}</p></div>"
-                 f"<em>{hrs(buf, p)} h</em></div>")
-    two = (f"{top}<h2>{keep(p['title'])}<br><span>{t['programme']}</span></h2><div class=mods>{rows}</div>"
-           f"<div class=tot>{t['sum'].format(m=hrs(mods, p), b=hrs(buf, p), t=hrs(total, p))}</div>{brand}")
+        rows += phase_row("+", t['buffer'], t['buffer_focus'], buf, p, "'m buf'")
+    return (f"<h2>{keep(p['title'])}<br><span>{t['programme']}</span></h2><div class=mods>{rows}</div>"
+            f"<div class=tot>{t['sum'].format(m=hrs(mods, p), b=hrs(buf, p), t=hrs(total, p))}</div>")
+
+
+def outcomes_body(outcomes, t):
+    """Card 3: what the team will be able to do."""
     outs = "".join(f"<div class=o><i>{i:02d}</i><div>{keep(a)} <span>{keep(b)}</span></div></div>"
                    for i, (a, b) in enumerate(outcomes, 1))
     h1, h2 = t["outcomes"]
-    three = f"{top}<h2>{h1}<br><span>{h2}</span></h2><div class=out>{outs}</div>{brand}"
-    wrap = lambda body: f"<!doctype html><meta charset=utf-8>{FONT}<style>{CSS}</style><body{' class=sm' if small else ''}>{body}{FIT}"
-    return [wrap(one), wrap(two), wrap(three)], (mods, buf, total)
+    return f"<h2>{h1}<br><span>{h2}</span></h2><div class=out>{outs}</div>"
+
+
+def pages(p: Programme, lang, outcomes, cnfcpp, small=False):
+    """The HTML of the three cards, and (module hours, buffer, total)."""
+    t = TEXT[lang]
+    brand = brand_block(t)
+    badge = f"<div class=badge>{t['badge']}</div>" if cnfcpp else ""
+    top = f"<div class=top><div class=tag>{t['tag']}</div>{badge}</div>"
+    mods = sum(ph["hours"] for ph in p["phases"] if not ph.get("optional"))
+    buf = p.get("buffer") or 0
+    total = mods + buf
+    bodies = (cover_body(p, t, total), programme_body(p, t, mods, buf, total), outcomes_body(outcomes, t))
+    body_class = " class=sm" if small else ""
+    htmls = [f"<!doctype html><meta charset=utf-8>{FONT}<style>{CSS}</style><body{body_class}>{top}{body}{brand}{FIT}"
+             for body in bodies]
+    return htmls, (mods, buf, total)
 
 
 def render(htmls, stems, tmp):
@@ -276,31 +302,124 @@ def fact(p, label):
     return next((f["value"] for f in p.get("facts", []) if f["label"] == label), "")
 
 
-def description(p, lang, sums, cnfcpp, priced):
-    t = T[lang]
-    mods, buf, total = sums
-    rows = []
-    k = 0
+def phase_lines(p: Programme, lang):
+    """One line per core phase, modules numbered."""
+    rows, k = [], 0
     colon = " : " if lang == "fr" else ": "
     for ph in p["phases"]:
         if ph.get("optional"):
             continue
-        if is_project(ph):
-            rows.append(f"{ph['name']} ({hrs(ph['hours'], p)} h){colon}{ph['focus']}")
-        else:
+        num = ""
+        if not is_project(ph):
             k += 1
-            rows.append(f"{k:02d} {ph['name']} ({hrs(ph['hours'], p)} h){colon}{ph['focus']}")
+            num = f"{k:02d} "
+        rows.append(f"{num}{ph['name']} ({hrs(ph['hours'], p)} h){colon}{ph['focus']}")
+    return "\n".join(rows)
+
+
+def description(p: Programme, lang, sums, cnfcpp, priced):
+    """The feed's product description."""
+    t = TEXT[lang]
+    mods, buf, total = sums
     cs = certs_short(p, t)
-    F = t["facts"]
-    parts = [s.format(
-        cnfcpp=t["cnfcpp_txt"] if cnfcpp else "",
-        outcome=fact(p, F["out"]) + ".",
-        sumtxt=t["sumtxt"].format(m=hrs(mods, p), b=hrs(buf, p), t=hrs(total, p)) if buf else f"{hrs(total, p)} h",
-        rows="\n".join(rows),
-        aud=fact(p, F["aud"]), pre=fact(p, F["pre"]), fmt=fact(p, F["fmt"]), ass=fact(p, F["ass"]),
-        certs=f"{t['prep']} {cs}." if cs else "",
-        price=t["price_on"] if priced else t["price_off"]) for s in t["desc"]]
-    return "\n\n".join(x for x in parts if x.strip())
+    labels = t["facts"]
+    values = {
+        "cnfcpp": t["cnfcpp_txt"] if cnfcpp else "",
+        "outcome": fact(p, labels["out"]) + ".",
+        "sumtxt": t["sumtxt"].format(m=hrs(mods, p), b=hrs(buf, p), t=hrs(total, p)) if buf else f"{hrs(total, p)} h",
+        "rows": phase_lines(p, lang),
+        **{key: fact(p, labels[key]) for key in ("aud", "pre", "fmt", "ass")},
+        "certs": f"{t['prep']} {cs}." if cs else "",
+        "price": t["price_on"] if priced else t["price_off"],
+    }
+    paragraphs = [s.format(**values) for s in t["desc"]]
+    return "\n\n".join(x for x in paragraphs if x.strip())
+
+
+def load_course(slug):
+    return {lang: json.loads((ROOT / "programmes" / f"{slug}{'-fr' if lang == 'fr' else ''}.json")
+                             .read_text(encoding="utf-8")) for lang in ("fr", "en")}
+
+
+def stems_of(slug, lang):
+    return [f"{slug}-{lang}-{n}" for n in (1, 2, 3)]
+
+
+def build_cards(slug, item, progs, cnfcpp, todo, tmp):
+    """{lang: (card HTML, hours)}; renders the images when todo. A crowded course gets the compact brand on all its
+    cards, in both languages: forced by "compact", or found by rendering once and seeing a card tightened."""
+    built = {}
+    for small in ((True,) if item.get("compact") else (False, True)):
+        built = {lang: pages(progs[lang], lang, item["outcomes"][lang], cnfcpp, small) for lang in ("fr", "en")}
+        if not todo:
+            break
+        if item.get("compact"):
+            SMALL.append(slug)
+        tight = [render(built[lang][0], stems_of(slug, lang), tmp) for lang in ("fr", "en")]
+        if small or not any(tight):
+            break
+        OVERFLOW[:] = [o for o in OVERFLOW if not o.startswith(slug + "-")]  # first pass is redone
+        SMALL.append(slug)
+    return built
+
+
+class Feeds:
+    """The three Meta data feeds, filled course by course."""
+
+    COLS = ["id", "title", "description", "availability", "condition", "price", "link",
+            "image_link", "additional_image_link", "brand", "custom_label_0"]
+
+    def __init__(self, cfg):
+        self.base, self.cnfcpp = cfg["base_url"].rstrip("/"), cfg["cnfcpp"]
+        price = cfg["price"]
+        self.rate, self.currency, self.abroad = price.get("per_hour"), price["currency"], price.get("abroad")
+        self.primary, self.english, self.countries = [], [], []
+
+    def add(self, slug, code, group, p: Programme, lang, sums):
+        stems = stems_of(slug, lang)
+        imgs = [f"{self.base}/catalog/img/{s}.jpg" for s in stems]
+        pdf = f"{self.base}/res/programmes/pdf/{pathlib.Path(p['file']).stem}.pdf"
+        row = {"id": f"{code}-{hrs(sums[2])}", "title": f"{p['title']} ({hrs(sums[2], p)} h)",
+               "description": description(p, lang, sums, self.cnfcpp, self.rate is not None), "link": pdf}
+        if lang == "fr":
+            self.add_french(row, imgs, group, sums[2])
+        else:
+            row["override"] = "en_XX"
+            # Meta localises images only through image[n].url (image_link cannot be overridden)
+            row.update({f"image[{n}].url": u for n, u in enumerate(imgs)})
+            self.english.append(row)
+
+    def add_french(self, row, imgs, group, total):
+        """The primary feed, and the price of each country abroad."""
+        row.update({"availability": "in stock", "condition": "new",
+                    "price": f"{self.rate * total:.2f} {self.currency}" if self.rate is not None else "",
+                    "image_link": imgs[0], "additional_image_link": ",".join(imgs[1:]),
+                    "brand": NAME, "custom_label_0": GROUP_FR[group]})
+        self.primary.append(row)
+        ab = self.abroad
+        if ab and ab.get("per_hour") is not None:
+            self.countries += [{"id": row["id"], "override": c, "price": f"{ab['per_hour'] * total:.2f} {ab['currency']}"}
+                               for c in ab["countries"]]
+
+    def write(self):
+        english_cols = ["id", "override", "title", "description", "link", "image[0].url", "image[1].url", "image[2].url"]
+        for name, rows, cols in (("feed-fr.csv", self.primary, self.COLS),
+                                 ("feed-en.csv", self.english, english_cols),
+                                 ("feed-countries.csv", self.countries, ["id", "override", "price"])):
+            with open(CAT / name, "w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=cols)
+                w.writeheader()
+                w.writerows(rows)
+
+
+def report(feeds):
+    print(f"feeds: {len(feeds.primary)} items")
+    if SMALL:
+        print("compact brand (crowded course):", ", ".join(SMALL))
+    if OVERFLOW:
+        print("OVERFLOW (text runs into the bottom margin, shorten or tighten):", ", ".join(OVERFLOW))
+    if feeds.rate is None:
+        print("WARNING: price.per_hour is null, so the price column is empty and Meta will reject the feed.")
 
 
 def main():
@@ -309,11 +428,9 @@ def main():
     ap.add_argument("--feeds", action="store_true", help="rebuild the feeds without rendering images")
     args = ap.parse_intermixed_args()
     cfg = json.loads((CAT / "items.json").read_text(encoding="utf-8"))
-    base, cnfcpp, pr = cfg["base_url"].rstrip("/"), cfg["cnfcpp"], cfg["price"]
-    rate, cur, ab = pr.get("per_hour"), pr["currency"], pr.get("abroad")
+    feeds = Feeds(cfg)
     (CAT / "img").mkdir(exist_ok=True)
-    primary, english, countries = [], [], []
-    feeds_only, only = args.feeds, set(args.slugs)
+    only = set(args.slugs)
     group = groups()
     unknown = only - set(cfg["items"])
     if unknown:
@@ -321,61 +438,14 @@ def main():
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         tmp = pathlib.Path(d).resolve()
         for slug, item in cfg["items"].items():
-            progs = {lang: json.loads((ROOT / "programmes" / f"{slug}{'-fr' if lang == 'fr' else ''}.json")
-                                      .read_text(encoding="utf-8")) for lang in ("fr", "en")}
-            # a crowded course gets the compact brand on all its cards, in both languages
-            todo = not feeds_only and (not only or slug in only)
-            built = {}
-            for small in ((True,) if item.get("compact") else (False, True)):
-                built = {lang: pages(progs[lang], lang, item["outcomes"][lang], cnfcpp, small) for lang in ("fr", "en")}
-                if not todo:
-                    break
-                if item.get("compact"):
-                    SMALL.append(slug)
-                tight = [render(built[lang][0], [f"{slug}-{lang}-{n}" for n in (1, 2, 3)], tmp) for lang in ("fr", "en")]
-                if small or not any(tight):
-                    break
-                OVERFLOW[:] = [o for o in OVERFLOW if not o.startswith(slug + "-")]  # first pass is redone
-                SMALL.append(slug)
+            progs = load_course(slug)
+            todo = not args.feeds and (not only or slug in only)
+            built = build_cards(slug, item, progs, feeds.cnfcpp, todo, tmp)
             for lang in ("fr", "en"):
-                p = progs[lang]
-                htmls, sums = built[lang]
-                stems = [f"{slug}-{lang}-{n}" for n in (1, 2, 3)]
-                imgs = [f"{base}/catalog/img/{s}.jpg" for s in stems]
-                pdf = f"{base}/res/programmes/pdf/{pathlib.Path(p['file']).stem}.pdf"
-                row = {"id": f"{item['code']}-{hrs(sums[2])}", "title": f"{p['title']} ({hrs(sums[2], p)} h)",
-                       "description": description(p, lang, sums, cnfcpp, rate is not None), "link": pdf}
-                if lang == "fr":
-                    row.update({"availability": "in stock", "condition": "new",
-                                "price": f"{rate * sums[2]:.2f} {cur}" if rate is not None else "",
-                                "image_link": imgs[0], "additional_image_link": ",".join(imgs[1:]),
-                                "brand": NAME, "custom_label_0": GROUP_FR[group[slug]]})
-                    primary.append(row)
-                    if ab and ab.get("per_hour") is not None:
-                        countries += [{"id": row["id"], "override": c, "price": f"{ab['per_hour'] * sums[2]:.2f} {ab['currency']}"}
-                                      for c in ab["countries"]]
-                else:
-                    row["override"] = "en_XX"
-                    # Meta localises images only through image[n].url (image_link cannot be overridden)
-                    row.update({f"image[{n}].url": u for n, u in enumerate(imgs)})
-                    english.append(row)
+                feeds.add(slug, item["code"], group[slug], progs[lang], lang, built[lang][1])
                 print(f"  {slug} {lang}: {'3 images' if todo else 'feed only'}")
-    cols = ["id", "title", "description", "availability", "condition", "price", "link",
-            "image_link", "additional_image_link", "brand", "custom_label_0"]
-    for name, rows, c in (("feed-fr.csv", primary, cols),
-                          ("feed-en.csv", english, ["id", "override", "title", "description", "link", "image[0].url", "image[1].url", "image[2].url"]),
-                          ("feed-countries.csv", countries, ["id", "override", "price"])):
-        with open(CAT / name, "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=c)
-            w.writeheader()
-            w.writerows(rows)
-    print(f"feeds: {len(primary)} items")
-    if SMALL:
-        print("compact brand (crowded course):", ", ".join(SMALL))
-    if OVERFLOW:
-        print("OVERFLOW (text runs into the bottom margin, shorten or tighten):", ", ".join(OVERFLOW))
-    if rate is None:
-        print("WARNING: price.per_hour is null, so the price column is empty and Meta will reject the feed.")
+    feeds.write()
+    report(feeds)
 
 
 if __name__ == "__main__":

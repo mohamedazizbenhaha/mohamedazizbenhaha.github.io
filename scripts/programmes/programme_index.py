@@ -4,37 +4,38 @@
 
 Course numbers and titles come from the title table in W:/trainings-catalog/HANDOFF.md.
 """
-import argparse, json, re
+import argparse, json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / 'programmes'
-HANDOFF = Path('W:/trainings-catalog/HANDOFF.md')
+from progdata import ROOT, SRC, course_table
+
 PDF_URL = (ROOT / 'scripts' / 'site' / 'site_url.txt').read_text(encoding='utf-8').strip() + '/res/programmes/pdf/'
 
 
+def hours_cell(prog):
+    core = sum(ph['hours'] for ph in prog['phases'] if not ph.get('optional')) + (prog.get('buffer') or 0)
+    extra = sum(ph['hours'] for ph in prog['phases'] if ph.get('optional'))
+    return f'{core:g} h' + (f' + {extra:g} h optional' if extra else '')
+
+
 def main():
-    rows = re.findall(r'^\| (\d+) \| (.+?) \| (.+?) \| `(.+?)` \|$', HANDOFF.read_text(encoding='utf-8'), re.M)
     out = ['# Training programmes: index', '',
            'Preview = PDF on the live site (branch `main`); Word = the source .docx in this repo.',
            'Regenerate with `python scripts/programmes/programme_index.py` after `build_programmes.py` and `export_pdfs.py`.', '',
            '| # | Course | Hours | English | French |', '|---|---|---|---|---|']
-    for n, en, fr, slug in rows:
+    for n, en, fr, slug in course_table():
         cells = []
         for s in (slug, slug + '-fr'):
             p = SRC / f'{s}.json'
             if not p.exists():
                 cells.append('not produced'); continue
-            g = json.loads(p.read_text(encoding='utf-8'))
-            stem = Path(g['file']).stem
-            cells.append(f'[Preview]({PDF_URL}{stem}.pdf) · [Word](../res/programmes/{g["file"]})')
+            prog = json.loads(p.read_text(encoding='utf-8'))
+            stem = Path(prog['file']).stem
+            cells.append(f'[Preview]({PDF_URL}{stem}.pdf) · [Word](../res/programmes/{prog["file"]})')
         hours = ''
         p = SRC / f'{slug}.json'
         if p.exists():
-            g = json.loads(p.read_text(encoding='utf-8'))
-            core = sum(ph['hours'] for ph in g['phases'] if not ph.get('optional')) + (g.get('buffer') or 0)
-            extra = sum(ph['hours'] for ph in g['phases'] if ph.get('optional'))
-            hours = f'{core:g} h' + (f' + {extra:g} h optional' if extra else '')
+            hours = hours_cell(json.loads(p.read_text(encoding='utf-8')))
         out.append(f'| {n} | {en} / {fr} | {hours} | {cells[0]} | {cells[1]} |')
     (SRC / 'INDEX.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
     print('wrote programmes/INDEX.md')

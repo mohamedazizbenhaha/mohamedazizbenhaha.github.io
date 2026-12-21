@@ -21,8 +21,9 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 from lxml import etree
 
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).parent))
-from build_programmes import CHAR_STYLES, LABELS, LABELS_FR, OUT, SRC, STYLES, build_doc, load_built, sha
+sys.path.insert(0, str(Path(__file__).parent))
+from build_programmes import CHAR_STYLES, LABELS, LABELS_FR, STYLES, build_doc, load_built, sha
+from progdata import OUT, Programme, programme_files
 
 NOISE = re.compile(r'\s(xmlns(:\w+)?|(w|w14|w15):(rsid\w*|paraId|textId)|wp14:(anchorId|editId))="[^"]*"'
                    r'|\s(id|name)="(\d+|Picture \d+)"')  # ids Word renumbers on every save
@@ -86,166 +87,250 @@ def merge(old, new, fr):
     return new
 
 
-def read_doc(path, old):
-    doc = Document(path)
-    fr = old.get('lang') == 'fr'
-    base = LABELS_FR if fr else LABELS
-    L = {**base, **old.get('labels', {})}  # the wording the file was built with
-    same = lambda a, b: norm(a).casefold() == norm(b).casefold()
-    labels, warn = {}, []
-    g = dict(title='', subtitle='', audience_line='', certifications=[], overview='', buffer=0, facts=[],
-             phases=[], portfolio=None, notes=[])
-    where, ph, box = 'cover', None, None
-    labs = None  # set while inside a phase's "Workshops and labs"
-    h2 = 0
-    glance_focus = []
+BOX_STYLES = ('Prog Box Tag', 'Prog Box Title', 'Prog Box Text')
+LAB_FIELDS = ('goal', 'material', 'steps', 'result')
 
-    for el in doc.element.body.iterchildren():
-        if el.tag == qn('w:tbl'):
-            t = Table(el, doc)
-            rows = [[c for c in r.cells] for r in t.rows]
-            head = [c.text.strip() for c in rows[0]]
-            if where == 'cover':
-                pass  # author block (logo, name, site): fixed wording, position checked in the look report
-            elif where == 'glance':
-                labels['glance_cols'] = head
-                glance_focus = [parts(r[2].paragraphs[0])[1] if parts(r[2].paragraphs[0])[0] else r[2].text.strip()
-                                for r in rows[1:] if r[0].text.strip()]
-                total = [r for r in rows[1:] if not r[0].text.strip()]
-                if len(total) > 1:  # buffer row, then total row
-                    labels['buffer'] = total[0][1].text.strip(); labels['buffer_focus'] = total[0][2].text.strip()
-                    g['buffer'] = hours(total[0][3].text)
-                if total: labels['total'] = total[-1][1].text.strip()
-            elif where == 'facts':
-                g['facts'] = [{'label': r[0].text.strip(), 'value': r[1].text.strip()} for r in rows]
-            elif where == 'phase' and labs is not None:
-                cells = lambda r: ['\n'.join(p.text for p in c.paragraphs).strip() for c in r]
-                first = cells(rows[0])
-                lab_id, _, lab_type = first[0].partition('·')
-                item = dict(id=lab_id.strip(), type=lab_type.strip(), title=first[1],
-                            goal='', material='', steps='', result='')
-                for r in rows[1:]:
-                    key, value = cells(r)[:2]
-                    field = next((f for k, f in zip(L['lab_keys'], ('goal', 'material', 'steps', 'result'))
-                                  if same(k, key)), None)
-                    if field: item[field] = value
-                    else: warn.append(f'unknown lab line "{key}" in lab {item["id"]}')
-                labs['items'].append(item)
-            elif where == 'phase' and not ph['chapters']:
-                labels['chapter_cols'] = head
-                for r in rows[1:]:
-                    content, lab = cell_text(r[2])
-                    if lab: labels['maths'] = lab
-                    ph['chapters'].append({'id': r[0].text.strip(), 'title': r[1].text.strip(), 'content': content,
-                                           'format': r[3].text.strip(), 'hours': hours(r[4].text)})
-            elif where == 'portfolio':
-                labels['portfolio_cols'] = head
-                g['portfolio']['rows'] = [{'name': r[1].text.strip(), 'shows': r[2].text.strip(),
-                                           'phase': r[3].text.strip(), 'build': r[4].text.strip()} for r in rows[1:]]
-            else:
-                warn.append(f'table in an unexpected place ({where}): {head}')
-            continue
-        if el.tag != qn('w:p'):
-            continue
-        p = Paragraph(el, doc)
-        st, text = p.style.name, p.text.strip()
-        if not text:
-            continue
-        lab, rest = parts(p)
-        if st == 'Prog Kicker':
-            labs = None
-            m = re.match(r'(.*?)\s+(\d+)(?:\s*·\s*([^\t]*?))?\s*\t\s*(.*)$', p.text.strip())
-            if m:
-                labels['phase'] = m.group(1)
-                ph = {'name': '', 'hours': hours(m.group(4)), 'focus': '', 'intro': '', 'note': '',
-                      'chapters': [], 'labs': None, 'math': None, 'project': None, 'optional': False}
-                if m.group(3):
-                    labels['optional'] = m.group(3); ph['optional'] = True
-                g['phases'].append(ph); where = 'phase'
-            elif where == 'cover':
-                labels['kicker'] = text
-            else:
-                labels['portfolio_kicker'] = text
-                g['portfolio'] = {'intro': '', 'rows': []}; where = 'portfolio'
-        elif st == 'Prog Cover Kicker': labels['kicker'] = text
-        elif st == 'Prog Cover Title': g['title'] = text
-        elif st == 'Prog Cover Sub': g['subtitle'] = text
-        elif st == 'Prog Cover Stat':  # big hours figure; kept in data only if it differs from the phases' sum
-            unit = ''.join(r.text for r in p.runs if r.style is not None and r.style.name == 'Prog Cover Unit').strip()
-            if unit: labels['hours'] = unit.split('   ')[0]  # "Hours   + 6 h optional"
-            g['_hours'] = hours(text.replace(unit, ''))
-        elif st == 'Prog Cover Line':
-            if same(lab, L['certs']):
-                g['certifications'] = [c.strip() for c in rest.split('·') if c.strip()]
-            elif same(lab, L['for']):
-                g['audience_line'] = rest
-            else:
-                warn.append(f'cover line with an unknown label "{lab}" (expected "{L["for"]}" or "{L["certs"]}")')
-        elif st == 'Heading 2':
-            if where == 'phase' and not same(text, L['notes']) and (same(text, L['labs']) or ph['chapters'] and labs is None
-                    and len(g['phases']) <= len(old['phases']) and old['phases'][len(g['phases']) - 1].get('labs')):
-                labels['labs'] = text
-                labs = ph['labs'] = {'goal': '', 'items': [], 'validation': ''}
-            elif where in ('cover', 'overview', 'glance', 'facts'):
-                key = ['overview', 'glance', 'facts'][min(h2, 2)]; h2 += 1
-                labels[key] = text; where = key
-            else:
-                labels['notes'] = text; where = 'notes'
-        elif st == 'Heading 1':
-            if where == 'phase': ph['name'] = text
-            elif where == 'portfolio': labels['portfolio'] = text
-        elif st == 'Prog Body' and where == 'overview': g['overview'] = (g.get('overview', '') + ' ' + text).strip()
-        elif st == 'Prog Intro' and labs is not None: labs['goal'] = (labs['goal'] + ' ' + text).strip()
-        elif st == 'Prog Note' and labs is not None:
-            labels['validation'] = lab; labs['validation'] = rest
-        elif st == 'Prog Intro' and where == 'phase': ph['intro'] = (ph['intro'] + ' ' + text).strip()
-        elif st == 'Prog Intro' and where == 'portfolio': g['portfolio']['intro'] = text
-        elif st == 'Prog Note' and where == 'phase':
-            labels['prereq'] = lab; ph['note'] = rest
-        elif st == 'Prog Box Tag':
-            m = re.match(r'(.*?)\s+\d+$', text)
-            if m or (ph is not None and where == 'phase' and not ph['project'] and text.lower() in
-                     (LABELS['final_project'].lower(), LABELS_FR['final_project'].lower())):
-                if m: labels['project'] = m.group(1)
-                box = ph['project'] = {'title': '', 'brief': '', 'stack': '', 'deliverable': ''}
-            else:
-                labels['maths_box'] = text; box = 'math'
-        elif st == 'Prog Box Title' and isinstance(box, dict): box['title'] = text
-        elif st == 'Prog Box Text':
-            if box == 'math': ph['math'] = (ph['math'] + ' ' + text) if ph['math'] else text
-            elif isinstance(box, dict):
-                if not lab: box['brief'] = (box['brief'] + ' ' + text).strip()
-                else:
-                    key = next((k for k in ('stack', 'deliverable') if same(lab, L[k])), None)
-                    if key: box[key] = rest
-                    else: warn.append(f'project line with an unknown label "{lab}"')
-        elif st == 'Prog Bullet' and where == 'notes': g['notes'].append(text)
-        elif st == 'Prog Body' and not where == 'overview':
-            warn.append(f'loose text (style {st}, after {where}): {text[:60]}')
+
+def same(a, b):
+    return norm(a).casefold() == norm(b).casefold()
+
+
+class Reader:
+    """Walks the body of a built (and maybe edited) document and rebuilds the programme data from the Prog styles.
+    Position: `where` (cover, overview, glance, facts, phase, portfolio, notes), the current phase, box and labs."""
+
+    def __init__(self, doc, old: Programme):
+        self.doc, self.old = doc, old
+        self.fr = old.get('lang') == 'fr'
+        self.base = LABELS_FR if self.fr else LABELS
+        self.known = {**self.base, **old.get('labels', {})}  # the wording the file was built with
+        self.labels, self.warn = {}, []
+        self.prog = dict(title='', subtitle='', audience_line='', certifications=[], overview='', buffer=0, facts=[],
+                         phases=[], portfolio=None, notes=[])
+        self.where, self.phase, self.box = 'cover', None, None
+        self.labs = None  # set while inside a phase's "Workshops and labs"
+        self.headings = 0  # Heading 2 seen among overview, at a glance, facts
+        self.glance_focus = []
+
+    def read(self):
+        for el in self.doc.element.body.iterchildren():
+            if el.tag == qn('w:tbl'):
+                self.table(Table(el, self.doc))
+            elif el.tag == qn('w:p'):
+                self.paragraph(Paragraph(el, self.doc))
+
+    # --- tables ---
+
+    def table(self, t):
+        rows = [[c for c in r.cells] for r in t.rows]
+        head = [c.text.strip() for c in rows[0]]
+        if self.where == 'cover':
+            pass  # author block (logo, name, site): fixed wording, position checked in the look report
+        elif self.where == 'glance':
+            self.glance_table(rows, head)
+        elif self.where == 'facts':
+            self.prog['facts'] = [{'label': r[0].text.strip(), 'value': r[1].text.strip()} for r in rows]
+        elif self.where == 'phase' and self.labs is not None:
+            self.lab_table(rows)
+        elif self.where == 'phase' and not self.phase['chapters']:
+            self.chapter_table(rows, head)
+        elif self.where == 'portfolio':
+            self.labels['portfolio_cols'] = head
+            self.prog['portfolio']['rows'] = [{'name': r[1].text.strip(), 'shows': r[2].text.strip(),
+                                               'phase': r[3].text.strip(), 'build': r[4].text.strip()} for r in rows[1:]]
         else:
-            warn.append(f'unknown style "{st}" (after {where}): {text[:60]}')
+            self.warn.append(f'table in an unexpected place ({self.where}): {head}')
 
-        if box and st not in ('Prog Box Tag', 'Prog Box Title', 'Prog Box Text'):
-            box = None
+    def glance_table(self, rows, head):
+        self.labels['glance_cols'] = head
+        self.glance_focus = [parts(r[2].paragraphs[0])[1] if parts(r[2].paragraphs[0])[0] else r[2].text.strip()
+                             for r in rows[1:] if r[0].text.strip()]
+        total = [r for r in rows[1:] if not r[0].text.strip()]
+        if len(total) > 1:  # buffer row, then total row
+            self.labels['buffer'] = total[0][1].text.strip()
+            self.labels['buffer_focus'] = total[0][2].text.strip()
+            self.prog['buffer'] = hours(total[0][3].text)
+        if total: self.labels['total'] = total[-1][1].text.strip()
 
-    shown_hours = g.pop('_hours', None)
-    if shown_hours is not None:
-        computed = sum(q['hours'] or 0 for q in g['phases'] if not q['optional']) + (g['buffer'] or 0)
-        if shown_hours != computed or 'hours' in old: g['hours'] = shown_hours
-    for ph_, f in zip(g['phases'], glance_focus):
-        ph_['focus'] = f
-    if len(glance_focus) != len(g['phases']):
-        warn.append(f'At a glance has {len(glance_focus)} rows but there are {len(g["phases"])} phases')
-    # keep only labels that differ from the template's
-    lab = dict(old.get('labels', {}))
-    for k, v in labels.items():
-        if not v or same(str(v), str(L.get(k, ''))): continue
-        if same(str(v), str(base.get(k, ''))): lab.pop(k, None)
-        else: lab[k] = v
-    if lab or 'labels' in old: g['labels'] = lab
-    new = merge(old, g, fr)
-    if 'labels' in g: new['labels'] = lab  # an override set back to the template's wording is dropped
-    return new, warn
+    def lab_table(self, rows):
+        def cells(row):
+            return ['\n'.join(p.text for p in c.paragraphs).strip() for c in row]
+        first = cells(rows[0])
+        lab_id, _, lab_type = first[0].partition('·')
+        item = dict(id=lab_id.strip(), type=lab_type.strip(), title=first[1],
+                    goal='', material='', steps='', result='')
+        for r in rows[1:]:
+            key, value = cells(r)[:2]
+            field = next((f for k, f in zip(self.known['lab_keys'], LAB_FIELDS) if same(k, key)), None)
+            if field: item[field] = value
+            else: self.warn.append(f'unknown lab line "{key}" in lab {item["id"]}')
+        self.labs['items'].append(item)
+
+    def chapter_table(self, rows, head):
+        self.labels['chapter_cols'] = head
+        for r in rows[1:]:
+            content, lab = cell_text(r[2])
+            if lab: self.labels['maths'] = lab
+            self.phase['chapters'].append({'id': r[0].text.strip(), 'title': r[1].text.strip(), 'content': content,
+                                           'format': r[3].text.strip(), 'hours': hours(r[4].text)})
+
+    # --- paragraphs ---
+
+    def paragraph(self, p):
+        style, text = p.style.name, p.text.strip()
+        if not text:
+            return
+        label, rest = parts(p)
+        if style == 'Prog Kicker': self.kicker(text)
+        elif style == 'Prog Cover Kicker': self.labels['kicker'] = text
+        elif style == 'Prog Cover Title': self.prog['title'] = text
+        elif style == 'Prog Cover Sub': self.prog['subtitle'] = text
+        elif style == 'Prog Cover Stat': self.cover_stat(p, text)
+        elif style == 'Prog Cover Line': self.cover_line(label, rest)
+        elif style == 'Heading 2': self.heading2(text)
+        elif style == 'Heading 1': self.heading1(text)
+        else: self.text(style, text, label, rest)
+        if self.box and style not in BOX_STYLES:
+            self.box = None
+
+    def kicker(self, text):
+        """"Phase 02 [· Optional] <tab> 12 h" starts a phase; any other kicker is the cover's or the portfolio's."""
+        self.labs = None
+        m = re.match(r'(.*?)\s+(\d+)(?:\s*·\s*([^\t]*?))?\s*\t\s*(.*)$', text)
+        if m:
+            self.labels['phase'] = m.group(1)
+            self.phase = {'name': '', 'hours': hours(m.group(4)), 'focus': '', 'intro': '', 'note': '',
+                          'chapters': [], 'labs': None, 'math': None, 'project': None, 'optional': False}
+            if m.group(3):
+                self.labels['optional'] = m.group(3)
+                self.phase['optional'] = True
+            self.prog['phases'].append(self.phase)
+            self.where = 'phase'
+        elif self.where == 'cover':
+            self.labels['kicker'] = text
+        else:
+            self.labels['portfolio_kicker'] = text
+            self.prog['portfolio'] = {'intro': '', 'rows': []}
+            self.where = 'portfolio'
+
+    def cover_stat(self, p, text):
+        """The big hours figure; kept in the data only if it differs from the phases' sum."""
+        unit = ''.join(r.text for r in p.runs if r.style is not None and r.style.name == 'Prog Cover Unit').strip()
+        if unit: self.labels['hours'] = unit.split('   ')[0]  # "Hours   + 6 h optional"
+        self.prog['_hours'] = hours(text.replace(unit, ''))
+
+    def cover_line(self, label, rest):
+        if same(label, self.known['certs']):
+            self.prog['certifications'] = [c.strip() for c in rest.split('·') if c.strip()]
+        elif same(label, self.known['for']):
+            self.prog['audience_line'] = rest
+        else:
+            self.warn.append(f'cover line with an unknown label "{label}" (expected "{self.known["for"]}" or "{self.known["certs"]}")')
+
+    def starts_labs(self, text):
+        """A Heading 2 inside a phase: the labs section (by its wording, or because the old data had labs here)."""
+        if same(text, self.known['notes']):
+            return False
+        if same(text, self.known['labs']):
+            return True
+        count, old = len(self.prog['phases']), self.old['phases']
+        return bool(self.phase['chapters'] and self.labs is None and count <= len(old) and old[count - 1].get('labs'))
+
+    def heading2(self, text):
+        if self.where == 'phase' and self.starts_labs(text):
+            self.labels['labs'] = text
+            self.labs = self.phase['labs'] = {'goal': '', 'items': [], 'validation': ''}
+        elif self.where in ('cover', 'overview', 'glance', 'facts'):
+            key = ['overview', 'glance', 'facts'][min(self.headings, 2)]
+            self.headings += 1
+            self.labels[key] = text
+            self.where = key
+        else:
+            self.labels['notes'] = text
+            self.where = 'notes'
+
+    def heading1(self, text):
+        if self.where == 'phase': self.phase['name'] = text
+        elif self.where == 'portfolio': self.labels['portfolio'] = text
+
+    def box_tag(self, text):
+        """"Project 2" or "Final project" opens a project box; any other tag is the maths box."""
+        m = re.match(r'(.*?)\s+\d+$', text)
+        finals = (LABELS['final_project'].lower(), LABELS_FR['final_project'].lower())
+        if m or (self.phase is not None and self.where == 'phase' and not self.phase['project'] and text.lower() in finals):
+            if m: self.labels['project'] = m.group(1)
+            self.box = self.phase['project'] = {'title': '', 'brief': '', 'stack': '', 'deliverable': ''}
+        else:
+            self.labels['maths_box'] = text
+            self.box = 'math'
+
+    def box_text(self, text, label, rest):
+        if self.box == 'math':
+            self.phase['math'] = (self.phase['math'] + ' ' + text) if self.phase['math'] else text
+        elif isinstance(self.box, dict):
+            if not label:
+                self.box['brief'] = (self.box['brief'] + ' ' + text).strip()
+                return
+            key = next((k for k in ('stack', 'deliverable') if same(label, self.known[k])), None)
+            if key: self.box[key] = rest
+            else: self.warn.append(f'project line with an unknown label "{label}"')
+
+    def text(self, style, text, label, rest):
+        """Body styles: what they fill depends on where we are. The order of the tests matters."""
+        where = self.where
+        if style == 'Prog Body' and where == 'overview': self.prog['overview'] = (self.prog.get('overview', '') + ' ' + text).strip()
+        elif style == 'Prog Intro' and self.labs is not None: self.labs['goal'] = (self.labs['goal'] + ' ' + text).strip()
+        elif style == 'Prog Note' and self.labs is not None:
+            self.labels['validation'] = label
+            self.labs['validation'] = rest
+        elif style == 'Prog Intro' and where == 'phase': self.phase['intro'] = (self.phase['intro'] + ' ' + text).strip()
+        elif style == 'Prog Intro' and where == 'portfolio': self.prog['portfolio']['intro'] = text
+        elif style == 'Prog Note' and where == 'phase':
+            self.labels['prereq'] = label
+            self.phase['note'] = rest
+        elif style == 'Prog Box Tag': self.box_tag(text)
+        elif style == 'Prog Box Title' and isinstance(self.box, dict): self.box['title'] = text
+        elif style == 'Prog Box Text': self.box_text(text, label, rest)
+        elif style == 'Prog Bullet' and where == 'notes': self.prog['notes'].append(text)
+        elif style == 'Prog Body' and not where == 'overview':
+            self.warn.append(f'loose text (style {style}, after {where}): {text[:60]}')
+        else:
+            self.warn.append(f'unknown style "{style}" (after {where}): {text[:60]}')
+
+    # --- result ---
+
+    def result(self) -> Programme:
+        prog, old = self.prog, self.old
+        shown_hours = prog.pop('_hours', None)
+        if shown_hours is not None:
+            computed = sum(q['hours'] or 0 for q in prog['phases'] if not q['optional']) + (prog['buffer'] or 0)
+            if shown_hours != computed or 'hours' in old: prog['hours'] = shown_hours
+        for ph, focus in zip(prog['phases'], self.glance_focus):
+            ph['focus'] = focus
+        if len(self.glance_focus) != len(prog['phases']):
+            self.warn.append(f'At a glance has {len(self.glance_focus)} rows but there are {len(prog["phases"])} phases')
+        overrides = self.overrides()
+        if overrides or 'labels' in old: prog['labels'] = overrides
+        new = merge(old, prog, self.fr)
+        if 'labels' in prog: new['labels'] = overrides  # an override set back to the template's wording is dropped
+        return new
+
+    def overrides(self):
+        """Only the labels that differ from the template's."""
+        out = dict(self.old.get('labels', {}))
+        for k, v in self.labels.items():
+            if not v or same(str(v), str(self.known.get(k, ''))): continue
+            if same(str(v), str(self.base.get(k, ''))): out.pop(k, None)
+            else: out[k] = v
+        return out
+
+
+def read_doc(path, old: Programme):
+    """(programme data read from the .docx at path, warnings); `old` is the data it was built from."""
+    reader = Reader(Document(path), old)
+    reader.read()
+    new = reader.result()
+    return new, reader.warn
 
 
 # ---------- 2. look ----------
@@ -367,8 +452,9 @@ def look_report(edited, fresh):
 
 def word_resave(path):
     """Open and save a file in Microsoft Word (Windows), as Word does on any save."""
+    quoted = str(path).replace("'", "''")  # a PowerShell single-quoted string
     ps = ("$ErrorActionPreference = 'Stop'; $w = New-Object -ComObject Word.Application; try { $w.Visible = $false; "
-          f"$d = $w.Documents.Open('{path}'); $d.Saved = $false; $d.Save(); $d.Close() }} finally {{ $w.Quit() }}")
+          f"$d = $w.Documents.Open('{quoted}'); $d.Saved = $false; $d.Save(); $d.Close() }} finally {{ $w.Quit() }}")
     subprocess.run(['powershell', '-NoProfile', '-Command', ps], check=True)
 
 
@@ -404,6 +490,4 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument('names', nargs='*', help='programme slugs; default: all')
     args = ap.parse_args()
-    names = args.names
-    files = [SRC / f'{n}.json' for n in names] if names else sorted(f for f in SRC.glob('*.json') if not f.name.startswith(('.', '_')))
-    sys.exit(0 if all([sync(f) for f in files]) else 1)
+    sys.exit(0 if all([sync(f) for f in programme_files(args.names)]) else 1)
