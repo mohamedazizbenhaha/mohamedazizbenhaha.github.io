@@ -39,14 +39,14 @@ def refs():
 
 
 def tracks(js=None, progs=None):
-    """TRACKS in main.js names course numbers of programmes.js: each must exist and their hours fit the track's h."""
-    js = (ROOT / "main.js").read_text(encoding="utf-8") if js is None else js
+    """TRACKS in data.js names course numbers of programmes.js: each must exist and their hours fit the track's h."""
+    js = (ROOT / "data.js").read_text(encoding="utf-8") if js is None else js
     progs = (ROOT / "programmes.js").read_text(encoding="utf-8") if progs is None else progs
     hours = {int(n): float(h) for n, h in re.findall(r'^\{"n":(\d+),"h":([\d.]+)', progs, re.M)}
     block = re.search(r"const TRACKS = \[(.*?)\n\];", js, re.S)
     body = block.group(1) if block else ""
     found = re.findall(r"tag: (.+?), h: (\d+), c: \[([\d, ]*)\]", body)
-    bad = [] if found and len(found) == body.count("tag:") else ["cannot read TRACKS in main.js"]
+    bad = [] if found and len(found) == body.count("tag:") else ["cannot read TRACKS in data.js"]
     for tag, h, ids in found:
         ids = [int(n) for n in ids.split(",") if n.strip()]
         unknown = [n for n in ids if n not in hours]

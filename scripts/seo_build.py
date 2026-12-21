@@ -5,7 +5,7 @@ SEO build: structured data, crawlable course list, French page and sitemap.
     python scripts/seo_build.py --check  # exit 1 if generated files are out of date (used by run_gates.py)
     python scripts/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
 
-Reads index.html (English master), the FR dictionary in main.js and PROGS in programmes.js.
+Reads index.html (English master), the FR dictionary in data.js and PROGS in programmes.js.
 Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml.
 Facts: only what is already on the page / in content.md. No prices, no private data.
 """
@@ -69,9 +69,9 @@ def node_json(js_file, expr, start, end=None):
 
 
 def load():
-    fr = node_json("main.js", "FR", "const FR = {", "\n};")  # literal ends at the first line that is just };
+    fr = node_json("data.js", "FR", "const FR = {", "\n};")  # literal ends at the first line that is just };
     progs = node_json("programmes.js", "PROGS", "const PROGS = {")
-    exp = node_json("main.js", "EXP", "const EXP = {", "\n};")
+    exp = node_json("data.js", "EXP", "const EXP = {", "\n};")
     return fr, progs, exp
 
 
@@ -244,7 +244,7 @@ def french_page(html, fr):
     html = html.replace('id="lang" href="/fr/" hreflang="fr" lang="fr"', 'id="lang" href="/" hreflang="en" lang="en"', 1)  # on /fr/ the switch leads back to English
     html = html.replace('lang="en" aria-label="Passer en français"', 'lang="en" aria-label="Switch to English"', 1)
     # this page lives one folder down: make local links absolute
-    html = re.sub(r'(\b(?:src|href)=")(res/|style\.css|main\.js|programmes\.js|favicon\.ico|googleb)', r"\1/\2", html)
+    html = re.sub(r'(\b(?:src|href)=")(res/|[\w-]+\.(?:css|js)\b|favicon\.ico|googleb)', r"\1/\2", html)
     blob = json.dumps(en_copy, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html, n = re.subn(r'<script src="/programmes\.js', lambda m: f'<script>window.EN_COPY={blob}</script>\n{m.group(0)}', html, count=1)  # the src carries ?v=hash
     if n != 1:
@@ -267,12 +267,12 @@ def sitemap(progs):
 
 
 def bust(html):
-    """?v=<hash of the file> on style.css, main.js, programmes.js: a browser (Opera) never keeps a stale copy after an edit."""
+    """?v=<hash of the file> on style.css, data.js, programmes.js: a browser (Opera) never keeps a stale copy after an edit."""
     import hashlib
     def v(m):
         f = ROOT / m.group(2)
         return f'{m.group(1)}{m.group(2)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"'
-    return re.sub(r'((?:href|src)=")(style\.css|main\.js|programmes\.js)(?:\?v=\w+)?"', v, html)
+    return re.sub(r'((?:href|src)=")([\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
 
 
 def build():
