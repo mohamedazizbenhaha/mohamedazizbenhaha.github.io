@@ -5,7 +5,7 @@
 Run after build_programmes.py, like programme_index.py. Course order and slugs come from the title table in
 W:/trainings-catalog/HANDOFF.md; text comes from programmes/<slug>.json (English) and <slug>-fr.json (French).
 """
-import json, re
+import argparse, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,4 +55,6 @@ def main():
 
 
 if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.parse_args()
     main()

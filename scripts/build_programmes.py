@@ -10,7 +10,7 @@ carried back here; scripts/sync_programmes.py reads edits back.
 A file edited in Word since its last build is never overwritten (see .built.json)
 unless --force. Needs python-docx, Pillow and PyMuPDF.
 """
-import hashlib, io, json, re, sys
+import argparse, hashlib, io, json, re, sys
 from pathlib import Path
 
 from PIL import Image
@@ -639,9 +639,11 @@ def build(path, force=False, out=None):
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:]
-    force = '--force' in args
-    names = [a for a in args if not a.startswith('--')]
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument('names', nargs='*', help='programme slugs; default: all')
+    ap.add_argument('--force', action='store_true', help='discard edits made in Word since the last build')
+    args = ap.parse_intermixed_args()
+    force, names = args.force, args.names
     files = [SRC / f'{n}.json' for n in names] if names else sorted(f for f in SRC.glob('*.json') if not f.name.startswith(('.', '_')))
     for f in files:
         print('built', build(f, force).relative_to(ROOT))

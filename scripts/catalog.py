@@ -12,6 +12,7 @@ and catalog/feed-countries.csv (country feed: price in EUR outside Tunisia).
 Needs Microsoft Edge (headless) and internet access for the Google fonts.
 """
 
+import argparse
 import csv
 import html
 import json
@@ -303,13 +304,16 @@ def description(p, lang, sums, cnfcpp, priced):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument("slugs", nargs="*", help="re-render only these courses' images; default: all")
+    ap.add_argument("--feeds", action="store_true", help="rebuild the feeds without rendering images")
+    args = ap.parse_intermixed_args()
     cfg = json.loads((CAT / "items.json").read_text(encoding="utf-8"))
     base, cnfcpp, pr = cfg["base_url"].rstrip("/"), cfg["cnfcpp"], cfg["price"]
     rate, cur, ab = pr.get("per_hour"), pr["currency"], pr.get("abroad")
     (CAT / "img").mkdir(exist_ok=True)
     primary, english, countries = [], [], []
-    feeds_only = "--feeds" in sys.argv
-    only = set(sys.argv[1:]) - {"--feeds"}
+    feeds_only, only = args.feeds, set(args.slugs)
     group = groups()
     unknown = only - set(cfg["items"])
     if unknown:

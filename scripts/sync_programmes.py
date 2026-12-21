@@ -11,7 +11,7 @@ For each res/programmes/*.docx changed since its last build:
 Then rebuild with build_programmes.py --force (the build refuses to overwrite
 an edited file until then, so nothing typed in Word is lost).
 """
-import difflib, json, re, subprocess, sys, tempfile
+import argparse, difflib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 from collections import Counter
 
@@ -401,6 +401,9 @@ def sync(json_path):
 
 
 if __name__ == '__main__':
-    names = sys.argv[1:]
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument('names', nargs='*', help='programme slugs; default: all')
+    args = ap.parse_args()
+    names = args.names
     files = [SRC / f'{n}.json' for n in names] if names else sorted(f for f in SRC.glob('*.json') if not f.name.startswith(('.', '_')))
     sys.exit(0 if all([sync(f) for f in files]) else 1)

@@ -10,6 +10,7 @@ Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.
 Facts: only what is already on the page / in content.md. No prices, no private data.
 """
 
+import argparse
 import datetime
 import json
 import pathlib
@@ -305,11 +306,15 @@ def move_domain(new):
 
 
 def main():
-    if "--domain" in sys.argv:
-        move_domain(sys.argv[sys.argv.index("--domain") + 1])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument("--check", action="store_true", help="only report out-of-date files; write nothing")
+    ap.add_argument("--domain", metavar="URL", help="move the site to a new address, then regenerate")
+    args = ap.parse_args()
+    if args.domain:
+        move_domain(args.domain)
     files = build()
     stale = [f for f, t in files.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
-    if "--check" in sys.argv:
+    if args.check:
         for f in stale:
             print("  out of date:", f.relative_to(ROOT), "(run python scripts/seo_build.py)")
         sys.exit(1 if stale else 0)

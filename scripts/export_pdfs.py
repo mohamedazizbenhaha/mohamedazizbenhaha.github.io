@@ -6,7 +6,7 @@
 PDFs are optimised for print (0): screen mode downsampled the logo and the cover tiles until they looked pixelated.
 They are what the website offers for preview.
 """
-import json, subprocess, sys
+import argparse, json, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,4 +36,7 @@ def main(slugs):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument('slugs', nargs='*', help='programme slugs; default: all')
+    args = ap.parse_args()
+    main(args.slugs)

@@ -1,8 +1,11 @@
 """Publication covers in the site template: scripts/cover_template/overlay.png (white torn panel, gold and black
 circles, icon disc) over a real photo on the right, title at left, gold line icon in the disc.
 Usage: python scripts/make_pub_covers.py   (photos expected in scripts/cover_template/photos/<name>.jpg)"""
+import argparse
 import sys
 from PIL import Image, ImageDraw, ImageFont
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+ap.parse_args()
 W, H, S = 1600, 900, 3
 GOLD = (200, 150, 30)
 FONT = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 66)

@@ -18,6 +18,7 @@ Needs Microsoft Edge (headless). Fonts are bundled in cv/fonts (static files, se
 Exit 0 when every check passes, 1 otherwise.
 """
 
+import argparse
 import html as htmllib
 import pathlib
 import re
@@ -129,8 +130,11 @@ def check(src: pathlib.Path, pdf: pathlib.Path) -> bool:
 
 
 def main() -> int:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    only_check = "--check" in sys.argv
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument("lang", nargs="*", help="CV language (cv/cv-<lang>.html); default: all")
+    ap.add_argument("--check", action="store_true", help="only check the PDFs already in cv/out")
+    ns = ap.parse_intermixed_args()
+    args, only_check = ns.lang, ns.check
     srcs = [CV / f"cv-{a}.html" for a in args] or sorted(CV.glob("cv-*.html"))
     OUT.mkdir(exist_ok=True)
     ok = True

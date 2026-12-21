@@ -741,7 +741,8 @@ $$('[data-contact]').forEach(b => b.addEventListener('click', e => {
 if (location.hash === '#contact') dlg.showModal();
 
 /* ---------- open a shared training link ---------- */
-progDlg.addEventListener('close', () => { if (location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setHash(hashBefore) });
+// close is queued: when route() reopens the dialog it arrives afterwards, and must leave the new address alone
+progDlg.addEventListener('close', () => { if (!progDlg.open && location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setHash(hashBefore) });
 function route() {
   const [root, part, s] = location.hash.slice(1).split('/'), g = unseg(part || '');
   if (root !== 'training' || !Object.hasOwn(PROGS, g)) return;

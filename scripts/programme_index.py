@@ -4,19 +4,19 @@
 
 Course numbers and titles come from the title table in W:/trainings-catalog/HANDOFF.md.
 """
-import json, re
+import argparse, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'programmes'
 HANDOFF = Path('W:/trainings-catalog/HANDOFF.md')
-PREVIEW = 'https://deploy-preview-1--mohamedazizbenhaha.netlify.app/res/programmes/pdf/'
+PDF_URL = (ROOT / 'scripts' / 'site_url.txt').read_text(encoding='utf-8').strip() + '/res/programmes/pdf/'
 
 
 def main():
     rows = re.findall(r'^\| (\d+) \| (.+?) \| (.+?) \| `(.+?)` \|$', HANDOFF.read_text(encoding='utf-8'), re.M)
     out = ['# Training programmes: index', '',
-           'Preview = PDF on the Netlify deploy preview (branch `redesign`); Word = the source .docx in this repo.',
+           'Preview = PDF on the live site (branch `main`); Word = the source .docx in this repo.',
            'Regenerate with `python scripts/programme_index.py` after `build_programmes.py` and `export_pdfs.py`.', '',
            '| # | Course | Hours | English | French |', '|---|---|---|---|---|']
     for n, en, fr, slug in rows:
@@ -27,7 +27,7 @@ def main():
                 cells.append('not produced'); continue
             g = json.loads(p.read_text(encoding='utf-8'))
             stem = Path(g['file']).stem
-            cells.append(f'[Preview]({PREVIEW}{stem}.pdf) · [Word](../res/programmes/{g["file"]})')
+            cells.append(f'[Preview]({PDF_URL}{stem}.pdf) · [Word](../res/programmes/{g["file"]})')
         hours = ''
         p = SRC / f'{slug}.json'
         if p.exists():
@@ -41,4 +41,6 @@ def main():
 
 
 if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.parse_args()
     main()

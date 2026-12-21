@@ -6,7 +6,10 @@ Write cv/cv-en.html from cv/cv-fr.html (same layout, English text).
 Every French string must be found: after editing the French CV, update the pair here
 (the script stops and names the strings it could not find).
 """
-import pathlib, re
+import argparse, pathlib, re
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+ap.parse_args()
 
 root = pathlib.Path(__file__).resolve().parent.parent / "cv"
 s = (root / "cv-fr.html").read_text(encoding="utf-8")
