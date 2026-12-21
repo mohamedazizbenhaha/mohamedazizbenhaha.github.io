@@ -309,8 +309,9 @@ def move_domain(new):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
-    ap.add_argument("--check", action="store_true", help="only report out-of-date files; write nothing")
-    ap.add_argument("--domain", metavar="URL", help="move the site to a new address, then regenerate")
+    mode = ap.add_mutually_exclusive_group()  # --domain writes files, --check promises not to
+    mode.add_argument("--check", action="store_true", help="only report out-of-date files; write nothing")
+    mode.add_argument("--domain", metavar="URL", help="move the site to a new address, then regenerate")
     args = ap.parse_args()
     if args.domain:
         move_domain(args.domain)

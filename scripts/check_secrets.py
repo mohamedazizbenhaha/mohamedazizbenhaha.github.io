@@ -124,10 +124,10 @@ def files(root: pathlib.Path):
     files -- phone backups, sync-key.txt -- are private on purpose, never shipped."""
     try:
         out = subprocess.run(
-            ["git", "ls-files", "-co", "--exclude-standard"],
-            cwd=root, capture_output=True, text=True, check=True,
+            ["git", "ls-files", "-co", "--exclude-standard", "-z"],  # -z: accented names arrive unquoted
+            cwd=root, capture_output=True, encoding="utf-8", check=True,
         ).stdout
-        return [root / f for f in out.splitlines()]
+        return [root / f for f in out.split("\0") if f]
     except (OSError, subprocess.CalledProcessError):
         return list(root.rglob("*"))
 

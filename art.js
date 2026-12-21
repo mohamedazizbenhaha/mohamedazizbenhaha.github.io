@@ -91,7 +91,7 @@ function startCreateLife() {
     flare = Math.max(0, flare - dt * 2);
     for (let i = sparks.length - 1; i >= 0; i--) {
       const s = sparks[i], dx = cx - s.x, dy = cy - s.y, d = Math.hypot(dx, dy);
-      if (d < BASE + 6) { sparks.splice(i, 1); fill += .07; flare = Math.max(flare, .7); if (Math.random() < .35) log('[learn] new source absorbed'); continue }
+      if (d < BASE + 6) { sparks.splice(i, 1); fill += .07; flare = Math.max(flare, .7); if (Math.random() < .35) log({ en: '[learn] new source absorbed', fr: '[apprend] nouvelle source assimilée' }); continue }
       const sp = s.v * (1 + 110 / (d + 20)) * dt;
       s.x += (dx / d) * sp + (-dy / d) * s.sw * sp; s.y += (dy / d) * sp + (dx / d) * s.sw * sp;
       x.fillStyle = 'rgba(243,239,230,.9)'; x.shadowColor = GOLD2; x.shadowBlur = 8; x.beginPath(); x.arc(s.x, s.y, 1.7, 0, 7); x.fill(); x.shadowBlur = 0;
@@ -99,7 +99,7 @@ function startCreateLife() {
   };
   /* full gauge: rewrite, version up, shockwave */
   const evolve = (x, { cx, cy }, t) => {
-    if (fill >= 1) { fill = 0; ver++; waves.push({ t }); log(`[evolve] v${ver}: ${FUNCS[ver % FUNCS.length]} rewritten`); setTimeout(() => log('[core] principles intact 🔒'), 900) }
+    if (fill >= 1) { fill = 0; ver++; waves.push({ t }); const f = FUNCS[ver % FUNCS.length]; log({ en: `[evolve] v${ver}: ${f} rewritten`, fr: `[évolue] v${ver} : ${f} réécrite` }); setTimeout(() => log({ en: '[core] principles intact 🔒', fr: '[noyau] principes intacts 🔒' }), 900) }
     for (let i = waves.length - 1; i >= 0; i--) {
       const a = t - waves[i].t; if (a > 1.6) { waves.splice(i, 1); continue }
       x.strokeStyle = `rgba(242,196,90,${.8 * (1 - a / 1.6)})`; x.lineWidth = 2.5 * (1 - a / 1.6) + .5; x.beginPath(); x.arc(cx, cy, BASE + a * 200, 0, 7); x.stroke();
@@ -119,10 +119,10 @@ function startCreateLife() {
     x.font = '600 10.5px ui-monospace, Consolas, monospace'; x.textAlign = 'right'; x.fillStyle = '#9d978a';
     x.fillText('version ', W - 14 - x.measureText('v' + ver).width, 22); x.fillStyle = GOLD2; x.fillText('v' + ver, W - 14, 22);
     x.textAlign = 'left';
-    if (stranger > .5 && stranger < 1) { x.fillStyle = `rgba(200,110,100,${1 - clamp((stranger - .85) / .15)})`; x.fillText('unknown ✗', 14, 22) }
-    else if (owner > .3 && p < 9) { x.fillStyle = `rgba(243,239,230,${1 - clamp((p - 8.4) / .6)})`; x.fillText('owner ✓', 14, 22) }
+    if (stranger > .5 && stranger < 1) { x.fillStyle = `rgba(200,110,100,${1 - clamp((stranger - .85) / .15)})`; x.fillText(pick({ en: 'unknown ✗', fr: 'inconnu ✗' }), 14, 22) }
+    else if (owner > .3 && p < 9) { x.fillStyle = `rgba(243,239,230,${1 - clamp((p - 8.4) / .6)})`; x.fillText(pick({ en: 'owner ✓', fr: 'propriétaire ✓' }), 14, 22) }
     x.textAlign = 'left';
-    logs.forEach((l, i) => { const age = t - l.t; x.fillStyle = `rgba(157,151,138,${clamp(age / .3) * (1 - clamp((age - 5) / 1))})`; x.fillText(l.s, 14, H - 14 - (logs.length - 1 - i) * 14) });
+    logs.forEach((l, i) => { const age = t - l.t; x.fillStyle = `rgba(157,151,138,${clamp(age / .3) * (1 - clamp((age - 5) / 1))})`; x.fillText(pick(l.s), 14, H - 14 - (logs.length - 1 - i) * 14) });
   };
 
   artLoop($('#lifeCore'), (x, W, H, t, dt) => {
@@ -132,8 +132,8 @@ function startCreateLife() {
     const stranger = clamp((p - 1) / 2.5), owner = clamp((p - 5) / 3);
     drawVoice(x, box, t, stranger, '120,118,112', true);
     drawVoice(x, box, t, owner, '243,239,230', false);
-    once('s', stranger > .6, () => log('[voice] unknown speaker ✗ ignored'));
-    once('o', owner > .97, () => { log('[voice] owner verified ✓'); flare = 1 });
+    once('s', stranger > .6, () => log({ en: '[voice] unknown speaker ✗ ignored', fr: '[voix] voix inconnue ✗ ignorée' }));
+    once('o', owner > .97, () => { log({ en: '[voice] owner verified ✓', fr: '[voix] propriétaire vérifié ✓' }); flare = 1 });
     const block = stranger > .55 && stranger < .8 ? 1 - Math.abs((stranger - .675) / .125) : 0, listening = owner > .5 && owner < 1 ? 1 : 0;
     moveSparks(x, box, t, dt);
     evolve(x, box, t);

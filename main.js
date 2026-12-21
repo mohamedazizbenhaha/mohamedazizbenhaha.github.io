@@ -50,7 +50,7 @@ function openProg(n, back) {
     <h3 class="pm-sub">${u.struct}</h3>
     <ol class="pm-phases">${progPhases(c, u)}</ol>
     ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
-  if (!progDlg.open) hashBefore = location.hash;
+  if (!progDlg.open || progDlg.dataset.k[0] !== 'c') hashBefore = location.hash;  // also from a career track's window
   showDlg('c' + n + (back != null ? ':' + back : ''));
   setHash('#training/' + groupSlug(Object.keys(PROGS).find(g => PROGS[g].includes(c))) + '/' + slug(c));
 }
