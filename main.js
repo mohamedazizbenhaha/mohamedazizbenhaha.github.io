@@ -99,6 +99,9 @@ function fitMotto() {
   });
 }
 
+/* « J’ » before a vowel: « J’entraîne », not « Je entraîne » */
+const elided = word => lang === 'fr' && /^[aeéèiouh]/i.test(word);
+
 /* ---------- hero name: both lines share the same width ---------- */
 function fitName() {
   const [a, b] = $$('.name .nl'), box = $('.hero-text');
@@ -113,6 +116,11 @@ function fitName() {
   for (let k = 0; k < 3; k++) a.style.fontSize = Math.min(parseFloat(a.style.fontSize) * W / a.getBoundingClientRect().width, 112) + 'px';
   b.style.fontSize = a.style.fontSize;
   for (let k = 0; k < 3; k++) b.style.fontSize = parseFloat(b.style.fontSize) * a.getBoundingClientRect().width / b.getBoundingClientRect().width + 'px';
+  // the role line is as tall as its longest role, so typing never moves the page
+  m.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${lang === 'fr' ? Math.min(W, box.clientWidth) : box.clientWidth}px`;
+  box.append(m);
+  $('.rotator').style.minHeight = Math.max(...ROLES[lang].map(w => { m.innerHTML = `${lang === 'fr' ? (elided(w) ? 'J’' : 'Je ') : 'I '}${w}<span class="caret"></span>`; return m.getBoundingClientRect().height })) + 'px';
+  m.remove();
 }
 
 /* ---------- language ---------- */
@@ -185,13 +193,13 @@ function tabbed(sec, data, itemHTML, panelHTML) {
     box.style.minHeight = (stacked ? h + parseFloat(getComputedStyle(box).rowGap) : h) + 'px';
   }
   function render() {
-    const items = data[group];
+    const items = data[group], focused = list.contains(document.activeElement);
     if (idx >= items.length) idx = 0;
     list.innerHTML = listHTML(items);
     panel.innerHTML = panelHTML(items[idx]);
     panel.style.animation = 'none'; panel.offsetHeight; panel.style.animation = '';
     const b = list.children[idx];
-    if (b) { list.style.setProperty('--ty', b.offsetTop + 'px'); list.style.setProperty('--th', b.offsetHeight + 'px') }
+    if (b) { list.style.setProperty('--ty', b.offsetTop + 'px'); list.style.setProperty('--th', b.offsetHeight + 'px'); if (focused) b.focus({ preventScroll: true }) }
   }
   list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { idx = +b.dataset.i; render() } });
   list.addEventListener('keydown', e => {
@@ -296,11 +304,14 @@ startProjectArt();
 let rotTimer;
 function restartRotator() {
   clearTimeout(rotTimer);
-  const el = $('#rot'), words = ROLES[lang];
+  const el = $('#rot'), words = ROLES[lang], pre = $('.rotator [data-i18n="hero.pre"]');
+  const subject = word => { const short = elided(word); pre.textContent = short ? 'J’' : lang === 'fr' ? FR['hero.pre'] : EN['hero.pre']; pre.nextSibling.textContent = short ? '' : ' ' };
+  subject(words[0]);
   if (reduced) { el.textContent = words[0]; return }
   let w = 0, c = words[0].length - 1, del = false;  // first tick completes the word, then holds it
   (function tick() {
     const word = words[w];
+    subject(word);
     c += del ? -1 : 1; el.textContent = word.slice(0, c);
     let t = del ? 28 : 55;
     if (!del && c === word.length) { del = true; t = 1800 }

@@ -150,9 +150,9 @@ function startGreenWaterGuard() {
   let pollution = 0;  // 0 (clean) to 1
   const READINGS = [
     ['pH', () => (7.2 - pollution * .6).toFixed(1)],
+    ['T', () => '18.4 °C'],
     ['EC', () => (1.4 + pollution * .9).toFixed(1) + ' mS'],
     ['DO', () => (6.8 - pollution * 3.1).toFixed(1) + ' mg/L'],
-    ['T', () => '18.4 °C'],
     ['MFC', () => Math.round(470 - pollution * 330) + ' mV']
   ];
   const mono = s => `600 ${s}px ui-monospace, Consolas, monospace`;
@@ -176,7 +176,7 @@ function startGreenWaterGuard() {
     for (let i = 0; i < 4; i++) { const q = (t * .6 + i / 4) % 1; x.fillStyle = bad ? 'rgba(176,132,85,.9)' : 'rgba(143,211,255,.9)'; x.beginPath(); x.arc(lerp(nodeX[0] + 18, nodeX[1] - 18, q), cy, 2, 0, 7); x.fill() }
     READINGS.forEach(([name, value], i) => {
       const q = (t * .22 + i / READINGS.length) % 1, px = lerp(nodeX[1], nodeX[3], q), hot = bad && (name === 'MFC' || name === 'DO');
-      x.font = mono(9.5); const s = `${name} ${value()}`, w = x.measureText(s).width + 10, py = cy - 26 - (i % 2) * 16;
+      x.font = mono(9.5); const s = `${name} ${value()}`, w = x.measureText(s).width + 10, py = cy - 26 - (i % 3) * 16;  // three rows: with five readings, two rows put neighbours on top of each other
       x.globalAlpha = clamp(q / .08) * clamp((1 - q) / .08);
       x.fillStyle = 'rgba(18,18,25,.92)'; x.strokeStyle = hot ? RED : '#4a3e26'; x.lineWidth = 1;
       x.beginPath(); x.roundRect(px - w / 2, py - 10, w, 14, 7); x.fill(); x.stroke();
@@ -351,7 +351,7 @@ function drawMotifs() {
   const kh = '<g fill="currentColor" stroke="none" transform="translate(29 21) scale(.42)"><path fill-rule="evenodd" d="M50 0C30 0 20 22 17 40C14 56 12 66 0 75C3 82 10 85 19 87L18 112C18 122 24 126 34 128L35 137H65L66 128C76 126 82 122 82 112L81 87C90 85 97 82 100 75C88 66 86 56 83 40C80 22 70 0 50 0ZM50 47A15 15 0 1 0 50.01 47ZM50 51A11 11 0 1 1 49.99 51ZM50 57A5 5 0 1 0 50.01 57Z"/></g>';
   const tray = $('.tray');
   [...ART.map(a => a[1]), FRAME + kh].forEach(art => { const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.setAttribute('viewBox', '0 0 100 100'); el.innerHTML = art; tray.append(el) });
-  place(); addEventListener('resize', place); document.fonts?.ready.then(place); addEventListener('load', place);
+  new ResizeObserver(place).observe($('main')); document.fonts?.ready.then(place);  // language, Show more and window size all move the anchors
 }
 
 /* ---------- hero network: cloud/IoT nodes that reach for the pointer ---------- */
