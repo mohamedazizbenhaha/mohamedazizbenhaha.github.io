@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" href="/res/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/res/apple-touch-icon.png">
 <link rel="preload" href="/res/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ed7912b6">
+<link rel="stylesheet" href="style.css?v=969750da">
 <script>/* no text before both fonts are ready, so nothing re-wraps after first paint (CLS); 3 s at most */
 !function(d){var c=d.documentElement.classList,f=d.fonts,s=function(){c.remove('fw')};if(!f||!f.load)return;c.add('fw');Promise.all([f.load('1em Manrope'),f.load('1em "Bricolage Grotesque"')]).then(s,s);setTimeout(s,3000)}(document)</script>
 <script>/* full name intro: a new tab or a hard refresh only; not a normal refresh, Back, or EN/FR */
@@ -223,7 +223,7 @@
       <div class="proj-body">
         <h3>Life OS</h3>
         <p class="proj-tag" data-i18n="p4.tag">Natural language in, validated actions out</p>
-        <p data-i18n="p4.p">My personal operating system, on my phone every day. It started as a gym log and keeps growing into a suite of apps — money, wardrobe, training, learning, notes — each its own app, sharing one sync key and reading each other's data, never writing it. Type or speak one sentence and an AI turns it into validated actions, with one-tap undo.</p>
+        <p data-i18n="p4.p">My personal operating system, on my phone every day. It started as a gym log and keeps growing into a suite of apps — money, wardrobe, training, learning, meals, tasks and notes — each its own app, some reading each other's data, never writing it. Type or speak one sentence and an AI turns it into validated actions, with one-tap undo.</p>
         <ul class="chips"><li>PWA</li><li data-i18n="chip.llm">LLM actions</li><li data-i18n="chip.speech">Speech input</li><li>Netlify Functions</li><li data-i18n="chip.sync">Cloud sync</li></ul>
       </div>
     </article>
@@ -271,11 +271,12 @@
   <div class="subgrp" data-subs="life">
     <p class="subgrp-h reveal">Life OS</p>
     <div class="minis">
-      <article class="mini spot reveal"><svg class="ic"><use href="#i-cloud"/></svg><h3>LifeFlex</h3><p data-i18n="m3.p">My training log, used at every session: programme, logging, progress charts, an AI coach and cloud sync. It also feeds its food list to Life OS groceries.</p><ul class="chips"><li>PWA</li><li>Netlify Functions</li><li>LLM</li></ul></article>
-      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>LifeBalance</h3><p data-i18n="m6.p">Reads my income and spending — snap a receipt — then analyses and advises. Set a money goal and it plots the shortest path from my own habits, nudging only the few actions that matter, and coaches me to fix the behaviour behind the numbers.</p><ul class="chips"><li>PWA</li><li data-i18n="chip.llm">LLM actions</li><li data-i18n="chip.receipt">Receipt scan</li></ul></article>
-      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>LifeVogue</h3><p data-i18n="m10.p">My closet digitised by role — tops, bottoms, outerwear, shoes, accessories. It builds every valid outfit, rates them on fire / good, and keeps a wishlist of what to buy next.</p><ul class="chips"><li>PWA</li><li data-i18n="chip.outfit">Outfit engine</li><li data-i18n="chip.syncs">Sync</li></ul></article>
-      <article class="mini spot reveal"><svg class="ic"><use href="#i-cap"/></svg><h3>LifeGrowth</h3><p data-i18n="m11.p">Private micro-learning for one: a feed of short ideas and shorts, plus a podcast of ~30-minute deep episodes in English, Arabic and French. Topics are playlists; a daily notification opens today's idea.</p><ul class="chips"><li data-i18n="chip.feed">Feed + podcast</li><li>EN · AR · FR</li><li data-i18n="chip.tts">TTS pipeline</li></ul></article>
-      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>LifeJournal</h3><p data-i18n="m4.p">Notes inside Life OS, written and edited from the same one-sentence AI bar as tasks and reminders.</p><ul class="chips"><li data-i18n="chip.llm">LLM actions</li><li data-i18n="chip.offline">Offline-first</li></ul></article>
+      <article class="mini spot reveal"><svg class="ic"><use href="#i-cloud"/></svg><h3>Atlas</h3><p data-i18n="m3.p">My training log, used at every session: programme, logging, progress charts, an AI coach and cloud sync. It also feeds its food list to the groceries in Horae.</p><ul class="chips"><li>PWA</li><li>Netlify Functions</li><li>LLM</li></ul></article>
+      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>Plutus</h3><p data-i18n="m6.p">Reads my income and spending — snap a receipt — then analyses and advises. Set a money goal and it plots the shortest path from my own habits, nudging only the few actions that matter, and coaches me to fix the behaviour behind the numbers.</p><ul class="chips"><li>PWA</li><li data-i18n="chip.llm">LLM actions</li><li data-i18n="chip.receipt">Receipt scan</li></ul></article>
+      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>Apollo</h3><p data-i18n="m10.p">My closet digitised by role — tops, bottoms, outerwear, shoes, accessories. It builds every valid outfit, rates them on fire / good, and keeps a wishlist of what to buy next.</p><ul class="chips"><li>PWA</li><li data-i18n="chip.outfit">Outfit engine</li><li data-i18n="chip.syncs">Sync</li></ul></article>
+      <article class="mini spot reveal"><svg class="ic"><use href="#i-cap"/></svg><h3>Athena</h3><p data-i18n="m11.p">Private micro-learning for one: a feed of short ideas and shorts, plus a podcast of ~30-minute deep episodes in English, Arabic and French. Topics are playlists; a daily notification opens today's idea.</p><ul class="chips"><li data-i18n="chip.feed">Feed + podcast</li><li>EN · AR · FR</li><li data-i18n="chip.tts">TTS pipeline</li></ul></article>
+      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>Horae</h3><p data-i18n="m4.p">Tasks, reminders, calendar, groceries and notes, all written and edited from one AI bar: type or say one sentence.</p><ul class="chips"><li data-i18n="chip.llm">LLM actions</li><li data-i18n="chip.offline">Offline-first</li></ul></article>
+      <article class="mini spot reveal"><svg class="ic"><use href="#i-chip"/></svg><h3>Hestia</h3><p data-i18n="m12.p">Meal prep for the week: it fills seven days of meals against daily protein, calorie and fibre targets, then gives the cooking plan and the shopping list.</p><ul class="chips"><li>PWA</li><li data-i18n="chip.meal">Meal planner</li><li data-i18n="chip.syncs">Sync</li></ul></article>
     </div>
   </div>
   <div class="subgrp" data-subs="thesis">
@@ -415,9 +416,9 @@
     </div></article>
     <article class="pub reveal"><img src="/res/pubs/inspect-model.jpg" width="1600" height="900" alt="" loading="lazy"><div>
       <p class="pub-st"><span class="st st-rev" data-i18n="pub.s2">Under review</span><b>2026</b></p>
-      <h3>Inspect a model before deploying it: explanation and stress tests on real labelled water data</h3>
+      <h3>Inspect a model before deploying it: explanation and stress tests on real labelled environmental data</h3>
       <p class="pub-au"><b>M. A. BEN HAHA</b>, A. Bohli, N. Haddour, R. Bouallegue</p>
-      <p class="pub-ve"><i>Earth Science Informatics</i> · Springer</p>
+      <p class="pub-ve"><i>Environmental Modelling &amp; Software</i> · Elsevier</p>
     </div></article>
     <article class="pub reveal"><img src="/res/pubs/authentic-wrong.jpg" width="1600" height="900" alt="" loading="lazy"><div>
       <p class="pub-st"><span class="st st-rev" data-i18n="pub.s2">Under review</span><b>2026</b></p>
@@ -426,14 +427,10 @@
       <p class="pub-ve"><i>WISTP 2027</i> · Short paper (conference) · Springer LNCS</p>
     </div></article>
     <article class="pub reveal"><img src="/res/pubs/mfc-ml-survey.jpg" width="1600" height="900" alt="" loading="lazy"><div>
-      <p class="pub-st"><span class="st st-prep" data-i18n="pub.s3">In preparation</span></p>
-      <h3 data-i18n="pub.p3">Microbial fuel cell biosensors and machine learning for water-quality monitoring</h3>
-      <p class="pub-ve" data-i18n="pub.wt">Working title · GreenWaterGuard PhD</p>
-    </div></article>
-    <article class="pub reveal"><img src="/res/pubs/floating-reactor.jpg" width="1600" height="900" alt="" loading="lazy"><div>
-      <p class="pub-st"><span class="st st-prep" data-i18n="pub.s3">In preparation</span></p>
-      <h3 data-i18n="pub.p4">An open, 3D-printed microbial fuel cell reactor for laboratory and floating field units</h3>
-      <p class="pub-ve" data-i18n="pub.wt">Working title · GreenWaterGuard PhD</p>
+      <p class="pub-st"><span class="st st-prog" data-i18n="pub.s4">In progress</span><b>2026</b></p>
+      <h3>Calibration and Machine Learning in Microbial Fuel Cell and Other Electroactive-Biofilm Sensors: A Systematic Review of Validation and Water-Condition Effects</h3>
+      <p class="pub-au"><b>M. A. BEN HAHA</b>, A. Bohli, N. Haddour, R. Bouallegue</p>
+      <p class="pub-ve"><span data-i18n="pub.tj">Target journal:</span> <i>Bioprocess and Biosystems Engineering</i> · Springer</p>
     </div></article>
   </div>
   <div class="more-wrap"><button class="read" id="morePubs" type="button" aria-expanded="false" aria-controls="pubs"><span class="more-label">Show more</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button></div>
@@ -495,7 +492,7 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="programmes.js?v=73c12a1e"></script>
-<script src="data.js?v=ad7af288"></script>
+<script src="data.js?v=671b7d2b"></script>
 <script src="art.js?v=6ee90d61"></script>
 <script src="main.js?v=caa251f3"></script>
 </body>
