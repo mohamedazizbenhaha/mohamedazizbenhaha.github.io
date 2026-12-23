@@ -48,9 +48,15 @@ def icon_shield(d, s):  # shield with check
     stroke(d, r + l[1:], s, True)
     stroke(d, [(CX-15, CY+2), (CX-4, CY+14), (CX+16, CY-12)], s)
 
+def icon_wifi(d, s):    # three arcs and a dot
+    for r in (18, 38, 58):
+        stroke(d, [(CX+r*math.cos(math.radians(a)), CY+28+r*math.sin(math.radians(a))) for a in range(228, 313, 6)], s)
+    stroke(d, [(CX, CY+28), (CX, CY+29)], s)
+
 COVERS = [("audit-datasets", ["Auditing Labelled", "Water Datasets"], icon_check),
           ("inspect-model", ["Inspect a Model", "Before Deploying"], icon_eye),
-          ("authentic-wrong", ["Authentic", "but Wrong"], icon_shield)]
+          ("authentic-wrong", ["Authentic", "but Wrong"], icon_shield),
+          ("link-for-model-life", ["Wireless Links", "for On-Device AI"], icon_wifi)]
 
 def build(name, lines, icon):
     ph = Image.open(f"scripts/covers/photos/{name}.jpg").convert("RGB")

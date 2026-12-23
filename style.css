@@ -373,7 +373,7 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 .st{padding:.25em .7em;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid}
 .st-ok{color:#5ef0a0;border-color:rgba(94,240,160,.35);background:rgba(94,240,160,.08)}
 .st-rev{color:var(--gold2);border-color:#4a3e26;background:var(--goldsoft)}
-.st-prep{color:var(--mute);border-color:#2e2e38;background:rgba(255,255,255,.03)}
+.st-prog{color:var(--mute);border-color:#2e2e38;background:rgba(255,255,255,.03)}
 .pub h3{font:700 1.12rem/1.35 var(--display);text-wrap:balance}
 .pub-au{color:var(--txt);font-size:.88rem;opacity:.85}
 .pub-au b{color:var(--gold2);font-weight:700}

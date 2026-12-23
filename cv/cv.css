@@ -38,7 +38,7 @@ h2 {
   border-bottom: 2px solid var(--navy); padding-bottom: .6mm; margin-bottom: 2.2mm;
   break-after: avoid;
 }
-section { margin-bottom: 4mm; }
+section { margin-bottom: 3mm; }
 .profile p { margin-bottom: .3mm; }
 
 /* entries */

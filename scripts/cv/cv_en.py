@@ -103,6 +103,14 @@ T = [
     ('<div>Arabe <span class="yr">· Native</span></div>', '<div>Arabic <span class="yr">· Native</span></div>'),
     ('<div>Anglais <span class="yr">· Avancé - IELTS 7.5</span></div>', '<div>English <span class="yr">· Advanced - IELTS 7.5</span></div>'),
     ('<div>Français <span class="yr">· Avancé - DALF C1</span></div>', '<div>French <span class="yr">· Advanced - DALF C1</span></div>'),
+    ('<li><b>Publié :</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. « A Systematic Review of Industrial IoT Anomaly Detection and the Forensic Interpretability Gap ». <i>Electronics</i> 15(11):2240, MDPI, 2026. DOI <a href="https://doi.org/10.3390/electronics15112240">10.3390/electronics15112240</a>.</li>',
+     '<li><b>Published:</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. “A Systematic Review of Industrial IoT Anomaly Detection and the Forensic Interpretability Gap”. <i>Electronics</i> 15(11):2240, MDPI, 2026. DOI <a href="https://doi.org/10.3390/electronics15112240">10.3390/electronics15112240</a>.</li>'),
+    ('<li><b>En évaluation :</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. « Auditing labelled water datasets before training and comparing anomaly detectors: label recomputability, event sufficiency and measurement plausibility ». <i>Earth Science Informatics</i>, Springer, 2026.</li>',
+     '<li><b>Under review:</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. “Auditing labelled water datasets before training and comparing anomaly detectors: label recomputability, event sufficiency and measurement plausibility”. <i>Earth Science Informatics</i>, Springer, 2026.</li>'),
+    ('<li><b>En évaluation :</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. « Inspect a model before deploying it: explanation and stress tests on real labelled environmental data ». <i>Environmental Modelling &amp; Software</i>, Elsevier, 2026.</li>',
+     '<li><b>Under review:</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. “Inspect a model before deploying it: explanation and stress tests on real labelled environmental data”. <i>Environmental Modelling &amp; Software</i>, Elsevier, 2026.</li>'),
+    ('<li><b>En évaluation :</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. « Authentic but Wrong: Measurement Integrity for a Microbial-Fuel-Cell Water-Sensing Node ». <i>WISTP 2027</i>, article court de conférence, 2026.</li>',
+     '<li><b>Under review:</b> M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue. “Authentic but Wrong: Measurement Integrity for a Microbial-Fuel-Cell Water-Sensing Node”. <i>WISTP 2027</i>, short conference paper, 2026.</li>'),
 ]
 missing = [a[:70] for a, _ in T if a not in s]
 if missing:
