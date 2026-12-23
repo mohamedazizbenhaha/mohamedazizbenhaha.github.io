@@ -53,7 +53,7 @@ const FR = {
   'ct.mail': 'M’écrire', 'ct.scan': 'Scannez pour m’ajouter à vos contacts', 'ct.vcf': 'Ajouter aux contacts',
   'cert.t1': 'Certifié,', 'cert.t2': 'pas seulement curieux.',
   'edu.h': 'Formation', 'edu.phd': 'Doctorat, Machine Learning (cotutelle)', 'edu.eng': 'Diplôme d’ingénieur, Cloud Computing &amp; DevOps', 'edu.med': 'Médecine',
-  'pub.t1': 'La recherche,', 'pub.t2': 'publiée.', 'pub.s1': 'Publié', 'pub.s2': 'En évaluation', 'pub.s4': 'En cours de rédaction', 'pub.tj': 'Revue visée :', 'pub.tc': 'Conférence visée :',
+  'pub.t1': 'La recherche,', 'pub.t2': 'publiée.', 'pub.s1': 'Publié', 'pub.s2': 'En évaluation', 'pub.s4': 'En cours de rédaction', 'pub.tj': 'Revue visée :',
   'c1': 'Introduction à l’intelligence artificielle', 'c2': 'Atelier Big Data', 'c3': 'Rédaction académique', 'c4': 'Gestion d’infrastructure cloud', 'c5': 'Virtualisation',
   'ct.t1': 'Travaillons', 'ct.t2': 'ensemble.',
   'ct.p': 'Missions en France ou en Tunisie, sur site ou à distance : Cloud et DevOps, projets IA/ML, formation d’équipes, recherche.',
