@@ -4,6 +4,7 @@
 - Button "What you get" / "Ce que vous recevez": right of the filter bar, above it on phones. Opens the YouTube film of the page's language (`FILM` in `main.js`). YouTube player only, never self-hosted (user).
 - Phones: "Turn your phone" for 2.2 s, then the film always wide; grey Close top right of the screen, channel link under the film.
 - `main.js` asks the player for sound once and for no captions once a second (`unloadModule`, undocumented by YouTube; more often slows the film). Not yet tried on a real phone.
+- PR #25 merged to `main` 2026-12-26 (9eb5ba4). Live and tested on https://mohamedazizbenhaha.github.io ; **Netlify production still on an older build** (previews work). To do once Netlify publishes again: Deploys > Trigger deploy on `main`, then check `id="filmBtn"` is on both pages. Netlify's docs: a production deploy costs 15 credits, the free plan has 300 a month, and at zero all sites pause; whether that is the cause here is unconfirmed (needs the account).
 
 ## Claude for Students added 2026-12-26 (course 45, user's word)
 - Claude tab, 18 h, EN and FR; PDFs in `res/programmes/pdf`. Not in the WhatsApp/Meta feeds (`catalog/items.json`): those are company offers only.
