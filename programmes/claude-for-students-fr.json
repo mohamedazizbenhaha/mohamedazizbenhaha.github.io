@@ -1,0 +1,349 @@
+{
+ "slug": "claude-for-students-fr",
+ "file": "Claude-pour-les-etudiants-18h.docx",
+ "title": "Claude pour les étudiants",
+ "subtitle": "Construire son système d’étude pour comprendre ses cours, faire ses devoirs et préparer ses examens",
+ "audience_line": "Étudiants de l’enseignement supérieur, 18 ans et plus, toutes filières",
+ "certifications": [],
+ "buffer": 3,
+ "labels": {
+  "portfolio_kicker": "Ce que chaque participant emporte",
+  "portfolio": "Votre système d’étude",
+  "portfolio_cols": [
+   "#",
+   "Composant",
+   "Rôle",
+   "Phase",
+   "TP"
+  ]
+ },
+ "overview": "Ce programme suit le semestre d’un étudiant. Les participants apprennent à utiliser Claude comme tuteur et comme examinateur, pas comme une machine qui fait le travail. À partir d’un Kit d’étude prêt à l’emploi, chacun construit un système complet sur un vrai cours : un espace dans Claude et NotebookLM, et six skills qui guident, expliquent, entraînent aux exercices, relisent les devoirs, créent des quiz et des examens semblables aux anciens. Chacun ajoute un septième skill personnel. Une même règle guide chaque TP : essayer d’abord, demander un indice, corriger, puis refaire sans Claude.",
+ "facts": [
+  {
+   "label": "Public",
+   "value": "Étudiants de l’enseignement supérieur, toutes filières. Âge minimum 18 ans, comme l’exigent les conditions de Claude"
+  },
+  {
+   "label": "Prérequis",
+   "value": "Usage courant de l’ordinateur et un cours suivi actuellement, avec ses supports. Aucune base en code ni en IA"
+  },
+  {
+   "label": "Durée",
+   "value": "18 h : 15 h de chapitres + 3 h de réserve"
+  },
+  {
+   "label": "Format",
+   "value": "Un tiers d’explications et de démonstrations, deux tiers de pratique sur le cours de chaque participant"
+  },
+  {
+   "label": "Environnement de TP",
+   "value": "Un portable par participant ; des comptes Claude et Google personnels, TP conçus pour les offres gratuites ; le Kit d’étude du formateur (six skills, modèles) ; un téléphone ou un casque pour l’oral ; un cours d’exemple du formateur pour ceux qui n’ont pas de supports utilisables"
+  },
+  {
+   "label": "Évaluation",
+   "value": "Un TP validé par phase et un projet final, avec une courte épreuve sans Claude ; attestation de formation"
+  },
+  {
+   "label": "Résultat",
+   "value": "Les participants repartent avec un système d’étude qui fonctionne, réutilisable pour chaque cours. Ils résolvent seuls des exercices, rendent un travail aux sources vérifiées avec une déclaration honnête de l’usage de l’IA, et révisent avec des quiz et des examens blancs"
+  }
+ ],
+ "phases": [
+  {
+   "name": "Bien commencer",
+   "hours": 3.0,
+   "focus": "Limites, règles académiques, prompts, Kit d’étude",
+   "intro": "Ce que Claude fait bien, où il se trompe et les règles qui gardent le travail de l’étudiant honnête et utile.",
+   "chapters": [
+    {
+     "id": "1.1",
+     "title": "Ce que Claude peut faire ou non pour un étudiant",
+     "content": "Comment un modèle de langage écrit. Faits et références inventés, erreurs de calcul, complaisance. Pourquoi les réponses toutes faites peuvent affaiblir l’apprentissage : ce que montre la recherche. Autorisé, à déclarer ou interdit : lire les règles de son université et de chaque enseignant. Les détecteurs d’IA et leurs erreurs.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "1.2",
+     "title": "Bien demander : essayer d’abord",
+     "content": "Niveau, cours, objectif, essai personnel, type d’aide voulu. Demander un indice, une question, un exemple ou une correction plutôt que la réponse. Du bon prompt au skill : ce qu’est un skill, comment l’installer et l’adapter. Confidentialité, documents protégés, consommation avec l’offre gratuite.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Savoir quoi demander, quoi vérifier et quoi garder pour soi.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "TP",
+      "title": "Tester sur ce que l’on connaît",
+      "goal": "Savoir quand vérifier.",
+      "material": "Claude ; huit questions d’étude du formateur ; les règles de son université sur l’IA.",
+      "steps": "1) Prédire les échecs. 2) Tester faits, calculs et références. 3) Nommer chaque cause. 4) Classer dix tâches d’étude : autorisé, à déclarer, interdit. 5) Écrire ses propres règles.",
+      "result": "Une charte personnelle d’usage de l’IA, en une page."
+     },
+     {
+      "id": "1.2",
+      "type": "TP",
+      "title": "Réponse ou aide ?",
+      "goal": "Obtenir une aide qui fait réfléchir.",
+      "material": "Le Kit d’étude ; un exercice de son cours.",
+      "steps": "1) Régler la confidentialité. 2) Demander la réponse, puis un indice. 3) Comparer ce que l’on sait refaire seul. 4) Installer le skill tuteur et le tester. 5) L’adapter à son niveau et à sa filière.",
+      "result": "Le Kit d’étude installé et un skill tuteur qui donne des indices, pas des réponses."
+     }
+    ],
+    "validation": "Charte d’usage de l’IA et skill tuteur adapté."
+   }
+  },
+  {
+   "name": "Comprendre mes cours",
+   "hours": 3.0,
+   "focus": "Projet Claude, NotebookLM, tuteur, supports explicatifs",
+   "intro": "Transformer une pile de diapositives et de notes en un lieu pour apprendre, puis en explications à voir, à écouter et à redire.",
+   "chapters": [
+    {
+     "id": "2.1",
+     "title": "Un espace d’étude par cours",
+     "content": "Un Projet par cours : plan du cours, diapositives, notes, anciens exercices. Fichiers propres et noms clairs. Instructions du tuteur : questionner d’abord, rester dans le cours, indiquer la page. NotebookLM sur les mêmes fichiers : réponses avec citations, carte mentale. Claude ou NotebookLM : lequel pour quelle tâche.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "2.2",
+     "title": "Tuteur et supports explicatifs",
+     "content": "Explication au bon niveau, exemples et contre-exemples. Créer ses supports : fiche d’une page, schéma, visuel interactif dans Claude ; résumés audio et vidéo dans NotebookLM. Les vérifier dans le cours. Reformuler avec ses mots et faire repérer les lacunes. Étudier dans une deuxième langue.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Comprendre un sujet difficile assez bien pour l’expliquer.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "TP",
+      "title": "Mon espace de cours",
+      "goal": "Construire un espace qui suit son cours.",
+      "material": "Plan, diapositives, notes et anciens examens d’un cours.",
+      "steps": "1) Choisir et nommer les fichiers. 2) Créer le Projet Claude et ses instructions. 3) Créer le carnet NotebookLM. 4) Poser aux deux les mêmes cinq questions et vérifier les pages. 5) Créer la carte mentale.",
+      "result": "Un Projet Claude et un carnet sur le même cours, testés."
+     },
+     {
+      "id": "2.2",
+      "type": "TP",
+      "title": "Mon support explicatif",
+      "goal": "Faire d’une notion difficile quelque chose que l’on sait expliquer.",
+      "material": "L’espace du TP 2.1, le skill explicateur, une notion difficile.",
+      "steps": "1) Écrire ce que l’on sait. 2) Créer une fiche et un visuel interactif avec le skill. 3) Créer un résumé audio ou vidéo. 4) Corriger les erreurs. 5) Expliquer la notion à un camarade sans IA.",
+      "result": "Un dossier explicatif sur une notion et une liste de lacunes."
+     }
+    ],
+    "validation": "Espace de cours qui fonctionne, un dossier explicatif, la notion expliquée sans aide."
+   }
+  },
+  {
+   "name": "Devoirs et travaux à rendre",
+   "hours": 3.0,
+   "focus": "Exercices, ateliers pratiques, rapports, sources",
+   "intro": "Un travail qui apprend quelque chose et que l’étudiant sait défendre. Claude questionne, vérifie et commente ; l’étudiant résout et rédige.",
+   "chapters": [
+    {
+     "id": "3.1",
+     "title": "Exercices et ateliers pratiques",
+     "content": "Essayer, demander un indice, corriger, refaire. Trouver l’étape fausse plutôt que recevoir la solution. Vérifier un résultat : ordre de grandeur, unités, deuxième méthode, exécution du code. Exercices semblables de difficulté croissante. Ateliers pratiques : simulation interactive, code guidé, étude de cas, préparation d’une séance de TP.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "3.2",
+     "title": "Rapports, dissertations et exposés",
+     "content": "Lire la consigne et les critères de notation. Problématique et plan. Trouver de vraies sources, les ouvrir et les citer. Rédiger soi-même le brouillon, puis demander des commentaires, pas une réécriture. Diapositives et questions probables. Travail de groupe. Déclarer l’usage de l’IA.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Rendre un travail que l’on comprend, avec de vraies sources.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "TP",
+      "title": "Du blocage à la solution",
+      "goal": "Résoudre seul ce qui bloquait.",
+      "material": "Deux exercices de son cours ; le skill coach d’exercices.",
+      "steps": "1) Essayer chacun sur papier. 2) Demander un seul indice à la fois et trouver l’étape fausse. 3) Créer un petit atelier pratique sur cette étape. 4) Générer trois exercices semblables. 5) En résoudre un sans Claude et noter l’erreur.",
+      "result": "Un atelier pratique, une série d’exercices semblables et un journal d’erreurs commencé."
+     },
+     {
+      "id": "3.2",
+      "type": "TP",
+      "title": "Un devoir que je sais défendre",
+      "goal": "Écrire avec de l’aide en gardant son style.",
+      "material": "Un devoir réel ou d’exemple avec ses critères ; le skill relecteur.",
+      "steps": "1) Transformer les critères en liste de contrôle. 2) Construire le plan. 3) Trouver et ouvrir trois sources. 4) Rédiger une page, puis lancer le skill pour des commentaires. 5) La corriger et écrire la déclaration d’usage de l’IA. 6) Répondre à trois questions sur son texte.",
+      "result": "Une page avec trois sources vérifiées et une déclaration d’usage de l’IA."
+     }
+    ],
+    "validation": "Atelier pratique, exercice résolu seul, page avec sources et déclaration."
+   }
+  },
+  {
+   "name": "Préparer mes examens",
+   "hours": 3.0,
+   "focus": "Quiz, cartes mémoire, exercices type examen, examen blanc",
+   "intro": "Relire est courant mais fait partie des méthodes les moins efficaces. Cette phase s’appuie sur deux des méthodes les mieux soutenues par la recherche : se tester et espacer les séances.",
+   "chapters": [
+    {
+     "id": "4.1",
+     "title": "Plan de révision et autotests",
+     "content": "De la date d’examen au calendrier : sujets, poids, niveau, temps libre. Pourquoi se tester et espacer fonctionne mieux que relire. Des quiz qui expliquent chaque erreur, créés avec Claude ; cartes mémoire et quiz dans NotebookLM. Vérifier les questions avant usage. Alterner les sujets. Ajuster le plan après chaque test.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    },
+    {
+     "id": "4.2",
+     "title": "Exercices et examens semblables aux anciens",
+     "content": "Lire les anciens examens : sujets, types de questions, points, difficulté ; ce qu’ils ne prédisent pas. Nouveaux exercices et examen blanc complet dans le même style, avec un barème vérifié. Travail chronométré sans aide. Correction, journal d’erreurs, entraînement ciblé. Oral à la voix ou par écrit : questions, relances, retours.",
+     "format": "Cours + TP",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Arriver à l’examen en s’étant déjà testé sur tout le cours.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "TP",
+      "title": "Mon calendrier de révision",
+      "goal": "Planifier par priorité et commencer à se tester.",
+      "material": "L’espace de cours, le skill créateur de quiz, la date d’examen.",
+      "steps": "1) Lister les sujets et s’évaluer. 2) Construire le calendrier espacé. 3) Créer un quiz interactif de vingt questions. 4) Vérifier chacune dans le cours. 5) Ajouter des cartes mémoire dans NotebookLM, faire le quiz et ajuster le plan.",
+      "result": "Un calendrier, un quiz interactif vérifié et un jeu de cartes mémoire."
+     },
+     {
+      "id": "4.2",
+      "type": "TP",
+      "title": "Un examen semblable aux anciens",
+      "goal": "Trouver ses points faibles avant l’examen.",
+      "material": "Deux anciens examens ou ceux du formateur, le skill créateur d’examens, un chronomètre.",
+      "steps": "1) Dégager la structure des anciens examens. 2) Générer un nouveau sujet et son barème, puis vérifier les deux. 3) Travailler 30 minutes sans aide. 4) Corriger et remplir le journal d’erreurs. 5) Passer un oral de cinq minutes sur le sujet le plus faible.",
+      "result": "Une fiche de structure d’examen, un examen blanc corrigé et un journal d’erreurs à jour."
+     }
+    ],
+    "validation": "Calendrier, quiz vérifié et examen blanc corrigé."
+   }
+  },
+  {
+   "name": "Projet final",
+   "hours": 3.0,
+   "focus": "Mon système d’étude pour un vrai examen",
+   "intro": "Réunir le travail précédent pour un vrai examen, puis montrer ses acquis sans Claude.",
+   "chapters": [
+    {
+     "id": "5.1",
+     "title": "Construire mon système d’étude",
+     "content": "Espace de cours, six skills adaptés, supports, quiz, examens, calendrier et journal d’erreurs réunis. Écrire un septième skill pour sa filière. Une routine hebdomadaire. Réutiliser le système pour un deuxième cours.",
+     "format": "Projet",
+     "hours": 1.5
+    },
+    {
+     "id": "5.2",
+     "title": "Démonstration et plan de 30 jours",
+     "content": "Démonstration en direct, une notion expliquée sans Claude, questions du groupe. Ce qui a aidé, ce qui n’a pas aidé, ce que l’on garde sans IA. Habitudes des 30 prochains jours.",
+     "format": "Projet",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Montrer que l’on apprend avec Claude et que l’on sait s’en passer.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Projet",
+      "title": "Mon système d’étude",
+      "goal": "Préparer un vrai examen du début à la fin.",
+      "material": "Tout ce qui a été construit dans les phases 1 à 4.",
+      "steps": "1) Choisir l’examen et le critère de réussite. 2) Réunir les éléments. 3) Écrire et tester son propre skill. 4) Faire une séance d’étude complète. 5) Préparer un deuxième cours.",
+      "result": "Un système d’étude complet, prêt pour le cours suivant."
+     },
+     {
+      "id": "5.2",
+      "type": "Projet",
+      "title": "Le montrer sans Claude",
+      "goal": "Prouver l’apprentissage et garder l’habitude.",
+      "material": "Le système du TP 5.1.",
+      "steps": "1) Présenter en cinq minutes. 2) Expliquer une notion, Claude fermé. 3) Répondre à deux questions. 4) Nommer une tâche gardée sans IA. 5) Écrire trois habitudes pour 30 jours.",
+      "result": "Une démonstration et un plan de 30 jours."
+     }
+    ],
+    "validation": "Système présenté, notion expliquée sans aide ; attestation avec les TP validés."
+   },
+   "project": {
+    "title": "Mon système d’étude",
+    "brief": "Un vrai examen préparé avec Claude, des fichiers du cours à l’examen blanc corrigé.",
+    "stack": "Claude et NotebookLM en offre gratuite, un Projet, un carnet, sept skills",
+    "deliverable": "Le système d’étude, un plan de 30 jours et une démonstration avec une notion expliquée sans Claude"
+   }
+  }
+ ],
+ "portfolio": {
+  "intro": "Chaque phase ajoute un composant. Ensemble, ils forment un système que l’étudiant réutilise pour chaque cours.",
+  "rows": [
+   {
+    "name": "Charte IA et skill tuteur",
+    "shows": "Règles personnelles ; indices et questions, pas de réponses",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Espace de cours",
+    "shows": "Projet Claude et NotebookLM sur son propre cours",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Skill explicateur",
+    "shows": "Fiches, visuels, audio ou vidéo sur les notions difficiles",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Skill coach d’exercices",
+    "shows": "Exercices semblables, ateliers pratiques, journal d’erreurs",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Skill relecteur",
+    "shows": "Commentaires sur critères, sources et déclaration IA",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Skill créateur de quiz",
+    "shows": "Quiz interactifs, cartes mémoire, calendrier espacé",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Skill créateur d’examens",
+    "shows": "Nouveaux examens semblables aux anciens, avec barème",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Skill personnel et système complet",
+    "shows": "Tout réuni, réutilisable pour chaque cours",
+    "phase": "5",
+    "build": "5.1"
+   }
+  ]
+ },
+ "notes": [
+  "Cette formation est indépendante. Elle n’est ni affiliée à Anthropic, ni parrainée, ni approuvée par Anthropic. Claude est un produit d’Anthropic PBC ; NotebookLM est un produit de Google.",
+  "Claude et NotebookLM (aussi appelé Gemini Notebook) évoluent souvent : noms, offres et fonctions sont vérifiés avant chaque réalisation. Les limites des offres gratuites s’appliquent.",
+  "Les règles de l’université et de chaque enseignant passent toujours en premier. La formation n’apprend pas à cacher l’usage de l’IA et ne promet pas de note.",
+  "Supports de cours et anciens examens servent uniquement à l’étude personnelle, si l’enseignant l’autorise. Les examens générés sont un entraînement, pas une prédiction ; aucune donnée personnelle d’autrui n’est partagée."
+ ],
+ "lang": "fr"
+}

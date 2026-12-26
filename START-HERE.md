@@ -1,5 +1,9 @@
 # START HERE (handoff, updated 2026-10-06: catalogue live on main; redo Commerce Manager in a new portfolio on 2026-10-07)
 
+## Claude for Students added 2026-12-26 (course 45, user's word)
+- Claude tab, 18 h, EN and FR; PDFs in `res/programmes/pdf`. Not in the WhatsApp/Meta feeds (`catalog/items.json`): those are company offers only.
+- Netlify skipped the production deploys of 2026-12-26 (cause unknown, account sign-in needed); GitHub Pages is up to date.
+
 ## Live 2026-12-08: Claude tab + Claude pour l'entreprise
 - PR #8 merged on the user's word. Training tabs: Infrastructure, Cloud & DevOps, Data & AI, Security, Claude (Academic removed; Technical & Academic Writing off the site and feeds, files kept). 44 courses.
 - New: Claude pour l'entreprise / Claude for Business (18 h). Its labs 3.1, 3.2 and 4.1 (connectors, scheduled task, Claude Code on a folder) are not yet tested on real accounts.

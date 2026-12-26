@@ -1,0 +1,348 @@
+{
+ "slug": "claude-for-students",
+ "file": "Claude-for-Students-18h.docx",
+ "title": "Claude for Students",
+ "subtitle": "Build your own study system to understand courses, do homework and prepare exams",
+ "audience_line": "University students, 18 and over, in any field",
+ "certifications": [],
+ "buffer": 3,
+ "labels": {
+  "portfolio_kicker": "What each participant leaves with",
+  "portfolio": "Your study system",
+  "portfolio_cols": [
+   "#",
+   "Component",
+   "What it does",
+   "Phase",
+   "Built in"
+  ]
+ },
+ "overview": "This programme follows a student’s term. Participants learn to use Claude as a tutor and an examiner, not as a machine that does the work. Starting from a ready Study Kit, each one builds a complete study system on a real course: a course space in Claude and NotebookLM, and six skills that tutor, explain, coach exercises, review assignments, make quizzes and write exams like the old ones. They add a seventh skill of their own. One rule runs through every lab: try first, ask for a hint, correct, then do it again without Claude.",
+ "facts": [
+  {
+   "label": "Audience",
+   "value": "University and higher-education students in any field. Minimum age 18, as Claude’s terms require"
+  },
+  {
+   "label": "Prerequisites",
+   "value": "Everyday computer use and one course in progress with its materials. No programming or AI background"
+  },
+  {
+   "label": "Duration",
+   "value": "18 h: 15 h of chapters + 3 h buffer"
+  },
+  {
+   "label": "Format",
+   "value": "One third explanation and demonstration, two thirds practice on the participant’s own course"
+  },
+  {
+   "label": "Lab environment",
+   "value": "One laptop per participant; personal Claude and Google accounts, labs designed for the free plans; the Study Kit (six skills, templates) from the trainer; a phone or headset for oral practice; a sample course from the trainer for anyone without usable materials"
+  },
+  {
+   "label": "Assessment",
+   "value": "One validated lab per phase and a final project, with a short test done without Claude; certificate of completion"
+  },
+  {
+   "label": "Outcome",
+   "value": "Participants leave with a working study system they can reuse for every course. They solve exercises on their own, hand in work with checked sources and an honest statement of AI use, and revise with quizzes and mock exams"
+  }
+ ],
+ "phases": [
+  {
+   "name": "Start Right",
+   "hours": 3.0,
+   "focus": "Limits, academic rules, prompts, Study Kit",
+   "intro": "What Claude does well, where it fails, and the rules that keep a student’s work honest and useful.",
+   "chapters": [
+    {
+     "id": "1.1",
+     "title": "What Claude can and cannot do for a student",
+     "content": "How a language model writes. Invented facts and references, calculation errors, agreeing too easily. Why ready-made answers can weaken learning: what research shows. Allowed, to declare or forbidden: reading the rules of your university and of each teacher. AI detectors and their errors.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "1.2",
+     "title": "Asking well: attempt first",
+     "content": "Level, course, goal, own attempt, kind of help wanted. Asking for a hint, a question, an example or a correction instead of the answer. From a good prompt to a skill: what a skill is, how to install and adapt one. Privacy settings, protected documents, usage on the Free plan.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Know what to ask, what to check and what to keep for yourself.",
+    "items": [
+     {
+      "id": "1.1",
+      "type": "Lab",
+      "title": "Test it on what you know",
+      "goal": "Know when to check.",
+      "material": "Claude; eight study questions from the trainer; the AI rules of your university.",
+      "steps": "1) Predict the failures. 2) Test facts, calculations and references. 3) Name each cause. 4) Sort ten study tasks: allowed, to declare, forbidden. 5) Write your own rules.",
+      "result": "A one-page personal AI charter."
+     },
+     {
+      "id": "1.2",
+      "type": "Lab",
+      "title": "Answer or help?",
+      "goal": "Get help that makes you think.",
+      "material": "The Study Kit; one exercise from your course.",
+      "steps": "1) Set privacy options. 2) Ask for the answer, then for a hint. 3) Compare what you can redo alone. 4) Install the tutor skill and test it. 5) Adapt it to your level and field.",
+      "result": "The Study Kit installed and a tutor skill that gives hints, not answers."
+     }
+    ],
+    "validation": "AI charter and adapted tutor skill."
+   }
+  },
+  {
+   "name": "Understand My Courses",
+   "hours": 3.0,
+   "focus": "Claude Project, NotebookLM, tutor, explainers",
+   "intro": "Turn a pile of slides and notes into a place to learn, then into explanations you can see, hear and repeat.",
+   "chapters": [
+    {
+     "id": "2.1",
+     "title": "A study space for each course",
+     "content": "A Project per course: syllabus, slides, notes, past exercises. Clean files and clear names. Tutor instructions: ask first, stay within the course, point to the page. NotebookLM on the same files: answers with citations, mind map. Claude or NotebookLM: which for which task.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "2.2",
+     "title": "Tutor and explainers",
+     "content": "Explanation at the right level, examples and counter-examples. Making explainers: one-page sheet, diagram, interactive visual in Claude; audio and video overviews in NotebookLM. Checking them against the course. Explaining back in your own words and having the gaps found. Studying in a second language.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Understand one difficult topic well enough to explain it.",
+    "items": [
+     {
+      "id": "2.1",
+      "type": "Lab",
+      "title": "My course space",
+      "goal": "Build a space that follows your course.",
+      "material": "Syllabus, slides, notes and old exams of one course.",
+      "steps": "1) Choose and name the files. 2) Create the Claude Project and its instructions. 3) Create the NotebookLM notebook. 4) Ask both the same five questions and check the pages. 5) Make the mind map.",
+      "result": "A Claude Project and a notebook on the same course, both tested."
+     },
+     {
+      "id": "2.2",
+      "type": "Lab",
+      "title": "My explainer",
+      "goal": "Turn a difficult notion into something you can explain.",
+      "material": "The space of lab 2.1, the explainer skill, one difficult notion.",
+      "steps": "1) Write what you know. 2) Make a sheet and an interactive visual with the skill. 3) Make an audio or video overview. 4) Correct the errors. 5) Explain the notion to a classmate without AI.",
+      "result": "An explainer pack for one notion and a list of gaps."
+     }
+    ],
+    "validation": "Working course space, one explainer pack, the notion explained without help."
+   }
+  },
+  {
+   "name": "Homework and Assignments",
+   "hours": 3.0,
+   "focus": "Exercises, practice labs, reports, sources",
+   "intro": "Work that teaches something and that the student can defend. Claude questions, checks and comments; the student solves and writes.",
+   "chapters": [
+    {
+     "id": "3.1",
+     "title": "Exercises and practice labs",
+     "content": "Try, hint, correct, redo. Finding the wrong step instead of receiving the solution. Checking a result: estimate, units, second method, running code. Similar exercises with rising difficulty. Practice labs: interactive simulation, guided coding, case study, preparing a practical session.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "3.2",
+     "title": "Reports, essays and presentations",
+     "content": "Reading the instructions and the marking criteria. Research question and outline. Finding real sources, opening them and citing them. Writing the draft yourself, then asking for comments, not a rewrite. Slides and likely questions. Group work. Declaring the use of AI.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Hand in work you understand, with true sources.",
+    "items": [
+     {
+      "id": "3.1",
+      "type": "Lab",
+      "title": "From stuck to solved",
+      "goal": "Solve alone what blocked you.",
+      "material": "Two exercises from your course; the exercise-coach skill.",
+      "steps": "1) Attempt each one on paper. 2) Ask for one hint at a time and find the wrong step. 3) Build a small practice lab on that step. 4) Generate three similar exercises. 5) Solve one without Claude and note the error.",
+      "result": "A practice lab, a set of similar exercises and an error log started."
+     },
+     {
+      "id": "3.2",
+      "type": "Lab",
+      "title": "An assignment I can defend",
+      "goal": "Write with help and keep your own voice.",
+      "material": "A real or sample assignment with its criteria; the work-reviewer skill.",
+      "steps": "1) Turn the criteria into a checklist. 2) Build the outline. 3) Find and open three sources. 4) Write one page, then run the skill for comments. 5) Correct it and write the AI-use statement. 6) Answer three questions on it.",
+      "result": "One page with three checked sources and an AI-use statement."
+     }
+    ],
+    "validation": "Practice lab, exercise solved alone, page with sources and statement."
+   }
+  },
+  {
+   "name": "Prepare My Exams",
+   "hours": 3.0,
+   "focus": "Quizzes, flashcards, exam-style exercises, mock exam",
+   "intro": "Rereading is popular but among the less effective methods. This phase uses two of the best supported by research: testing yourself and spacing the sessions.",
+   "chapters": [
+    {
+     "id": "4.1",
+     "title": "Revision plan and self-testing",
+     "content": "From exam date to calendar: topics, weight, level, free time. Why testing yourself and spacing work better than rereading. Quizzes that explain each mistake, made with Claude; flashcards and quizzes in NotebookLM. Checking questions before use. Mixing topics. Adjusting the plan after each test.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    },
+    {
+     "id": "4.2",
+     "title": "Exercises and exams like the old ones",
+     "content": "Reading old exams: topics, question types, marks, difficulty; what they cannot predict. New exercises and a full mock exam in the same style, with a checked marking guide. Timed work without help. Marking, error log, targeted practice. Oral exam by voice or in writing: questions, follow-up, feedback.",
+     "format": "Lecture + Lab",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Arrive at the exam already tested on the whole course.",
+    "items": [
+     {
+      "id": "4.1",
+      "type": "Lab",
+      "title": "My revision calendar",
+      "goal": "Plan by priority and start testing.",
+      "material": "The course space, the quiz-maker skill, the exam date.",
+      "steps": "1) List the topics and rate yourself. 2) Build the spaced calendar. 3) Make an interactive quiz of twenty questions. 4) Check each against the course. 5) Add flashcards in NotebookLM, take the quiz and adjust the plan.",
+      "result": "A calendar, a checked interactive quiz and a flashcard set."
+     },
+     {
+      "id": "4.2",
+      "type": "Lab",
+      "title": "An exam like the old ones",
+      "goal": "Find the weak points before the exam does.",
+      "material": "Two old exams or the trainer’s samples, the exam-maker skill, a timer.",
+      "steps": "1) Extract the pattern of the old exams. 2) Generate a new paper and marking guide, and check both. 3) Work 30 minutes without help. 4) Mark it and fill the error log. 5) Take a five-minute oral on the weakest topic.",
+      "result": "An exam pattern sheet, a marked mock exam and an updated error log."
+     }
+    ],
+    "validation": "Calendar, checked quiz and marked mock exam."
+   }
+  },
+  {
+   "name": "Final Project",
+   "hours": 3.0,
+   "focus": "My study system for one real exam",
+   "intro": "Assemble the previous work into a system for one real exam, then show what has been learned without Claude.",
+   "chapters": [
+    {
+     "id": "5.1",
+     "title": "Build my study system",
+     "content": "Course space, six adapted skills, explainers, quizzes, exam bank, calendar and error log working together. Writing a seventh skill for your field. A weekly study routine. Reusing the system for a second course.",
+     "format": "Project",
+     "hours": 1.5
+    },
+    {
+     "id": "5.2",
+     "title": "Demonstration and 30-day plan",
+     "content": "Live demonstration, a notion explained without Claude, questions from the group. What helped, what did not, what stays without AI. Habits for the next 30 days.",
+     "format": "Project",
+     "hours": 1.5
+    }
+   ],
+   "labs": {
+    "goal": "Show that you learn with Claude and can do without it.",
+    "items": [
+     {
+      "id": "5.1",
+      "type": "Project",
+      "title": "My study system",
+      "goal": "Prepare one real exam from start to finish.",
+      "material": "Everything built in phases 1 to 4.",
+      "steps": "1) Choose the exam and the success test. 2) Gather and tidy the parts. 3) Write and test your own skill. 4) Run a full study session. 5) Set up a second course from the template.",
+      "result": "A complete study system, ready for the next course."
+     },
+     {
+      "id": "5.2",
+      "type": "Project",
+      "title": "Show it without Claude",
+      "goal": "Prove the learning and keep the habit.",
+      "material": "The system of lab 5.1.",
+      "steps": "1) Present in five minutes. 2) Explain one notion with Claude closed. 3) Answer two questions. 4) Name one task you keep without AI. 5) Write three habits for 30 days.",
+      "result": "A demonstration and a 30-day plan."
+     }
+    ],
+    "validation": "System shown, notion explained without help; certificate with the validated labs."
+   },
+   "project": {
+    "title": "My study system",
+    "brief": "One real exam prepared with Claude, from the course files to the marked mock exam.",
+    "stack": "Claude and NotebookLM on their free plans, one Project, one notebook, seven skills",
+    "deliverable": "The study system, a 30-day plan, a five-minute demonstration and one notion explained without Claude"
+   }
+  }
+ ],
+ "portfolio": {
+  "intro": "Each phase adds one component. Together they form a system the student reuses for every course.",
+  "rows": [
+   {
+    "name": "AI charter and tutor skill",
+    "shows": "Personal rules; hints and questions, not answers",
+    "phase": "1",
+    "build": "1.2"
+   },
+   {
+    "name": "Course space",
+    "shows": "Claude Project and NotebookLM on your own course",
+    "phase": "2",
+    "build": "2.1"
+   },
+   {
+    "name": "Explainer skill",
+    "shows": "Sheets, visuals, audio or video on hard notions",
+    "phase": "2",
+    "build": "2.2"
+   },
+   {
+    "name": "Exercise-coach skill",
+    "shows": "Similar exercises, practice labs, error log",
+    "phase": "3",
+    "build": "3.1"
+   },
+   {
+    "name": "Work-reviewer skill",
+    "shows": "Comments on criteria, sources and AI-use statement",
+    "phase": "3",
+    "build": "3.2"
+   },
+   {
+    "name": "Quiz-maker skill",
+    "shows": "Interactive quizzes, flashcards, spaced calendar",
+    "phase": "4",
+    "build": "4.1"
+   },
+   {
+    "name": "Exam-maker skill",
+    "shows": "New exams in the style of the old ones, with marking",
+    "phase": "4",
+    "build": "4.2"
+   },
+   {
+    "name": "Your own skill and full system",
+    "shows": "Everything together, reusable for each course",
+    "phase": "5",
+    "build": "5.1"
+   }
+  ]
+ },
+ "notes": [
+  "This training is independent. It is not affiliated with, sponsored or endorsed by Anthropic. Claude is a product of Anthropic PBC; NotebookLM is a product of Google.",
+  "Claude and NotebookLM (now also called Gemini Notebook) change often: names, plans and features are checked before each delivery. Free plan usage limits apply.",
+  "The rules of the university and of each teacher always come first. The course does not teach how to hide the use of AI, and it does not promise a grade.",
+  "Course materials and old exams are used for personal study only, when the teacher allows it. Generated exams are practice, not a prediction; no personal data of other people is shared."
+ ]
+}
