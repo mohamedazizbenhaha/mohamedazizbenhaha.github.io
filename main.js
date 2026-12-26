@@ -167,7 +167,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  renderDeck(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
+  sizeDeck(); renderDeck(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
   fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f());
   $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || ''));
   setMoreLabel();
@@ -203,7 +203,7 @@ function toggleLang() {
 }
 $('#lang').addEventListener('click', e => { e.preventDefault(); blink(toggleLang) });
 
-/* ---------- experience: a box of tickets to scroll, filters on its right ---------- */
+/* ---------- experience: a box of tickets to scroll, filters on its left ---------- */
 /* one experience entry (see ExpEntry in data.js): heading and lists, shared by the ticket and the phone dialog */
 const expStart = e => pick(e[2]).split(' · ')[0];
 const expRole = ([org, role]) => `${pick(role)} <span>@ ${pick(org)}</span>`;
@@ -211,12 +211,34 @@ const expLists = ([, , , pts, stack]) => `<ul class="pts">${pick(pts).map(p => `
 const deck = $('#deck'), deckList = $('#deckList'), deckNav = $$('.deck-nav button', deck);
 const deckMax = () => deckList.scrollHeight - deckList.clientHeight;
 let deckIdx = 0, deckAim = null, deckAimT;  // deckAim: where a running arrow scroll is heading, so quick presses add up
+const tickets = g => EXP[g].map(e => {
+  const [when, ...where] = pick(e[2]).split(' · ');
+  return `<article class="tkt"><p class="tkt-stub"><b>${when}</b>${where.length ? `<span>${where.join(' · ')}</span>` : ''}</p><div class="tkt-body"><h3>${expRole(e)}</h3>${expLists(e)}</div></article>`;
+}).join('');
+/* Desktop: the box shows three tickets and a quarter of the fourth, so people see it scrolls. One box height for all groups:
+   a group of four sets the least, a longer group of three may add to it while the box still fits the screen. */
+const DECKW = matchMedia('(min-width:1021px)'), DECK_PAD = 18, DECK_GAP = 12;  // padding and gap of .deck-list in style.css
+let deckNat = {}, deckH = 0;
+const deckNeed = h => h.length > 3 ? DECK_PAD + h[0] + h[1] + h[2] + 3 * DECK_GAP + h[3] / 4 : 2 * DECK_PAD + h.reduce((x, y) => x + y, 0) + (h.length - 1) * DECK_GAP;
+function sizeDeck() {
+  if (!DECKW.matches) return;
+  const probe = deckList.cloneNode(false); probe.removeAttribute('id');
+  probe.style.cssText = `position:absolute;visibility:hidden;height:auto;width:${deckList.offsetWidth}px`;
+  deck.append(probe);
+  Object.keys(EXP).forEach(g => { probe.innerHTML = tickets(g); deckNat[g] = [...probe.children].map(x => x.offsetHeight) });
+  probe.remove();
+  const all = Object.values(deckNat), least = Math.max(...all.filter(h => h.length > 3).map(deckNeed));
+  deckH = Math.ceil(Math.max(least, Math.min(Math.max(...all.map(deckNeed)), innerHeight - 100)));
+  deck.style.setProperty('--deck-h', deckH + 2 + 'px');  // + the border
+}
+/* the spare height goes to the tickets, equally */
+function fitTickets() {
+  const h = deckNat[xGroup()], x = DECKW.matches && h.length > 3 ? (deckH - deckNeed(h)) / 3.25 : 0;
+  [...deckList.children].forEach((t, i) => t.style.minHeight = x ? h[i] + x + 'px' : '');
+}
 function renderDeck() {
   $$('.seg button', deck).forEach(b => { b.dataset.n = EXP[b.dataset.group].length; if (b.dataset.group === xGroup()) deckList.setAttribute('aria-label', b.textContent) });
-  deckList.innerHTML = EXP[xGroup()].map(e => {
-    const [when, ...where] = pick(e[2]).split(' · ');
-    return `<article class="tkt"><p class="tkt-stub"><b>${when}</b>${where.length ? `<span>${where.join(' · ')}</span>` : ''}</p><div class="tkt-body"><h3>${expRole(e)}</h3>${expLists(e)}</div></article>`;
-  }).join('');
+  deckList.innerHTML = tickets(xGroup()); fitTickets();
   deckNav.forEach((b, i) => b.setAttribute('aria-label', UI[lang][i ? 'next' : 'prev']));
   deckMark();
 }
@@ -321,7 +343,7 @@ $$('.seg').forEach(filterBar => {
     if (filterBar.scrollWidth > filterBar.clientWidth) filterBar.scrollTo({ left: b.offsetLeft - (filterBar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }));
 });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { deckMark(); fitMotto(); fitName() }, 150) });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { sizeDeck(); fitTickets(); deckMark(); fitMotto(); fitName() }, 150) });
 
 startLifeCard();
 startProjectArt();
@@ -452,4 +474,4 @@ startHeroNet();
 
 applyLang();
 fitName();
-document.fonts?.ready.then(() => { deckMark(); fitMotto(); fitName() });
+document.fonts?.ready.then(() => { sizeDeck(); fitTickets(); deckMark(); fitMotto(); fitName() });

@@ -1,7 +1,7 @@
 # START HERE (handoff, updated 2026-10-06: catalogue live on main; redo Commerce Manager in a new portfolio on 2026-10-07)
 
 ## Experience as a ticket box, 2026-12-26 (trial on `redesign`, user to judge)
-- From 721px up: one box, tickets scroll on the left, filters with counts and up/down arrows on the right (`renderDeck` in `main.js`, `.deck`/`.tkt` in `style.css`). It replaces the old tabs + panel. Phones held upright keep the rows + dialog.
+- From 721px up: one box, filters with counts and up/down arrows on the left, tickets on the right, no scrollbar; from 1021px the box shows 3¼ tickets so people see it scrolls (user, `sizeDeck`, `renderDeck` in `main.js`, `.deck`/`.tkt` in `style.css`). It replaces the old tabs + panel. Phones held upright keep the rows + dialog.
 
 ## Platform film in Training, 2026-12-26 (user's word: publish)
 - Button "What you get" / "Ce que vous recevez": right of the filter bar, above it on phones. Opens the YouTube film of the page's language (`FILM` in `main.js`). YouTube player only, never self-hosted (user).
