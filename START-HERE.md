@@ -1,7 +1,7 @@
 # START HERE (handoff, updated 2026-10-06: catalogue live on main; redo Commerce Manager in a new portfolio on 2026-10-07)
 
 ## Experience as a ticket box, 2026-12-26 (trial on `redesign`, user to judge)
-- **Training uses the same box** (`ticketBox` in `main.js` runs both): filters then "What you get" as plain gold text on the left, tickets with the hours on a narrow 104px side, four and 20% of the fifth shown, courses by popularity (`programmes/POPULARITY.md`). Phones keep the rows and "Show more".
+- **Training uses the same box** (`ticketBox` in `main.js` runs both): filters then "What you get" (small gold play disc, text centred under it; must not look like a filter) on the left, tickets with the hours on a narrow 104px side, four and 20% of the fifth shown, courses by popularity (`programmes/POPULARITY.md`). Phones keep the rows and "Show more".
 - From 721px up: one box, filters on the left as plain names, the chosen one in gold (no boxes, no separation line, no numbers, no counter, no arrows, no scrollbar: user), tickets on the right, showing two and 20% of the third (`ticketBox`, `renderDeck` in `main.js`, `.deck`/`.tkt` in `style.css`). Ticket: company, dates, place on the left 30%; position and details on the rest. Phones held upright keep the rows + dialog (user).
 
 ## Platform film in Training, 2026-12-26 (user's word: publish)
