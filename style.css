@@ -703,7 +703,9 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
   /* Training: hours on the tear-off side, the film button under the filters */
   .more-progs{display:none}
   .tr-deck .trbar{flex-flow:column;align-items:stretch;gap:0;margin:0;min-height:0}
-  .tr-deck .seg{flex:1}
+  /* half of the free space between a course's text and "View programme" goes to the filters, shared left and right */
+  .tr-deck{--more:clamp(0px,(100vw - 1200px)*.34,55px);grid-template-columns:calc(184px + var(--more)) minmax(0,1fr)}
+  .tr-deck .seg{flex:1;padding-left:calc(10px + var(--more)/2)}
   .tr-deck .film-btn{justify-content:center;gap:6px;height:auto;margin:0;padding:22px 0 20px;border:0;border-radius:0;background:none;font-size:.8rem}
   .tr-deck .film-btn:hover{background:none;color:var(--txt)}
   .tr-deck .film-btn svg{width:16px;height:16px}
