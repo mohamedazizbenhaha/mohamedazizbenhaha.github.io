@@ -167,7 +167,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  sizeDeck(); renderDeck(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
+  renderDeck(); sizeDeck(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
   fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f());
   $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || ''));
   setMoreLabel();
@@ -204,68 +204,52 @@ function toggleLang() {
 $('#lang').addEventListener('click', e => { e.preventDefault(); blink(toggleLang) });
 
 /* ---------- experience: a box of tickets to scroll, filters on its left ---------- */
-/* one experience entry (see ExpEntry in data.js): heading and lists, shared by the ticket and the phone dialog */
+/* one experience entry (see ExpEntry in data.js): heading (phone dialog) and lists (ticket and phone dialog) */
 const expStart = e => pick(e[2]).split(' · ')[0];
 const expRole = ([org, role]) => `${pick(role)} <span>@ ${pick(org)}</span>`;
 const expLists = ([, , , pts, stack]) => `<ul class="pts">${pick(pts).map(p => `<li>${p}</li>`).join('')}</ul><ul class="chips">${stack.map(s => `<li>${s}</li>`).join('')}</ul>`;
-const deck = $('#deck'), deckList = $('#deckList'), deckNav = $$('.deck-nav button', deck);
-const deckMax = () => deckList.scrollHeight - deckList.clientHeight;
-let deckIdx = 0, deckAim = null, deckAimT;  // deckAim: where a running arrow scroll is heading, so quick presses add up
+const deck = $('#deck'), deckList = $('#deckList');
+/* a ticket: company, dates and place on the tear-off side; position and details on the other */
 const tickets = g => EXP[g].map(e => {
   const [when, ...where] = pick(e[2]).split(' · ');
-  return `<article class="tkt"><p class="tkt-stub"><b>${when}</b>${where.length ? `<span>${where.join(' · ')}</span>` : ''}</p><div class="tkt-body"><h3>${expRole(e)}</h3>${expLists(e)}</div></article>`;
+  return `<article class="tkt"><div class="tkt-stub"><b>${pick(e[0])}</b><p>${when}</p>${where.length ? `<p>${where.join(' · ')}</p>` : ''}</div><div class="tkt-body"><h3>${pick(e[1])}</h3>${expLists(e)}</div></article>`;
 }).join('');
-/* Desktop: the box shows three tickets and a quarter of the fourth, so people see it scrolls. One box height for all groups:
-   a group of four sets the least, a longer group of three may add to it while the box still fits the screen. */
-const DECKW = matchMedia('(min-width:1021px)'), DECK_PAD = 18, DECK_GAP = 12;  // padding and gap of .deck-list in style.css
+/* The box shows two tickets and 20% of the third (user), so people see it scrolls. Same box height for every group:
+   the tallest group sets it, the others share the spare height between their tickets. */
+const DECK_PAD = 14, DECK_GAP = 10;  // padding and gap of .deck-list in style.css
+const deckNeed = h => DECK_PAD + h[0] + h[1] + 2 * DECK_GAP + h[2] * .2;
 let deckNat = {}, deckH = 0;
-const deckNeed = h => h.length > 3 ? DECK_PAD + h[0] + h[1] + h[2] + 3 * DECK_GAP + h[3] / 4 : 2 * DECK_PAD + h.reduce((x, y) => x + y, 0) + (h.length - 1) * DECK_GAP;
 function sizeDeck() {
-  if (!DECKW.matches) return;
+  if (!deckList.clientWidth) return;  // phones: hidden
   const probe = deckList.cloneNode(false); probe.removeAttribute('id');
   probe.style.cssText = `position:absolute;visibility:hidden;height:auto;width:${deckList.offsetWidth}px`;
   deck.append(probe);
   Object.keys(EXP).forEach(g => { probe.innerHTML = tickets(g); deckNat[g] = [...probe.children].map(x => x.offsetHeight) });
   probe.remove();
-  const all = Object.values(deckNat), least = Math.max(...all.filter(h => h.length > 3).map(deckNeed));
-  deckH = Math.ceil(Math.max(least, Math.min(Math.max(...all.map(deckNeed)), innerHeight - 100)));
+  deckH = Math.ceil(Math.max(...Object.values(deckNat).map(deckNeed)));
   deck.style.setProperty('--deck-h', deckH + 2 + 'px');  // + the border
+  fitTickets();
 }
-/* the spare height goes to the tickets, equally */
 function fitTickets() {
-  const h = deckNat[xGroup()], x = DECKW.matches && h.length > 3 ? (deckH - deckNeed(h)) / 3.25 : 0;
-  [...deckList.children].forEach((t, i) => t.style.minHeight = x ? h[i] + x + 'px' : '');
+  const h = deckNat[xGroup()]; if (!h) return;
+  const x = (deckH - deckNeed(h)) / 2.2;
+  [...deckList.children].forEach((t, i) => t.style.minHeight = h[i] + x + 'px');
 }
 function renderDeck() {
-  $$('.seg button', deck).forEach(b => { b.dataset.n = EXP[b.dataset.group].length; if (b.dataset.group === xGroup()) deckList.setAttribute('aria-label', b.textContent) });
-  deckList.innerHTML = tickets(xGroup()); fitTickets();
-  deckNav.forEach((b, i) => b.setAttribute('aria-label', UI[lang][i ? 'next' : 'prev']));
-  deckMark();
+  deckList.setAttribute('aria-label', $('.seg [aria-selected=true]', deck).textContent);
+  deckList.innerHTML = tickets(xGroup()); fitTickets(); deckMark();
 }
 /* the gold ticket follows the scroll: the reading line slides from the top of the box to its bottom, so the first and last tickets both get their turn */
 function deckMark() {
-  const max = deckMax(), s = deckList.scrollTop, line = max > 0 ? s * deckList.scrollHeight / max : 0, t = [...deckList.children];
-  deckIdx = t.findIndex(x => line < x.offsetTop + x.offsetHeight); if (deckIdx < 0) deckIdx = t.length - 1;
-  t.forEach((x, i) => x.classList.toggle('on', i === deckIdx));
+  const max = deckList.scrollHeight - deckList.clientHeight, s = deckList.scrollTop, line = max > 0 ? s * deckList.scrollHeight / max : 0, t = [...deckList.children];
+  const at = t.findIndex(x => line < x.offsetTop + x.offsetHeight), on = at < 0 ? t.length - 1 : at;
+  t.forEach((x, i) => x.classList.toggle('on', i === on));
   deckList.classList.toggle('up', s > 4); deckList.classList.toggle('down', s < max - 4);
-  $('.deck-nav', deck).hidden = max <= 4;
-  const label = `${deckIdx + 1} / ${t.length}`, out = $('.deck-nav span', deck);
-  if (out.textContent !== label) out.textContent = label;
-  deckNav[0].disabled = deckIdx === 0; deckNav[1].disabled = deckIdx === t.length - 1;
-}
-function deckGo(i) {
-  const t = deckList.children[i], last = deckList.children.length - 1; if (!t) return;
-  const top = i === 0 ? 0 : i === last ? deckMax() : (t.offsetTop + t.offsetHeight / 2) * deckMax() / deckList.scrollHeight;
-  deckList.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 deckList.addEventListener('scroll', deckMark, { passive: true });
-deckNav.forEach(b => b.addEventListener('click', () => {
-  deckAim = Math.max(0, Math.min(deckList.children.length - 1, (deckAim ?? deckIdx) + +b.dataset.d));
-  clearTimeout(deckAimT); deckAimT = setTimeout(() => deckAim = null, 800); deckGo(deckAim);
-}));
 $$('.seg button', deck).forEach(b => b.addEventListener('click', () => {
   $$('.seg button', deck).forEach(x => x.setAttribute('aria-selected', x === b));
-  deckAim = null; renderDeck(); deckList.scrollTop = 0; deckMark();
+  renderDeck(); deckList.scrollTop = 0; deckMark();
   deckList.classList.remove('swap'); void deckList.offsetWidth; deckList.classList.add('swap');
 }));
 
@@ -343,7 +327,7 @@ $$('.seg').forEach(filterBar => {
     if (filterBar.scrollWidth > filterBar.clientWidth) filterBar.scrollTo({ left: b.offsetLeft - (filterBar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }));
 });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { sizeDeck(); fitTickets(); deckMark(); fitMotto(); fitName() }, 150) });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { sizeDeck(); deckMark(); fitMotto(); fitName() }, 150) });
 
 startLifeCard();
 startProjectArt();
@@ -474,4 +458,4 @@ startHeroNet();
 
 applyLang();
 fitName();
-document.fonts?.ready.then(() => { sizeDeck(); fitTickets(); deckMark(); fitMotto(); fitName() });
+document.fonts?.ready.then(() => { sizeDeck(); deckMark(); fitMotto(); fitName() });
