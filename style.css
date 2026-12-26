@@ -687,7 +687,7 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
   .deck-list.swap>*{animation:panel .5s var(--ease) backwards}
   .deck-list.swap>:nth-child(2){animation-delay:.06s}.deck-list.swap>:nth-child(n+3){animation-delay:.12s}
   /* a ticket: tear-off side 30%, perforation, two punched notches */
-  .tkt,.tr-deck .prog{--stub:30%;--hole:#0000 9px,#000 9.6px;flex:none;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--sheen);-webkit-mask:radial-gradient(circle at var(--stub) 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at var(--stub) 100%,var(--hole)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at var(--stub) 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at var(--stub) 100%,var(--hole)) bottom/100% 51% no-repeat}
+  .tkt,.tr-deck .prog{--stub:30%;--hole:#0000 9px,#000 9.6px;flex:none;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--sheen),var(--card);-webkit-mask:radial-gradient(circle at var(--stub) 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at var(--stub) 100%,var(--hole)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at var(--stub) 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at var(--stub) 100%,var(--hole)) bottom/100% 51% no-repeat}
   .tkt-stub{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 24px;border-right:2px dashed #3a3a46;color:var(--mute);font-size:.92rem;line-height:1.4;font-variant-numeric:tabular-nums;transition:background .4s,color .4s,border-color .4s}
   .tkt-stub b{margin-bottom:5px;font:700 clamp(1.2rem,1.9vw,1.5rem)/1.15 var(--display);letter-spacing:-.02em;color:var(--txt);transition:color .4s}
   .tkt.on .tkt-stub,.tr-deck .on .hrs{background:var(--gold);color:#2b2003;border-color:var(--bg2)}
@@ -731,10 +731,9 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 }
 @media (min-width:721px) and (prefers-reduced-motion:reduce){.deck-list.swap>*{animation:none}}
 
-/* ---------- boxes: black glass, no borders (user, 2026-12-26). A white
+/* ---------- boxes: black glass, no borders (user, 2026-12-26). The page behind is almost black, so a blur shows nothing: the glass is a white
    reflection across the top left corner. No glow. The 1px border stays, transparent, so nothing moves. ---------- */
-.cell,.proj,.mini,.cert,.pub,.deck,.sp-drawer-in{background:var(--sheen) border-box,rgba(12,12,16,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}  /* the nav bar's frosted glass (.nav.solid) */
-.sp-drawer-in{--sheen:linear-gradient(#0000,#0000)}.sp-drawer-in .mini{-webkit-backdrop-filter:none;backdrop-filter:none}
+.cell,.proj,.mini,.cert,.pub,.deck{background:var(--sheen) border-box,var(--card)}
 .cell,.proj,.mini,.cert,.pub,.deck,.sp-drawer-in,.sp-drawer-in::before{border-color:transparent!important}
 .deck{--sheen:linear-gradient(#0000,#0000)}.deck-list>*{--sheen:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 30%,transparent 30.2%)}  /* the tickets reflect, not the box behind them */
-@media (max-width:720px){.deck{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:720px){.deck{background:none}}
