@@ -704,9 +704,9 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
   .more-progs{display:none}
   .tr-deck .trbar{flex-flow:column;align-items:stretch;gap:0;margin:0;min-height:0}
   .tr-deck .seg{flex:1}
-  .tr-deck .film-btn{flex-direction:column;justify-content:center;gap:7px;height:auto;margin:0;padding:16px 0 20px;border:0;border-radius:0;background:none;font-size:.8rem}
+  .tr-deck .film-btn{justify-content:center;gap:6px;height:auto;margin:0;padding:22px 0 20px;border:0;border-radius:0;background:none;font-size:.8rem}
   .tr-deck .film-btn:hover{background:none;color:var(--txt)}
-  .tr-deck .film-btn svg{width:28px;height:28px}
+  .tr-deck .film-btn svg{width:16px;height:16px}
   .tr-deck .progs{border:0}
   .tr-deck .progs>li{flex:none;display:grid;border:0}
   .tr-deck .prog{--stub:104px;grid-template-columns:var(--stub) minmax(0,1fr) auto;gap:0;padding:0}
