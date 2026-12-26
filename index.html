@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" href="/res/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/res/apple-touch-icon.png">
 <link rel="preload" href="/res/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=59d5c808">
+<link rel="stylesheet" href="style.css?v=d523d477">
 <script>/* no text before both fonts are ready, so nothing re-wraps after first paint (CLS); 3 s at most */
 !function(d){var c=d.documentElement.classList,f=d.fonts,s=function(){c.remove('fw')};if(!f||!f.load)return;c.add('fw');Promise.all([f.load('1em Manrope'),f.load('1em "Bricolage Grotesque"')]).then(s,s);setTimeout(s,3000)}(document)</script>
 <script>/* full name intro: a new tab or a hard refresh only; not a normal refresh, Back, or EN/FR */
@@ -331,12 +331,15 @@
 <section class="section" id="training">
   <h2 class="title reveal"><span data-i18n="tr.t1">Training programmes,</span> <em data-i18n="tr.t2">ready to run.</em></h2>
   <p class="tr-intro reveal" data-i18n="tr.intro">Programmes I design and deliver for universities, companies and public employment programmes. Open a course to see its outline and preview the full programme, or ask for a version adapted to your team: on-site in France or Tunisia, or remote.</p>
+  <div class="trbar">
+  <button type="button" class="film-btn reveal" id="filmBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span data-i18n="tr.film">What you get</span></button>
   <div class="seg reveal" aria-label="Training area">
     <button type="button" aria-pressed="true" data-group="infra" data-i18n="tr.infra">Infrastructure</button>
     <button type="button" aria-pressed="false" data-group="cloud" data-i18n="tr.cloud">Cloud & DevOps</button>
     <button type="button" aria-pressed="false" data-group="data" data-i18n="tr.data">Data & AI</button>
     <button type="button" aria-pressed="false" data-group="sec" data-i18n="tr.sec">Security</button>
     <button type="button" aria-pressed="false" data-group="claude" data-i18n="tr.claude">Claude</button>
+  </div>
   </div>
   <ol class="progs reveal" id="progs"></ol>
   <!--seo:courses--><noscript>
@@ -457,6 +460,12 @@
   <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="pm-in" id="progBody"></div>
 </dialog>
+<dialog class="modal film" id="filmDlg" aria-labelledby="filmBtn">
+  <button class="film-x" type="button" data-close data-i18n="film.x">Close</button>
+  <div class="film-box" id="filmBox"></div>
+  <p class="film-turn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.8h2"/></svg><span data-i18n="film.turn">Turn your phone</span></p>
+  <a class="film-more" href="https://www.youtube.com/@mohamed_aziz_ben_haha" target="_blank" rel="noopener"><span data-i18n="film.more">More videos on my YouTube channel</span><svg><use href="#i-arrow"/></svg></a>
+</dialog>
 <dialog class="modal" id="contactDlg" aria-labelledby="dlgTitle">
   <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="modal-in">
@@ -493,8 +502,8 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <script src="programmes.js?v=61c3d076"></script>
-<script src="data.js?v=671b7d2b"></script>
+<script src="data.js?v=51c63d72"></script>
 <script src="art.js?v=6ee90d61"></script>
-<script src="main.js?v=caa251f3"></script>
+<script src="main.js?v=4d144aa2"></script>
 </body>
 </html>

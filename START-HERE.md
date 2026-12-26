@@ -1,5 +1,10 @@
 # START HERE (handoff, updated 2026-10-06: catalogue live on main; redo Commerce Manager in a new portfolio on 2026-10-07)
 
+## Platform film in Training, 2026-12-26 (user's word: publish)
+- Button "What you get" / "Ce que vous recevez": right of the filter bar, above it on phones. Opens the YouTube film of the page's language (`FILM` in `main.js`). YouTube player only, never self-hosted (user).
+- Phones: "Turn your phone" for 2.2 s, then the film always wide; grey Close top right of the screen, channel link under the film.
+- `main.js` asks the player for sound once and for no captions once a second (`unloadModule`, undocumented by YouTube; more often slows the film). Not yet tried on a real phone.
+
 ## Claude for Students added 2026-12-26 (course 45, user's word)
 - Claude tab, 18 h, EN and FR; PDFs in `res/programmes/pdf`. Not in the WhatsApp/Meta feeds (`catalog/items.json`): those are company offers only.
 - Netlify skipped the production deploys of 2026-12-26 (cause unknown, account sign-in needed); GitHub Pages is up to date.
