@@ -167,7 +167,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
+  renderDeck(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
   fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f());
   $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || ''));
   setMoreLabel();
@@ -203,53 +203,49 @@ function toggleLang() {
 }
 $('#lang').addEventListener('click', e => { e.preventDefault(); blink(toggleLang) });
 
-/* ---------- experience tabs (group buttons, entry list, panel) ---------- */
-/* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
-function tabbed(sec, data, itemHTML, panelHTML) {
-  const box = $('.tabs', sec), list = $('.tab-list', sec), panel = $('.tab-panel', sec);
-  let group = $('.seg [aria-selected=true]', sec).dataset.group, idx = 0;
-  const listHTML = items => items.map((e, i) => `<button role="tab" aria-selected="${i === idx}" data-i="${i}">${itemHTML(e)}</button>`).join('');
-  function size() {
-    const probe = (el, w) => { const c = el.cloneNode(false); c.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;animation:none;width:${w}px`; box.append(c); return c };
-    const pl = probe(list, list.offsetWidth), pp = probe(panel, panel.offsetWidth);
-    const stacked = getComputedStyle(box).gridTemplateColumns.split(' ').length < 2;
-    let h = 0;
-    Object.values(data).forEach(items => {
-      pl.innerHTML = listHTML(items);
-      items.forEach(e => { pp.innerHTML = panelHTML(e); h = Math.max(h, stacked ? pl.offsetHeight + pp.offsetHeight : Math.max(pl.offsetHeight, pp.offsetHeight)) });
-    });
-    pl.remove(); pp.remove();
-    box.style.minHeight = (stacked ? h + parseFloat(getComputedStyle(box).rowGap) : h) + 'px';
-  }
-  function render() {
-    const items = data[group], focused = list.contains(document.activeElement);
-    if (idx >= items.length) idx = 0;
-    list.innerHTML = listHTML(items);
-    panel.innerHTML = panelHTML(items[idx]);
-    panel.style.animation = 'none'; panel.offsetHeight; panel.style.animation = '';
-    const b = list.children[idx];
-    if (b) { list.style.setProperty('--ty', b.offsetTop + 'px'); list.style.setProperty('--th', b.offsetHeight + 'px'); if (focused) b.focus({ preventScroll: true }) }
-  }
-  list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { idx = +b.dataset.i; render() } });
-  list.addEventListener('keydown', e => {
-    if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    e.preventDefault(); const n = data[group].length;
-    idx = (idx + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : n - 1)) % n; render(); list.children[idx].focus();
-  });
-  $$('.seg button', sec).forEach(b => b.addEventListener('click', () => {
-    $$('.seg button', sec).forEach(x => x.setAttribute('aria-selected', x === b)); group = b.dataset.group; idx = 0; list.scrollLeft = 0; render();
-  }));
-  return { render, size };
-}
-/* one experience entry (see ExpEntry in data.js): heading and lists, shared by the tab panel and the phone dialog */
+/* ---------- experience: a box of tickets to scroll, filters on its right ---------- */
+/* one experience entry (see ExpEntry in data.js): heading and lists, shared by the ticket and the phone dialog */
 const expStart = e => pick(e[2]).split(' · ')[0];
 const expRole = ([org, role]) => `${pick(role)} <span>@ ${pick(org)}</span>`;
 const expLists = ([, , , pts, stack]) => `<ul class="pts">${pick(pts).map(p => `<li>${p}</li>`).join('')}</ul><ul class="chips">${stack.map(s => `<li>${s}</li>`).join('')}</ul>`;
-const TABS = [
-  tabbed($('#experience'), EXP, e => `${pick(e[0])}<small>${expStart(e)}</small>`,
-    e => `<h3>${expRole(e)}</h3><p class="meta">${pick(e[2])}</p>${expLists(e)}`)
-];
-const sizeTabs = () => TABS.forEach(t => t.size());
+const deck = $('#deck'), deckList = $('#deckList'), deckNav = $$('.deck-nav button', deck);
+const deckMax = () => deckList.scrollHeight - deckList.clientHeight;
+let deckIdx = 0, deckAim = null, deckAimT;  // deckAim: where a running arrow scroll is heading, so quick presses add up
+function renderDeck() {
+  $$('.seg button', deck).forEach(b => { b.dataset.n = EXP[b.dataset.group].length; if (b.dataset.group === xGroup()) deckList.setAttribute('aria-label', b.textContent) });
+  deckList.innerHTML = EXP[xGroup()].map(e => {
+    const [when, ...where] = pick(e[2]).split(' · ');
+    return `<article class="tkt"><p class="tkt-stub"><b>${when}</b>${where.length ? `<span>${where.join(' · ')}</span>` : ''}</p><div class="tkt-body"><h3>${expRole(e)}</h3>${expLists(e)}</div></article>`;
+  }).join('');
+  deckNav.forEach((b, i) => b.setAttribute('aria-label', UI[lang][i ? 'next' : 'prev']));
+  deckMark();
+}
+/* the gold ticket follows the scroll: the reading line slides from the top of the box to its bottom, so the first and last tickets both get their turn */
+function deckMark() {
+  const max = deckMax(), s = deckList.scrollTop, line = max > 0 ? s * deckList.scrollHeight / max : 0, t = [...deckList.children];
+  deckIdx = t.findIndex(x => line < x.offsetTop + x.offsetHeight); if (deckIdx < 0) deckIdx = t.length - 1;
+  t.forEach((x, i) => x.classList.toggle('on', i === deckIdx));
+  deckList.classList.toggle('up', s > 4); deckList.classList.toggle('down', s < max - 4);
+  $('.deck-nav', deck).hidden = max <= 4;
+  const label = `${deckIdx + 1} / ${t.length}`, out = $('.deck-nav span', deck);
+  if (out.textContent !== label) out.textContent = label;
+  deckNav[0].disabled = deckIdx === 0; deckNav[1].disabled = deckIdx === t.length - 1;
+}
+function deckGo(i) {
+  const t = deckList.children[i], last = deckList.children.length - 1; if (!t) return;
+  const top = i === 0 ? 0 : i === last ? deckMax() : (t.offsetTop + t.offsetHeight / 2) * deckMax() / deckList.scrollHeight;
+  deckList.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+deckList.addEventListener('scroll', deckMark, { passive: true });
+deckNav.forEach(b => b.addEventListener('click', () => {
+  deckAim = Math.max(0, Math.min(deckList.children.length - 1, (deckAim ?? deckIdx) + +b.dataset.d));
+  clearTimeout(deckAimT); deckAimT = setTimeout(() => deckAim = null, 800); deckGo(deckAim);
+}));
+$$('.seg button', deck).forEach(b => b.addEventListener('click', () => {
+  $$('.seg button', deck).forEach(x => x.setAttribute('aria-selected', x === b));
+  deckAim = null; renderDeck(); deckList.scrollTop = 0; deckMark();
+  deckList.classList.remove('swap'); void deckList.offsetWidth; deckList.classList.add('swap');
+}));
 
 /* ---------- phone view (CSS shows these under 720px only) ---------- */
 /* Experience: one row per entry (place + dates), details in the dialog */
@@ -325,7 +321,7 @@ $$('.seg').forEach(filterBar => {
     if (filterBar.scrollWidth > filterBar.clientWidth) filterBar.scrollTo({ left: b.offsetLeft - (filterBar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }));
 });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { TABS.forEach(t => t.render()); sizeTabs(); fitMotto(); fitName() }, 150) });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { deckMark(); fitMotto(); fitName() }, 150) });
 
 startLifeCard();
 startProjectArt();
@@ -456,4 +452,4 @@ startHeroNet();
 
 applyLang();
 fitName();
-document.fonts?.ready.then(() => { sizeTabs(); fitMotto(); fitName() });
+document.fonts?.ready.then(() => { deckMark(); fitMotto(); fitName() });

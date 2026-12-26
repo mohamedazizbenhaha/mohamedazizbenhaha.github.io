@@ -271,23 +271,15 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 .film-btn svg{width:16px;height:16px;fill:currentColor}
 .seg button{padding:.6em 1.2em;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--mute);transition:background .35s var(--ease),color .3s}
 .seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--gold);color:#120d02}
-.tabs{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,4vw,44px);align-items:start}
-.tab-list{display:flex;flex-direction:column;border-left:2px solid var(--line);position:relative}
-.tab-list::before{content:"";position:absolute;left:-2px;top:var(--ty,0);height:var(--th,48px);width:2px;background:var(--gold);transition:top .45s var(--ease),height .45s var(--ease)}
-.tab-list button{text-align:left;padding:.6em 1.1em;font-weight:600;color:var(--mute);transition:color .25s,background .25s;border-radius:0 10px 10px 0}
-.tab-list button small{display:block;font-weight:500;font-size:.78rem;color:var(--dim);font-variant-numeric:tabular-nums}
-.tab-list button:hover{color:var(--txt);background:#121218}
-.tab-list button[aria-selected=true]{color:var(--gold2);background:var(--goldsoft)}
-.tab-panel{min-width:0;align-self:stretch;padding:clamp(22px,3vw,34px) clamp(20px,3vw,38px);border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(90% 120% at 100% 0,rgba(212,160,36,.07),transparent 55%),var(--card);animation:panel .55s var(--ease)}
+/* experience: one box, the tickets scroll on the left, the filters stay on the right (phones keep the rows) */
 @keyframes panel{from{opacity:0;transform:translateY(14px)}}
-.tab-panel h3{font:700 clamp(1.4rem,2.6vw,1.9rem)/1.2 var(--display);letter-spacing:-.02em}
-.tab-panel h3 span,.xp h2 span{color:var(--gold)}
+.tkt h3{font:700 clamp(1.25rem,2vw,1.6rem)/1.2 var(--display);letter-spacing:-.02em;margin-bottom:16px}
+.tkt h3 span,.xp h2 span{color:var(--gold)}
 .xp .pts{margin-top:20px}
 .xp .pm-kicker{padding-right:48px}
-.tab-panel .meta{color:var(--dim);font-size:.9rem;margin:6px 0 20px;font-variant-numeric:tabular-nums}
-:is(.tab-panel,.xp) ul.pts{list-style:none;display:grid;gap:8px;margin-bottom:18px}
-:is(.tab-panel,.xp) ul.pts li{position:relative;padding-left:26px;color:#cfc9bd;max-width:92ch}
-:is(.tab-panel,.xp) ul.pts li::before{content:"";position:absolute;left:2px;top:.36em;width:15px;height:18px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Crect x='43' y='4' width='14' height='62' rx='7'/%3E%3Crect x='26' y='18' width='14' height='50' rx='7'/%3E%3Crect x='60' y='18' width='14' height='50' rx='7'/%3E%3Cpath d='M27 60C12 52 4 58 4 74 4 90 16 99 29 101zM73 60C88 52 96 58 96 74 96 90 84 99 71 101z'/%3E%3Cpath d='M27 60H73V92C73 108 62 116 50 116 38 116 27 108 27 92z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Crect x='43' y='4' width='14' height='62' rx='7'/%3E%3Crect x='26' y='18' width='14' height='50' rx='7'/%3E%3Crect x='60' y='18' width='14' height='50' rx='7'/%3E%3Cpath d='M27 60C12 52 4 58 4 74 4 90 16 99 29 101zM73 60C88 52 96 58 96 74 96 90 84 99 71 101z'/%3E%3Cpath d='M27 60H73V92C73 108 62 116 50 116 38 116 27 108 27 92z'/%3E%3C/svg%3E") center/contain no-repeat}
+:is(.tkt,.xp) ul.pts{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+:is(.tkt,.xp) ul.pts li{position:relative;padding-left:26px;color:#cfc9bd;max-width:92ch}
+:is(.tkt,.xp) ul.pts li::before{content:"";position:absolute;left:2px;top:.36em;width:15px;height:18px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Crect x='43' y='4' width='14' height='62' rx='7'/%3E%3Crect x='26' y='18' width='14' height='50' rx='7'/%3E%3Crect x='60' y='18' width='14' height='50' rx='7'/%3E%3Cpath d='M27 60C12 52 4 58 4 74 4 90 16 99 29 101zM73 60C88 52 96 58 96 74 96 90 84 99 71 101z'/%3E%3Cpath d='M27 60H73V92C73 108 62 116 50 116 38 116 27 108 27 92z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Crect x='43' y='4' width='14' height='62' rx='7'/%3E%3Crect x='26' y='18' width='14' height='50' rx='7'/%3E%3Crect x='60' y='18' width='14' height='50' rx='7'/%3E%3Cpath d='M27 60C12 52 4 58 4 74 4 90 16 99 29 101zM73 60C88 52 96 58 96 74 96 90 84 99 71 101z'/%3E%3Cpath d='M27 60H73V92C73 108 62 116 50 116 38 116 27 108 27 92z'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* projects */
 .hl{display:grid;gap:18px;margin-bottom:18px}
@@ -507,11 +499,6 @@ a.pub:hover img{transform:scale(1.05)}
   .lang-list li{grid-template-columns:5.5rem 1fr 4.8rem;grid-template-areas:"n b l";align-items:center;gap:14px}
   .lang-list li>span{color:var(--txt);font-size:1rem}.lang-list li>i{margin:0}
   .lang-list small{font:600 .95rem/1.3 var(--body);color:var(--mute);text-align:right}
-  .tabs{grid-template-columns:1fr;min-height:0;align-content:start}
-  .tab-list{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--line);scrollbar-width:none}
-  .tab-list::before{display:none}
-  .tab-list button{white-space:nowrap;border-radius:10px 10px 0 0}
-  .tab-list button[aria-selected=true]{box-shadow:inset 0 -2px 0 var(--gold)}
   .certs{grid-template-columns:1fr}
   .prog{grid-template-columns:1fr;gap:10px;padding:22px 4px}.prog-go{grid-column:auto}
   .pm-head{flex-direction:column;align-items:flex-start;gap:10px}
@@ -549,7 +536,7 @@ a.pub:hover img{transform:scale(1.05)}
   .segw.more .seg-hint{opacity:1;pointer-events:auto;animation:nudge 1.4s ease-in-out infinite}
   .seg-hint::before,.sub-open::after{content:"";width:7px;height:7px;border:solid var(--gold);border-width:2px 2px 0 0;rotate:45deg;margin-left:-3px}
   .sub-open::after{margin:0 4px 0 0}
-  #experience .tabs{display:none}
+  .deck-list,.deck-nav{display:none}
   .xrows{display:block;list-style:none;border-top:1px solid var(--line)}
   .xrows li{border-bottom:1px solid var(--line)}
   .xrow{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:16px 4px;text-align:left}
@@ -686,3 +673,38 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .intro-a{animation:intro-down .42s 1.86s cubic-bezier(.4,0,.2,1) both}
 @keyframes intro-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @media print{#blink,#intro{display:none!important}}
+
+/* ---------- Experience, desktop and tablet: the ticket box ---------- */
+@media (min-width:721px){
+  .deck{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:minmax(0,1fr) auto;height:clamp(350px,100dvh - 100px,480px);border-radius:24px;border:1px solid var(--line);background:radial-gradient(60% 90% at 100% 0,rgba(212,160,36,.09),transparent 60%),var(--bg2);overflow:hidden}
+  .deck-list{grid-area:1/1/3/2;position:relative;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:#4a3e26 transparent;--a:#000;--b:#000;-webkit-mask:linear-gradient(var(--a),#000 48px calc(100% - 48px),var(--b));mask:linear-gradient(var(--a),#000 48px calc(100% - 48px),var(--b))}
+  .deck-list.up{--a:transparent}.deck-list.down{--b:transparent}
+  .deck-list:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:24px 0 0 24px}
+  .deck-list.swap .tkt{animation:panel .5s var(--ease) backwards}
+  .deck-list.swap .tkt:nth-child(2){animation-delay:.06s}.deck-list.swap .tkt:nth-child(n+3){animation-delay:.12s}
+  /* a ticket: dated stub, perforation, two punched notches */
+  .tkt{--stub:158px;--hole:#0000 9px,#000 9.6px;flex:none;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);border-radius:16px;overflow:hidden;background:#17171e;-webkit-mask:radial-gradient(circle at var(--stub) 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at var(--stub) 100%,var(--hole)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at var(--stub) 0,var(--hole)) top/100% 51% no-repeat,radial-gradient(circle at var(--stub) 100%,var(--hole)) bottom/100% 51% no-repeat}
+  .tkt-stub{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px 18px;border-right:2px dashed #3a3a46;color:var(--mute);font-size:.86rem;line-height:1.35;transition:background .4s,color .4s,border-color .4s}
+  .tkt-stub b{font:700 1.12rem/1.3 var(--display);color:var(--txt);font-variant-numeric:tabular-nums;transition:color .4s}
+  .tkt.on .tkt-stub{background:var(--gold);color:#2b2003;border-color:var(--bg2)}
+  .tkt.on .tkt-stub b{color:#120d02}
+  .tkt-body{padding:24px 28px}
+  .tkt-body .pts li{font-size:.98rem;line-height:1.55}
+  .tkt-body .chips{margin-bottom:0}
+  .deck .seg{grid-area:1/2;display:flex;flex-direction:column;gap:6px;margin:0;padding:22px 18px;border:0;border-left:1px solid var(--line);border-radius:0;background:none}
+  .deck .seg button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.85em 1.1em;border-radius:14px;text-align:left;line-height:1.3}
+  .deck .seg button::after{content:attr(data-n);font-size:.82rem;font-variant-numeric:tabular-nums;opacity:.75}
+  .deck .seg button:not([aria-selected=true]):hover{color:var(--txt);background:#17171e}
+  .deck-nav{grid-area:2/2;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-left:1px solid var(--line);color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
+  .deck-nav[hidden]{visibility:hidden}
+  .deck-nav button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #4a3e26;color:var(--gold2);transition:background .3s,color .3s,opacity .3s}
+  .deck-nav button:hover:not(:disabled){background:var(--gold);color:#120d02}
+  .deck-nav button:disabled{opacity:.3;cursor:default}
+  .deck-nav svg{rotate:90deg}.deck-nav button:first-child svg{rotate:-90deg}
+}
+@media (min-width:721px) and (max-width:1020px){
+  .deck{grid-template-columns:minmax(0,1fr) 200px;height:clamp(350px,100dvh - 100px,540px)}
+  .tkt{--stub:120px}.tkt-stub{padding:18px 12px}.tkt-stub b{font-size:1rem}.tkt-body{padding:20px}
+  .deck .seg,.deck-nav{padding-left:12px;padding-right:12px}
+}
+@media (min-width:721px) and (prefers-reduced-motion:reduce){.deck-list.swap .tkt{animation:none}}
