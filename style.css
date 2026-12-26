@@ -34,7 +34,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root{color-scheme:dark;
-  --bg:#07070a; --bg2:#0e0e13; --card:#000;
+  --bg:#07070a; --bg2:#0e0e13; --card:var(--bg);
   --sheen:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 30%,transparent 30.2%); --line:#23232d;
   --txt:#f3efe6; --mute:#a29d92; --dim:#8f8a80;
   --gold:#d4a024; --gold2:#f2c45a; --goldsoft:rgba(212,160,36,.14);
@@ -733,7 +733,7 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 
 /* ---------- boxes: black glass, no borders (user, 2026-12-26). The page behind is almost black, so a blur shows nothing: the glass is a white
    reflection across the top left corner. No glow. The 1px border stays, transparent, so nothing moves. ---------- */
-.cell,.proj,.mini,.cert,.pub,.deck{background:var(--sheen) border-box,#000}
+.cell,.proj,.mini,.cert,.pub,.deck{background:var(--sheen) border-box,var(--card)}
 .cell,.proj,.mini,.cert,.pub,.deck,.sp-drawer-in,.sp-drawer-in::before{border-color:transparent!important}
 .deck{--sheen:linear-gradient(#0000,#0000)}.deck-list>*{--sheen:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 30%,transparent 30.2%)}  /* the tickets reflect, not the box behind them */
 @media (max-width:720px){.deck{background:none}}
