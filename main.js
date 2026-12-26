@@ -86,6 +86,35 @@ $$('.modal').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d) d.close() });
 });
 
+/* ---------- platform film: the player loads on click and is removed on close.
+   On an upright phone: "Turn your phone" first, then the film, always wide (style.css turns it). ---------- */
+const FILM = { en: 'cneTgiqh5IM', fr: '_GUqf6zkR_8' }, filmDlg = $('#filmDlg'), upright = matchMedia('(max-width:720px) and (orientation:portrait)');
+let filmWait;
+function playFilm() {
+  clearTimeout(filmWait);
+  if (!filmDlg.open || !filmDlg.classList.replace('wait', 'play')) return;
+  $('#filmBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${FILM[lang]}?autoplay=1&rel=0&playsinline=1&hl=${lang}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${$('#filmBtn span').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+}
+$('#filmBtn').addEventListener('click', () => {
+  filmDlg.classList.add('wait'); filmDlg.showModal();
+  if (upright.matches) filmWait = setTimeout(playFilm, 2200); else playFilm();
+});
+upright.addEventListener('change', playFilm);
+/* On phones YouTube starts a film muted, with its automatic captions. Ask its player for sound (once) and for no captions (all along: they come back by themselves). */
+const YT = 'https://www.youtube-nocookie.com', tellFilm = m => $('#filmBox iframe')?.contentWindow.postMessage(JSON.stringify(m), YT);
+const filmDo = (func, ...args) => tellFilm({ event: 'command', func, args });
+$('#filmBox').addEventListener('load', () => tellFilm({ event: 'listening', id: 1 }), true);
+let soundAsked = false, askedAt = 0;
+addEventListener('message', e => {
+  if (e.origin !== YT) return;
+  let t; try { t = JSON.parse(e.data).info?.currentTime } catch { return }
+  if (!(t > 0) || Date.now() - askedAt < 1000) return; // once a second: each request makes the player answer, and a flood slows the film
+  askedAt = Date.now();
+  filmDo('unloadModule', 'captions');
+  if (!soundAsked) { soundAsked = true; filmDo('unMute') }
+});
+filmDlg.addEventListener('close', () => { clearTimeout(filmWait); soundAsked = false; filmDlg.classList.remove('wait', 'play'); $('#filmBox').innerHTML = '' });
+
 /* ---------- contact mailto links get a default subject ---------- */
 const MAIL = 'mailto:mohamedaziz.benhaha@gmail.com';
 function setMailSubjects() { $$(`a[href^="${MAIL}"]:not(.pm-actions a)`).forEach(a => a.href = `${MAIL}?subject=${encodeURIComponent(UI[lang].subj)}`) }

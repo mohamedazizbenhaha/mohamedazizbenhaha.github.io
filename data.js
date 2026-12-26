@@ -64,6 +64,7 @@ const FR = {
   'tr.intro': 'Des programmes que je conçois et dispense pour des universités, des entreprises et des programmes publics pour l’emploi. Ouvrez une formation pour voir son plan et consulter le programme complet, ou demander une version adaptée à votre équipe : sur site en France ou en Tunisie, ou à distance.',
   'foot.rights': 'Tous droits réservés.',
   'tr.t1': 'Programmes de formation,', 'tr.t2': 'prêts à lancer.',
+  'tr.film': 'Ce que vous recevez', 'film.x': 'Fermer', 'film.turn': 'Tournez votre téléphone', 'film.more': 'Plus de vidéos sur ma chaîne YouTube',
   'tr.infra': 'Infrastructure', 'tr.cloud': 'Cloud et DevOps', 'tr.data': 'Data et IA', 'tr.sec': 'Sécurité', 'tr.claude': 'Claude',
   'motto.1': 'Le construire. L’automatiser.', 'motto.2': 'Puis enseigner ce qui tourne en production.'
 };

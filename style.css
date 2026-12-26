@@ -264,6 +264,11 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 
 /* experience */
 .seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:28px}
+/* training: filter bar, then the film button on its right; on phones the button sits above the bar */
+.trbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:28px}.trbar .seg{margin-bottom:0}
+.film-btn{order:1;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:999px;border:1px solid rgba(212,160,36,.7);background:var(--goldsoft);color:var(--gold2);font:700 .95rem var(--body);white-space:nowrap;transition:background .3s,color .3s}
+.film-btn:hover{background:var(--gold);color:#120d02}
+.film-btn svg{width:16px;height:16px;fill:currentColor}
 .seg button{padding:.6em 1.2em;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--mute);transition:background .35s var(--ease),color .3s}
 .seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--gold);color:#120d02}
 .tabs{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,4vw,44px);align-items:start}
@@ -404,6 +409,38 @@ a.pub:hover img{transform:scale(1.05)}
 .modal .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #33333d;color:var(--mute);transition:background .3s,color .3s,transform .3s}
 .modal .x:hover{color:#000;background:var(--gold);border-color:var(--gold)}
 .modal .x svg{width:18px;height:18px}
+/* platform film: a bare player as big as fits, a grey "Close" in the top right corner of the screen, the channel link under the film */
+.film{width:100%;height:100%;max-width:none;justify-content:center;border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden}
+.film::backdrop{background:rgba(4,4,6,.88)}
+.film-x{position:absolute;right:14px;top:14px;z-index:1;height:32px;padding:0 15px;border-radius:999px;border:1px solid #3a3a44;background:rgba(255,255,255,.06);font:700 .82rem/1 var(--body);color:var(--mute);transition:background .3s,color .3s,border-color .3s}
+.film-x::after{content:"";position:absolute;inset:-9px}
+.film-x:hover{color:var(--txt);border-color:#5a5a66}
+.film-box{align-self:center;width:min(100vw - 24px,(100dvh - 84px)*16/9);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid #2a2619;box-shadow:0 40px 120px -30px #000}
+.film-box iframe{display:block;width:100%;height:100%;border:0}
+.film-more{align-self:center;display:inline-flex;align-items:center;gap:.5em;padding:14px 4px;color:var(--gold2);font-weight:700;font-size:.92rem}
+.film-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+@media (min-aspect-ratio:4/3){.film-box{width:min(100vw - 212px,(100dvh - 84px)*16/9)}}
+.film-turn{display:none}
+/* phones: "Turn your phone", then the wide film as big as fits, the channel link under it; held upright, the whole window is turned */
+@media (max-width:720px) and (orientation:portrait){
+  .film{--long:100dvh;--short:100dvw}
+  .film.play{rotate:90deg}
+  .film.wait{width:100dvw;height:100dvh}
+  .film.wait :is(.film-box,.film-more){display:none}
+  .film.wait .film-turn{margin:auto;display:grid;justify-items:center;gap:22px;color:var(--txt);font:700 1.35rem var(--body)}
+  .film-turn svg{width:96px;height:96px;fill:none;stroke:var(--gold2);stroke-width:1.2;stroke-linecap:round;animation:turnphone 2.2s var(--ease) both}
+}
+@media (orientation:landscape) and (max-height:500px){.film{--long:100dvw;--short:100dvh}}
+@media (max-width:720px) and (orientation:portrait),(orientation:landscape) and (max-height:500px){
+  .film{position:fixed;inset:50% auto auto 50%;translate:-50% -50%;margin:0;width:var(--long);height:var(--short);max-width:none;max-height:none}
+  .film::backdrop{background:#000}
+  .film.play{--w:min(var(--long) - 80px,(var(--short) - 42px)*16/9);--side:max((var(--long) - var(--w))/2,72px);justify-content:flex-start}
+  .film-box{align-self:flex-end;margin-right:var(--side);width:var(--w);border-radius:0;border:0}
+  .film-x{right:10px;top:10px;height:26px;padding:0 9px;font-size:.7rem}
+  .film-more{height:20px;margin-top:14px;padding:0;flex:none;font-size:.7rem}
+  .film-more svg{width:12px;height:12px}
+}
+@keyframes turnphone{0%,25%{rotate:0deg}70%,100%{rotate:-90deg}}
 .modal-in{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,4vw,48px);padding:clamp(28px,4vw,48px)}
 .modal h2{font:800 clamp(1.7rem,3.4vw,2.6rem)/1.05 var(--display);letter-spacing:-.04em;padding-right:48px;white-space:nowrap}
 .modal-main>p{color:var(--mute);margin:14px 0 22px;max-width:52ch}
@@ -503,6 +540,7 @@ a.pub:hover img{transform:scale(1.05)}
   .tracks button{display:inline-flex;align-items:center;gap:5px}
   .tracks button::after{content:"";width:5px;height:5px;border:solid var(--gold);border-width:1.6px 1.6px 0 0;rotate:45deg;margin-left:1px}
   .segw{display:block;position:relative;margin-bottom:28px}
+  .trbar{display:block}.trbar .segw{margin-bottom:0}.film-btn{margin-bottom:16px;height:48px}
   .seg{display:flex;width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:0}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;white-space:nowrap}
   .segw.more .seg{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
   .segw.back .seg{-webkit-mask:linear-gradient(90deg,transparent,#000 40px);mask:linear-gradient(90deg,transparent,#000 40px)}
