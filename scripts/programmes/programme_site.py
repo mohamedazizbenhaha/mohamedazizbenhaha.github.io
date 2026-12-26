@@ -11,7 +11,7 @@ from pathlib import Path
 from progdata import ROOT, SRC, Programme, course_table
 
 # Website tabs (keys match data-group in index.html #training): last course number of each range, in course order (a tab may own several)
-GROUPS = [('infra', 11), ('cloud', 23), ('data', 30), ('claude', 35), ('data', 39), ('sec', 43), ('claude', 44)]
+GROUPS = [('infra', 11), ('cloud', 23), ('data', 30), ('claude', 35), ('data', 39), ('sec', 43), ('claude', 45)]
 
 
 def fact(prog: Programme, label):
