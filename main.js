@@ -9,6 +9,8 @@ const progRows = g => PROGS[g].map((c, i) => `<li><a class="prog" href="${course
 function renderProgs() {
   const items = PROGS[pgroup];
   $('#progs').innerHTML = progRows(pgroup); trBox.fit();
+  // the courses behind the other tabs are in the page too, so search engines reach every course page by a normal link
+  $('#progsRest').innerHTML = Object.keys(PROGS).filter(g => g !== pgroup).flatMap(g => PROGS[g]).map(c => `<li><a href="${coursePath(c)}">${pick(c.title)}</a></li>`).join('');
   $('#moreProgs').parentElement.hidden = items.length <= 3;
 }
 $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
