@@ -1,58 +1,50 @@
-/* Interactions. Copy and data: data.js (and programmes.js, generated). Canvas and SVG art: art.js. */
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Interactions. Copy and data: data.js (and programmes.js, generated). Course programme: course.js. Canvas and SVG art: art.js. */
 const stills = [];  // reduced motion: repaints of the frozen art, run again on language change
-const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
 
 /* ---------- training programmes ---------- */
 let pgroup = 'infra';
-const hrsHTML = c => `<b class="hrs">${c.h}<small>h</small></b>`;
-const progRows = g => PROGS[g].map((c, i) => `<li><button type="button" class="prog" data-p="${i}" aria-haspopup="dialog">${hrsHTML(c)}`
+const progRows = g => PROGS[g].map((c, i) => `<li><a class="prog" href="${coursePath(c)}" data-p="${i}" aria-haspopup="dialog">${hrsHTML(c)}`
   + `<span class="prog-txt"><b class="prog-h">${pick(c.title)}</b><span class="prog-p">${pick(c.sub)}</span></span>`
-  + `<span class="prog-go">${PUI[lang].open}<svg><use href="#i-arrow"/></svg></span></button></li>`).join('');
+  + `<span class="prog-go">${PUI[lang].open}<svg><use href="#i-arrow"/></svg></span></a></li>`).join('');
 function renderProgs() {
   const items = PROGS[pgroup];
   $('#progs').innerHTML = progRows(pgroup); trBox.fit();
+  // the courses behind the other tabs are in the page too, so search engines reach every course page by a normal link
+  $('#progsRest').innerHTML = Object.keys(PROGS).filter(g => g !== pgroup).flatMap(g => PROGS[g]).map(c => `<li><a href="${coursePath(c)}">${pick(c.title)}</a></li>`).join('');
   $('#moreProgs').parentElement.hidden = items.length <= 3;
 }
 $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
-  setGroup(b.dataset.group); trBox.swap(); setHash('#training/' + groupSlug(pgroup));
+  setGroup(b.dataset.group); trBox.swap(); setAddr(secPath('training'));
 }));
-/* shareable links: #training/<tab> and #training/<tab>/<course> */
+/* shareable links: /training/<tab>, and #training/<tab>/<course> for the window */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs(); trBox.top() }
-const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
-const groupSlug = g => ({ infra: 'infrastructure', cloud: 'devops-cloud', data: lang === 'fr' ? 'IA-data' : 'AI-data', sec: lang === 'fr' ? 'securite' : 'security' })[g] || g;  // the tab as written in the link
+function secPath(id) {
+  if (!SECTIONS[id]) return home();
+  const tab = id === 'training' && (!CLEAN || pgroup !== 'infra') ? '/' + groupSlug(pgroup) : '';  // the first tab needs no name
+  return home() + (CLEAN ? SECTIONS[id][lang === 'fr' ? 1 : 0] + tab.toLowerCase() : '#' + id + tab);
+}
+const secNow = () => secPath($$('main section[id]').filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop()?.id);  // the section on screen
+const setAddr = a => { try { history.replaceState(null, '', a.replace(/(?=#)|$/, location.search)) } catch {} };
+const secLinks = $$('a[href^="#"]');
+secLinks.forEach(a => {
+  const id = a.dataset.sec = a.getAttribute('href').slice(1);
+  a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); location.hash = id; setAddr(secPath(id));  // the browser scrolls and keeps its history, then the address is tidied
+  });
+});
 const ALIAS = { infrastructure: 'infra', 'devops-cloud': 'cloud', 'ai-data': 'data', 'ia-data': 'data', security: 'sec', securite: 'sec' };  // older short links (infra, sec) still open
 const groupFromSlug = s => ALIAS[s.toLowerCase()] || s;
-const slug = c => c.file.en.replace(/-\d+h$/, '').toLowerCase();
-let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
 const COURSE = {}; Object.values(PROGS).flat().forEach(c => COURSE[c.n] = c);
-const mailTo = (s, b, t) => `mailto:mohamedaziz.benhaha@gmail.com?subject=${encodeURIComponent(s + t)}&body=${encodeURIComponent(b(t))}`;
-const actionLink = (kind, href, icon, label) => `<a class="btn ${kind}" href="${href}" target="_blank" rel="noopener"><svg><use href="#i-${icon}"/></svg><span>${label}</span></a>`;
-/* Preview (PDF), Book, Customise; without a pdf (career track) Book is the main button */
-const pmActions = (u, t, pdf) => `<div class="pm-actions">${pdf ? actionLink('btn-gold', pdf, 'ext', u.pdf) : ''}`
-  + actionLink(pdf ? 'btn-ghost' : 'btn-gold', mailTo(u.bsubj, u.bbody, t), 'mail', u.book)
-  + `${actionLink('btn-ghost', mailTo(u.subj, u.body, t), 'arrow', u.cust)}</div>`;
 function showDlg(key) { progDlg.dataset.k = key; if (!progDlg.open) progDlg.showModal(); progDlg.scrollTop = 0; $('.pm-in', progDlg).scrollTop = 0 }
-const progFacts = (c, u) => [[u.aud, pick(c.aud)], [u.pre, pick(c.pre)], ...(c.cert ? [[u.cert, pick(c.cert).join('<br>')]] : [])]
-  .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-/* phases as [name, focus, hours, optional], then the buffer */
-const progPhases = (c, u) => c.ph.map(([name, focus, h, opt]) => `<li><b>${pick(name)}${opt ? ` <em>(${u.opt})</em>` : ''}</b><span>${pick(focus)}</span><i>${h} h</i></li>`).join('')
-  + (c.buf ? `<li class="buf"><b>${u.buf}</b><span>${u.bufF}</span><i>${c.buf} h</i></li>` : '');
 function openProg(n, back) {
-  const c = COURSE[n], u = PUI[lang], t = pick(c.title);
+  const c = COURSE[n];
   const backBtn = back != null ? `<button type="button" class="pm-back" data-t="${back}"><svg><use href="#i-arrow"/></svg>${pick(TRACKS[back].t)}</button>` : '';
-  $('#progBody').innerHTML = `${backBtn}<header class="pm-head">${hrsHTML(c)}<div><p class="pm-kicker">${u.kicker}${c.opt ? ` · +${c.opt} h ${u.opt}` : ''}</p><h2 id="pTitle">${t}</h2></div></header>
-    <p class="pm-lede">${pick(c.sub)}</p>
-    <dl class="pm-facts">${progFacts(c, u)}</dl>
-    <h3 class="pm-sub">${u.struct}</h3>
-    <ol class="pm-phases">${progPhases(c, u)}</ol>
-    ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
-  if (!progDlg.open || progDlg.dataset.k[0] !== 'c') hashBefore = location.hash;  // also from a career track's window
+  $('#progBody').innerHTML = backBtn + courseHTML(c);
   showDlg('c' + n + (back != null ? ':' + back : ''));
-  setHash('#training/' + groupSlug(Object.keys(PROGS).find(g => PROGS[g].includes(c))) + '/' + slug(c));
+  fitFacts(progDlg);
+  setAddr(home() + '#training/' + groupSlug(groupOf(c)) + '/' + slug(c));
 }
 function renderTracks() { $('#tracks').innerHTML = TRACKS.map((k, i) => `<li><button type="button" data-t="${i}" aria-haspopup="dialog">${pick(k.tag)} · ${k.h} h</button></li>`).join('') }
 function openTrack(i) {
@@ -64,7 +56,7 @@ function openTrack(i) {
     <h3 class="pm-sub">${v.courses}</h3>
     <ol class="pm-phases pm-courses">${k.c.map(course).join('')}${review}</ol>
     ${pmActions(u, t)}`;
-  if (progDlg.open && progDlg.dataset.k[0] === 'c') setHash(hashBefore);
+  if (progDlg.open && progDlg.dataset.k[0] === 'c') setAddr(secNow());
   showDlg('t' + i);
 }
 $('#tracks').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) openTrack(+b.dataset.t) });
@@ -78,13 +70,13 @@ const reopenDlg = () => {
   const [a, b] = k.slice(1).split(':');
   k[0] === 't' ? openTrack(+a) : openProg(+a, b == null ? null : +b);
 };
-$('#progs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) openProg(PROGS[pgroup][+b.dataset.p].n, null) });
-
-/* ---------- dialogs: close button, backdrop click ---------- */
-$$('.modal').forEach(d => {
-  $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
-  d.addEventListener('click', e => { if (e.target === d) d.close() });
+/* a row links to the course's own page (search engines, new tab); a plain click opens the window */
+$('#progs').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]');
+  if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); openProg(PROGS[pgroup][+b.dataset.p].n, null);
 });
+addEventListener('resize', () => { if (progDlg.open) fitFacts(progDlg) });
 
 /* ---------- platform film: the player loads on click and is removed on close.
    On an upright phone: "Turn your phone" first, then the film, always wide (style.css turns it). ---------- */
@@ -118,15 +110,6 @@ filmDlg.addEventListener('close', () => { clearTimeout(filmWait); soundAsked = f
 /* ---------- contact mailto links get a default subject ---------- */
 const MAIL = 'mailto:mohamedaziz.benhaha@gmail.com';
 function setMailSubjects() { $$(`a[href^="${MAIL}"]:not(.pm-actions a)`).forEach(a => a.href = `${MAIL}?subject=${encodeURIComponent(UI[lang].subj)}`) }
-
-/* ---------- motto: both lines start and end at the same edges ---------- */
-function fitMotto() {
-  const q = $('.motto blockquote'), W = q.clientWidth;
-  $$('.motto .ml').forEach(l => {
-    l.style.fontSize = '100px';
-    for (let k = 0; k < 3; k++) l.style.fontSize = Math.min(parseFloat(l.style.fontSize) * W / l.getBoundingClientRect().width, 140) + 'px';
-  });
-}
 
 /* « J’ » before a vowel: « J’entraîne », not « Je entraîne » */
 const elided = word => lang === 'fr' && /^[aeéèiouh]/i.test(word);
@@ -167,7 +150,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  renderDeck(); renderXrows(); renderProgs(); sizeDecks(); renderTracks(); reopenDlg(); setMailSubjects();
+  renderDeck(); renderXrows(); renderProgs(); sizeDecks(); renderTracks(); secLinks.forEach(a => a.href = secPath(a.dataset.sec)); reopenDlg(); setMailSubjects();
   fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f());
   $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || ''));
   setMoreLabel();
@@ -198,8 +181,7 @@ function blink(change) {
 }
 function toggleLang() {
   lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang();
-  const hash = location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + groupSlug(groupFromSlug(g)));  // the tab's name follows the language
-  try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + hash) } catch {}
+  if (!progDlg.open || progDlg.dataset.k[0] !== 'c') setAddr(secNow());  // an open course has just written its own
 }
 $('#lang').addEventListener('click', e => { e.preventDefault(); blink(toggleLang) });
 
@@ -358,20 +340,9 @@ function restartRotator() {
   })();
 }
 
-/* ---------- nav: solid on scroll, hide on scroll down, active link, burger ---------- */
-const nav = $('#nav'), links = $('#links'), burger = $('#burger'), bar = $('.progress');
-let lastY = 0;
-addEventListener('scroll', () => {
-  const y = scrollY;
-  nav.classList.toggle('solid', y > 30);
-  nav.classList.toggle('hide', y > lastY && y > 500 && !links.classList.contains('open'));
-  lastY = y;
-  bar.style.transform = `scaleX(${y / (document.documentElement.scrollHeight - innerHeight)})`;
-}, { passive: true });
-burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o) });
-links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', false) } });
+/* ---------- the menu marks the section on screen ---------- */
 const secObs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('active', a.dataset.sec === e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach(s => secObs.observe(s));
 
@@ -381,6 +352,7 @@ const revObs = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target; el.classList.add('in'); revObs.unobserve(el);
   el.querySelectorAll('.count').forEach(countUp);
 }), { threshold: .15 });
+$$('.count').forEach(el => el.textContent = '0');  // the HTML carries the real numbers, for readers without JavaScript
 $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; revObs.observe(el) });
 const fmt = n => n.toLocaleString('fr-FR');  // "1 000" in both languages
 function countUp(el) {
@@ -394,10 +366,6 @@ function countUp(el) {
 
 /* ---------- pointer effects (fine pointers only) ---------- */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced) {
-  $$('.magnetic').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)` });
-    b.addEventListener('pointerleave', () => b.style.transform = '');
-  });
   $$('.tilt').forEach(c => {
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(1200px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)` });
     c.addEventListener('pointerleave', () => c.style.transform = '');
@@ -413,48 +381,48 @@ MORE.forEach(([g, b]) => b.addEventListener('click', () => {
   if (!open) g.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }));
 
-/* ---------- contact modal (Hire me, Contact) ---------- */
-const dlg = $('#contactDlg');
-$$('[data-contact]').forEach(b => b.addEventListener('click', e => {
-  e.preventDefault(); links.classList.remove('open'); burger.setAttribute('aria-expanded', false); dlg.showModal();
-}));
-if (location.hash === '#contact') dlg.showModal();
-
 /* ---------- open a shared training link ---------- */
 // close is queued: when route() reopens the dialog it arrives afterwards, and must leave the new address alone
-progDlg.addEventListener('close', () => { if (!progDlg.open && location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setHash(hashBefore) });
+progDlg.addEventListener('close', () => { if (!progDlg.open && location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setAddr(secNow()) });
 function route() {
   const [root, part, s] = location.hash.slice(1).split('/'), g = groupFromSlug(part || '');
+  if (root === 'contact') { if (!dlg.open) dlg.showModal(); return }
+  if (SECTIONS[root] && !part) { setAddr(secPath(root)); $('#' + root).scrollIntoView({ behavior: 'instant' }); return }  // older # links
   if (root !== 'training' || !Object.hasOwn(PROGS, g)) return;
   setGroup(g);
   $('#training').scrollIntoView({ behavior: 'instant' });
   const c = PROGS[g].find(c => slug(c) === (s || '').toLowerCase());
-  if (c) { setHash('#training/' + groupSlug(g)); if (progDlg.open) progDlg.close(); openProg(c.n, null) }
+  setAddr(secPath('training'));
+  if (c) { if (progDlg.open) progDlg.close(); openProg(c.n, null) }
 }
 addEventListener('hashchange', route);
-addEventListener('load', () => { route(); addEventListener('scroll', syncHash, { passive: true }) });
+/* arriving on /projects, /training/devops-cloud...: go to that section (a refresh keeps the place you were at) */
+function land() {
+  const [name, tab] = location.pathname.toLowerCase().replace(/^\/(fr\/)?/, '').split('/'), id = Object.keys(SECTIONS).find(k => SECTIONS[k].includes(name));
+  if (!id || location.hash) return;
+  if (id === 'contact') { if (!dlg.open) dlg.showModal(); return }
+  const g = groupFromSlug(tab || '');
+  if (id === 'training' && Object.hasOwn(PROGS, g) && g !== pgroup) setGroup(g);
+  if ((performance.getEntriesByType('navigation')[0]?.type || 'navigate') === 'navigate') $('#' + id).scrollIntoView({ behavior: 'instant' });
+}
+land();
+const landedAt = scrollY;
+addEventListener('load', () => { if (scrollY === landedAt) land(); route(); addEventListener('scroll', syncAddr, { passive: true }) });
 
 /* the address names the section on screen, so a training link does not stay there once you have left it */
-let hashTimer;
-function syncHash() {
-  clearTimeout(hashTimer);
-  hashTimer = setTimeout(() => {
+let addrTimer;
+function syncAddr() {
+  clearTimeout(addrTimer);
+  addrTimer = setTimeout(() => {
     if ($('dialog[open]')) return;
-    const s = $$('main section[id]').filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop();
-    const h = !s ? '' : s.id === 'training' ? '#training/' + groupSlug(pgroup) : '#' + s.id;
-    if (h !== location.hash) setHash(h);
+    const a = secNow();
+    if (a !== location.pathname + location.hash) setAddr(a);
   }, 150);
 }
 
-/* ---------- copy email ---------- */
-const toast = $('#toast');
-$('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('mohamedaziz.benhaha@gmail.com') } catch { location.href = 'mailto:mohamedaziz.benhaha@gmail.com'; return }
-  toast.textContent = UI[lang].copied; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
-});
-$('#year').textContent = new Date().getFullYear();
 
-drawMotifs();
+
+drawMotifs(); drawTray();
 startHeroNet();
 
 applyLang();

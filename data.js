@@ -5,7 +5,7 @@
 /* ---------- copy ---------- */
 const FR = {
   'nav.about': 'Profil', 'nav.exp': 'Expérience', 'nav.proj': 'Projets', 'nav.certs': 'Certifications', 'nav.train': 'Formations', 'nav.pubs': 'Publications', 'nav.hire': 'Me contacter', 'nav.hireS': 'Contact', 'nav.learn': 'Se former',
-  'hero.status': 'Ouvert aux missions et formations · France et Tunisie',
+  'hero.status': 'Ouvert aux missions et formations · Éligible CNFCPP (TFP)',
   'hero.pre': 'Je',
   'hero.lede': 'Ingénieur Cloud &amp; DevOps (CKA, AWS Solutions Architect &amp; SysOps) et praticien IA/ML, formateur avec <b>plus de 1 000 heures</b> dispensées en universités et en entreprises, et doctorant en machine learning pour l’IoT embarqué à <b>Sup’Com × École Centrale de Lyon</b>.',
   'hero.cta': 'Travaillons ensemble', 'hero.cv': 'Télécharger le CV', 'hero.cv2': 'CV formateur (CNFCPP)',
@@ -71,7 +71,7 @@ const ROLES = {
   en: ['build AI systems & cloud infrastructure', 'train and deploy ML models', 'design high-availability platforms', 'automate everything, CI/CD to IaC', 'teach Cloud, DevOps & AI'],
   fr: ['construis des systèmes d’IA et des infrastructures cloud', 'entraîne et déploie des modèles de ML', 'conçois des plateformes haute disponibilité', 'automatise tout, de la CI/CD à l’IaC', 'enseigne le Cloud, le DevOps et l’IA']
 };
-const UI = { en: { subj: 'Contact from your website', copied: 'Email copied', more: 'Show more', less: 'Show less', det: 'Details' }, fr: { subj: 'Prise de contact depuis votre site', copied: 'E-mail copié', more: 'Voir plus', less: 'Voir moins', det: 'Détails' } };
+const UI = { en: { subj: 'Contact from your website', more: 'Show more', less: 'Show less', det: 'Details' }, fr: { subj: 'Prise de contact depuis votre site', more: 'Voir plus', less: 'Voir moins', det: 'Détails' } };
 
 /**
  * @typedef {{en: string, fr: string}} Bilingual
@@ -146,12 +146,12 @@ const EXP = {
 
 /* ---------- training programmes: labels (the catalogue data PROGS is in programmes.js, generated) ---------- */
 const PUI = {
-  en: { kicker: 'Training programme', struct: 'Programme structure', open: 'View programme', pdf: 'Preview (PDF)', book: 'Book', cust: 'Customise',
+  en: { kicker: 'Training programme', page: 'Open this course on its own page', how: ['English or French', 'On-site or remote', { icon: 'team', t: '5 to 8', label: 'Small groups (5 to 8)' }, 'Adapted to your team', 'CNFCPP (TFP) eligible'], struct: 'Programme structure', about: 'About this course', build: 'What you build', open: 'View programme', pdf: 'Preview (PDF)', book: 'Book', cust: 'Customise',
         aud: 'Audience', pre: 'Prerequisites', cert: 'Certification', buf: 'Buffer', bufF: 'Catch-up, revision, extra lab time', opt: 'optional', subj: 'Custom training request: ',
         bsubj: 'Booking request: ',
         bbody: t => `Hello Aziz,\n\nWe would like to book the "${t}" programme as described on your website.\n\nOrganisation:\nNumber of participants:\nFormat (on-site France / on-site Tunisia / remote):\nPreferred start date:\nContact person and phone:\n\nBest regards,\n`,
         body: t => `Hello Aziz,\n\nWe are interested in the "${t}" programme, adapted to our team.\n\nOrganisation:\nNumber of participants:\nCurrent level (beginner / intermediate / advanced):\nFormat (on-site France / on-site Tunisia / remote):\nTarget length and dates:\nTopics to add or remove:\n\nBest regards,\n` },
-  fr: { kicker: 'Programme de formation', struct: 'Structure du programme', open: 'Voir le programme', pdf: 'Aperçu (PDF)', book: 'Réserver', cust: 'Personnaliser',
+  fr: { kicker: 'Programme de formation', page: 'Ouvrir la page de cette formation', how: ['Français ou anglais', 'Sur site ou à distance', { icon: 'team', t: '5 à 8', label: 'Petits groupes (5 à 8)' }, 'Adapté à votre équipe', 'Éligible CNFCPP (TFP)'], struct: 'Structure du programme', about: 'À propos de cette formation', build: 'Ce que vous réalisez', open: 'Voir le programme', pdf: 'Aperçu (PDF)', book: 'Réserver', cust: 'Personnaliser',
         aud: 'Public', pre: 'Prérequis', cert: 'Certification', buf: 'Réserve', bufF: 'Rattrapage, révision, TP supplémentaires', opt: 'optionnel', subj: 'Demande de formation sur mesure : ',
         bsubj: 'Demande de réservation : ',
         bbody: t => `Bonjour Aziz,\n\nNous souhaitons réserver le programme « ${t} » tel que décrit sur votre site.\n\nOrganisation :\nNombre de participants :\nFormat (sur site France / sur site Tunisie / à distance) :\nDate de début souhaitée :\nPersonne à contacter et téléphone :\n\nCordialement,\n`,

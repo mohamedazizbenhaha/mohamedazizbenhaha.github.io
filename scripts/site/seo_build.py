@@ -6,7 +6,8 @@ SEO build: structured data, crawlable course list, French page and sitemap.
     python scripts/site/seo_build.py --domain https://example.com   # move the site: rewrites index.html, robots.txt, then regenerates
 
 Reads index.html (English master), the FR dictionary and EXP in data.js and PROGS in programmes.js.
-Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml.
+Writes: the <!--seo:ld--> and <!--seo:courses--> blocks in index.html, fr/index.html, sitemap.xml,
+and one page per course in training/ and fr/formations/ (course_pages.py).
 Facts: only what is already on the page / in content.md. No prices, no private data.
 """
 
@@ -20,6 +21,8 @@ import sys
 import tempfile
 from html.parser import HTMLParser
 
+import course_pages
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SITE_FILE = ROOT / "scripts" / "site" / "site_url.txt"  # the live address; change it with --domain
 SITE = SITE_FILE.read_text(encoding="utf-8").strip().rstrip("/")
@@ -28,7 +31,7 @@ SAME_AS = [
     "https://www.linkedin.com/in/mohamed-aziz-ben-haha/",
     "https://orcid.org/0009-0003-8046-5085",
     "https://sciprofiles.com/profile/mohamed-aziz-ben-haha",
-    "https://www.youtube.com/@The_Thesis_Club",
+    "https://www.youtube.com/@mohamed_aziz_ben_haha",
 ]
 FR_TITLE = "Mohamed Aziz BEN HAHA · Formateur Cloud, DevOps & IA (Tunisie, France)"
 FR_DESC = ("Mohamed Aziz BEN HAHA : ingénieur Cloud & DevOps (CKA, AWS) et formateur IT en Tunisie et en France : DevOps, Kubernetes, AWS, Azure, "
@@ -51,8 +54,21 @@ GROUPS = ["infra", "cloud", "data", "sec", "claude"]
 
 
 def cpath(c, lang):
-    """URL path of a course: its programme PDF (no HTML page per course)."""
-    return f"/res/programmes/pdf/{c['file'][lang]}.pdf"
+    """URL path of a course's own page (set in build() from course.js)."""
+    return c["path"][lang]
+
+
+def course_node(c, lang):
+    """schema.org Course, used on the main page's list and on the course's own page."""
+    return {
+        "@type": "Course", "name": c["title"][lang], "description": c["sub"][lang],
+        "provider": {"@id": PERSON}, "inLanguage": lang, "timeRequired": f"PT{c['h']}H",
+        "url": SITE + cpath(c, lang),
+        "audience": {"@type": "Audience", "audienceType": c["aud"][lang]},
+        "coursePrerequisites": c["pre"][lang],
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "instructor": {"@id": PERSON}},
+        **({"educationalCredentialAwarded": "; ".join(c["cert"][lang])} if c.get("cert") else {}),
+    }
 
 
 def node_json(js_file, expr, start, end=None):
@@ -123,18 +139,7 @@ def graph(progs, lang, exp):
         "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0003-8046-5085"},
         "sameAs": SAME_AS,
     }
-    courses = []
-    for g in GROUPS:
-        for c in progs[g]:
-            courses.append({
-                "@type": "Course", "name": c["title"][lang], "description": c["sub"][lang],
-                "provider": {"@id": PERSON}, "inLanguage": lang, "timeRequired": f"PT{c['h']}H",
-                "url": SITE + cpath(c, lang),
-                "audience": {"@type": "Audience", "audienceType": c["aud"][lang]},
-                "coursePrerequisites": c["pre"][lang],
-                "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "instructor": {"@id": PERSON}},
-                **({"educationalCredentialAwarded": "; ".join(c["cert"][lang])} if c.get("cert") else {}),
-            })
+    courses = [course_node(c, lang) for g in GROUPS for c in progs[g]]
     article = {
         "@type": "ScholarlyArticle",
         "name": "A Systematic Review of Industrial IoT Anomaly Detection and the Forensic Interpretability Gap",
@@ -243,6 +248,8 @@ def french_page(html, fr):
     html = html.replace("CV-Mohamed-Aziz-Ben-Haha-EN.pdf", "CV-Mohamed-Aziz-Ben-Haha.pdf")
     html = html.replace('id="lang" href="/fr/" hreflang="fr" lang="fr"', 'id="lang" href="/" hreflang="en" lang="en"', 1)  # on /fr/ the switch leads back to English
     html = html.replace('lang="en" aria-label="Passer en français"', 'lang="en" aria-label="Switch to English"', 1)
+    html = html.replace('<span class="on">EN</span><span>FR</span>', '<span>EN</span><span class="on">FR</span>', 1)
+    html = re.sub(r'(data-to="1000" data-suffix="\+">)1,000', "\\g<1>1\u202f000", html)
     # this page lives one folder down: make local links absolute
     html = re.sub(r'(\b(?:src|href)=")(res/|[\w-]+\.(?:css|js)\b|favicon\.ico|googleb)', r"\1/\2", html)
     blob = json.dumps(en_copy, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -256,12 +263,11 @@ def sitemap(progs):
     today = datetime.date.today().isoformat()
     courses = [c for g in GROUPS for c in progs[g]]
     pairs = [("/", "/fr/", "1.0", "0.9")]
+    pairs += [(cpath(c, "en"), cpath(c, "fr"), "0.7", "0.7") for c in courses]  # the pages, not their PDFs: one address per course
     def entry(u, en, frp, pr):
         alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{x}"/>' for h, x in [("en", en), ("fr", frp), ("x-default", en)])
         return f"\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>{alt}\n    <priority>{pr}</priority>\n  </url>"
     urls = "".join(entry(en, en, frp, p1) + entry(frp, en, frp, p2) for en, frp, p1, p2 in pairs)
-    pdf = lambda u: f"\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>0.6</priority>\n  </url>"
-    urls += "".join(pdf(cpath(c, lang)) for c in courses for lang in ("en", "fr"))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
 
@@ -270,14 +276,18 @@ def bust(html):
     """?v=<hash of the file> on every local stylesheet and script: a browser (Opera) never keeps a stale copy after an edit."""
     import hashlib
     def v(m):
-        f = ROOT / m.group(2)
+        f = ROOT / m.group(2).lstrip("/")
         digest = hashlib.sha1(f.read_bytes(), usedforsecurity=False).hexdigest()[:8]  # cache key, not security
         return f'{m.group(1)}{m.group(2)}?v={digest}"'
-    return re.sub(r'((?:href|src)=")([\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
+    return re.sub(r'((?:href|src)=")(/?[\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
 
 
 def build():
     fr, progs, exp = load()
+    pages = course_pages.render()
+    for g in GROUPS:
+        for c in progs[g]:
+            c["path"] = {lang: pages[c["n"]][lang]["path"] for lang in ("en", "fr")}
     html = bust((ROOT / "index.html").read_text(encoding="utf-8"))
     if html.count('<div class="cert ') != len(CERTS):
         sys.exit("certificate cards on the page changed: update CERTS in seo_build.py")
@@ -292,6 +302,12 @@ def build():
     if re.sub(r"<lastmod>.*?</lastmod>", "", old_sm) == re.sub(r"<lastmod>.*?</lastmod>", "", sm):
         sm = old_sm
     files = {ROOT / "index.html": en, ROOT / "fr" / "index.html": fr_html, ROOT / "sitemap.xml": sm}
+    spans = Spans(html)
+    spans.feed(html)
+    en_names = {key: html[a:b] for a, b, key in spans.spans}
+    names = {"en": {g: en_names["tr." + g].replace(" & ", " &amp; ") for g in GROUPS}, "fr": {g: fr["tr." + g] for g in GROUPS}}
+    local = lambda name: re.search(r'"(.*?)"', bust(f'href="{name}"')).group(1)  # with ?v=<hash>
+    files.update(course_pages.build(SITE, progs, names, course_node, {"en": en, "fr": fr_html}, local))
     return files
 
 
@@ -317,14 +333,22 @@ def main():
         move_domain(args.domain)
     files = build()
     stale = [f for f, t in files.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
+    gone = course_pages.extra(files)
     if args.check:
+        for f in gone:
+            print("  no course for this page any more:", f.relative_to(ROOT))
         for f in stale:
             print("  out of date:", f.relative_to(ROOT), "(run python scripts/site/seo_build.py)")
-        sys.exit(1 if stale else 0)
+        sys.exit(1 if stale or gone else 0)
     for f in stale:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(files[f], encoding="utf-8", newline="\n")
-        print("wrote", f.relative_to(ROOT))
+        if len(stale) < 12:
+            print("wrote", f.relative_to(ROOT))
+    if len(stale) >= 12:
+        print("wrote", len(stale), "files")
+    for f in gone:
+        print("no course for this page any more, remove it:", f.relative_to(ROOT))
     if not stale:
         print("up to date")
 

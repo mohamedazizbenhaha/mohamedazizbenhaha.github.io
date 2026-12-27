@@ -303,8 +303,7 @@ function startLearningPlatform() {
   }, 9);
 }
 
-/* ---------- Tunisian motifs: big, faint, scattered behind the sections below the hero ---------- */
-function drawMotifs() {
+function tileArt() {
   /* Nabeul-style ceramic tiles, drawn as line art */
   const FRAME = '<rect x="3" y="3" width="94" height="94" rx="2"/><rect x="8" y="8" width="84" height="84" rx="1"/>';
   const CORNERS = '<path d="M23 3A20 20 0 0 1 3 23M77 3A20 20 0 0 0 97 23M3 77A20 20 0 0 1 23 97M97 77A20 20 0 0 1 77 97"/>';
@@ -317,7 +316,19 @@ function drawMotifs() {
     FRAME + [[25, 25], [75, 25], [25, 75], [75, 75], [50, 50]].map(([x, y]) => diamond(x, y, 20)).join(''),
     FRAME + CORNERS + '<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="22"/>' + square(14, 0) + square(14, 45) + '<circle cx="50" cy="50" r="5"/>',
     FRAME + CORNERS + '<path d="M50 14C70 32 70 68 50 86 30 68 30 32 50 14z"/><path d="M14 50C32 30 68 30 86 50 68 70 32 70 14 50z"/>' + petals(4, 39, 4, 7, 45) + '<circle cx="50" cy="50" r="7"/><circle cx="50" cy="50" r="2"/>'
-  ].map(art => ['0 0 100 100', art]);
+  ];
+  return { ART, FRAME };
+}
+/* footer tray: the same tiles, quiet until hovered */
+function drawTray() {
+  const kh = '<g fill="currentColor" stroke="none" transform="translate(29 21) scale(.42)"><path fill-rule="evenodd" d="M50 0C30 0 20 22 17 40C14 56 12 66 0 75C3 82 10 85 19 87L18 112C18 122 24 126 34 128L35 137H65L66 128C76 126 82 122 82 112L81 87C90 85 97 82 100 75C88 66 86 56 83 40C80 22 70 0 50 0ZM50 47A15 15 0 1 0 50.01 47ZM50 51A11 11 0 1 1 49.99 51ZM50 57A5 5 0 1 0 50.01 57Z"/></g>';
+  const tray = $('.tray'), { ART, FRAME } = tileArt();
+  [...ART, FRAME + kh].forEach(art => { const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.setAttribute('viewBox', '0 0 100 100'); el.innerHTML = art; tray.append(el) });
+}
+
+/* ---------- Tunisian motifs: big, faint, scattered behind the sections below the hero ---------- */
+function drawMotifs() {
+  const ART = tileArt().ART.map(art => ['0 0 100 100', art]);
   /* hand-placed layout: each tile is anchored to a page element so the overlaps hold on any screen.
      [design, size, x, y, rotation]; x and y are functions of the page geometry */
   const box = document.createElement('div'); box.className = 'motifs'; box.setAttribute('aria-hidden', 'true'); document.body.append(box);
@@ -347,10 +358,6 @@ function drawMotifs() {
       box.append(el);
     }
   }
-  /* footer tray: the same tiles, quiet until hovered */
-  const kh = '<g fill="currentColor" stroke="none" transform="translate(29 21) scale(.42)"><path fill-rule="evenodd" d="M50 0C30 0 20 22 17 40C14 56 12 66 0 75C3 82 10 85 19 87L18 112C18 122 24 126 34 128L35 137H65L66 128C76 126 82 122 82 112L81 87C90 85 97 82 100 75C88 66 86 56 83 40C80 22 70 0 50 0ZM50 47A15 15 0 1 0 50.01 47ZM50 51A11 11 0 1 1 49.99 51ZM50 57A5 5 0 1 0 50.01 57Z"/></g>';
-  const tray = $('.tray');
-  [...ART.map(a => a[1]), FRAME + kh].forEach(art => { const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.setAttribute('viewBox', '0 0 100 100'); el.innerHTML = art; tray.append(el) });
   new ResizeObserver(place).observe($('main')); document.fonts?.ready.then(place);  // language, Show more and window size all move the anchors
 }
 
