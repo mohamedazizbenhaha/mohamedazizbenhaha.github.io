@@ -394,11 +394,6 @@ function countUp(el) {
 
 /* ---------- pointer effects (fine pointers only) ---------- */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced) {
-  const glow = $('.glow');
-  addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px' }, { passive: true });
-  $$('.spot').forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-  }));
   $$('.magnetic').forEach(b => {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)` });
     b.addEventListener('pointerleave', () => b.style.transform = '');
