@@ -79,6 +79,7 @@ def shell(ctx, lang, title, desc, paths, ld, main):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname.endsWith('.github.io'))location.replace('https://mohamedazizbenhaha.netlify.app'+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
