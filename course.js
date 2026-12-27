@@ -17,7 +17,9 @@ const progFacts = (c, u) => [[u.aud, pick(c.aud)], [u.pre, pick(c.pre)], ...(c.c
 /* phases as [name, focus, hours, optional], then the buffer */
 const progPhases = (c, u) => c.ph.map(([name, focus, h, opt]) => `<li><b>${pick(name)}${opt ? ` <em>(${u.opt})</em>` : ''}</b><span>${pick(focus)}</span><i>${h} h</i></li>`).join('')
   + (c.buf ? `<li class="buf"><b>${u.buf}</b><span>${u.bufF}</span><i>${c.buf} h</i></li>` : '');
-/* page: the course's own page (h1, no link to itself, its PDF alongside); otherwise the window, whose small icon opens that page */
+/* page: the course's own page, with { overview, outcome, rows } from its programme file (h1, its PDF alongside, facts further down);
+   otherwise the window, whose small icon opens that page */
+const howHTML = u => `<p class="pm-how">${u.how.map(x => x.icon ? `<span title="${x.label}"><svg aria-hidden="true"><use href="#i-${x.icon}"/></svg>${x.t}</span>` : `<span>${x}</span>`).join(' ')}</p>`;
 function courseHTML(c, page) {
   const u = PUI[lang], t = pick(c.title), h = page ? 'h1' : 'h2', sub = page ? 'h2' : 'h3';
   const kicker = u.kicker + (c.opt ? ` · +${c.opt} h ${u.opt}` : '');
@@ -26,11 +28,13 @@ function courseHTML(c, page) {
     <ol class="pm-phases">${progPhases(c, u)}</ol>`;
   const html = `<header class="pm-head">${hrsHTML(c)}<div><p class="pm-kicker">${top}</p><${h} id="pTitle">${t}</${h}></div></header>
     <p class="pm-lede">${pick(c.sub)}</p>
-    <p class="pm-how">${u.how.map(x => `<span>${x}</span>`).join(' ')}</p>
-    <dl class="pm-facts">${progFacts(c, u)}</dl>
+    ${howHTML(u)}
+    ${page ? `<p class="co-out">${page.outcome}</p>` : `<dl class="pm-facts">${progFacts(c, u)}</dl>`}
     ${plan}${pmActions(u, t, page ? '' : pdf)}`;
   return page ? `<div class="co-two"><div>${html}${actionLink('btn-ghost co-pdf', pdf, 'ext', u.pdf)}</div>
-    <div class="co-view"><iframe src="${pdf}#toolbar=0&amp;navpanes=0&amp;view=FitH" title="${t} (PDF)" loading="lazy"></iframe></div></div>` : html;
+    <div class="co-view"><iframe src="${pdf}#toolbar=0&amp;navpanes=0&amp;view=FitH" title="${t} (PDF)" loading="lazy"></iframe></div></div>
+    <div class="co-two co-about"><section><h2 class="pm-sub">${u.about}</h2><p>${page.overview}</p><dl class="co-spec">${progFacts(c, u)}</dl></section>
+    <section><h2 class="pm-sub">${u.build}</h2><ol class="pm-phases">${page.rows.map(([name, shows]) => `<li><b>${name}</b><span>${shows}</span></li>`).join('')}</ol></section></div>` : html;
 }
 /* Audience, prerequisites, certification side by side: the widths that give the lowest boxes, then the most even ones */
 function fitFacts(root) {

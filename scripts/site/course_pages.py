@@ -38,11 +38,26 @@ NODE = """
 var lang = 'en';
 const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[lang] : v;
 %s
+const MORE = %more;
 const out = {};
 for (lang of ['en', 'fr']) for (const c of Object.values(PROGS).flat())
-  (out[c.n] ??= {})[lang] = { path: coursePath(c), body: courseHTML(c, true), how: PUI[lang].how };
+  (out[c.n] ??= {})[lang] = { path: coursePath(c), body: courseHTML(c, MORE[c.file[lang]]), how: PUI[lang].how.map(x => x.label || x) };
 process.stdout.write(JSON.stringify(out));
 """
+
+
+def details():
+    """{pdf name: overview, outcome and labs}, from the programme files the PDFs are made from."""
+    found = {}
+    for f in sorted((ROOT / "programmes").glob("*.json")):
+        j = json.loads(f.read_text(encoding="utf-8"))
+        if not isinstance(j, dict) or "overview" not in j:
+            continue
+        outcome = next((x["value"] for x in j["facts"] if x["label"] in ("Outcome", "Résultat")), None)
+        rows = [[escape(r["name"], quote=False), escape(r["shows"], quote=False)] for r in (j.get("portfolio") or {}).get("rows", [])]
+        if outcome and rows:
+            found[j["file"].removesuffix(".docx")] = {"overview": escape(j["overview"], quote=False), "outcome": escape(outcome.rstrip("."), quote=False) + ".", "rows": rows}
+    return found
 
 
 def render():
@@ -50,7 +65,7 @@ def render():
     src = "\n".join((ROOT / f).read_text(encoding="utf-8") for f in ("programmes.js", "data.js", "course.js"))
     with tempfile.TemporaryDirectory() as d:
         f = pathlib.Path(d) / "pages.js"
-        f.write_text(NODE.replace("%s", src, 1), encoding="utf-8")
+        f.write_text(NODE.replace("%more", json.dumps(details(), ensure_ascii=False), 1).replace("%s", src, 1), encoding="utf-8")
         out = subprocess.run(["node", str(f)], capture_output=True, check=True, encoding="utf-8").stdout
     return {int(k): v for k, v in json.loads(out).items()}
 
@@ -100,14 +115,12 @@ def shell(ctx, lang, title, desc, paths, ld, main):
 <div class="toast" id="toast" role="status"></div>
 <script src="/{ctx['common']}"></script>
 <script src="/{ctx['art']}"></script>
-<script src="/{ctx['course']}"></script>
 <script>
 const lang = '{lang}';
 store.set('lang', lang);  // the main page opens in the language read here
 if (CLEAN) $$('[data-sec]').forEach(a => a.href = home() + SECTIONS[a.dataset.sec][lang === 'fr' ? 1 : 0]);
 drawTray();
-const fit = () => {{ fitFacts(document); fitMotto() }};
-fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit);
+fitMotto(); document.fonts?.ready.then(fitMotto); addEventListener('resize', fitMotto);
 </script>
 </body>
 </html>
@@ -155,7 +168,7 @@ def build(site, progs, names, course_ld, homes, local):
     from html import unescape
     body = render()
     ctx = {"site": site, "parts": {lang: parts(homes[lang], lang) for lang in homes},
-           "css": local("style.css"), "common": local("common.js"), "art": local("art.js"), "course": local("course.js")}
+           "css": local("style.css"), "common": local("common.js"), "art": local("art.js")}
     files = {}
     put = lambda path, text: files.__setitem__(ROOT / path.strip("/") / "index.html", text)
     for lang in ("en", "fr"):

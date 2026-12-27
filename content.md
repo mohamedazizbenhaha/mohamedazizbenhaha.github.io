@@ -114,7 +114,7 @@ Introduction to AI · Big Data workshop · Academic writing · Cloud infrastruct
 - "9 universities & training centres" = MUST, Sup'Com, ENSTAB, TED, ISAM, ANETI, Clevory, TTC, GoMyCode (ISAM and ANETI both count). "8 certifications" = the table above.
 - Certification years stay in the table above but are not shown on the site; the card shows the issuer only for Linux Foundation, Red Hat, Microsoft, Cisco.
 - Hero status line (2026-12-27): "Open to missions & training · CNFCPP (TFP) eligible" (FR: "Ouvert aux missions et formations · Éligible CNFCPP (TFP)").
-- Every course: English or French, on-site or remote, small groups (5 to 8), adapted to the team, CNFCPP (TFP) eligible.
+- Every course: English or French, on-site or remote, small groups (5 to 8, shown as a group icon + "5 to 8"), adapted to the team, CNFCPP (TFP) eligible.
 - Location is no longer in the footer: the closing band and big footer were removed on the user's word (2026-10-01, "filling a blank"). Page ends after Free courses with the one-line footer until the user picks a real feature.
 - About last row: certifications (with the 8 codes) 25% · institutions (the 9 names) 25% · languages 50%.
 - Contact QR encodes the URL of `res/mohamed-aziz-ben-haha.vcf` (production domain), not the vCard text.
