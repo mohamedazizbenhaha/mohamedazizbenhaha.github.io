@@ -22,19 +22,16 @@ DIRS = ("training", "fr/formations")  # generated folders: anything else in them
 SECTION = {"en": "/training", "fr": "/fr/formations"}  # the main page, at its Training section
 HOME = {"en": "/", "fr": "/fr/"}
 GROUPS = ["infra", "cloud", "data", "sec", "claude"]
-ICONS = ("i-mail", "i-arrow", "i-ext")
 
 T = {
     "en": {
         "title": "{t} training ({h} h) · Tunisia, France",
-        "aud": "Audience:", "list": "Training programmes", "all": "All {n} programmes", "more": "Other courses: {g}", "crumbs": "Breadcrumb",
-        "contact": "Contact me", "contact_s": "Contact", "rights": "All rights reserved.", "switch": "Passer en français",
+        "aud": "Audience:", "list": "Training programmes", "all": "Browse full catalogue", "more": "Other courses in {g} that may interest you", "claude": "Other Claude courses that may interest you", "crumbs": "Breadcrumb",
         "who": "Cloud &amp; DevOps engineer (CKA, AWS), 1,000+ training hours.", "site": "See the full site",
     },
     "fr": {
         "title": "Formation {t} ({h} h) · Tunisie, France",
-        "aud": "Public :", "list": "Programmes de formation", "all": "Les {n} programmes", "more": "Autres formations : {g}", "crumbs": "Fil d’Ariane",
-        "contact": "Me contacter", "contact_s": "Contact", "rights": "Tous droits réservés.", "switch": "Switch to English",
+        "aud": "Public :", "list": "Programmes de formation", "all": "Parcourir tout le catalogue", "more": "Autres formations en {g} qui pourraient vous intéresser", "claude": "Autres formations Claude qui pourraient vous intéresser", "crumbs": "Fil d’Ariane",
         "who": "Ingénieur Cloud &amp; DevOps (CKA, AWS), plus de 1 000 heures de formation.", "site": "Voir le site complet",
     },
 }
@@ -61,9 +58,9 @@ def render():
 
 
 def shell(ctx, lang, title, desc, paths, ld, main):
-    """The page around the content: head, top bar, footer. No main.js: these pages only need the box widths."""
-    site, t, other = ctx["site"], T[lang], "fr" if lang == "en" else "en"
-    on = lambda x: ' class="on"' if x == lang else ""
+    """The page around the content: head, top bar, footer. The bar, footer and contact window are the main page's own (parts())."""
+    site, t, part, other = ctx["site"], T[lang], ctx["parts"][lang], "fr" if lang == "en" else "en"
+    bar = re.sub(r'(id="lang" href=")[^"]*', lambda m: m.group(1) + paths[other], part["bar"], count=1)
     data = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -94,36 +91,49 @@ def shell(ctx, lang, title, desc, paths, ld, main):
 <script type="application/ld+json">{data}</script>
 </head>
 <body class="co">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">{ctx['icons']}</svg>
-<header class="nav solid">
-  <a class="brand" href="{HOME[lang]}" aria-label="Mohamed Aziz BEN HAHA"><img src="/res/logo.svg" alt="" width="34" height="32"><span>Mohamed Aziz BEN HAHA</span></a>
-  <div class="nav-end">
-    <a class="lang" id="lang" href="{paths[other]}" hreflang="{other}" lang="{other}" aria-label="{t['switch']}"><span{on('en')}>EN</span><span{on('fr')}>FR</span></a>
-    <a class="btn btn-gold btn-sm" href="{HOME[lang]}#contact"><span class="lg">{t['contact']}</span><span class="sm">{t['contact_s']}</span></a>
-  </div>
-</header>
-<main class="co-main">
+{part['icons']}
+{bar}
+<main class="co-main" id="top">
 {main}
 <p class="co-who"><b>Mohamed Aziz BEN HAHA</b> {t['who']} <a href="{HOME[lang]}">{t['site']}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 </main>
-<footer class="foot"><div class="foot-in"><p class="foot-copy"><a href="{HOME[lang]}" aria-label="Mohamed Aziz BEN HAHA"><img src="/res/logo.svg" alt="" width="31" height="29"></a><span>© {ctx['year']} Mohamed Aziz BEN HAHA. {t['rights']}</span></p></div></footer>
-<script src="/{ctx['js']}"></script>
+{part['foot']}
+{part['contact']}
+<div class="toast" id="toast" role="status"></div>
+<script src="/{ctx['common']}"></script>
+<script src="/{ctx['art']}"></script>
+<script src="/{ctx['course']}"></script>
 <script>
-/* the main page opens in the language read here */
-try {{ localStorage.setItem('lang', '{lang}') }} catch {{}}
-if (document.querySelector('.pm-facts')) {{
-  const fit = () => fitFacts(document);
-  fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit);
-}}
+const lang = '{lang}';
+store.set('lang', lang);  // the main page opens in the language read here
+if (CLEAN) $$('[data-sec]').forEach(a => a.href = home() + SECTIONS[a.dataset.sec][lang === 'fr' ? 1 : 0]);
+drawTray();
+const fit = () => fitFacts(document);
+fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit);
 </script>
 </body>
 </html>
 """
 
 
-def rows(courses, lang):
-    return '<ul class="co-list">' + "".join(
-        f'<li><a href="{c["path"][lang]}"><b>{c["title"][lang]}</b><span>{c["sub"][lang]}</span><i>{c["h"]} h</i></a></li>' for c in courses) + "</ul>"
+def parts(html, lang):
+    """The main page's icons, top bar, footer and contact window, for a page elsewhere: section links lead back to it."""
+    def grab(pattern):
+        m = re.search(pattern, html, re.S)
+        if not m:
+            raise SystemExit(f"course_pages: not found in the main page: {pattern}")
+        return re.sub(r' data-i18n="[^"]*"', "", m.group(0))
+    bar = grab(r'<header class="nav" id="nav">.*?</header>').replace('href="#top"', f'href="{HOME[lang]}"')
+    bar = re.sub(r'<a href="#(\w+)"', lambda m: f'<a href="{HOME[lang]}#{m.group(1)}" data-sec="{m.group(1)}"', bar)
+    return {"bar": bar, "icons": grab(r'<svg width="0" height="0".*?\n</svg>'), "foot": grab(r'<footer class="foot">.*?</footer>'),
+            "contact": grab(r'<dialog class="modal" id="contactDlg".*?</dialog>')}
+
+
+def tickets(courses, lang):
+    """The tickets of the main page's Training section, three in a row."""
+    return '<ol class="progs open co-tkts">' + "".join(
+        f'<li><a class="prog" href="{c["path"][lang]}"><b class="hrs">{c["h"]}<small>h</small></b><span class="prog-txt"><b class="prog-h">{c["title"][lang]}</b>'
+        f'<span class="prog-p">{c["sub"][lang]}</span></span></a></li>' for c in courses) + "</ol>"
 
 
 def crumbs_ld(site, items):
@@ -131,24 +141,25 @@ def crumbs_ld(site, items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": site + u} for i, (n, u) in enumerate(items)]}
 
 
-def build(site, progs, names, course_ld, css, js, icons, year):
-    """names: {lang: {group: tab name as HTML}}; course_ld(course, lang): its schema.org node. Returns {path: text}."""
+def build(site, progs, names, course_ld, homes, local):
+    """names: {lang: {group: tab name as HTML}}; course_ld(course, lang): its schema.org node;
+    homes: {lang: main page}; local(file): its name with ?v=<hash>. Returns {path: text}."""
     from html import unescape
     body = render()
-    ctx = {"site": site, "css": css, "js": js, "icons": icons, "year": year}
-    every = [c for g in GROUPS for c in progs[g]]
+    ctx = {"site": site, "parts": {lang: parts(homes[lang], lang) for lang in homes},
+           "css": local("style.css"), "common": local("common.js"), "art": local("art.js"), "course": local("course.js")}
     files = {}
     put = lambda path, text: files.__setitem__(ROOT / path.strip("/") / "index.html", text)
     for lang in ("en", "fr"):
-        t, hub, allof = T[lang], HOME[lang] + "#training", T[lang]["all"].format(n=len(every))
+        t, hub = T[lang], HOME[lang] + "#training"
         for g in GROUPS:
             for c in progs[g]:
                 page = body[c["n"]][lang]
                 name, field = c["title"][lang], names[lang][g]
                 main = (f'<nav class="co-crumbs" aria-label="{t["crumbs"]}"><a href="{hub}">{t["list"]}</a><span>/</span><a href="{hub}/{c["path"][lang].split("/")[-3]}">{field}</a></nav>\n'
                         f'<article class="pm-in">{page["body"]}</article>\n'
-                        f'<section class="co-more"><h2 class="pm-sub">{t["more"].format(g=field)}</h2>{rows([x for x in progs[g] if x is not c], lang)}'
-                        f'<p class="co-all"><a href="{hub}">{allof}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>')
+                        f'<section class="co-more"><div class="co-top"><h2 class="pm-sub">{t["claude" if g == "claude" else "more"].format(g=field)}</h2>'
+                        f'<a class="co-all" href="{hub}">{t["all"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>{tickets([x for x in progs[g] if x is not c], lang)}</section>')
                 ld = {"@context": "https://schema.org", "@graph": [
                     {**course_ld(c, lang), "@id": site + c["path"][lang] + "#course"},
                     {"@type": "Person", "@id": site + "/#person", "name": "Mohamed Aziz BEN HAHA", "url": site + "/"},
@@ -161,10 +172,3 @@ def build(site, progs, names, course_ld, css, js, icons, year):
 def extra(files):
     """Pages on disk that no course produces any more (renamed or removed courses)."""
     return [f for d in DIRS for f in (ROOT / d).rglob("index.html") if f not in files] if any((ROOT / d).exists() for d in DIRS) else []
-
-
-def icons_from(html):
-    found = [re.search(rf'<symbol id="{i}".*?</symbol>', html, re.S) for i in ICONS]
-    if not all(found):
-        raise SystemExit("course_pages: an icon used on the course pages is missing from index.html")
-    return "".join(m.group(0) for m in found)

@@ -1,9 +1,5 @@
 /* Interactions. Copy and data: data.js (and programmes.js, generated). Course programme: course.js. Canvas and SVG art: art.js. */
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stills = [];  // reduced motion: repaints of the frozen art, run again on language change
-const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
 
 /* ---------- training programmes ---------- */
 let pgroup = 'infra';
@@ -20,11 +16,6 @@ $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
 }));
 /* shareable links: /training/<tab>, and #training/<tab>/<course> for the window */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs(); trBox.top() }
-/* each section has its own address (/projects, /fr/projets): _redirects serves this same page there. GitHub Pages cannot, so # stays */
-const CLEAN = !location.hostname.endsWith('.github.io');
-const SECTIONS = { about: ['about', 'a-propos'], experience: ['experience', 'experience'], projects: ['projects', 'projets'], certs: ['certifications', 'certifications'],
-  training: ['training', 'formations'], publications: ['publications', 'publications'], contact: ['contact', 'contact'] };
-const home = () => lang === 'fr' ? '/fr/' : '/';
 function secPath(id) {
   if (!SECTIONS[id]) return home();
   const tab = id === 'training' && (!CLEAN || pgroup !== 'infra') ? '/' + groupSlug(pgroup) : '';  // the first tab needs no name
@@ -84,12 +75,6 @@ $('#progs').addEventListener('click', e => {
   e.preventDefault(); openProg(PROGS[pgroup][+b.dataset.p].n, null);
 });
 addEventListener('resize', () => { if (progDlg.open) fitFacts(progDlg) });
-
-/* ---------- dialogs: close button, backdrop click ---------- */
-$$('.modal').forEach(d => {
-  $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
-  d.addEventListener('click', e => { if (e.target === d) d.close() });
-});
 
 /* ---------- platform film: the player loads on click and is removed on close.
    On an upright phone: "Turn your phone" first, then the film, always wide (style.css turns it). ---------- */
@@ -362,18 +347,7 @@ function restartRotator() {
   })();
 }
 
-/* ---------- nav: solid on scroll, hide on scroll down, active link, burger ---------- */
-const nav = $('#nav'), links = $('#links'), burger = $('#burger'), bar = $('.progress');
-let lastY = 0;
-addEventListener('scroll', () => {
-  const y = scrollY;
-  nav.classList.toggle('solid', y > 30);
-  nav.classList.toggle('hide', y > lastY && y > 500 && !links.classList.contains('open'));
-  lastY = y;
-  bar.style.transform = `scaleX(${y / (document.documentElement.scrollHeight - innerHeight)})`;
-}, { passive: true });
-burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o) });
-links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', false) } });
+/* ---------- the menu marks the section on screen ---------- */
 const secObs = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('active', a.dataset.sec === e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
@@ -399,10 +373,6 @@ function countUp(el) {
 
 /* ---------- pointer effects (fine pointers only) ---------- */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduced) {
-  $$('.magnetic').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)` });
-    b.addEventListener('pointerleave', () => b.style.transform = '');
-  });
   $$('.tilt').forEach(c => {
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(1200px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg)` });
     c.addEventListener('pointerleave', () => c.style.transform = '');
@@ -416,12 +386,6 @@ MORE.forEach(([g, b]) => b.addEventListener('click', () => {
   const open = g.classList.toggle('open'); b.setAttribute('aria-expanded', open); setMoreLabel();
   if (open) $$('.reveal', g).forEach(c => c.classList.add('in'));
   if (!open) g.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-}));
-
-/* ---------- contact modal (Hire me, Contact) ---------- */
-const dlg = $('#contactDlg');
-$$('[data-contact]').forEach(b => b.addEventListener('click', e => {
-  e.preventDefault(); links.classList.remove('open'); burger.setAttribute('aria-expanded', false); dlg.showModal();
 }));
 
 /* ---------- open a shared training link ---------- */
@@ -463,15 +427,9 @@ function syncAddr() {
   }, 150);
 }
 
-/* ---------- copy email ---------- */
-const toast = $('#toast');
-$('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('mohamedaziz.benhaha@gmail.com') } catch { location.href = 'mailto:mohamedaziz.benhaha@gmail.com'; return }
-  toast.textContent = UI[lang].copied; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
-});
-$('#year').textContent = new Date().getFullYear();
 
-drawMotifs();
+
+drawMotifs(); drawTray();
 startHeroNet();
 
 applyLang();

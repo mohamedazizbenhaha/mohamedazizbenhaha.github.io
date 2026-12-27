@@ -22,13 +22,14 @@ function courseHTML(c, page) {
   const u = PUI[lang], t = pick(c.title), h = page ? 'h1' : 'h2', sub = page ? 'h2' : 'h3';
   const kicker = u.kicker + (c.opt ? ` · +${c.opt} h ${u.opt}` : '');
   const top = page ? kicker : `<a href="${coursePath(c)}" target="_blank" rel="noopener" title="${u.page}">${kicker}<svg aria-hidden="true"><use href="#i-ext"/></svg></a>`;
+  const pdf = `/res/programmes/pdf/${c.file[lang]}.pdf`, plan = `<${sub} class="pm-sub">${u.struct}</${sub}>
+    <ol class="pm-phases">${progPhases(c, u)}</ol>`;
   return `<header class="pm-head">${hrsHTML(c)}<div><p class="pm-kicker">${top}</p><${h} id="pTitle">${t}</${h}></div></header>
     <p class="pm-lede">${pick(c.sub)}</p>
     <p class="pm-how">${u.how.map(x => `<span>${x}</span>`).join(' ')}</p>
     <dl class="pm-facts">${progFacts(c, u)}</dl>
-    <${sub} class="pm-sub">${u.struct}</${sub}>
-    <ol class="pm-phases">${progPhases(c, u)}</ol>
-    ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
+    ${page ? `<div class="co-two"><div>${plan}${pmActions(u, t)}${actionLink('btn-ghost co-pdf', pdf, 'ext', u.pdf)}</div>
+    <div class="co-view"><iframe src="${pdf}#toolbar=0&amp;navpanes=0&amp;view=FitH" title="${t} (PDF)" loading="lazy"></iframe></div></div>` : plan + pmActions(u, t, pdf)}`;
 }
 /* Audience, prerequisites, certification side by side: the widths that give the lowest boxes, then the most even ones */
 function fitFacts(root) {

@@ -248,6 +248,7 @@ def french_page(html, fr):
     html = html.replace("CV-Mohamed-Aziz-Ben-Haha-EN.pdf", "CV-Mohamed-Aziz-Ben-Haha.pdf")
     html = html.replace('id="lang" href="/fr/" hreflang="fr" lang="fr"', 'id="lang" href="/" hreflang="en" lang="en"', 1)  # on /fr/ the switch leads back to English
     html = html.replace('lang="en" aria-label="Passer en français"', 'lang="en" aria-label="Switch to English"', 1)
+    html = html.replace('<span class="on">EN</span><span>FR</span>', '<span>EN</span><span class="on">FR</span>', 1)
     html = re.sub(r'(data-to="1000" data-suffix="\+">)1,000', "\\g<1>1\u202f000", html)
     # this page lives one folder down: make local links absolute
     html = re.sub(r'(\b(?:src|href)=")(res/|[\w-]+\.(?:css|js)\b|favicon\.ico|googleb)', r"\1/\2", html)
@@ -306,8 +307,7 @@ def build():
     en_names = {key: html[a:b] for a, b, key in spans.spans}
     names = {"en": {g: en_names["tr." + g].replace(" & ", " &amp; ") for g in GROUPS}, "fr": {g: fr["tr." + g] for g in GROUPS}}
     local = lambda name: re.search(r'"(.*?)"', bust(f'href="{name}"')).group(1)  # with ?v=<hash>
-    files.update(course_pages.build(SITE, progs, names, course_node, local("style.css"), local("course.js"),
-                                    course_pages.icons_from(html), datetime.date.today().year))
+    files.update(course_pages.build(SITE, progs, names, course_node, {"en": en, "fr": fr_html}, local))
     return files
 
 
