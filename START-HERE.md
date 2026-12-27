@@ -10,6 +10,11 @@
 - `main.js` asks the player for sound once and for no captions once a second (`unloadModule`, undocumented by YouTube; more often slows the film). Not yet tried on a real phone.
 - PR #25 merged to `main` 2026-12-26 (9eb5ba4). Live and tested on https://mohamedazizbenhaha.github.io ; **Netlify production still on an older build** (previews work). To do once Netlify publishes again: Deploys > Trigger deploy on `main`, then check `id="filmBtn"` is on both pages. Netlify's docs: a production deploy costs 15 credits, the free plan has 300 a month, and at zero all sites pause; whether that is the cause here is unconfirmed (needs the account).
 
+## Netlify moved to a new account 2026-12-27
+- The old account ran out of credits. Old project renamed `mohamedazizbenhaha-old`, builds stopped, kept as a backup (delete only on the user's word); the new project holds the public address and publishes `main`.
+- A production deploy costs 15 credits of 300 a month, previews cost 0: publish to `main` in batches.
+- Check files with HEAD requests (`curl -I`): downloads use credits (20 per GB).
+
 ## Claude for Students added 2026-12-26 (course 45, user's word)
 - Claude tab, 18 h, EN and FR; PDFs in `res/programmes/pdf`. Not in the WhatsApp/Meta feeds (`catalog/items.json`): those are company offers only.
 - Netlify skipped the production deploys of 2026-12-26 (cause unknown, account sign-in needed); GitHub Pages is up to date.
