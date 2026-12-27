@@ -1,4 +1,4 @@
-/* Interactions. Copy and data: data.js (and programmes.js, generated). Canvas and SVG art: art.js. */
+/* Interactions. Copy and data: data.js (and programmes.js, generated). Course programme: course.js. Canvas and SVG art: art.js. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,10 +7,9 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 
 /* ---------- training programmes ---------- */
 let pgroup = 'infra';
-const hrsHTML = c => `<b class="hrs">${c.h}<small>h</small></b>`;
-const progRows = g => PROGS[g].map((c, i) => `<li><button type="button" class="prog" data-p="${i}" aria-haspopup="dialog">${hrsHTML(c)}`
+const progRows = g => PROGS[g].map((c, i) => `<li><a class="prog" href="${coursePath(c)}" data-p="${i}" aria-haspopup="dialog">${hrsHTML(c)}`
   + `<span class="prog-txt"><b class="prog-h">${pick(c.title)}</b><span class="prog-p">${pick(c.sub)}</span></span>`
-  + `<span class="prog-go">${PUI[lang].open}<svg><use href="#i-arrow"/></svg></span></button></li>`).join('');
+  + `<span class="prog-go">${PUI[lang].open}<svg><use href="#i-arrow"/></svg></span></a></li>`).join('');
 function renderProgs() {
   const items = PROGS[pgroup];
   $('#progs').innerHTML = progRows(pgroup); trBox.fit();
@@ -22,37 +21,20 @@ $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
 /* shareable links: #training/<tab> and #training/<tab>/<course> */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs(); trBox.top() }
 const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
-const groupSlug = g => ({ infra: 'infrastructure', cloud: 'devops-cloud', data: lang === 'fr' ? 'IA-data' : 'AI-data', sec: lang === 'fr' ? 'securite' : 'security' })[g] || g;  // the tab as written in the link
 const ALIAS = { infrastructure: 'infra', 'devops-cloud': 'cloud', 'ai-data': 'data', 'ia-data': 'data', security: 'sec', securite: 'sec' };  // older short links (infra, sec) still open
 const groupFromSlug = s => ALIAS[s.toLowerCase()] || s;
-const slug = c => c.file.en.replace(/-\d+h$/, '').toLowerCase();
 let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
 const COURSE = {}; Object.values(PROGS).flat().forEach(c => COURSE[c.n] = c);
-const mailTo = (s, b, t) => `mailto:mohamedaziz.benhaha@gmail.com?subject=${encodeURIComponent(s + t)}&body=${encodeURIComponent(b(t))}`;
-const actionLink = (kind, href, icon, label) => `<a class="btn ${kind}" href="${href}" target="_blank" rel="noopener"><svg><use href="#i-${icon}"/></svg><span>${label}</span></a>`;
-/* Preview (PDF), Book, Customise; without a pdf (career track) Book is the main button */
-const pmActions = (u, t, pdf) => `<div class="pm-actions">${pdf ? actionLink('btn-gold', pdf, 'ext', u.pdf) : ''}`
-  + actionLink(pdf ? 'btn-ghost' : 'btn-gold', mailTo(u.bsubj, u.bbody, t), 'mail', u.book)
-  + `${actionLink('btn-ghost', mailTo(u.subj, u.body, t), 'arrow', u.cust)}</div>`;
 function showDlg(key) { progDlg.dataset.k = key; if (!progDlg.open) progDlg.showModal(); progDlg.scrollTop = 0; $('.pm-in', progDlg).scrollTop = 0 }
-const progFacts = (c, u) => [[u.aud, pick(c.aud)], [u.pre, pick(c.pre)], ...(c.cert ? [[u.cert, pick(c.cert).join('<br>')]] : [])]
-  .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-/* phases as [name, focus, hours, optional], then the buffer */
-const progPhases = (c, u) => c.ph.map(([name, focus, h, opt]) => `<li><b>${pick(name)}${opt ? ` <em>(${u.opt})</em>` : ''}</b><span>${pick(focus)}</span><i>${h} h</i></li>`).join('')
-  + (c.buf ? `<li class="buf"><b>${u.buf}</b><span>${u.bufF}</span><i>${c.buf} h</i></li>` : '');
 function openProg(n, back) {
-  const c = COURSE[n], u = PUI[lang], t = pick(c.title);
+  const c = COURSE[n];
   const backBtn = back != null ? `<button type="button" class="pm-back" data-t="${back}"><svg><use href="#i-arrow"/></svg>${pick(TRACKS[back].t)}</button>` : '';
-  $('#progBody').innerHTML = `${backBtn}<header class="pm-head">${hrsHTML(c)}<div><p class="pm-kicker">${u.kicker}${c.opt ? ` · +${c.opt} h ${u.opt}` : ''}</p><h2 id="pTitle">${t}</h2></div></header>
-    <p class="pm-lede">${pick(c.sub)}</p>
-    <dl class="pm-facts">${progFacts(c, u)}</dl>
-    <h3 class="pm-sub">${u.struct}</h3>
-    <ol class="pm-phases">${progPhases(c, u)}</ol>
-    ${pmActions(u, t, `/res/programmes/pdf/${c.file[lang]}.pdf`)}`;
+  $('#progBody').innerHTML = backBtn + courseHTML(c);
   if (!progDlg.open || progDlg.dataset.k[0] !== 'c') hashBefore = location.hash;  // also from a career track's window
   showDlg('c' + n + (back != null ? ':' + back : ''));
-  setHash('#training/' + groupSlug(Object.keys(PROGS).find(g => PROGS[g].includes(c))) + '/' + slug(c));
+  fitFacts(progDlg);
+  setHash('#training/' + groupSlug(groupOf(c)) + '/' + slug(c));
 }
 function renderTracks() { $('#tracks').innerHTML = TRACKS.map((k, i) => `<li><button type="button" data-t="${i}" aria-haspopup="dialog">${pick(k.tag)} · ${k.h} h</button></li>`).join('') }
 function openTrack(i) {
@@ -78,7 +60,13 @@ const reopenDlg = () => {
   const [a, b] = k.slice(1).split(':');
   k[0] === 't' ? openTrack(+a) : openProg(+a, b == null ? null : +b);
 };
-$('#progs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) openProg(PROGS[pgroup][+b.dataset.p].n, null) });
+/* a row links to the course's own page (search engines, new tab); a plain click opens the window */
+$('#progs').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]');
+  if (!b || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); openProg(PROGS[pgroup][+b.dataset.p].n, null);
+});
+addEventListener('resize', () => { if (progDlg.open) fitFacts(progDlg) });
 
 /* ---------- dialogs: close button, backdrop click ---------- */
 $$('.modal').forEach(d => {
@@ -381,6 +369,7 @@ const revObs = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target; el.classList.add('in'); revObs.unobserve(el);
   el.querySelectorAll('.count').forEach(countUp);
 }), { threshold: .15 });
+$$('.count').forEach(el => el.textContent = '0');  // the HTML carries the real numbers, for readers without JavaScript
 $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; revObs.observe(el) });
 const fmt = n => n.toLocaleString('fr-FR');  // "1 000" in both languages
 function countUp(el) {

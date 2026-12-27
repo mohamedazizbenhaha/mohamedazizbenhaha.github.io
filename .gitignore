@@ -9,3 +9,6 @@ __pycache__/
 
 # CV build output (PDFs are copied to res/ on purpose)
 cv/out/
+
+# Working notes: private, on this computer only (user, 2026-12-27). This repo is public.
+notes/

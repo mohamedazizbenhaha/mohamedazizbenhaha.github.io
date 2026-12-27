@@ -731,3 +731,35 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .cell,.proj,.mini,.cert,.pub,.deck,.sp-drawer-in,.sp-drawer-in::before{border-color:transparent!important}
 .deck{--sheen:linear-gradient(#0000,#0000)}.deck-list>*{--sheen:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 30%,transparent 30.2%)}  /* the tickets reflect, not the box behind them */
 @media (max-width:720px){.deck{background:none}}
+
+/* ---------- course programme: details line, link to its own page; and that page (.co, scripts/site/course_pages.py) ---------- */
+.pm-how{margin:-12px 0 24px;color:var(--dim);font-size:.88rem}
+.pm-how span{white-space:nowrap}
+.pm-how span:not(:last-child)::after{content:"·";margin:0 .35em 0 .6em;opacity:.7}
+.pm-kicker a{display:inline-flex;align-items:center;gap:.55em;transition:color .25s}
+.pm-kicker a:hover{color:var(--gold2)}
+.pm-kicker svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:var(--gold2);stroke-width:2}
+.co-main{max-width:980px;margin:auto;padding:118px clamp(16px,3.5vw,48px) 56px}
+.co .pm-in{padding:0}
+.co .pm-head{padding-right:0}
+.co h1{font:800 clamp(1.9rem,4vw,3rem)/1.05 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
+.co .pm-head h1{margin-top:6px}
+.co .pm-facts div{background:linear-gradient(125deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 30%,transparent 30.2%) border-box,var(--card);border-color:transparent}
+.co-crumbs{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:30px;color:var(--dim);font-size:.86rem}
+.co-crumbs a:hover,.co-all a:hover,.co-who a:hover{color:var(--gold2)}
+.co-more{margin-top:64px;scroll-margin-top:96px}
+.co-h1+.co-more{margin-top:36px}
+.co-list{list-style:none;border-top:1px solid var(--line)}
+.co-list li{border-bottom:1px solid var(--line)}
+.co-list a{display:grid;grid-template-columns:minmax(0,1fr) 4rem;column-gap:12px;padding:12px 0;transition:background .3s}
+.co-list a:hover{background:linear-gradient(90deg,var(--goldsoft),transparent 65%)}
+.co-list a:hover b{color:var(--gold2)}
+.co-list span{grid-column:1;color:var(--mute);font-size:.9rem}
+.co-list i{grid-column:2;grid-row:1;font-style:normal;text-align:right;color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}
+.co-all{margin-top:20px;font-weight:700;color:var(--gold2);font-size:.92rem}
+.co-all a,.co-who a{display:inline-flex;align-items:center;gap:.4em}
+.co-all svg,.co-who svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2}
+.co-who{margin-top:56px;color:var(--mute);font-size:.94rem}
+.co-who b{color:var(--txt)}
+.co-who a{color:var(--gold2);font-weight:700;margin-left:.4em}
+@media (max-width:720px){.co-main{padding-top:96px}.co .nav-end .btn-sm{display:inline-flex}}
