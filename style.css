@@ -55,10 +55,8 @@ html{scrollbar-color:#2a2a33 var(--bg)}
 .gold{color:var(--gold)}
 em{font-style:normal;color:var(--gold)}
 
-/* progress + cursor glow */
+/* progress */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:0 50%;transform:scaleX(0);z-index:60}
-.glow{position:fixed;width:520px;height:520px;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(212,160,36,.10),transparent 62%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
-@media(hover:hover){body:hover .glow{opacity:1}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.6em;padding:.85em 1.4em;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .35s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .35s}
@@ -227,8 +225,6 @@ html[lang=fr] .rotator{min-height:2.5em}  /* French lines wrap at the name's wid
 .bento>.cell{grid-column:span 3}
 .cell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;overflow:hidden;transition:border-color .4s,transform .5s var(--ease)}
 .cell:hover{border-color:#3a3427}
-.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(212,160,36,.13),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
-.spot:hover::before{opacity:1}
 .cell .ic{width:34px;height:34px;color:var(--gold);margin-bottom:16px}
 .cell h3{font:700 1.45rem/1.15 var(--display);letter-spacing:-.02em;margin-bottom:8px}
 .cell p{color:var(--mute);font-size:.97rem}
