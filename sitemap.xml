@@ -27,32 +27,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-Part-1-42h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Networking-for-Cloud-and-DevOps-18h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-partie-1-42h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-Part-2-42h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-partie-2-42h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-Rapid-Track-48h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-en-parcours-accelere-48h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Reseaux-pour-le-cloud-et-le-DevOps-18h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -63,36 +43,6 @@
   </url>
   <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Automatisation-Linux-avec-Ansible-42h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Linux-Network-Services-36h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Services-reseau-Linux-36h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Enterprise-Virtualization-36h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Virtualisation-d-entreprise-36h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Networking-for-Cloud-and-DevOps-18h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Reseaux-pour-le-cloud-et-le-DevOps-18h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -127,102 +77,52 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Docker-and-Kubernetes-57h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-Part-1-42h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Docker-et-Kubernetes-57h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-partie-1-42h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Kubernetes-Administration-CKA-36h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-Part-2-42h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Administration-Kubernetes-CKA-36h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-partie-2-42h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/DevOps-Engineering-81h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-Rapid-Track-48h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Ingenierie-DevOps-81h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/RHCSA-en-parcours-accelere-48h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/DevSecOps-57h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Linux-Network-Services-36h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/DevSecOps-57h-FR.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Services-reseau-Linux-36h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Cloud-Practitioner-33h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Enterprise-Virtualization-36h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Cloud-Practitioner-33h-FR.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Solutions-Architect-Associate-36h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Solutions-Architect-Associate-36h-FR.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Cloud-Security-33h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Securite-du-cloud-AWS-33h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-CloudOps-Engineer-33h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-CloudOps-Engineer-33h-FR.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Serverless-and-Automation-Projects-18h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Projets-AWS-serverless-et-automatisation-18h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Data-Engineering-27h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Ingenierie-des-donnees-sur-AWS-27h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Virtualisation-d-entreprise-36h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -237,6 +137,56 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Solutions-Architect-Associate-36h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Solutions-Architect-Associate-36h-FR.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/DevOps-Engineering-81h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Ingenierie-DevOps-81h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Docker-and-Kubernetes-57h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Docker-et-Kubernetes-57h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Cloud-Practitioner-33h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Cloud-Practitioner-33h-FR.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Data-Engineering-27h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Ingenierie-des-donnees-sur-AWS-27h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Azure-DevOps-Engineer-45h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
@@ -247,32 +197,52 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/System-Design-Fundamentals-21h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Cloud-Security-33h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Fondamentaux-de-la-conception-de-systemes-21h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Securite-du-cloud-AWS-33h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Data-Engineering-with-Spark-and-Kafka-33h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-Serverless-and-Automation-Projects-18h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Ingenierie-des-donnees-avec-Spark-et-Kafka-33h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Projets-AWS-serverless-et-automatisation-18h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Blockchain-for-Business-12h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/DevSecOps-57h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/La-blockchain-pour-l-entreprise-12h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/DevSecOps-57h-FR.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Kubernetes-Administration-CKA-36h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Administration-Kubernetes-CKA-36h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-CloudOps-Engineer-33h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-CloudOps-Engineer-33h-FR.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -287,6 +257,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Machine-Learning-and-Deep-Learning-75h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Machine-learning-et-deep-learning-75h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Python-for-Data-Science-21h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
@@ -297,12 +277,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Machine-Learning-and-Deep-Learning-75h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Data-Engineering-with-Spark-and-Kafka-33h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Machine-learning-et-deep-learning-75h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Ingenierie-des-donnees-avec-Spark-et-Kafka-33h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -317,22 +297,22 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Classical-AI-90h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Intelligence-artificielle-classique-90h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-AI-Practitioner-and-Generative-AI-33h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/AWS-AI-Practitioner-et-IA-generative-33h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/System-Design-Fundamentals-21h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Fondamentaux-de-la-conception-de-systemes-21h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -357,32 +337,32 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Blockchain-for-Business-12h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/La-blockchain-pour-l-entreprise-12h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Classical-AI-90h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Intelligence-artificielle-classique-90h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Cybersecurity-for-IT-Teams-27h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Cybersecurite-pour-les-equipes-IT-27h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/SOC-Analyst-CCNA-Cybersecurity-57h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Analyste-SOC-CCNA-Cybersecurity-57h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Network-Security-51h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Securite-des-reseaux-51h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -397,12 +377,22 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-for-Engineers-30h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Network-Security-51h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-les-ingenieurs-30h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Securite-des-reseaux-51h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/SOC-Analyst-CCNA-Cybersecurity-57h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Analyste-SOC-CCNA-Cybersecurity-57h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -427,22 +417,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-for-Trainers-and-Teachers-30h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-for-Engineers-30h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-formateurs-et-enseignants-30h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-for-Researchers-30h.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-les-chercheurs-30h.pdf</loc>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-les-ingenieurs-30h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
@@ -463,6 +443,26 @@
   </url>
   <url>
     <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-les-etudiants-18h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-for-Trainers-and-Teachers-30h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-formateurs-et-enseignants-30h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-for-Researchers-30h.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mohamedazizbenhaha.netlify.app/res/programmes/pdf/Claude-pour-les-chercheurs-30h.pdf</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>

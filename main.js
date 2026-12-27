@@ -8,19 +8,19 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 /* ---------- training programmes ---------- */
 let pgroup = 'infra';
 const hrsHTML = c => `<b class="hrs">${c.h}<small>h</small></b>`;
+const progRows = g => PROGS[g].map((c, i) => `<li><button type="button" class="prog" data-p="${i}" aria-haspopup="dialog">${hrsHTML(c)}`
+  + `<span class="prog-txt"><b class="prog-h">${pick(c.title)}</b><span class="prog-p">${pick(c.sub)}</span></span>`
+  + `<span class="prog-go">${PUI[lang].open}<svg><use href="#i-arrow"/></svg></span></button></li>`).join('');
 function renderProgs() {
   const items = PROGS[pgroup];
-  const row = (c, i) => `<li><button type="button" class="prog" data-p="${i}" aria-haspopup="dialog">${hrsHTML(c)}`
-    + `<span class="prog-txt"><b class="prog-h">${pick(c.title)}</b><span class="prog-p">${pick(c.sub)}</span></span>`
-    + `<span class="prog-go">${PUI[lang].open}<svg><use href="#i-arrow"/></svg></span></button></li>`;
-  $('#progs').innerHTML = items.map(row).join('');
+  $('#progs').innerHTML = progRows(pgroup); trBox.fit();
   $('#moreProgs').parentElement.hidden = items.length <= 3;
 }
 $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
-  setGroup(b.dataset.group); setHash('#training/' + groupSlug(pgroup));
+  setGroup(b.dataset.group); trBox.swap(); setHash('#training/' + groupSlug(pgroup));
 }));
 /* shareable links: #training/<tab> and #training/<tab>/<course> */
-function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs() }
+function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs(); trBox.top() }
 const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
 const groupSlug = g => ({ infra: 'infrastructure', cloud: 'devops-cloud', data: lang === 'fr' ? 'IA-data' : 'AI-data', sec: lang === 'fr' ? 'securite' : 'security' })[g] || g;  // the tab as written in the link
 const ALIAS = { infrastructure: 'infra', 'devops-cloud': 'cloud', 'ai-data': 'data', 'ia-data': 'data', security: 'sec', securite: 'sec' };  // older short links (infra, sec) still open
@@ -167,7 +167,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  TABS.forEach(t => t.render()); sizeTabs(); renderXrows(); renderProgs(); renderTracks(); reopenDlg(); setMailSubjects();
+  renderDeck(); renderXrows(); renderProgs(); sizeDecks(); renderTracks(); reopenDlg(); setMailSubjects();
   fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f());
   $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || ''));
   setMoreLabel();
@@ -203,53 +203,61 @@ function toggleLang() {
 }
 $('#lang').addEventListener('click', e => { e.preventDefault(); blink(toggleLang) });
 
-/* ---------- experience tabs (group buttons, entry list, panel) ---------- */
-/* Each box is locked to its tallest content (every group and entry, current language) so the next section never moves. */
-function tabbed(sec, data, itemHTML, panelHTML) {
-  const box = $('.tabs', sec), list = $('.tab-list', sec), panel = $('.tab-panel', sec);
-  let group = $('.seg [aria-selected=true]', sec).dataset.group, idx = 0;
-  const listHTML = items => items.map((e, i) => `<button role="tab" aria-selected="${i === idx}" data-i="${i}">${itemHTML(e)}</button>`).join('');
-  function size() {
-    const probe = (el, w) => { const c = el.cloneNode(false); c.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;animation:none;width:${w}px`; box.append(c); return c };
-    const pl = probe(list, list.offsetWidth), pp = probe(panel, panel.offsetWidth);
-    const stacked = getComputedStyle(box).gridTemplateColumns.split(' ').length < 2;
-    let h = 0;
-    Object.values(data).forEach(items => {
-      pl.innerHTML = listHTML(items);
-      items.forEach(e => { pp.innerHTML = panelHTML(e); h = Math.max(h, stacked ? pl.offsetHeight + pp.offsetHeight : Math.max(pl.offsetHeight, pp.offsetHeight)) });
-    });
-    pl.remove(); pp.remove();
-    box.style.minHeight = (stacked ? h + parseFloat(getComputedStyle(box).rowGap) : h) + 'px';
-  }
-  function render() {
-    const items = data[group], focused = list.contains(document.activeElement);
-    if (idx >= items.length) idx = 0;
-    list.innerHTML = listHTML(items);
-    panel.innerHTML = panelHTML(items[idx]);
-    panel.style.animation = 'none'; panel.offsetHeight; panel.style.animation = '';
-    const b = list.children[idx];
-    if (b) { list.style.setProperty('--ty', b.offsetTop + 'px'); list.style.setProperty('--th', b.offsetHeight + 'px'); if (focused) b.focus({ preventScroll: true }) }
-  }
-  list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { idx = +b.dataset.i; render() } });
-  list.addEventListener('keydown', e => {
-    if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    e.preventDefault(); const n = data[group].length;
-    idx = (idx + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : n - 1)) % n; render(); list.children[idx].focus();
-  });
-  $$('.seg button', sec).forEach(b => b.addEventListener('click', () => {
-    $$('.seg button', sec).forEach(x => x.setAttribute('aria-selected', x === b)); group = b.dataset.group; idx = 0; list.scrollLeft = 0; render();
-  }));
-  return { render, size };
-}
-/* one experience entry (see ExpEntry in data.js): heading and lists, shared by the tab panel and the phone dialog */
+/* ---------- experience: a box of tickets to scroll, filters on its left ---------- */
+/* one experience entry (see ExpEntry in data.js): heading (phone dialog) and lists (ticket and phone dialog) */
 const expStart = e => pick(e[2]).split(' · ')[0];
 const expRole = ([org, role]) => `${pick(role)} <span>@ ${pick(org)}</span>`;
 const expLists = ([, , , pts, stack]) => `<ul class="pts">${pick(pts).map(p => `<li>${p}</li>`).join('')}</ul><ul class="chips">${stack.map(s => `<li>${s}</li>`).join('')}</ul>`;
-const TABS = [
-  tabbed($('#experience'), EXP, e => `${pick(e[0])}<small>${expStart(e)}</small>`,
-    e => `<h3>${expRole(e)}</h3><p class="meta">${pick(e[2])}</p>${expLists(e)}`)
-];
-const sizeTabs = () => TABS.forEach(t => t.size());
+const deck = $('#deck'), deckList = $('#deckList');
+/* a ticket: company, dates and place on the tear-off side; position and details on the other */
+const tickets = g => EXP[g].map(e => {
+  const [when, ...where] = pick(e[2]).split(' · ');
+  return `<article class="tkt"><div class="tkt-stub"><b>${pick(e[0])}</b><p>${when}</p>${where.length ? `<p>${where.join(' · ')}</p>` : ''}</div><div class="tkt-body"><h3>${pick(e[1])}</h3>${expLists(e)}</div></article>`;
+}).join('');
+/* A box shows `show` whole tickets and 20% of the next one (user), so people see it scrolls. Same box height for every group:
+   the tallest group sets it, the others share the spare height between their tickets. rows(g) = the tickets of a group, now() = the group on screen. */
+const DECK_PAD = 14, DECK_GAP = 10;  // padding and gap of .deck-list in style.css
+function ticketBox(box, list, show, groups, rows, now) {
+  const need = h => { const n = Math.min(show, h.length), all = h.slice(0, n).reduce((x, y) => x + y, 0) + DECK_PAD;
+    return h.length > show ? all + n * DECK_GAP + h[n] * .2 : all + (n - 1) * DECK_GAP + DECK_PAD };
+  let nat = {}, H = 0;
+  function size() {
+    if (innerWidth < 721) { nat = {}; fit(); return }  // phones: rows, no box
+    const probe = list.cloneNode(false); probe.removeAttribute('id');
+    probe.style.cssText = `position:absolute;visibility:hidden;height:auto;width:${list.offsetWidth}px`;
+    box.append(probe);
+    groups.forEach(g => { probe.innerHTML = rows(g); nat[g] = [...probe.children].map(x => x.offsetHeight) });
+    probe.remove();
+    H = Math.ceil(Math.max(...Object.values(nat).map(need)));
+    box.style.setProperty('--deck-h', H + 2 + 'px');  // + the border
+    fit();
+  }
+  function fit() {
+    const h = nat[now()], x = h && (H - need(h)) / (h.length > show ? show + .2 : h.length);
+    [...list.children].forEach((t, i) => t.style.minHeight = h ? h[i] + x + 'px' : '');
+    mark();
+  }
+  /* the gold ticket follows the scroll: the reading line slides from the top of the box to its bottom, so the first and last tickets both get their turn */
+  function mark() {
+    const max = list.scrollHeight - list.clientHeight, s = list.scrollTop, line = max > 0 ? s * list.scrollHeight / max : 0, t = [...list.children];
+    const at = t.findIndex(x => line < x.offsetTop + x.offsetHeight), on = at < 0 ? t.length - 1 : at;
+    t.forEach((x, i) => x.classList.toggle('on', i === on));
+    list.classList.toggle('up', s > 4); list.classList.toggle('down', s < max - 4);
+  }
+  list.addEventListener('scroll', mark, { passive: true });
+  return { size, fit, top() { list.scrollTop = 0; mark() }, swap() { list.classList.remove('swap'); void list.offsetWidth; list.classList.add('swap') } };
+}
+const expBox = ticketBox(deck, deckList, 2, Object.keys(EXP), tickets, () => xGroup());
+const trBox = ticketBox($('#trDeck'), $('#progs'), 4, Object.keys(PROGS), progRows, () => pgroup);
+const sizeDecks = () => { expBox.size(); trBox.size() };
+function renderDeck() {
+  deckList.setAttribute('aria-label', $('.seg [aria-selected=true]', deck).textContent);
+  deckList.innerHTML = tickets(xGroup()); expBox.fit();
+}
+$$('.seg button', deck).forEach(b => b.addEventListener('click', () => {
+  $$('.seg button', deck).forEach(x => x.setAttribute('aria-selected', x === b));
+  renderDeck(); expBox.top(); expBox.swap();
+}));
 
 /* ---------- phone view (CSS shows these under 720px only) ---------- */
 /* Experience: one row per entry (place + dates), details in the dialog */
@@ -325,7 +333,7 @@ $$('.seg').forEach(filterBar => {
     if (filterBar.scrollWidth > filterBar.clientWidth) filterBar.scrollTo({ left: b.offsetLeft - (filterBar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   }));
 });
-let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { TABS.forEach(t => t.render()); sizeTabs(); fitMotto(); fitName() }, 150) });
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { sizeDecks(); fitMotto(); fitName() }, 150) });
 
 startLifeCard();
 startProjectArt();
@@ -456,4 +464,4 @@ startHeroNet();
 
 applyLang();
 fitName();
-document.fonts?.ready.then(() => { sizeTabs(); fitMotto(); fitName() });
+document.fonts?.ready.then(() => { sizeDecks(); fitMotto(); fitName() });

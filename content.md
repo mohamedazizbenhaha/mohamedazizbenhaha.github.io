@@ -52,8 +52,11 @@ inside the GreenWaterGuard project (microbial fuel cell sensors for real-time wa
   - End-to-end AI programme (150 h): pairs of learners from zero to models trained on real data, defended before a jury. One team's stock-market decision-support model was picked up by BNA for further development.
   - Azure DevSecOps (120 h) · Azure DevOps (100 h) · AWS Cloud (100 h, Cloud Practitioner / Developer / Solutions Architect prep)
 - **Cloud Computing Lecturer**, MUST University · 09/2025 – 08/2026 (from the CNFCPP form)
+  - Cloud computing over a full academic year, on two platforms: AWS and Azure. (course content: no record found, ask the user)
 - **Lecturer, Linux & CCNA**, Sup'Com · 02/2025 – 05/2025
+  - Linux administration: users and groups, permissions, text processing, Bash scripts for log analysis; practical exam in a Docker container, handed in through Git (source: the user's file "Test RH 124 supcom.docx"). CCNA networking.
 - **Lecturer, Artificial Intelligence**, ENSTAB · 01/2025 – 05/2025
+  - Intelligent agents, problem solving by search, evolutionary algorithms; machine learning: decision trees, neural networks, support vector machines; students implement several methods themselves (source: the user's "0 Course Plan.pptx")
 - **Spring Boot & Angular Trainer**, TTC Recrutement · 03/2024 – 06/2024
 - **Cloud & DevOps Trainer**, Clevory Training / TED University (ispTED) · 10/2023 – 07/2024 · Tunis
 - **DevOps Trainer**, GoMyCode · 01/2023 – 01/2024

@@ -59,13 +59,12 @@ const FR = {
   'ct.p': 'Missions en France ou en Tunisie, sur site ou à distance : Cloud et DevOps, projets IA/ML, formation d’équipes, recherche.',
   'foot.say': 'Un métier entre les mains met à l’abri du besoin.',
   'ct.copy': 'Copier l’e-mail', 'ct.fr': 'France', 'foot.top': 'Haut de page ↑',
-  'skip': 'Aller au contenu',
   'stat.longest': 'Parcours métiers',
   'tr.intro': 'Des programmes que je conçois et dispense pour des universités, des entreprises et des programmes publics pour l’emploi. Ouvrez une formation pour voir son plan et consulter le programme complet, ou demander une version adaptée à votre équipe : sur site en France ou en Tunisie, ou à distance.',
   'foot.rights': 'Tous droits réservés.',
   'tr.t1': 'Programmes de formation,', 'tr.t2': 'prêts à lancer.',
   'tr.film': 'Ce que vous recevez', 'film.x': 'Fermer', 'film.turn': 'Tournez votre téléphone', 'film.more': 'Plus de vidéos sur ma chaîne YouTube',
-  'tr.infra': 'Infrastructure', 'tr.cloud': 'Cloud et DevOps', 'tr.data': 'Data et IA', 'tr.sec': 'Sécurité', 'tr.claude': 'Claude',
+  'tr.infra': 'Infrastructure', 'tr.cloud': 'Cloud et DevOps', 'tr.data': 'Données et IA', 'tr.sec': 'Cybersécurité', 'tr.claude': 'Cours Claude',
   'motto.1': 'Le construire. L’automatiser.', 'motto.2': 'Puis enseigner ce qui tourne en production.'
 };
 const ROLES = {
@@ -102,11 +101,14 @@ const EXP = {
   ],
   uni: [
     ['MUST University', { en: 'Cloud Computing Lecturer', fr: 'Enseignant Cloud Computing' }, '09/2025 – 08/2026 · Tunis',
-      { en: ['Teaching cloud computing to university students.'], fr: ['Enseignement du cloud computing en cycle universitaire.'] }, ['Cloud Computing', 'AWS', 'Azure']],
+      { en: ['Teaching cloud computing to university students over a full academic year.', 'Course taught on two cloud platforms: AWS and Azure.'],
+        fr: ['Enseignement du cloud computing en cycle universitaire, sur une année complète.', 'Cours donné sur deux plateformes cloud : AWS et Azure.'] }, ['Cloud Computing', 'AWS', 'Azure']],
     ["Sup'Com", { en: 'Lecturer, Linux & CCNA', fr: 'Enseignant vacataire, Linux & CCNA' }, '02/2025 – 05/2025 · Ariana',
-      { en: ['Linux system administration and CCNA networking courses.'], fr: ['Cours d’administration système Linux et de réseaux CCNA.'] }, ['Linux', 'CCNA', 'Networking']],
+      { en: ['Linux system administration: users and groups, permissions, text processing, Bash scripts for log analysis.', 'CCNA networking course.', 'Practical Linux exam inside a Docker container, handed in through Git.'],
+        fr: ['Administration système Linux : utilisateurs et groupes, permissions, traitement de texte, scripts Bash d’analyse de logs.', 'Cours de réseaux CCNA.', 'Examen pratique Linux dans un conteneur Docker, rendu via Git.'] }, ['Linux', 'CCNA', 'Networking']],
     ['ENSTAB', { en: 'Lecturer, Artificial Intelligence', fr: 'Enseignant, Intelligence Artificielle' }, '01/2025 – 05/2025 · Borj Cédria',
-      { en: ['AI courses: algorithms, machine learning and practical applications.', 'Supervised final-year projects.'], fr: ['Cours d’IA : algorithmes, machine learning et applications pratiques.', 'Encadrement de projets de fin d’études.'] }, ['AI', 'Machine Learning', 'Python']],
+      { en: ['AI course: intelligent agents, problem solving by search, evolutionary algorithms.', 'Machine learning: decision trees, neural networks and support vector machines, with methods coded by the students.', 'Supervised final-year projects.'],
+        fr: ['Cours d’IA : agents intelligents, résolution de problèmes par recherche, algorithmes évolutionnaires.', 'Machine learning : arbres de décision, réseaux de neurones et machines à vecteurs de support, avec des méthodes codées par les étudiants.', 'Encadrement de projets de fin d’études.'] }, ['AI', 'Machine Learning', 'Python']],
     ['TED University (ispTED)', { en: 'Cloud Computing Lecturer', fr: 'Enseignant Cloud Computing' }, '10/2023 – 07/2024 · Tunis',
       { en: ['Designed and taught Master’s-level courses on cloud computing and virtualization (VMware, Docker, Kubernetes).', 'Prepared students for AWS Cloud Practitioner, Developer and Solutions Architect.', 'Supervised end-of-studies internship projects.'],
         fr: ['Conçu et enseigné des cours de niveau master en cloud computing et virtualisation (VMware, Docker, Kubernetes).', 'Préparation des étudiants aux certifications AWS Cloud Practitioner, Developer et Solutions Architect.', 'Encadrement de projets de fin d’études.'] },
@@ -131,11 +133,14 @@ const EXP = {
   ],
   pfe: [
     ['Institut Pasteur de Tunis', { en: 'Security incident response automation', fr: 'Automatisation de la réponse aux incidents de sécurité' }, { en: 'Final-year project, supervised', fr: 'Projet de fin d’études encadré' },
-      { en: ['Threat detection, autonomous execution of predefined response playbooks, corrective recommendations and generated remediation guides.'], fr: ['Détection des menaces, application autonome de scénarios de réponse prédéfinis, recommandations correctives et guides de remédiation générés.'] }, ['DevSecOps', 'Automation', 'AI']],
+      { en: ['Smart tool that detects threats and automates the response to security incidents.', 'Runs predefined response playbooks on its own.', 'Recommends corrective measures and generates detailed remediation guides.'],
+        fr: ['Outil intelligent qui détecte les menaces et automatise la réponse aux incidents de sécurité.', 'Applique de façon autonome des scénarios de réponse prédéfinis.', 'Recommande des mesures correctives et génère des guides détaillés de remédiation.'] }, ['DevSecOps', 'Automation', 'AI']],
     [{ en: 'Plant disease detection', fr: 'Détection de maladies des plantes' }, { en: 'Computer vision on leaf photos', fr: 'Vision par ordinateur sur photos de feuilles' }, { en: 'Final-year project, supervised', fr: 'Projet de fin d’études encadré' },
-      { en: ['Now becoming a startup, with support from the Ministry of Agriculture.'], fr: ['En cours de transformation en startup avec l’accompagnement du Ministère de l’Agriculture.'] }, ['Computer Vision', 'Deep Learning']],
+      { en: ['Tool that detects plant diseases from photographs of their leaves.', 'Based on computer vision and deep learning.', 'Now becoming a startup, with support from the Ministry of Agriculture.'],
+        fr: ['Outil qui détecte les maladies des plantes à partir de photographies de leurs feuilles.', 'Fondé sur la vision par ordinateur et le deep learning.', 'En cours de transformation en startup avec l’accompagnement du Ministère de l’Agriculture.'] }, ['Computer Vision', 'Deep Learning']],
     [{ en: 'Veterinary stock management', fr: 'Gestion de stock vétérinaire' }, { en: 'Stock app with supplier automation', fr: 'Application de stock avec automatisation fournisseurs' }, { en: 'Final-year project, supervised · deployed', fr: 'Projet de fin d’études encadré · déployé' },
-      { en: ['Automatically contacts suppliers when an item runs out. Deployed in a veterinary practice.'], fr: ['Contacte automatiquement les fournisseurs en cas de rupture. Déployée dans un établissement vétérinaire.'] }, ['Web app', 'Automation']]
+      { en: ['Stock management application built for a veterinary practice.', 'Automation module that contacts suppliers directly when an item runs out.', 'Project deployed in the practice.'],
+        fr: ['Application de gestion de stock conçue pour un établissement vétérinaire.', 'Module d’automatisation qui contacte directement les fournisseurs en cas de rupture.', 'Projet déployé dans l’établissement.'] }, ['Web app', 'Automation']]
   ]
 };
 
