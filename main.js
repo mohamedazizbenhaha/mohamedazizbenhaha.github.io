@@ -109,15 +109,6 @@ filmDlg.addEventListener('close', () => { clearTimeout(filmWait); soundAsked = f
 const MAIL = 'mailto:mohamedaziz.benhaha@gmail.com';
 function setMailSubjects() { $$(`a[href^="${MAIL}"]:not(.pm-actions a)`).forEach(a => a.href = `${MAIL}?subject=${encodeURIComponent(UI[lang].subj)}`) }
 
-/* ---------- motto: both lines start and end at the same edges ---------- */
-function fitMotto() {
-  const q = $('.motto blockquote'), W = q.clientWidth;
-  $$('.motto .ml').forEach(l => {
-    l.style.fontSize = '100px';
-    for (let k = 0; k < 3; k++) l.style.fontSize = Math.min(parseFloat(l.style.fontSize) * W / l.getBoundingClientRect().width, 140) + 'px';
-  });
-}
-
 /* « J’ » before a vowel: « J’entraîne », not « Je entraîne » */
 const elided = word => lang === 'fr' && /^[aeéèiouh]/i.test(word);
 

@@ -43,6 +43,15 @@ $$('[data-contact]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault(); links.classList.remove('open'); burger.setAttribute('aria-expanded', false); dlg.showModal();
 }));
 
+/* ---------- motto: both lines start and end at the same edges ---------- */
+function fitMotto() {
+  const q = $('.motto blockquote'), W = q.clientWidth;
+  $$('.motto .ml').forEach(l => {
+    l.style.fontSize = '100px';
+    for (let k = 0; k < 3; k++) l.style.fontSize = Math.min(parseFloat(l.style.fontSize) * W / l.getBoundingClientRect().width, 140) + 'px';
+  });
+}
+
 /* ---------- copy email ---------- */
 const toast = $('#toast');
 $('#copy').addEventListener('click', async () => {

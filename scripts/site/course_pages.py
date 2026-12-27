@@ -27,12 +27,10 @@ T = {
     "en": {
         "title": "{t} training ({h} h) · Tunisia, France",
         "aud": "Audience:", "list": "Training programmes", "all": "Browse full catalogue", "more": "Other courses in {g} that may interest you", "claude": "Other Claude courses that may interest you", "crumbs": "Breadcrumb",
-        "who": "Cloud &amp; DevOps engineer (CKA, AWS), 1,000+ training hours.", "site": "See the full site",
     },
     "fr": {
         "title": "Formation {t} ({h} h) · Tunisie, France",
         "aud": "Public :", "list": "Programmes de formation", "all": "Parcourir tout le catalogue", "more": "Autres formations en {g} qui pourraient vous intéresser", "claude": "Autres formations Claude qui pourraient vous intéresser", "crumbs": "Fil d’Ariane",
-        "who": "Ingénieur Cloud &amp; DevOps (CKA, AWS), plus de 1 000 heures de formation.", "site": "Voir le site complet",
     },
 }
 
@@ -95,8 +93,8 @@ def shell(ctx, lang, title, desc, paths, ld, main):
 {bar}
 <main class="co-main" id="top">
 {main}
-<p class="co-who"><b>Mohamed Aziz BEN HAHA</b> {t['who']} <a href="{HOME[lang]}">{t['site']}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 </main>
+{part['motto']}
 {part['foot']}
 {part['contact']}
 <div class="toast" id="toast" role="status"></div>
@@ -108,7 +106,7 @@ const lang = '{lang}';
 store.set('lang', lang);  // the main page opens in the language read here
 if (CLEAN) $$('[data-sec]').forEach(a => a.href = home() + SECTIONS[a.dataset.sec][lang === 'fr' ? 1 : 0]);
 drawTray();
-const fit = () => fitFacts(document);
+const fit = () => {{ fitFacts(document); fitMotto() }};
 fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit);
 </script>
 </body>
@@ -125,15 +123,25 @@ def parts(html, lang):
         return re.sub(r' data-i18n="[^"]*"', "", m.group(0))
     bar = grab(r'<header class="nav" id="nav">.*?</header>').replace('href="#top"', f'href="{HOME[lang]}"')
     bar = re.sub(r'<a href="#(\w+)"', lambda m: f'<a href="{HOME[lang]}#{m.group(1)}" data-sec="{m.group(1)}"', bar)
-    return {"bar": bar, "icons": grab(r'<svg width="0" height="0".*?\n</svg>'), "foot": grab(r'<footer class="foot">.*?</footer>'),
+    return {"bar": bar, "icons": grab(r'<svg width="0" height="0".*?\n</svg>'), "motto": grab(r'<section class="motto".*?</section>').replace(' class="reveal"', ""),
+            "foot": grab(r'<footer class="foot">.*?</footer>'),
             "contact": grab(r'<dialog class="modal" id="contactDlg".*?</dialog>')}
 
 
+def per_line(n):
+    """Tickets on each line, full lines only: 12 = 4,4,4; 6 = 3,3; 10 = five lines of 2; 11 = 3,2,2,2,2."""
+    for k in (4, 3, 2):
+        if n % k == 0:
+            return [k] * (n // k)
+    return [3] + [2] * ((n - 3) // 2) if n > 1 else [1]
+
+
 def tickets(courses, lang):
-    """The tickets of the main page's Training section, three in a row."""
+    """The tickets of the main page's Training section."""
+    spans = [12 // k for k in per_line(len(courses)) for _ in range(k)]
     return '<ol class="progs open co-tkts">' + "".join(
-        f'<li><a class="prog" href="{c["path"][lang]}"><b class="hrs">{c["h"]}<small>h</small></b><span class="prog-txt"><b class="prog-h">{c["title"][lang]}</b>'
-        f'<span class="prog-p">{c["sub"][lang]}</span></span></a></li>' for c in courses) + "</ol>"
+        f'<li style="--span:{w}"><a class="prog" href="{c["path"][lang]}"><b class="hrs">{c["h"]}<small>h</small></b><span class="prog-txt"><b class="prog-h">{c["title"][lang]}</b>'
+        f'<span class="prog-p">{c["sub"][lang]}</span></span></a></li>' for c, w in zip(courses, spans, strict=True)) + "</ol>"
 
 
 def crumbs_ld(site, items):

@@ -742,31 +742,32 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .co-main{max-width:var(--wrap);margin:auto;padding:118px clamp(16px,3.5vw,48px) 56px}
 .co .pm-in{padding:0}
 .co .pm-head{padding-right:0}
-.co h1{font:800 clamp(1.9rem,4vw,3rem)/1.05 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
+.co h1{font:800 clamp(1.8rem,2.75vw,2.35rem)/1.08 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
+.co .pm-head .hrs{font-size:clamp(3rem,4.4vw,3.8rem)}
 .co .pm-head h1{margin-top:6px}
 .co .pm-facts div{background:var(--sheen) border-box,var(--card);border-color:transparent}
+.co .pm-facts div{padding:12px 14px}
+.co .pm-facts dd{font-size:.92rem;line-height:1.42}
+.co .motto{margin-top:24px}
 .co-crumbs{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:30px;color:var(--dim);font-size:.86rem}
-.co-crumbs a:hover,.co-all:hover,.co-who a:hover{color:var(--txt)}
-/* the programme on the left, its PDF on the right; phones and tablets cannot show a PDF inside a page: a button instead */
-.co-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px}
-.co-view{position:relative;min-height:680px;border-radius:16px;overflow:hidden;background:var(--card)}
+.co-crumbs a:hover,.co-all:hover{color:var(--txt)}
+/* the course on the left, its PDF on the right, same top and same height; phones and tablets cannot show a PDF inside a page: a button instead */
+.co-two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}
+.co-view{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}
 .co-view iframe{position:absolute;inset:0;width:calc(100% + 16px);height:100%;border:0}  /* the viewer's white scroll bar falls outside */
 .co-pdf{display:none}
-@media (max-width:1000px),(hover:none){.co-two{grid-template-columns:minmax(0,1fr)}.co-view{display:none}.co-pdf{display:inline-flex;margin-top:12px}}
+@media (max-width:1100px),(hover:none){.co-two{grid-template-columns:minmax(0,1fr)}.co-view{display:none}.co-pdf{display:inline-flex;margin-top:12px}}
 .co-more{margin-top:72px}
 .co-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px;margin-bottom:18px}
 .co-top .pm-sub{margin:0;font-size:1.35rem}
-.co-all,.co-who a{display:inline-flex;align-items:center;gap:.4em;color:var(--gold2);font-weight:700;font-size:.92rem}
-.co-all svg,.co-who svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2}
-.co-who{margin-top:56px;color:var(--mute);font-size:.94rem}
-.co-who b{color:var(--txt)}
-.co-who a{margin-left:.4em;font-size:inherit}
+.co-all{display:inline-flex;align-items:center;gap:.4em;color:var(--gold2);font-weight:700;font-size:.92rem}
+.co-all svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2}
 @media (min-width:721px){
-  .co-tkts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0}
-  .co-tkts>li{display:grid;border:0}
+  .co-tkts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;border:0}
+  .co-tkts>li{display:grid;border:0;grid-column:span var(--span)}  /* how many per line: per_line() in course_pages.py */
   .co-tkts .prog{--stub:84px;grid-template-columns:var(--stub) minmax(0,1fr);align-items:center}
   .co-tkts .hrs{font-size:1.8rem}
   .co-tkts .prog-h{font-size:1.05rem;text-wrap:balance}
 }
-@media (min-width:721px) and (max-width:1000px){.co-tkts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:721px) and (max-width:1000px){.co-tkts>li{grid-column:span 6}}
 @media (max-width:720px){.co-main{padding-top:96px}}
