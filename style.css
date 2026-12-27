@@ -772,7 +772,8 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 /* What you build is as tall as About this course: a short list spreads its rows, a long one scrolls */
 @media (min-width:1101px) and (hover:hover){
   .co-about>section:last-child{display:flex;flex-direction:column;height:0;min-height:100%}
-  .co-about .pm-phases{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin}
+  .co-about .pm-phases{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+  .co-about .pm-phases::-webkit-scrollbar{display:none}
   .co-about .pm-phases li{flex:1 0 auto;align-content:center}
 }
 @media (max-width:1100px),(hover:none){.co-two{grid-template-columns:minmax(0,1fr)}.co-view{display:none}.co-pdf{display:inline-flex;margin-top:12px}}
