@@ -754,10 +754,11 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .co .pm-facts div{padding:12px 14px}
 .co .pm-facts dd{font-size:.92rem;line-height:1.42}
 .co .motto{margin-top:24px}
+.co .pm-back{color:var(--mute)}.co .pm-back:hover{color:var(--txt)}
 .co-crumbs{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:26px;color:var(--dim);font-size:.86rem}
 .co-crumbs a:hover,.co-all:hover{color:var(--txt)}
 /* the course on the left, its PDF on the right, same top and same height; phones and tablets cannot show a PDF inside a page: a button instead */
-.co-two{display:grid;grid-template-columns:minmax(0,min(600px,52%)) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}  /* the extra width goes to the PDF */
+.co-two{display:grid;grid-template-columns:minmax(0,min(600px,52%)) minmax(0,1fr);gap:clamp(28px,5.8vw,80px)}  /* the extra width goes to the PDF */
 .co-view{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}
 .co-view iframe{position:absolute;inset:0;width:calc(100% + 16px);height:100%;border:0}  /* the viewer's white scroll bar falls outside */
 .co-pdf{display:none}
