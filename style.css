@@ -634,6 +634,10 @@ a.pub:hover img{transform:scale(1.05)}
 #blink .eye{transform-box:fill-box;transform-origin:center}
 #blink.swap{animation:blinkswap .9s forwards}
 #blink.swap .eye{animation:eyewink .3s .32s}
+/* back from a course page: the page opens covered, one wink, instead of the logo opening */
+html.wink-on #blink:not(.swap){animation:winkin .8s forwards}
+html.wink-on #blink:not(.swap) .eye{animation:eyewink .3s .2s}
+@keyframes winkin{0%,65%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes eyewink{50%{transform:scaleY(.08)}}
 @keyframes blinkswap{0%{opacity:0}25%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 
@@ -739,7 +743,8 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .pm-kicker a{display:inline-flex;align-items:center;gap:.55em;transition:color .25s}
 .pm-kicker a:hover{color:var(--gold2)}
 .pm-kicker svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:var(--gold2);stroke-width:2}
-.co-main{max-width:var(--wrap);margin:auto;padding:118px clamp(16px,3.5vw,48px) 56px}
+/* as wide as the top bar, its text starting under the logo */
+.co-main{width:min(1360px,100% - 32px);margin:auto;padding:104px 19px 56px}
 .co .pm-in{padding:0}
 .co .pm-head{padding-right:0}
 .co h1{font:800 clamp(1.8rem,2.75vw,2.35rem)/1.08 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
@@ -749,10 +754,10 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .co .pm-facts div{padding:12px 14px}
 .co .pm-facts dd{font-size:.92rem;line-height:1.42}
 .co .motto{margin-top:24px}
-.co-crumbs{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:30px;color:var(--dim);font-size:.86rem}
+.co-crumbs{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:26px;color:var(--dim);font-size:.86rem}
 .co-crumbs a:hover,.co-all:hover{color:var(--txt)}
 /* the course on the left, its PDF on the right, same top and same height; phones and tablets cannot show a PDF inside a page: a button instead */
-.co-two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}
+.co-two{display:grid;grid-template-columns:minmax(0,min(600px,52%)) minmax(0,1fr);gap:clamp(28px,3.4vw,48px)}  /* the extra width goes to the PDF */
 .co-view{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}
 .co-view iframe{position:absolute;inset:0;width:calc(100% + 16px);height:100%;border:0}  /* the viewer's white scroll bar falls outside */
 .co-pdf{display:none}
@@ -770,4 +775,4 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
   .co-tkts .prog-h{font-size:1.05rem;text-wrap:balance}
 }
 @media (min-width:721px) and (max-width:1000px){.co-tkts>li{grid-column:span 6}}
-@media (max-width:720px){.co-main{padding-top:96px}}
+@media (max-width:720px){.co-main{width:auto;padding:88px 16px 56px}}

@@ -26,11 +26,11 @@ GROUPS = ["infra", "cloud", "data", "sec", "claude"]
 T = {
     "en": {
         "title": "{t} training ({h} h) · Tunisia, France",
-        "aud": "Audience:", "list": "Training programmes", "all": "Browse full catalogue", "more": "Other courses in {g} that may interest you", "claude": "Other Claude courses that may interest you", "crumbs": "Breadcrumb",
+        "aud": "Audience:", "list": "Training programmes", "back": "Back to training programmes", "all": "Browse full catalogue", "more": "Other courses in {g} that may interest you", "claude": "Other Claude courses that may interest you", "crumbs": "Breadcrumb",
     },
     "fr": {
         "title": "Formation {t} ({h} h) · Tunisie, France",
-        "aud": "Public :", "list": "Programmes de formation", "all": "Parcourir tout le catalogue", "more": "Autres formations en {g} qui pourraient vous intéresser", "claude": "Autres formations Claude qui pourraient vous intéresser", "crumbs": "Fil d’Ariane",
+        "aud": "Public :", "list": "Programmes de formation", "back": "Retour aux programmes de formation", "all": "Parcourir tout le catalogue", "more": "Autres formations en {g} qui pourraient vous intéresser", "claude": "Autres formations Claude qui pourraient vous intéresser", "crumbs": "Fil d’Ariane",
     },
 }
 
@@ -164,7 +164,9 @@ def build(site, progs, names, course_ld, homes, local):
             for c in progs[g]:
                 page = body[c["n"]][lang]
                 name, field = c["title"][lang], names[lang][g]
-                main = (f'<nav class="co-crumbs" aria-label="{t["crumbs"]}"><a href="{hub}">{t["list"]}</a><span>/</span><a href="{hub}/{c["path"][lang].split("/")[-3]}">{field}</a></nav>\n'
+                tab = f'{hub}/{c["path"][lang].split("/")[-3]}'
+                main = (f'<a class="pm-back" href="{tab}"><svg aria-hidden="true"><use href="#i-arrow"/></svg>{t["back"]}</a>\n'
+                        f'<nav class="co-crumbs" aria-label="{t["crumbs"]}"><a href="{hub}">{t["list"]}</a><span>/</span><a href="{tab}">{field}</a></nav>\n'
                         f'<article class="pm-in">{page["body"]}</article>\n'
                         f'<section class="co-more"><div class="co-top"><h2 class="pm-sub">{t["claude" if g == "claude" else "more"].format(g=field)}</h2>'
                         f'<a class="co-all" href="{hub}">{t["all"]}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>{tickets([x for x in progs[g] if x is not c], lang)}</section>')
