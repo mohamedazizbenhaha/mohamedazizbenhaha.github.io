@@ -1,0 +1,25 @@
+# Section addresses: the same page, main.js goes to the section (SECTIONS there). Older # links keep working.
+/about /index.html 200
+/experience /index.html 200
+/projects /index.html 200
+/certifications /index.html 200
+/training /index.html 200
+/publications /index.html 200
+/contact /index.html 200
+/training/infrastructure /index.html 200
+/training/devops-cloud /index.html 200
+/training/ai-data /index.html 200
+/training/security /index.html 200
+/training/claude /index.html 200
+/fr/a-propos /fr/index.html 200
+/fr/experience /fr/index.html 200
+/fr/projets /fr/index.html 200
+/fr/certifications /fr/index.html 200
+/fr/formations /fr/index.html 200
+/fr/publications /fr/index.html 200
+/fr/contact /fr/index.html 200
+/fr/formations/infrastructure /fr/index.html 200
+/fr/formations/devops-cloud /fr/index.html 200
+/fr/formations/ia-data /fr/index.html 200
+/fr/formations/securite /fr/index.html 200
+/fr/formations/claude /fr/index.html 200

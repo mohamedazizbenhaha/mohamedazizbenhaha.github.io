@@ -6,7 +6,7 @@ Public portfolio of Mohamed Aziz Ben Haha. Live: https://mohamedazizbenhaha.netl
 Repo: `mohamedazizbenhaha/mohamedazizbenhaha.github.io` (**public** — everything committed is world-readable).
 
 ## Run it
-- Preview: `preview_start resume` (port 8770).
+- Preview: `preview_start resume` (port 8770, `scripts/site/serve.py`: applies `_redirects`, which gives each section its address, e.g. /projects).
 - Gates before any commit: `python scripts/run_gates.py` (secrets + broken local links).
   The pre-commit hook runs the secrets check; fresh clone: `git config core.hooksPath .githooks`.
 - Review: push to branch `redesign` (no need to ask) → the `deploy-preview-N` URL of the open draft PR (new PR after each merge)

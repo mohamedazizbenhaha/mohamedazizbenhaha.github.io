@@ -1,8 +1,10 @@
 """
-One page per course, in English and French, plus one list page per language. Called by seo_build.py.
+One page per course, in English and French. Called by seo_build.py.
 
-    /training/<field>/<course>/            /training/
-    /fr/formations/<domaine>/<cours>/      /fr/formations/
+    /training/<field>/<course>/
+    /fr/formations/<domaine>/<cours>/
+
+/training, /training/<field>, /projects... are the main page at that section: see _redirects.
 
 The course text comes from courseHTML() in course.js, run here with node: the page and the window on the
 main page are the same words from the same source (programmes.js, data.js).
@@ -17,7 +19,7 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIRS = ("training", "fr/formations")  # generated folders: anything else in them is out of date
-HUB = {"en": "/training/", "fr": "/fr/formations/"}
+SECTION = {"en": "/training", "fr": "/fr/formations"}  # the main page, at its Training section
 HOME = {"en": "/", "fr": "/fr/"}
 GROUPS = ["infra", "cloud", "data", "sec", "claude"]
 ICONS = ("i-mail", "i-arrow", "i-ext")
@@ -25,17 +27,13 @@ ICONS = ("i-mail", "i-arrow", "i-ext")
 T = {
     "en": {
         "title": "{t} training ({h} h) · Tunisia, France",
-        "hub_title": "IT training programmes: Cloud, DevOps, AI, cybersecurity · Mohamed Aziz BEN HAHA",
-        "hub_desc": "{n} training programmes in Linux, networking, cloud, DevOps, data, AI, cybersecurity and Claude, on-site in Tunisia or France, or remote.",
-        "aud": "Audience:", "hub_h1": "Training programmes", "all": "All {n} programmes", "more": "Other courses: {g}", "crumbs": "Breadcrumb",
+        "aud": "Audience:", "list": "Training programmes", "all": "All {n} programmes", "more": "Other courses: {g}", "crumbs": "Breadcrumb",
         "contact": "Contact me", "contact_s": "Contact", "rights": "All rights reserved.", "switch": "Passer en français",
         "who": "Cloud &amp; DevOps engineer (CKA, AWS), 1,000+ training hours.", "site": "See the full site",
     },
     "fr": {
         "title": "Formation {t} ({h} h) · Tunisie, France",
-        "hub_title": "Formations informatiques : Cloud, DevOps, IA, cybersécurité · Mohamed Aziz BEN HAHA",
-        "hub_desc": "{n} programmes de formation en Linux, réseaux, cloud, DevOps, données, IA, cybersécurité et Claude, sur site en Tunisie ou en France, ou à distance.",
-        "aud": "Public :", "hub_h1": "Programmes de formation", "all": "Les {n} programmes", "more": "Autres formations : {g}", "crumbs": "Fil d’Ariane",
+        "aud": "Public :", "list": "Programmes de formation", "all": "Les {n} programmes", "more": "Autres formations : {g}", "crumbs": "Fil d’Ariane",
         "contact": "Me contacter", "contact_s": "Contact", "rights": "Tous droits réservés.", "switch": "Switch to English",
         "who": "Ingénieur Cloud &amp; DevOps (CKA, AWS), plus de 1 000 heures de formation.", "site": "Voir le site complet",
     },
@@ -142,26 +140,21 @@ def build(site, progs, names, course_ld, css, js, icons, year):
     files = {}
     put = lambda path, text: files.__setitem__(ROOT / path.strip("/") / "index.html", text)
     for lang in ("en", "fr"):
-        t, hub, allof = T[lang], HUB[lang], T[lang]["all"].format(n=len(every))
+        t, hub, allof = T[lang], HOME[lang] + "#training", T[lang]["all"].format(n=len(every))
         for g in GROUPS:
             for c in progs[g]:
                 page = body[c["n"]][lang]
                 name, field = c["title"][lang], names[lang][g]
-                main = (f'<nav class="co-crumbs" aria-label="{t["crumbs"]}"><a href="{hub}">{t["hub_h1"]}</a><span>/</span><a href="{hub}#{g}">{field}</a></nav>\n'
+                main = (f'<nav class="co-crumbs" aria-label="{t["crumbs"]}"><a href="{hub}">{t["list"]}</a><span>/</span><a href="{hub}/{c["path"][lang].split("/")[-3]}">{field}</a></nav>\n'
                         f'<article class="pm-in">{page["body"]}</article>\n'
                         f'<section class="co-more"><h2 class="pm-sub">{t["more"].format(g=field)}</h2>{rows([x for x in progs[g] if x is not c], lang)}'
                         f'<p class="co-all"><a href="{hub}">{allof}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>')
                 ld = {"@context": "https://schema.org", "@graph": [
                     {**course_ld(c, lang), "@id": site + c["path"][lang] + "#course"},
                     {"@type": "Person", "@id": site + "/#person", "name": "Mohamed Aziz BEN HAHA", "url": site + "/"},
-                    crumbs_ld(site, [(t["hub_h1"], hub), (unescape(name), c["path"][lang])])]}
+                    crumbs_ld(site, [(t["list"], SECTION[lang]), (unescape(name), c["path"][lang])])]}
                 desc = f"{c['sub'][lang]}. {t['aud']} {c['aud'][lang]}. {' · '.join(page['how'])}"
                 put(c["path"][lang], shell(ctx, lang, t["title"].format(t=name, h=c["h"]), desc, c["path"], ld, main))
-        main = (f'<h1 class="co-h1">{t["hub_h1"]}</h1>\n' + "\n".join(
-            f'<section class="co-more" id="{g}"><h2 class="pm-sub">{names[lang][g]}</h2>{rows(progs[g], lang)}</section>' for g in GROUPS))
-        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": t["hub_h1"], "numberOfItems": len(every),
-              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": site + c["path"][lang]} for i, c in enumerate(every)]}
-        put(hub, shell(ctx, lang, t["hub_title"], t["hub_desc"].format(n=len(every)), HUB, ld, main))
     return files
 
 

@@ -261,7 +261,7 @@ def french_page(html, fr):
 def sitemap(progs):
     today = datetime.date.today().isoformat()
     courses = [c for g in GROUPS for c in progs[g]]
-    pairs = [("/", "/fr/", "1.0", "0.9"), (course_pages.HUB["en"], course_pages.HUB["fr"], "0.8", "0.8")]
+    pairs = [("/", "/fr/", "1.0", "0.9")]
     pairs += [(cpath(c, "en"), cpath(c, "fr"), "0.7", "0.7") for c in courses]  # the pages, not their PDFs: one address per course
     def entry(u, en, frp, pr):
         alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{x}"/>' for h, x in [("en", en), ("fr", frp), ("x-default", en)])
@@ -275,10 +275,10 @@ def bust(html):
     """?v=<hash of the file> on every local stylesheet and script: a browser (Opera) never keeps a stale copy after an edit."""
     import hashlib
     def v(m):
-        f = ROOT / m.group(2)
+        f = ROOT / m.group(2).lstrip("/")
         digest = hashlib.sha1(f.read_bytes(), usedforsecurity=False).hexdigest()[:8]  # cache key, not security
         return f'{m.group(1)}{m.group(2)}?v={digest}"'
-    return re.sub(r'((?:href|src)=")([\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
+    return re.sub(r'((?:href|src)=")(/?[\w-]+\.(?:css|js))(?:\?v=\w+)?"', v, html)
 
 
 def build():

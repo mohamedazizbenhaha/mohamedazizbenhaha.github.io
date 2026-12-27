@@ -4,7 +4,7 @@
     {
       "name": "resume",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8770"],
+      "runtimeArgs": ["scripts/site/serve.py", "8770"],
       "port": 8770
     }
   ]

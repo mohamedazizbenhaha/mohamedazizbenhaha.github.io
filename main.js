@@ -16,14 +16,32 @@ function renderProgs() {
   $('#moreProgs').parentElement.hidden = items.length <= 3;
 }
 $$('#training .seg button').forEach(b => b.addEventListener('click', () => {
-  setGroup(b.dataset.group); trBox.swap(); setHash('#training/' + groupSlug(pgroup));
+  setGroup(b.dataset.group); trBox.swap(); setAddr(secPath('training'));
 }));
-/* shareable links: #training/<tab> and #training/<tab>/<course> */
+/* shareable links: /training/<tab>, and #training/<tab>/<course> for the window */
 function setGroup(g) { pgroup = g; $$('#training .seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.group === g)); renderProgs(); trBox.top() }
-const setHash = h => { try { history.replaceState(null, '', location.pathname + location.search + h) } catch {} };
+/* each section has its own address (/projects, /fr/projets): _redirects serves this same page there. GitHub Pages cannot, so # stays */
+const CLEAN = !location.hostname.endsWith('.github.io');
+const SECTIONS = { about: ['about', 'a-propos'], experience: ['experience', 'experience'], projects: ['projects', 'projets'], certs: ['certifications', 'certifications'],
+  training: ['training', 'formations'], publications: ['publications', 'publications'], contact: ['contact', 'contact'] };
+const home = () => lang === 'fr' ? '/fr/' : '/';
+function secPath(id) {
+  if (!SECTIONS[id]) return home();
+  const tab = id === 'training' && (!CLEAN || pgroup !== 'infra') ? '/' + groupSlug(pgroup) : '';  // the first tab needs no name
+  return home() + (CLEAN ? SECTIONS[id][lang === 'fr' ? 1 : 0] + tab.toLowerCase() : '#' + id + tab);
+}
+const secNow = () => secPath($$('main section[id]').filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop()?.id);  // the section on screen
+const setAddr = a => { try { history.replaceState(null, '', a.replace(/(?=#)|$/, location.search)) } catch {} };
+const secLinks = $$('a[href^="#"]');
+secLinks.forEach(a => {
+  const id = a.dataset.sec = a.getAttribute('href').slice(1);
+  a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); location.hash = id; setAddr(secPath(id));  // the browser scrolls and keeps its history, then the address is tidied
+  });
+});
 const ALIAS = { infrastructure: 'infra', 'devops-cloud': 'cloud', 'ai-data': 'data', 'ia-data': 'data', security: 'sec', securite: 'sec' };  // older short links (infra, sec) still open
 const groupFromSlug = s => ALIAS[s.toLowerCase()] || s;
-let hashBefore = '';  // what to put back when the course window closes
 const progDlg = $('#progDlg');
 const COURSE = {}; Object.values(PROGS).flat().forEach(c => COURSE[c.n] = c);
 function showDlg(key) { progDlg.dataset.k = key; if (!progDlg.open) progDlg.showModal(); progDlg.scrollTop = 0; $('.pm-in', progDlg).scrollTop = 0 }
@@ -31,10 +49,9 @@ function openProg(n, back) {
   const c = COURSE[n];
   const backBtn = back != null ? `<button type="button" class="pm-back" data-t="${back}"><svg><use href="#i-arrow"/></svg>${pick(TRACKS[back].t)}</button>` : '';
   $('#progBody').innerHTML = backBtn + courseHTML(c);
-  if (!progDlg.open || progDlg.dataset.k[0] !== 'c') hashBefore = location.hash;  // also from a career track's window
   showDlg('c' + n + (back != null ? ':' + back : ''));
   fitFacts(progDlg);
-  setHash('#training/' + groupSlug(groupOf(c)) + '/' + slug(c));
+  setAddr(home() + '#training/' + groupSlug(groupOf(c)) + '/' + slug(c));
 }
 function renderTracks() { $('#tracks').innerHTML = TRACKS.map((k, i) => `<li><button type="button" data-t="${i}" aria-haspopup="dialog">${pick(k.tag)} · ${k.h} h</button></li>`).join('') }
 function openTrack(i) {
@@ -46,7 +63,7 @@ function openTrack(i) {
     <h3 class="pm-sub">${v.courses}</h3>
     <ol class="pm-phases pm-courses">${k.c.map(course).join('')}${review}</ol>
     ${pmActions(u, t)}`;
-  if (progDlg.open && progDlg.dataset.k[0] === 'c') setHash(hashBefore);
+  if (progDlg.open && progDlg.dataset.k[0] === 'c') setAddr(secNow());
   showDlg('t' + i);
 }
 $('#tracks').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) openTrack(+b.dataset.t) });
@@ -155,7 +172,7 @@ function applyLang() {
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
   $('#lang').href = lang === 'en' ? '/fr/' : '/'; $('#lang').hreflang = $('#lang').lang = lang === 'en' ? 'fr' : 'en';  // a real link: Google finds /fr/ from the home page
-  renderDeck(); renderXrows(); renderProgs(); sizeDecks(); renderTracks(); reopenDlg(); setMailSubjects();
+  renderDeck(); renderXrows(); renderProgs(); sizeDecks(); renderTracks(); secLinks.forEach(a => a.href = secPath(a.dataset.sec)); reopenDlg(); setMailSubjects();
   fitMotto(); subLabels(); fitName(); restartRotator(); stills.forEach(f => f());
   $$('.count.done').forEach(el => el.textContent = fmt(+el.dataset.to) + (el.dataset.suffix || ''));
   setMoreLabel();
@@ -186,8 +203,7 @@ function blink(change) {
 }
 function toggleLang() {
   lang = lang === 'en' ? 'fr' : 'en'; store.set('lang', lang); applyLang();
-  const hash = location.hash.replace(/^(#training\/)([^/]+)/, (m, a, g) => a + groupSlug(groupFromSlug(g)));  // the tab's name follows the language
-  try { history.replaceState(null, '', (lang === 'fr' ? '/fr/' : '/') + hash) } catch {}
+  if (!progDlg.open || progDlg.dataset.k[0] !== 'c') setAddr(secNow());  // an open course has just written its own
 }
 $('#lang').addEventListener('click', e => { e.preventDefault(); blink(toggleLang) });
 
@@ -359,7 +375,7 @@ addEventListener('scroll', () => {
 burger.addEventListener('click', () => { const o = links.classList.toggle('open'); burger.setAttribute('aria-expanded', o) });
 links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', false) } });
 const secObs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('active', a.dataset.sec === e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach(s => secObs.observe(s));
 
@@ -407,31 +423,43 @@ const dlg = $('#contactDlg');
 $$('[data-contact]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault(); links.classList.remove('open'); burger.setAttribute('aria-expanded', false); dlg.showModal();
 }));
-if (location.hash === '#contact') dlg.showModal();
 
 /* ---------- open a shared training link ---------- */
 // close is queued: when route() reopens the dialog it arrives afterwards, and must leave the new address alone
-progDlg.addEventListener('close', () => { if (!progDlg.open && location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setHash(hashBefore) });
+progDlg.addEventListener('close', () => { if (!progDlg.open && location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setAddr(secNow()) });
 function route() {
   const [root, part, s] = location.hash.slice(1).split('/'), g = groupFromSlug(part || '');
+  if (root === 'contact') { if (!dlg.open) dlg.showModal(); return }
+  if (SECTIONS[root] && !part) { setAddr(secPath(root)); $('#' + root).scrollIntoView({ behavior: 'instant' }); return }  // older # links
   if (root !== 'training' || !Object.hasOwn(PROGS, g)) return;
   setGroup(g);
   $('#training').scrollIntoView({ behavior: 'instant' });
   const c = PROGS[g].find(c => slug(c) === (s || '').toLowerCase());
-  if (c) { setHash('#training/' + groupSlug(g)); if (progDlg.open) progDlg.close(); openProg(c.n, null) }
+  setAddr(secPath('training'));
+  if (c) { if (progDlg.open) progDlg.close(); openProg(c.n, null) }
 }
 addEventListener('hashchange', route);
-addEventListener('load', () => { route(); addEventListener('scroll', syncHash, { passive: true }) });
+/* arriving on /projects, /training/devops-cloud...: go to that section (a refresh keeps the place you were at) */
+function land() {
+  const [name, tab] = location.pathname.toLowerCase().replace(/^\/(fr\/)?/, '').split('/'), id = Object.keys(SECTIONS).find(k => SECTIONS[k].includes(name));
+  if (!id || location.hash) return;
+  if (id === 'contact') { if (!dlg.open) dlg.showModal(); return }
+  const g = groupFromSlug(tab || '');
+  if (id === 'training' && Object.hasOwn(PROGS, g) && g !== pgroup) setGroup(g);
+  if ((performance.getEntriesByType('navigation')[0]?.type || 'navigate') === 'navigate') $('#' + id).scrollIntoView({ behavior: 'instant' });
+}
+land();
+const landedAt = scrollY;
+addEventListener('load', () => { if (scrollY === landedAt) land(); route(); addEventListener('scroll', syncAddr, { passive: true }) });
 
 /* the address names the section on screen, so a training link does not stay there once you have left it */
-let hashTimer;
-function syncHash() {
-  clearTimeout(hashTimer);
-  hashTimer = setTimeout(() => {
+let addrTimer;
+function syncAddr() {
+  clearTimeout(addrTimer);
+  addrTimer = setTimeout(() => {
     if ($('dialog[open]')) return;
-    const s = $$('main section[id]').filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop();
-    const h = !s ? '' : s.id === 'training' ? '#training/' + groupSlug(pgroup) : '#' + s.id;
-    if (h !== location.hash) setHash(h);
+    const a = secNow();
+    if (a !== location.pathname + location.hash) setAddr(a);
   }, 150);
 }
 

@@ -748,7 +748,6 @@ html.intro-on .brand>*{animation:brandwait 8s steps(1,end)}
 .co-crumbs{display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:30px;color:var(--dim);font-size:.86rem}
 .co-crumbs a:hover,.co-all a:hover,.co-who a:hover{color:var(--gold2)}
 .co-more{margin-top:64px;scroll-margin-top:96px}
-.co-h1+.co-more{margin-top:36px}
 .co-list{list-style:none;border-top:1px solid var(--line)}
 .co-list li{border-bottom:1px solid var(--line)}
 .co-list a{display:grid;grid-template-columns:minmax(0,1fr) 4rem;column-gap:12px;padding:12px 0;transition:background .3s}
