@@ -97,6 +97,7 @@ Subprojects, grouped by family. Names chosen by the user: Plutus (wallet), Apoll
 | AWS Certified Cloud Practitioner | AWS | 2024 |
 | AZ-104 Azure Administrator Associate | Microsoft | [?] |
 | AZ-900 Azure Fundamentals | Microsoft | 2024 |
+| Red Hat Certified System Administrator (RHCSA) | Red Hat | [?] |
 | CCNAv7 | Cisco | 2021 |
 
 ## Languages

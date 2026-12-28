@@ -15,7 +15,8 @@ import pathlib
 import re
 import subprocess
 import tempfile
-from html import escape
+from html import escape, unescape
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIRS = ("training", "fr/formations")  # generated folders: anything else in them is out of date
@@ -26,10 +27,12 @@ GROUPS = ["infra", "cloud", "data", "sec", "claude"]
 T = {
     "en": {
         "title": "{t} training ({h} h) · Tunisia, France",
+        "mail": "Question about: {t}", "chat": "Hello Aziz, I'm interested in the {t} course.",
         "aud": "Audience:", "list": "Training programmes", "back": "Back to training programmes", "all": "Browse full catalogue", "more": "Other courses in {g} that may interest you", "claude": "Other Claude courses that may interest you", "crumbs": "Breadcrumb",
     },
     "fr": {
         "title": "Formation {t} ({h} h) · Tunisie, France",
+        "mail": "Question sur la formation : {t}", "chat": "Bonjour Aziz, la formation « {t} » m’intéresse.",
         "aud": "Public :", "list": "Programmes de formation", "back": "Retour aux programmes de formation", "all": "Parcourir tout le catalogue", "more": "Autres formations en {g} qui pourraient vous intéresser", "claude": "Autres formations Claude qui pourraient vous intéresser", "crumbs": "Fil d’Ariane",
     },
 }
@@ -70,7 +73,16 @@ def render():
     return {int(k): v for k, v in json.loads(out).items()}
 
 
-def shell(ctx, lang, title, desc, paths, ld, main):
+def contact(html, name, t):
+    """The contact window of a course page: email and WhatsApp messages that already name the course."""
+    for link, key, text in (("mailto:mohamedaziz.benhaha@gmail.com", "subject", t["mail"]), ("https://wa.me/21625713413", "text", t["chat"])):
+        if f'href="{link}"' not in html:
+            raise SystemExit(f"course_pages: contact link not found: {link}")
+        html = html.replace(f'href="{link}"', f'href="{link}?{key}={quote(text.format(t=unescape(name)))}"')
+    return html
+
+
+def shell(ctx, lang, title, desc, paths, ld, main, name):
     """The page around the content: head, top bar, footer. The bar, footer and contact window are the main page's own (parts())."""
     site, t, part, other = ctx["site"], T[lang], ctx["parts"][lang], "fr" if lang == "en" else "en"
     bar = re.sub(r'(id="lang" href=")[^"]*', lambda m: m.group(1) + paths[other], part["bar"], count=1)
@@ -112,7 +124,7 @@ def shell(ctx, lang, title, desc, paths, ld, main):
 </main>
 {part['motto']}
 {part['foot']}
-{part['contact']}
+{contact(part['contact'], name, t)}
 <div class="toast" id="toast" role="status"></div>
 <script src="/{ctx['common']}"></script>
 <script src="/{ctx['art']}"></script>
@@ -166,7 +178,6 @@ def crumbs_ld(site, items):
 def build(site, progs, names, course_ld, homes, local):
     """names: {lang: {group: tab name as HTML}}; course_ld(course, lang): its schema.org node;
     homes: {lang: main page}; local(file): its name with ?v=<hash>. Returns {path: text}."""
-    from html import unescape
     body = render()
     ctx = {"site": site, "parts": {lang: parts(homes[lang], lang) for lang in homes},
            "css": local("style.css"), "common": local("common.js"), "art": local("art.js")}
@@ -189,7 +200,7 @@ def build(site, progs, names, course_ld, homes, local):
                     {"@type": "Person", "@id": site + "/#person", "name": "Mohamed Aziz BEN HAHA", "url": site + "/"},
                     crumbs_ld(site, [(t["list"], SECTION[lang]), (unescape(name), c["path"][lang])])]}
                 desc = f"{c['sub'][lang]}. {t['aud']} {c['aud'][lang]}. {' · '.join(page['how'])}"
-                put(c["path"][lang], shell(ctx, lang, t["title"].format(t=name, h=c["h"]), desc, c["path"], ld, main))
+                put(c["path"][lang], shell(ctx, lang, t["title"].format(t=name, h=c["h"]), desc, c["path"], ld, main, name))
     return files
 
 

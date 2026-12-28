@@ -31,6 +31,7 @@ SAME_AS = [
     "https://www.linkedin.com/in/mohamed-aziz-ben-haha/",
     "https://orcid.org/0009-0003-8046-5085",
     "https://sciprofiles.com/profile/mohamed-aziz-ben-haha",
+    "https://github.com/mohamedazizbenhaha",
     "https://www.youtube.com/@mohamed_aziz_ben_haha",
 ]
 FR_TITLE = "Mohamed Aziz BEN HAHA · Formateur Cloud, DevOps & IA (Tunisie, France)"
@@ -62,11 +63,11 @@ def course_node(c, lang):
     """schema.org Course, used on the main page's list and on the course's own page."""
     return {
         "@type": "Course", "name": c["title"][lang], "description": c["sub"][lang],
-        "provider": {"@id": PERSON}, "inLanguage": lang, "timeRequired": f"PT{c['h']}H",
+        "provider": {"@id": PERSON}, "inLanguage": ["en", "fr"], "timeRequired": f"PT{c['h']}H",
         "url": SITE + cpath(c, lang),
         "audience": {"@type": "Audience", "audienceType": c["aud"][lang]},
         "coursePrerequisites": c["pre"][lang],
-        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "instructor": {"@id": PERSON}},
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "maximumAttendeeCapacity": 8, "instructor": {"@id": PERSON}},
         **({"educationalCredentialAwarded": "; ".join(c["cert"][lang])} if c.get("cert") else {}),
     }
 
@@ -107,7 +108,7 @@ def graph(progs, lang, exp):
     en = lang == "en"
     url = SITE + ("/" if en else "/fr/")
     person = {
-        "@type": "Person", "@id": PERSON, "name": "Mohamed Aziz BEN HAHA", "url": SITE + "/",
+        "@type": "Person", "@id": PERSON, "name": "Mohamed Aziz BEN HAHA", "url": SITE + "/", "email": "mohamedaziz.benhaha@gmail.com",
         "image": SITE + "/res/portrait.jpg",
         "jobTitle": "Cloud & DevOps Engineer, trainer, PhD candidate" if en else "Ingénieur Cloud & DevOps, formateur, doctorant",
         "description": ("Cloud & DevOps engineer (CKA, AWS), IT trainer in Tunisia and France (DevOps, Kubernetes, AWS, Azure, Linux, networking, "
@@ -115,9 +116,7 @@ def graph(progs, lang, exp):
                         if en else "Ingénieur Cloud & DevOps (CKA, AWS), formateur IT en Tunisie et en France (DevOps, Kubernetes, AWS, Azure, Linux, réseaux, "
                         "cybersécurité, IA) et doctorant en machine learning pour l’IoT embarqué à Sup’Com et à l’École Centrale de Lyon."),
         "affiliation": [{"@type": "CollegeOrUniversity", "name": "Sup’Com, University of Carthage"},
-                        {"@type": "CollegeOrUniversity", "name": "École Centrale de Lyon"}]
-                       + [{"@type": "Organization", "name": n} for n in dict.fromkeys(
-                           pick(e[0], lang) for g in ("ind", "uni", "pro") for e in exp[g] if pick(e[0], lang) != "Sup'Com")],
+                        {"@type": "CollegeOrUniversity", "name": "École Centrale de Lyon"}],  # current ones only: past employers are in the Experience text
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "ESPRIT (École Supérieure Privée d’Ingénierie et de Technologies)"},
                      {"@type": "CollegeOrUniversity", "name": "Faculté de Médecine de Tunis"}],
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "credentialCategory": "certificate",
@@ -242,6 +241,10 @@ def french_page(html, fr):
     for a, b, key in sorted(p.spans, reverse=True):
         if key in fr:
             html = html[:a] + fr[key] + html[b:]
+    for a, b in node_json("data.js", "LABELS", "const LABELS = {", "\n};").items():
+        html, n = re.subn(rf'((?:aria-label|alt)="){re.escape(a)}"', lambda m, b=b: m.group(1) + b + '"', html)
+        if not n:
+            raise SystemExit(f"seo_build: label not found on the page: {a}")
     html = html.replace('<html lang="en">', '<html lang="fr">', 1)
     html = re.sub(r"<title>.*?</title>", f"<title>{FR_TITLE}</title>", html, count=1)
     html = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + FR_DESC, html, count=1)
