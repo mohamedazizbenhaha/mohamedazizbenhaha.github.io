@@ -53,6 +53,8 @@ inside the GreenWaterGuard project (microbial fuel cell sensors for real-time wa
   - Azure DevSecOps (120 h) · Azure DevOps (100 h) · AWS Cloud (100 h, Cloud Practitioner / Developer / Solutions Architect prep)
 - **Cloud Computing Lecturer**, MUST University · 09/2025 – 08/2026 (from the CNFCPP form)
   - Cloud computing over a full academic year, on two platforms: AWS and Azure.
+- **Lecturer, Linux & Red Hat System Administration**, ISTIC · semester 2, 2025–2026 · Borj Cédria (the user, 2026-12-28: "last year 2nd semester", through Red Hat Academy; months not given)
+  - Red Hat System Administration I (RH124) and II (RH134), the two courses Red Hat suggests to prepare for the RHCSA exam (EX200) (source: redhat.com, EX200 exam page)
 - **Lecturer, Linux & CCNA**, Sup'Com · 02/2025 – 05/2025
   - Linux administration: users and groups, permissions, text processing, Bash scripts for log analysis; practical exam in a Docker container, handed in through Git. CCNA networking.
 - **Lecturer, Artificial Intelligence**, ENSTAB · 01/2025 – 05/2025
@@ -104,12 +106,12 @@ Arabic (native) · English (advanced, IELTS 7.5) · French (advanced, DALF C1)
 Introduction to AI · Big Data workshop · Academic writing · Cloud infrastructure management · Virtualization
 
 ## Site decisions (2026-10-01)
-- Experience tabs: Industry · Universities (MUST, Sup'Com, ENSTAB, TED University) · Professional training (ISAM Formation · for ANETI, Clevory, TTC, GoMyCode) · Supervision.
+- Experience tabs: Industry · Universities (MUST, ISTIC, Sup'Com, ENSTAB, TED University) · Professional training (ISAM Formation · for ANETI, Clevory, TTC, GoMyCode) · Supervision.
 - Downloads: `res/CV-Mohamed-Aziz-Ben-Haha.pdf` (main CV, FR) and `res/CNFCPP Mohamed Aziz ben Haha.pdf` (official trainer form for companies).
 - More projects: superseded 2026-10-05 by the Projects layout above.
-- Logo strip: Centrale Lyon, Sup'Com, MUST, ENSTAB, ESPRIT, TED, Clevory, ANETI, GoMyCode, ISAM Formation, TTC, Ooredoo, PASS, IPACT, Klabs (Klabs kept on the user's word, not in the CVs).
+- Logo strip: Centrale Lyon, Sup'Com, MUST, ENSTAB, ISTIC (logo from its own site, istic.rnu.tn), ESPRIT, TED, Clevory, ANETI, GoMyCode, ISAM Formation, TTC, Ooredoo, PASS, IPACT, Klabs (Klabs kept on the user's word, not in the CVs).
 - Course progress: AI 40%, Big Data 95%, Academic Writing 100%, Cloud Infrastructure 100%, Virtualization 60%.
-- "9 universities & training centres" = MUST, Sup'Com, ENSTAB, TED, ISAM, ANETI, Clevory, TTC, GoMyCode (ISAM and ANETI both count). "8 certifications" = the table above.
+- "10 universities & training centres" = MUST, ISTIC, Sup'Com, ENSTAB, TED, ISAM, ANETI, Clevory, TTC, GoMyCode (ISAM and ANETI both count). "8 certifications" = the table above.
 - Certification years stay in the table above but are not shown on the site; the card shows the issuer only for Linux Foundation, Red Hat, Microsoft, Cisco.
 - Hero status line (2026-12-27): "Open to missions & training · CNFCPP (TFP) eligible" (FR: "Ouvert aux missions et formations · Éligible CNFCPP (TFP)").
 - Every course: English or French, on-site or remote, small groups (5 to 8, shown as a group icon + "5 to 8"), adapted to the team, CNFCPP (TFP) eligible.

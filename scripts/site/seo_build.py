@@ -231,6 +231,11 @@ class Spans(HTMLParser):
 
 
 def french_page(html, fr):
+    from html import escape
+    first = node_json("data.js", "ROLES", "const ROLES = {", "\n};")["fr"][0]  # the headline before the script runs; words from data.js only
+    html, n = re.subn(r'(<span class="rot" id="rot">)[^<]*', lambda m: m.group(1) + escape(first, quote=False), html)
+    if n != 1:
+        raise SystemExit("seo_build: headline not found, /fr/ would start in English")
     p = Spans(html)
     p.feed(html)
     en_copy = {key: html[a:b] for a, b, key in p.spans}  # the toggle needs English back on a page whose HTML is French
