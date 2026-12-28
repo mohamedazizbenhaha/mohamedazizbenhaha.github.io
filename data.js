@@ -60,7 +60,7 @@ const FR = {
   'foot.say': 'Un métier entre les mains met à l’abri du besoin.',
   'ct.copy': 'Copier l’e-mail', 'ct.fr': 'France', 'foot.top': 'Haut de page ↑',
   'stat.longest': 'Parcours métiers',
-  'tr.intro': 'Des programmes que je conçois et dispense pour des universités, des entreprises et des programmes publics pour l’emploi. Ouvrez une formation pour voir son plan et consulter le programme complet, ou demander une version adaptée à votre équipe : sur site en France ou en Tunisie, ou à distance.',
+  'tr.intro': 'Des formations Cloud, DevOps, Linux, cybersécurité et IA que je conçois et dispense en français ou en anglais pour des entreprises, des universités et des programmes publics pour l’emploi. Ouvrez une formation pour voir son plan et consulter le programme complet, ou demander une version adaptée à votre équipe : sur site en France ou en Tunisie, ou à distance.',
   'foot.rights': 'Tous droits réservés.',
   'tr.t1': 'Programmes de formation,', 'tr.t2': 'prêts à lancer.',
   'tr.film': 'Ce que vous recevez', 'film.x': 'Fermer', 'film.turn': 'Tournez votre téléphone', 'film.more': 'Plus de vidéos sur ma chaîne YouTube',
@@ -103,6 +103,9 @@ const EXP = {
     ['MUST University', { en: 'Cloud Computing Lecturer', fr: 'Enseignant Cloud Computing' }, '09/2025 – 08/2026 · Tunis',
       { en: ['Teaching cloud computing to university students over a full academic year.', 'Course taught on two cloud platforms: AWS and Azure.'],
         fr: ['Enseignement du cloud computing en cycle universitaire, sur une année complète.', 'Cours donné sur deux plateformes cloud : AWS et Azure.'] }, ['Cloud Computing', 'AWS', 'Azure']],
+    ['ISTIC', { en: 'Lecturer, Linux & Red Hat System Administration', fr: 'Enseignant, Linux & administration système Red Hat' }, { en: 'Semester 2, 2025–2026 · Borj Cédria', fr: '2e semestre 2025–2026 · Borj Cédria' },
+      { en: ['Linux and Red Hat system administration, taught through Red Hat Academy.', 'Red Hat System Administration I (RH124) and II (RH134).', 'Two courses that prepare for the RHCSA exam (EX200).'],
+        fr: ['Linux et administration système Red Hat, dans le cadre de Red Hat Academy.', 'Red Hat System Administration I (RH124) et II (RH134).', 'Deux cours qui préparent à l’examen RHCSA (EX200).'] }, ['Linux', 'RHEL', 'RH124', 'RH134']],
     ["Sup'Com", { en: 'Lecturer, Linux & CCNA', fr: 'Enseignant vacataire, Linux & CCNA' }, '02/2025 – 05/2025 · Ariana',
       { en: ['Linux system administration: users and groups, permissions, text processing, Bash scripts for log analysis.', 'CCNA networking course.', 'Practical Linux exam inside a Docker container, handed in through Git.'],
         fr: ['Administration système Linux : utilisateurs et groupes, permissions, traitement de texte, scripts Bash d’analyse de logs.', 'Cours de réseaux CCNA.', 'Examen pratique Linux dans un conteneur Docker, rendu via Git.'] }, ['Linux', 'CCNA', 'Networking']],
@@ -148,14 +151,23 @@ const EXP = {
 const PUI = {
   en: { kicker: 'Training programme', page: 'Open this course on its own page', how: ['English or French', 'On-site or remote', { icon: 'team', t: '5 to 8', label: 'Small groups (5 to 8)' }, 'Adapted to your team', 'CNFCPP (TFP) eligible'], struct: 'Programme structure', about: 'About this course', build: 'What you build', open: 'View programme', pdf: 'Preview (PDF)', book: 'Book', cust: 'Customise',
         aud: 'Audience', pre: 'Prerequisites', cert: 'Certification', buf: 'Buffer', bufF: 'Catch-up, revision, extra lab time', opt: 'optional', subj: 'Custom training request: ',
+        one: (t, h) => `${t} is ${/^(8|11|18|8\d)$/.test(h) ? 'an' : 'a'} ${h}-hour training course in English or French, on-site in Tunisia or France or remote, for groups of 5 to 8 people.`,
         bsubj: 'Booking request: ',
-        bbody: t => `Hello Aziz,\n\nWe would like to book the "${t}" programme as described on your website.\n\nOrganisation:\nNumber of participants:\nFormat (on-site France / on-site Tunisia / remote):\nPreferred start date:\nContact person and phone:\n\nBest regards,\n`,
-        body: t => `Hello Aziz,\n\nWe are interested in the "${t}" programme, adapted to our team.\n\nOrganisation:\nNumber of participants:\nCurrent level (beginner / intermediate / advanced):\nFormat (on-site France / on-site Tunisia / remote):\nTarget length and dates:\nTopics to add or remove:\n\nBest regards,\n` },
+        bbody: t => `Hello Aziz,\n\nWe would like to book the "${t}" programme as described on your website.\n\nOrganisation:\nNumber of participants:\nFormat (on-site France / on-site Tunisia / remote):\nPreferred start date:\nContact person and phone:\n\nPlease send us a quote.\n\nBest regards,\n`,
+        body: t => `Hello Aziz,\n\nWe are interested in the "${t}" programme, adapted to our team.\n\nOrganisation:\nNumber of participants:\nCurrent level (beginner / intermediate / advanced):\nFormat (on-site France / on-site Tunisia / remote):\nTarget length and dates:\nTopics to add or remove:\n\nPlease send us a quote.\n\nBest regards,\n` },
   fr: { kicker: 'Programme de formation', page: 'Ouvrir la page de cette formation', how: ['Français ou anglais', 'Sur site ou à distance', { icon: 'team', t: '5 à 8', label: 'Petits groupes (5 à 8)' }, 'Adapté à votre équipe', 'Éligible CNFCPP (TFP)'], struct: 'Structure du programme', about: 'À propos de cette formation', build: 'Ce que vous réalisez', open: 'Voir le programme', pdf: 'Aperçu (PDF)', book: 'Réserver', cust: 'Personnaliser',
         aud: 'Public', pre: 'Prérequis', cert: 'Certification', buf: 'Réserve', bufF: 'Rattrapage, révision, TP supplémentaires', opt: 'optionnel', subj: 'Demande de formation sur mesure : ',
+        one: (t, h) => `La formation « ${t} » dure ${h} h, en français ou en anglais, sur site en Tunisie ou en France, ou à distance, pour des groupes de 5 à 8 personnes.`,
         bsubj: 'Demande de réservation : ',
-        bbody: t => `Bonjour Aziz,\n\nNous souhaitons réserver le programme « ${t} » tel que décrit sur votre site.\n\nOrganisation :\nNombre de participants :\nFormat (sur site France / sur site Tunisie / à distance) :\nDate de début souhaitée :\nPersonne à contacter et téléphone :\n\nCordialement,\n`,
-        body: t => `Bonjour Aziz,\n\nNous sommes intéressés par le programme « ${t} », adapté à notre équipe.\n\nOrganisation :\nNombre de participants :\nNiveau actuel (débutant / intermédiaire / avancé) :\nFormat (sur site France / sur site Tunisie / à distance) :\nDurée et dates souhaitées :\nSujets à ajouter ou retirer :\n\nCordialement,\n` }
+        bbody: t => `Bonjour Aziz,\n\nNous souhaitons réserver le programme « ${t} » tel que décrit sur votre site.\n\nOrganisation :\nNombre de participants :\nFormat (sur site France / sur site Tunisie / à distance) :\nDate de début souhaitée :\nPersonne à contacter et téléphone :\n\nMerci de nous envoyer un devis.\n\nCordialement,\n`,
+        body: t => `Bonjour Aziz,\n\nNous sommes intéressés par le programme « ${t} », adapté à notre équipe.\n\nOrganisation :\nNombre de participants :\nNiveau actuel (débutant / intermédiaire / avancé) :\nFormat (sur site France / sur site Tunisie / à distance) :\nDurée et dates souhaitées :\nSujets à ajouter ou retirer :\n\nMerci de nous envoyer un devis.\n\nCordialement,\n` }
+};
+
+/* labels read by screen readers only (aria-label, alt), English to French: main.js switches them, seo_build.py writes them into the French pages */
+const LABELS = {
+  'Home': 'Accueil', 'Close': 'Fermer', 'Email': 'E-mail', 'Back to top': 'Retour en haut', 'Scroll': 'Défiler', 'Motto': 'Devise',
+  'Institutions and companies': 'Établissements et entreprises', 'Experience type': 'Type d’expérience', 'Training area': 'Domaine de formation',
+  'QR code: save Mohamed Aziz BEN HAHA to your contacts': 'QR code : enregistrer Mohamed Aziz BEN HAHA dans vos contacts'
 };
 
 /* Career tracks (About, 1,000+ hours box): course numbers from PROGS; h is rounded up, the gap is a track project & review block */

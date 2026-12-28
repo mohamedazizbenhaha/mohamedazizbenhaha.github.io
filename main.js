@@ -24,7 +24,7 @@ function secPath(id) {
   return home() + (CLEAN ? SECTIONS[id][lang === 'fr' ? 1 : 0] + tab.toLowerCase() : '#' + id + tab);
 }
 const secNow = () => secPath($$('main section[id]').filter(s => s.getBoundingClientRect().top < innerHeight * .45).pop()?.id);  // the section on screen
-const setAddr = a => { try { history.replaceState(null, '', a.replace(/(?=#)|$/, location.search)) } catch {} };
+const setAddr = a => { try { history.replaceState(history.state, '', a.replace(/(?=#)|$/, location.search)) } catch {} };
 const secLinks = $$('a[href^="#"]');
 secLinks.forEach(a => {
   const id = a.dataset.sec = a.getAttribute('href').slice(1);
@@ -37,7 +37,15 @@ const ALIAS = { infrastructure: 'infra', 'devops-cloud': 'cloud', 'ai-data': 'da
 const groupFromSlug = s => ALIAS[s.toLowerCase()] || s;
 const progDlg = $('#progDlg');
 const COURSE = {}; Object.values(PROGS).flat().forEach(c => COURSE[c.n] = c);
-function showDlg(key) { progDlg.dataset.k = key; if (!progDlg.open) progDlg.showModal(); progDlg.scrollTop = 0; $('.pm-in', progDlg).scrollTop = 0 }
+/* the open window is a step in the browser's history: Back closes it instead of leaving the page */
+function showDlg(key) {
+  progDlg.dataset.k = key;
+  if (!progDlg.open) {
+    if (!history.state?.dlg) try { history.pushState({ dlg: 1 }, '') } catch {}
+    progDlg.showModal();
+  }
+  progDlg.scrollTop = 0; $('.pm-in', progDlg).scrollTop = 0;
+}
 function openProg(n, back) {
   const c = COURSE[n];
   const backBtn = back != null ? `<button type="button" class="pm-back" data-t="${back}"><svg><use href="#i-arrow"/></svg>${pick(TRACKS[back].t)}</button>` : '';
@@ -146,6 +154,10 @@ function applyLang() {
   document.title = lang === 'fr' ? 'Mohamed Aziz BEN HAHA · Formateur Cloud, DevOps & IA (Tunisie, France)' : 'Mohamed Aziz BEN HAHA · Cloud, DevOps & AI Trainer (Tunisia, France)';
   $$('[data-cv]').forEach(a => a.href = `/res/CV-Mohamed-Aziz-Ben-Haha${lang === 'fr' ? '' : '-EN'}.pdf`);  // resume PDF in the page language
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = (lang === 'fr' ? FR[k] : EN[k]) ?? EN[k] });
+  $$('[aria-label],[alt]').forEach(el => {
+    const at = el.hasAttribute('aria-label') ? 'aria-label' : 'alt', pair = Object.entries(LABELS).find(p => p.includes(el.getAttribute(at)));
+    if (pair) el.setAttribute(at, pair[lang === 'fr' ? 1 : 0]);
+  });
   const [en, fr] = $$('#lang span');
   en.classList.toggle('on', lang === 'en'); fr.classList.toggle('on', lang === 'fr');
   $('#lang').setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
@@ -383,7 +395,12 @@ MORE.forEach(([g, b]) => b.addEventListener('click', () => {
 
 /* ---------- open a shared training link ---------- */
 // close is queued: when route() reopens the dialog it arrives afterwards, and must leave the new address alone
-progDlg.addEventListener('close', () => { if (!progDlg.open && location.hash.startsWith('#training/') && progDlg.dataset.k[0] === 'c') setAddr(secNow()) });
+let closing = false;
+progDlg.addEventListener('close', () => { if (!progDlg.open && history.state?.dlg) { closing = true; history.back() } });
+addEventListener('popstate', () => {
+  if (history.state?.dlg || !(progDlg.open || closing)) return;
+  closing = false; progDlg.close(); setAddr(secNow());
+});
 function route() {
   const [root, part, s] = location.hash.slice(1).split('/'), g = groupFromSlug(part || '');
   if (root === 'contact') { if (!dlg.open) dlg.showModal(); return }

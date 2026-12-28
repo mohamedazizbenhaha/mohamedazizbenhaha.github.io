@@ -1,3 +1,75 @@
+# Security (2026-12-28): only this site may put its pages in a frame (course pages show their own PDF, so never DENY);
+# browsers must trust the declared file type.
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "SAMEORIGIN"
+Content-Security-Policy = "frame-ancestors 'self'"
+X-Content-Type-Options = "nosniff"
+
+# Browser cache. One year only for files every page links with ?v=<content hash> (bust() in scripts/site/seo_build.py)
+# and for fonts: a changed font needs a new file name. Images keep a week: rename an image that must change at once.
+# Everything else (pages, PDFs, data, feeds, sitemap, vcf) keeps Netlify's default: asked again on each visit.
+[[headers]]
+for = "/style.css"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/common.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/programmes.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/data.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/course.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/art.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/main.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/res/fonts/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/res/*.webp"
+[headers.values]
+Cache-Control = "public, max-age=604800"
+
+[[headers]]
+for = "/res/*.jpg"
+[headers.values]
+Cache-Control = "public, max-age=604800"
+
+[[headers]]
+for = "/res/*.png"
+[headers.values]
+Cache-Control = "public, max-age=604800"
+
+[[headers]]
+for = "/res/*.svg"
+[headers.values]
+Cache-Control = "public, max-age=604800"
+
 [[headers]]
 for = "/sitemap.xml"
 [headers.values]

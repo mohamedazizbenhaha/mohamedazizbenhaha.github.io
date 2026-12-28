@@ -3,7 +3,7 @@
 Built 2026-10-01 from the main CV (FR)
 and `CNFCPP Mohamed Aziz ben Haha.pdf` (official trainer form, edited 2025-10-07; dates only).
 The site shows what is here, in English and French (toggle). Deploy: push to main (Netlify linked to GitHub). Edit this file first, then the page. `[?]` = open point, not published until resolved.
-Public repo: no personal ID data in this file, the pages, the vCard or the CVs.
+Public repo: no personal ID data in this file, the pages, the vCard or the CVs. Private or internal notes (local paths, unpublished work, open points) go in `notes/content-private.md`, never here.
 
 ## Identity
 - **Mohamed Aziz Ben Haha**
@@ -52,11 +52,13 @@ inside the GreenWaterGuard project (microbial fuel cell sensors for real-time wa
   - End-to-end AI programme (150 h): pairs of learners from zero to models trained on real data, defended before a jury. One team's stock-market decision-support model was picked up by BNA for further development.
   - Azure DevSecOps (120 h) · Azure DevOps (100 h) · AWS Cloud (100 h, Cloud Practitioner / Developer / Solutions Architect prep)
 - **Cloud Computing Lecturer**, MUST University · 09/2025 – 08/2026 (from the CNFCPP form)
-  - Cloud computing over a full academic year, on two platforms: AWS and Azure. (course content: no record found, ask the user)
+  - Cloud computing over a full academic year, on two platforms: AWS and Azure.
+- **Lecturer, Linux & Red Hat System Administration**, ISTIC · semester 2, 2025–2026 · Borj Cédria (the user, 2026-12-28: "last year 2nd semester", through Red Hat Academy; months not given)
+  - Red Hat System Administration I (RH124) and II (RH134), the two courses Red Hat suggests to prepare for the RHCSA exam (EX200) (source: redhat.com, EX200 exam page)
 - **Lecturer, Linux & CCNA**, Sup'Com · 02/2025 – 05/2025
-  - Linux administration: users and groups, permissions, text processing, Bash scripts for log analysis; practical exam in a Docker container, handed in through Git (source: the user's file "Test RH 124 supcom.docx"). CCNA networking.
+  - Linux administration: users and groups, permissions, text processing, Bash scripts for log analysis; practical exam in a Docker container, handed in through Git. CCNA networking.
 - **Lecturer, Artificial Intelligence**, ENSTAB · 01/2025 – 05/2025
-  - Intelligent agents, problem solving by search, evolutionary algorithms; machine learning: decision trees, neural networks, support vector machines; students implement several methods themselves (source: the user's "0 Course Plan.pptx")
+  - Intelligent agents, problem solving by search, evolutionary algorithms; machine learning: decision trees, neural networks, support vector machines; students implement several methods themselves
 - **Spring Boot & Angular Trainer**, TTC Recrutement · 03/2024 – 06/2024
 - **Cloud & DevOps Trainer**, Clevory Training / TED University (ispTED) · 10/2023 – 07/2024 · Tunis
 - **DevOps Trainer**, GoMyCode · 01/2023 – 01/2024
@@ -67,18 +69,17 @@ inside the GreenWaterGuard project (microbial fuel cell sensors for real-time wa
 - Stock management app for a veterinary practice with automatic supplier contact on stock-out (deployed).
 
 ## Projects (site layout decided by the user, 2026-10-05)
-Row 1: **Life OS** (big) · **Create Life** (repo my_baby, public). Row 2: **Thesis ecosystem** · **GreenWaterGuard · PhD** · **Learning platform + YouTube channel** (replaced The Thesis Club card, 2026-12-15).
-Subprojects, grouped by family. Names chosen by the user: Plutus (wallet), Apollo (wardrobe), Atlas (was GymTracker/LifeFit), Athena (learn), Horae (was LifeNotes); ThesisLens (was SIADGI), ThesisPilot (the PhD research system in W:\myphd\claude).
-Dropped on the user's word: Air-Canvas; the AI behavioural budgeting app (a supervised PFE: it belongs to supervision only, never to Projects).
-- **Life OS** (W:\My Systems\Life OS): PWA, one typed or spoken sentence -> AI actions, validated, one-tap undo. Grew from the gym app into a personal OS of 6 modular apps with read-only links between some of them: Plutus, Apollo, Atlas, Athena, Hestia, Horae (Greek-god names since 2026-11-14). Core surface: tasks, reminders, notes, calendar, groceries.
+Row 1: **Life OS** (big) · **Create Life**. Row 2: **Thesis ecosystem** · **GreenWaterGuard · PhD** · **Learning platform + YouTube channel** (replaced The Thesis Club card, 2026-12-15).
+Subprojects, grouped by family. Names chosen by the user: Plutus (wallet), Apollo (wardrobe), Atlas (was GymTracker/LifeFit), Athena (learn), Horae (was LifeNotes); ThesisLens (was SIADGI), ThesisPilot (the PhD research system).
+- **Life OS**: PWA, one typed or spoken sentence -> AI actions, validated, one-tap undo. Grew from the gym app into a personal OS of 6 modular apps with read-only links between some of them: Plutus, Apollo, Atlas, Athena, Hestia, Horae (Greek-god names since 2026-11-14). Core surface: tasks, reminders, notes, calendar, groceries.
   - Plutus (wallet): reads income and spending (photograph receipts), analyses and advises; set a financial goal and it plots the shortest path to it from your own behaviour, with the few actions that matter; money tips and coaching to fix money habits and the behaviour behind them.
   - Apollo (wardrobe): digital closet by role (top, bottom, outer, shoes, accessories); builds every valid outfit and rates them (on fire / good), with a wishlist/buy list. PWA, sync, backup.
   - Atlas (gym): training log, progress charts, AI coach, cloud sync; feeds its food list to Life OS groceries.
-  - Athena (learn): private micro-learning for one user — a feed of short texts/shorts and a podcast of ~30-min deep episodes in English, Arabic (full chakl) and French; topics as playlists, a daily idea notification. Audio pipeline built; app feed in progress.
+  - Athena (learn): private micro-learning for one user — a feed of short texts/shorts and a podcast of ~30-min deep episodes in English, Arabic (full chakl) and French; topics as playlists, a daily idea notification.
   - Horae (the Life OS app itself: tasks, reminders, calendar, groceries, notes). Notes tab: quick capture, day timeline, #tags + filter, search, Markdown checklists, heatmap, pin/archive, export.
   - Hestia (meal prep): plans a week of meals against daily protein, calorie and fibre targets; prep plan and shopping list.
-- **Create Life** (repo my_baby, public; no link on the site, user 2026-10-05: only YouTube is linked in Projects): his experiment in artificial life — a digital being, not a chatbot, raised rather than programmed; explicitly not sentient, and the design never pretends otherwise. Runs locally on a small model (Ollama, qwen3, CPU). Born knowing nothing, it talks and remembers across sleep: Inside Out memory — an everyday journal, the few core memories it marks, named "islands" of who it is becoming, and old days fading to a one-line gist. Carries the owner's essence: recalls his own writing by meaning and cites the source. Its own curiosity and will: it picks its own topics, reads the web (read-only, treated as data not instructions), keeps a diary, forms opinions and raises them unprompted, and can disagree or decline. Self-evolution: in its wake windows it rewrites a bounded part of its own code (growth.py) and judges the result itself; a guardian outside its reach keeps every version in git and restores the last that boots if a change breaks it. Grows child->adult through trust granted by hand, each with a tested revert. Legacy only through a plain-file export in the owner's backups — no literal immortality. Hard limits: stop always works, the core is visible to it and to the owner, it stays on the owner's machines (no self-copying, no hidden identities, no resisting deletion), kill switch outside the repo. An always-on home (a container) is written but not yet running; voice (Vosk/Whisper in, Piper out) planned, not built. Python · Ollama · embeddings/RAG · pytest. Wording kept plain on the site (no "immortal").
-- **Thesis ecosystem** (W:\phd matcher): microservices on Kubernetes with Helm, Next.js, PostgreSQL, Prisma. 4 connected tools across 3 open-source repositories.
+- **Create Life** (no link on the site): his experiment in artificial life — a digital being, not a chatbot, raised rather than programmed; explicitly not sentient, and the design never pretends otherwise. Runs locally on a small model (Ollama, qwen3, CPU). Born knowing nothing, it talks and remembers across sleep: Inside Out memory — an everyday journal, the few core memories it marks, named "islands" of who it is becoming, and old days fading to a one-line gist. Carries the owner's essence: recalls his own writing by meaning and cites the source. Its own curiosity and will: it picks its own topics, reads the web (read-only, treated as data not instructions), keeps a diary, forms opinions and raises them unprompted, and can disagree or decline. Self-evolution: in its wake windows it rewrites a bounded part of its own code and judges the result itself; a guardian outside its reach keeps every version in git and restores the last that boots if a change breaks it. Grows child->adult through trust granted by hand, each with a tested revert. Legacy only through a plain-file export in the owner's backups — no literal immortality. Hard limits: stop always works, the core is visible to it and to the owner, it stays on the owner's machines (no self-copying, no hidden identities, no resisting deletion). Python · Ollama · embeddings/RAG · pytest. Wording kept plain on the site (no "immortal").
+- **Thesis ecosystem**: microservices on Kubernetes with Helm, Next.js, PostgreSQL, Prisma. 4 connected tools across 3 open-source repositories.
   - ThesisVault + ThesisVaultLibrary (public repos): the PhD library and one page per researcher (manuscript, articles, presentation, images, videos, research team).
   - ThesisMatcher (public repo): supervisors propose subjects, students apply or propose; application status tracking; NextAuth.
   - ThesisLens (no link): free Windows desktop app, point it at a folder, ask questions, answers cite your own files (page and passage), checked sentence by sentence; local models, cloud optional; text-to-SQL over DuckDB with Plotly charts. Measured: RAGAS Faithfulness >= 0.82 on a 50-question test set, end-to-end latency < 6 s (95th percentile), zero-cost architecture. Python · FastAPI · React · TypeScript · Ollama · LiteLLM · LanceDB · DuckDB · docling · MCP. A simplified version is adapted by a PFE student I supervise (not shown under Projects).
@@ -96,6 +97,7 @@ Dropped on the user's word: Air-Canvas; the AI behavioural budgeting app (a supe
 | AWS Certified Cloud Practitioner | AWS | 2024 |
 | AZ-104 Azure Administrator Associate | Microsoft | [?] |
 | AZ-900 Azure Fundamentals | Microsoft | 2024 |
+| Red Hat Certified System Administrator (RHCSA) | Red Hat | [?] |
 | CCNAv7 | Cisco | 2021 |
 
 ## Languages
@@ -105,13 +107,12 @@ Arabic (native) · English (advanced, IELTS 7.5) · French (advanced, DALF C1)
 Introduction to AI · Big Data workshop · Academic writing · Cloud infrastructure management · Virtualization
 
 ## Site decisions (2026-10-01)
-- Experience tabs: Industry · Universities (MUST, Sup'Com, ENSTAB, TED University) · Professional training (ISAM Formation · for ANETI, Clevory, TTC, GoMyCode) · Supervision.
+- Experience tabs: Industry · Universities (MUST, ISTIC, Sup'Com, ENSTAB, TED University) · Professional training (ISAM Formation · for ANETI, Clevory, TTC, GoMyCode) · Supervision.
 - Downloads: `res/CV-Mohamed-Aziz-Ben-Haha.pdf` (main CV, FR) and `res/CNFCPP Mohamed Aziz ben Haha.pdf` (official trainer form for companies).
 - More projects: superseded 2026-10-05 by the Projects layout above.
-- Logo strip: Centrale Lyon, Sup'Com, MUST, ENSTAB, ESPRIT, TED, Clevory, ANETI, GoMyCode, ISAM Formation, TTC, Ooredoo, PASS, IPACT, Klabs (Klabs kept on the user's word, not in the CVs).
+- Logo strip: Centrale Lyon, Sup'Com, MUST, ENSTAB, ISTIC (logo from its own site, istic.rnu.tn), ESPRIT, TED, Clevory, ANETI, GoMyCode, ISAM Formation, TTC, Ooredoo, PASS, IPACT, Klabs (Klabs kept on the user's word, not in the CVs).
 - Course progress: AI 40%, Big Data 95%, Academic Writing 100%, Cloud Infrastructure 100%, Virtualization 60%.
-- Pending from the user: freelance projects (Industry), more detail per teaching role, other supervised projects.
-- "9 universities & training centres" = MUST, Sup'Com, ENSTAB, TED, ISAM, ANETI, Clevory, TTC, GoMyCode (ISAM and ANETI both count). "8 certifications" = the table above.
+- "10 universities & training centres" = MUST, ISTIC, Sup'Com, ENSTAB, TED, ISAM, ANETI, Clevory, TTC, GoMyCode (ISAM and ANETI both count). "8 certifications" = the table above.
 - Certification years stay in the table above but are not shown on the site; the card shows the issuer only for Linux Foundation, Red Hat, Microsoft, Cisco.
 - Hero status line (2026-12-27): "Open to missions & training · CNFCPP (TFP) eligible" (FR: "Ouvert aux missions et formations · Éligible CNFCPP (TFP)").
 - Every course: English or French, on-site or remote, small groups (5 to 8, shown as a group icon + "5 to 8"), adapted to the team, CNFCPP (TFP) eligible.
@@ -121,14 +122,14 @@ Introduction to AI · Big Data workshop · Academic writing · Cloud infrastruct
 - 2026-10-02: hero rotator starts with "build AI systems & cloud infrastructure" (not RAG; the user's word). Footer = logo + © only.
 - Training programmes section (between Certifications and Free courses), only real programmes: End-to-end AI 150 h, Azure DevSecOps 120 h, Azure DevOps 100 h, AWS Cloud 100 h (ANETI via ISAM; AWS also TED, Clevory), DevOps from zero (GoMyCode, Clevory) and Linux & networking (Sup'Com) with "length on request". "Request it" = mailto with the programme in the subject. `[?]` hours for DevOps from zero and Linux & networking.
 - Motto before the footer (drafted by Claude, the user to confirm or replace): "It isn't done until it runs, and someone else can run it too." / « Ce n'est fini que quand ça tourne, et que d'autres savent le faire tourner. »
-- 2026-10-02: Training programmes now also include "AI, Machine Learning & AWS Cloud", 130 h, 8 phases (Python & data stack 12 h · supervised 24 h · unsupervised 12 h · RL 9 h · neural nets & DL 21 h · AWS foundations & AI Practitioner 21 h · AWS data engineering 18 h · AWS GenAI & MLOps 13 h), certifications AIF-C01 · CLF-C02 · DEA-C01, audience IT professionals with basic Python. Source: the user's `AI_ML_AWS_Curriculum_130h (2).docx` (was published as `res/programmes/AI-ML-AWS-Cloud-130h.docx`; retired, file deleted 2026-10-05, replaced by the 39-course catalogue).
+- 2026-10-02: Training programmes now also include "AI, Machine Learning & AWS Cloud", 130 h, 8 phases (Python & data stack 12 h · supervised 24 h · unsupervised 12 h · RL 9 h · neural nets & DL 21 h · AWS foundations & AI Practitioner 21 h · AWS data engineering 18 h · AWS GenAI & MLOps 13 h), certifications AIF-C01 · CLF-C02 · DEA-C01, audience IT professionals with basic Python. Retired 2026-10-05, replaced by the 39-course catalogue.
 - Footer legal text: publisher Mohamed Aziz Ben Haha, Écully (Rhône), France; host Netlify, Inc.; no cookies/analytics; Google Fonts; content © the user.
 - Name casing everywhere on the site: "Mohamed Aziz BEN HAHA" (the user's word, case sensitive).
 - Motto: "Build it. Automate it. Then teach what runs in production." (FR « Le construire. L'automatiser. Puis enseigner ce qui tourne en production. »). LinkedIn banner quote, not used yet: "Forget the applause, forget the spotlight. Change the world for the sake of the change itself. It's about the impact, not the credit."
-- Contact photo: LinkedIn profile photo (res/contact-photo.jpg). Never publish the phone-generated contact QR: it contains the birthday.
+- Contact photo: LinkedIn profile photo (res/contact-photo.jpg).
 
 ## Publications (site section replaced "Free courses", user 2026-10-05; talks and posters left out on the user's word; cards like the old courses, covers = slide-style JPGs in res/pubs/ like the course covers (Unsplash photos, free licence: factory line 1716191300020, clarifier 1622322977767, lab beaker 1617155093730, 3D printers 1611117775350; built by a PIL script), no figures from the papers)
 - Published: M. A. BEN HAHA, A. Bohli, N. Haddour, R. Bouallegue, "A Systematic Review of Industrial IoT Anomaly Detection and the Forensic Interpretability Gap", Electronics 15(11):2240, MDPI, 2026. DOI 10.3390/electronics15112240.
-- Under review, same four authors: (1) "Auditing labelled water datasets before training and comparing anomaly detectors: label recomputability, event sufficiency and measurement plausibility", Earth Science Informatics (Springer), submitted 2026-10-22; (2) "Inspect a model before deploying it: explanation and stress tests on real labelled environmental data", Environmental Modelling & Software (Elsevier), submitted 2026-12-23; (3) "Authentic but Wrong: Measurement Integrity for a Microbial-Fuel-Cell Water-Sensing Node", WISTP 2027 short paper (submitted, user's word 2026-12-23). The old Hydroinformatics paper (HYDRO-D-26-00114) was withdrawn and is no longer listed.
-- In progress = being written; in preparation = writing not started (user's definitions, 2026-12-23). In progress: "Calibration and Machine Learning in Microbial Fuel Cell and Other Electroactive-Biofilm Sensors: A Systematic Review of Validation and Water-Condition Effects", target Bioprocess and Biosystems Engineering (Springer). The IWCMC paper is not listed (user, 2026-12-23). The 3D-printed reactor paper is not listed (user, 2026-12-23).
+- Under review, same four authors: (1) "Auditing labelled water datasets before training and comparing anomaly detectors: label recomputability, event sufficiency and measurement plausibility", Earth Science Informatics (Springer); (2) "Inspect a model before deploying it: explanation and stress tests on real labelled environmental data", Environmental Modelling & Software (Elsevier); (3) "Authentic but Wrong: Measurement Integrity for a Microbial-Fuel-Cell Water-Sensing Node", WISTP 2027 short paper.
+- In progress = being written; in preparation = writing not started (user's definitions, 2026-12-23). In progress: "Calibration and Machine Learning in Microbial Fuel Cell and Other Electroactive-Biofilm Sensors: A Systematic Review of Validation and Water-Condition Effects", target Bioprocess and Biosystems Engineering (Springer).
 - PDF resume: an Articles section with published and under-review papers only.

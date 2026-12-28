@@ -33,7 +33,7 @@ function courseHTML(c, page) {
     ${plan}${pmActions(u, t, page ? '' : pdf)}`;
   return page ? `<div class="co-two"><div>${html}${actionLink('btn-ghost co-pdf', pdf, 'ext', u.pdf)}</div>
     <div class="co-view"><iframe src="${pdf}#toolbar=0&amp;navpanes=0&amp;view=FitH" title="${t} (PDF)" loading="lazy"></iframe></div></div>
-    <div class="co-two co-about"><section><h2 class="pm-sub">${u.about}</h2><p>${page.overview}</p><dl class="co-spec">${progFacts(c, u)}</dl></section>
+    <div class="co-two co-about"><section><h2 class="pm-sub">${u.about}</h2><p>${u.one(t, c.h)} ${page.overview}</p><dl class="co-spec">${progFacts(c, u)}</dl></section>
     <section><h2 class="pm-sub">${u.build}</h2><ol class="pm-phases">${page.rows.map(([name, shows]) => `<li><b>${name}</b><span>${shows}</span></li>`).join('')}</ol></section></div>` : html;
 }
 /* Audience, prerequisites, certification side by side: the widths that give the lowest boxes, then the most even ones */
